@@ -1,0 +1,245 @@
+---
+interface Point {
+  id: string; name: string; carrier: string; yen: number;
+  cpu: number | null; weight: number | null; screen: number | null;
+  reference: boolean;
+}
+interface Props { points: Point[] }
+const { points } = Astro.props;
+---
+
+<section class="scatter" aria-labelledby="mnp-scatter-title" data-mnp-scatter data-points={JSON.stringify(points)} hidden>
+  <h2 id="mnp-scatter-title">価格とスペックの散布図</h2>
+  <p>右ほど乗り換え一括価格が高く、上ほど選んだ数値が大きくなります。機種を選ぶと価格と数値を確認できます。</p>
+  <div class="scatter-controls">
+    <label>縦軸
+      <select data-scatter-metric>
+        <option value="cpu">CPU性能（Geekbench 7 マルチ）</option>
+        <option value="weight">重さ</option>
+        <option value="screen">画面サイズ</option>
+      </select>
+    </label>
+    <p data-scatter-count role="status"></p>
+  </div>
+  <p class="scatter-note">CPUの点数は機種別集計または公開測定の参考値です。測定条件で変動します。点数が未確認でも、重さ・画面サイズは比較できます。</p>
+  <p class="scatter-note" data-scatter-stale hidden>点線の丸は、確認から2日以上経過した価格です。現在の金額は表の公式リンクで確認してください。</p>
+  <div class="scatter-frame" data-scatter-frame>
+    <div class="scatter-y" data-scatter-y aria-hidden="true"></div>
+    <div class="scatter-area" data-scatter-area role="group" aria-label="機種ごとの測定点"></div>
+    <div class="scatter-x" data-scatter-x aria-hidden="true"></div>
+  </div>
+  <p class="scatter-x-title" data-scatter-horizontal>乗り換え一括（円）</p>
+  <p data-scatter-selection class="scatter-selection" aria-live="polite">点を選ぶと詳細を表示します。</p>
+  <slot />
+  <p data-scatter-empty hidden>この絞り込みと縦軸で表示できる機種はありません。</p>
+</section>
+
+<script>
+  type Point = { id: string; name: string; carrier: string; yen: number; cpu: number | null; weight: number | null; screen: number | null; reference: boolean };
+  type Rect = { left: number; top: number; width: number; height: number };
+  type Marker = { button: HTMLButtonElement; label: HTMLSpanElement; line: HTMLSpanElement };
+  const metrics = {
+    cpu: { unit: "点", step: 2000 },
+    weight: { unit: "g", step: 50 },
+    screen: { unit: "インチ", step: 2 },
+  };
+  const format = (n: number) => n.toLocaleString("ja-JP", { maximumFractionDigits: 2 });
+
+  for (const section of document.querySelectorAll<HTMLElement>("[data-mnp-scatter]")) {
+    const parent = section.closest<HTMLElement>("[data-mnp-prices]")!;
+    const points: Point[] = JSON.parse(section.dataset.points!);
+    const metric = section.querySelector<HTMLSelectElement>("[data-scatter-metric]")!;
+    const count = section.querySelector<HTMLElement>("[data-scatter-count]")!;
+    const area = section.querySelector<HTMLElement>("[data-scatter-area]")!;
+    const x = section.querySelector<HTMLElement>("[data-scatter-x]")!;
+    const y = section.querySelector<HTMLElement>("[data-scatter-y]")!;
+    const frame = section.querySelector<HTMLElement>("[data-scatter-frame]")!;
+    const horizontal = section.querySelector<HTMLElement>("[data-scatter-horizontal]")!;
+    const selection = section.querySelector<HTMLElement>("[data-scatter-selection]")!;
+    const empty = section.querySelector<HTMLElement>("[data-scatter-empty]")!;
+    const staleNotice = section.querySelector<HTMLElement>("[data-scatter-stale]")!;
+    let previous = "";
+    let markers: Marker[] = [];
+
+    function placeLabels() {
+      const width = area.clientWidth;
+      const height = area.clientHeight;
+      if (width < 640 || !height) {
+        area.classList.remove("scatter-named");
+        return;
+      }
+      area.classList.add("scatter-named");
+
+      const plot = area.getBoundingClientRect();
+      const positions = markers.map(({ button }) => {
+        const dot = button.getBoundingClientRect();
+        return {
+          x: dot.left + dot.width / 2 - plot.left - area.clientLeft,
+          y: dot.top + dot.height / 2 - plot.top - area.clientTop,
+        };
+      });
+      const occupied: Rect[] = positions.map(({ x, y }) => ({
+        left: x - 11, top: y - 11, width: 22, height: 22,
+      }));
+      const overlaps = (a: Rect, b: Rect) =>
+        a.left < b.left + b.width && a.left + a.width > b.left &&
+        a.top < b.top + b.height && a.top + a.height > b.top;
+
+      markers.forEach(({ label, line }, index) => {
+        const { x, y } = positions[index];
+        label.hidden = line.hidden = true;
+        label.hidden = false;
+        const labelWidth = label.offsetWidth;
+        const labelHeight = label.offsetHeight;
+        const candidates: Rect[] = [];
+        // First try beside the marker, then further lanes above and below it.
+        for (const distance of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) {
+          const top = y - labelHeight / 2 + distance * (labelHeight + 6);
+          for (const left of [x + 13, x - labelWidth - 13, x - labelWidth / 2]) {
+            candidates.push({
+              left: Math.max(3, Math.min(left, width - labelWidth - 3)),
+              top: Math.max(3, Math.min(top, height - labelHeight - 3)),
+              width: labelWidth,
+              height: labelHeight,
+            });
+          }
+        }
+        const box = candidates.find(candidate => !occupied.some(other => overlaps(candidate, other)));
+        if (!box) {
+          label.hidden = true;
+          return;
+        }
+        occupied.push({ left: box.left - 3, top: box.top - 3, width: box.width + 6, height: box.height + 6 });
+        label.style.left = `${box.left}px`;
+        label.style.top = `${box.top}px`;
+        const dx = Math.max(box.left, Math.min(x, box.left + box.width)) - x;
+        const dy = Math.max(box.top, Math.min(y, box.top + box.height)) - y;
+        line.style.left = `${x}px`;
+        line.style.top = `${y}px`;
+        line.style.width = `${Math.hypot(dx, dy)}px`;
+        line.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+        line.hidden = false;
+      });
+    }
+
+    function refresh() {
+      const now = Date.now();
+      const included = new Map([...parent.querySelectorAll<HTMLElement>("[data-mnp-id]")]
+        .filter(row => !row.hidden && row.dataset.state === "verified")
+        .map(row => [row.dataset.mnpId, now - Date.parse(row.dataset.checked!) >= 48 * 60 * 60 * 1000]));
+      const axis = metric.value as keyof typeof metrics;
+      const { step, unit } = metrics[axis];
+      const visible = points.filter(point => included.has(point.id));
+      const shown = visible.filter(point => point[axis] !== null);
+      const signature = [axis, ...visible.map(point => point.id + included.get(point.id))].join(":");
+      if (signature === previous) return;
+      previous = signature;
+      count.textContent = `${shown.length} / ${visible.length}件`;
+      frame.hidden = horizontal.hidden = selection.hidden = shown.length === 0;
+      empty.hidden = shown.length !== 0;
+      staleNotice.hidden = !shown.some(point => included.get(point.id));
+      selection.textContent = "点を選ぶと詳細を表示します。";
+      area.replaceChildren();
+      markers = [];
+      if (!shown.length) return;
+      const maxX = Math.max(50000, Math.ceil(Math.max(...shown.map(point => point.yen)) / 50000) * 50000);
+      const maxY = Math.max(step, Math.ceil(Math.max(...shown.map(point => point[axis]!)) / step) * step);
+      const divisionsX = Math.max(2, Math.min(6, maxX / 50000));
+      const divisionsY = Math.max(2, Math.min(6, maxY / step));
+      function drawAxis(labels: HTMLElement, divisions: number, limit: number, vertical: boolean) {
+        labels.replaceChildren();
+        for (let i = 0; i <= divisions; i++) {
+          const position = 100 * i / divisions;
+          const tick = document.createElement("span");
+          tick.textContent = format(limit * (vertical ? divisions - i : i) / divisions);
+          tick.style.setProperty("--scatter-at", `${position}%`);
+          tick.classList.toggle("scatter-tick--minor", i !== 0 && i !== divisions && i !== Math.floor(divisions / 2));
+          labels.append(tick);
+          if (i === 0 || i === divisions) continue;
+          const line = document.createElement("span");
+          line.className = vertical ? "scatter-grid-line scatter-grid-line--horizontal" : "scatter-grid-line";
+          line.style.setProperty("--scatter-at", `${position}%`);
+          line.setAttribute("aria-hidden", "true");
+          area.append(line);
+        }
+      }
+      drawAxis(x, divisionsX, maxX, false);
+      drawAxis(y, divisionsY, maxY, true);
+      const repeats = new Set(shown.filter((point, index) => shown.findIndex(other => other.name === point.name) !== index).map(point => point.name));
+      shown.forEach((point, index) => {
+        const button = document.createElement("button");
+        const stale = included.get(point.id);
+        const detail = `${point.name}（${point.carrier}） ${format(point.yen)}円${stale ? "（確認から2日以上）" : ""} ／ ${format(point[axis]!)}${unit}`;
+        button.type = "button";
+        button.className = "scatter-dot";
+        button.classList.toggle("scatter-dot--stale", Boolean(stale));
+        button.classList.toggle("scatter-dot--reference", point.reference);
+        button.style.left = `${100 * point.yen / maxX}%`;
+        button.style.bottom = `${100 * point[axis]! / maxY}%`;
+        button.setAttribute("aria-label", detail);
+        button.title = detail;
+        button.textContent = String(index + 1);
+        const show = () => { selection.textContent = detail; };
+        button.addEventListener("click", show);
+        button.addEventListener("focus", show);
+        const label = document.createElement("span");
+        label.className = "scatter-name";
+        label.classList.toggle("scatter-name--reference", point.reference);
+        label.textContent = repeats.has(point.name) ? `${point.name}（${point.carrier}）` : point.name;
+        label.setAttribute("aria-hidden", "true");
+        label.addEventListener("click", () => button.focus());
+        const line = document.createElement("span");
+        line.className = "scatter-leader";
+        line.setAttribute("aria-hidden", "true");
+        area.append(line, button, label);
+        markers.push({ button, label, line });
+      });
+      placeLabels();
+    }
+
+    parent.addEventListener("mnp-catalog-refresh", refresh);
+    metric.addEventListener("change", refresh);
+    section.hidden = false;
+    refresh();
+    new ResizeObserver(placeLabels).observe(area);
+    document.fonts.ready.then(placeLabels);
+  }
+</script>
+
+<style>
+  .scatter { margin: 1.4rem 0; color: var(--fg); }
+  .scatter h2 { margin-bottom: .45rem; scroll-margin-top: 116px; }
+  .scatter p { margin-block: .35rem; }
+  .scatter-controls { display: flex; align-items: center; justify-content: space-between; gap: .65rem; flex-wrap: wrap; }
+  .scatter-controls label { display: flex; gap: .4rem; flex-wrap: wrap; align-items: baseline; font-weight: 650; }
+  .scatter-controls select { font: inherit; max-width: 100%; min-height: 36px; background: var(--bg-elev); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; }
+  .scatter-note, .scatter-x-title, .scatter-controls p { font-size: .85rem; }
+  .scatter-frame { display: grid; grid-template-columns: 3.2rem minmax(0,1fr); gap: .15rem .45rem; margin-top: 1rem; }
+  .scatter-y, .scatter-x { position: relative; color: var(--fg); font-size: .78rem; font-variant-numeric: tabular-nums; }
+  .scatter-y :global(span) { position: absolute; inset: var(--scatter-at) 0 auto auto; transform: translateY(-50%); }
+  .scatter-x { grid-column: 2; min-height: 1.3em; }
+  .scatter-x :global(span) { position: absolute; inset: 0 auto auto var(--scatter-at); transform: translateX(-50%); white-space: nowrap; }
+  .scatter-x :global(span:first-child) { transform: none; }
+  .scatter-x :global(span:last-child) { transform: translateX(-100%); }
+  .scatter-area { position: relative; min-height: 230px; border: 1px solid var(--line); border-inline-start-color: currentColor; border-bottom-color: currentColor; }
+  .scatter-area :global(.scatter-grid-line) { position: absolute; inset: 0 auto 0 var(--scatter-at); border-inline-start: 1px solid var(--guide-rule); pointer-events: none; }
+  .scatter-area :global(.scatter-grid-line--horizontal) { inset: var(--scatter-at) 0 auto; border: 0; border-top: 1px solid var(--guide-rule); }
+  .scatter-area :global(.scatter-dot) { position: absolute; z-index: 1; transform: translate(-50%, 50%); width: 1.25rem; height: 1.25rem; border: 1px solid currentColor; border-radius: 50%; color: var(--fg); background: var(--bg-elev); font: 700 .7rem/1 system-ui; padding: 0; cursor: pointer; }
+  .scatter-area :global(.scatter-dot:is(:hover,:focus-visible)) { z-index: 2; outline: 2px solid currentColor; outline-offset: 2px; }
+  .scatter-area :global(.scatter-name), .scatter-area :global(.scatter-leader) { display: none; }
+  .scatter-area.scatter-named { min-height: 420px; }
+  .scatter-area.scatter-named :global(.scatter-dot) { font-size: 0; width: .78rem; height: .78rem; background: var(--guide-navy); border-color: var(--guide-sheet); }
+  .scatter-area.scatter-named :global(.scatter-dot--reference) { background: var(--guide-mint); }
+  .scatter-area.scatter-named :global(.scatter-dot--reference) { width: .95rem; height: .95rem; border-width: 2px; }
+  .scatter-area.scatter-named :global(.scatter-name) { display: block; position: absolute; z-index: 2; padding: 2px 4px; white-space: nowrap; line-height: 1.25; font-size: .78rem; cursor: pointer; color: var(--fg); background: var(--bg-elev); border-radius: 3px; }
+  .scatter-area.scatter-named :global(.scatter-name--reference) { font-weight: 750; text-decoration: underline; text-underline-offset: .16em; }
+  .scatter-area.scatter-named :global(.scatter-leader) { display: block; position: absolute; border-top: 1px solid currentColor; opacity: .45; transform-origin: left center; pointer-events: none; }
+  .scatter-area :global(.scatter-dot--stale), .scatter-area.scatter-named :global(.scatter-dot--stale) { border-style: dashed; border-color: currentColor; background: var(--bg-elev); }
+  .scatter-x-title { text-align: right; }
+  .scatter-selection { padding: .45rem .7rem; border-inline-start: 2px solid currentColor; min-height: 2.3rem; }
+  .scatter [hidden], .scatter-area :global([hidden]) { display: none !important; }
+  @media (max-width: 560px) {
+    .scatter-frame { grid-template-columns: 2.65rem minmax(0,1fr); }
+    .scatter-frame :global(.scatter-tick--minor) { display: none; }
+  }
+</style>

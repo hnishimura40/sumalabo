@@ -1,0 +1,182 @@
+---
+import catalog from "../../../data/phone-return-watch.json";
+import { currentOffers, priceBreakdown, priceHistory, priceRating } from "../../lib/phone-return-watch.mjs";
+import { getBuildNow } from "../../lib/articles";
+
+interface Props { modelName: string; capacityGb: number }
+const { modelName, capacityGb } = Astro.props;
+if (!modelName || !Number.isInteger(capacityGb)) {
+  throw new Error("PhoneReturnWatch requires modelName and capacityGb");
+}
+const now = getBuildNow().getTime();
+const quotes = currentOffers(catalog, modelName, capacityGb, now);
+const admission = row => row.total && !row.expired && !row.stale && row.stock !== "sold-out";
+const online = quotes.filter(row => row.channel === "online");
+const current = online.filter(admission).sort((a, b) => a.total!.switchYen - b.total!.switchYen);
+const pending = online.filter(row => !admission(row));
+const stores = quotes.filter(row => row.channel === "store");
+const best = current[0];
+const checked = quotes.map(row => row.observedAt).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
+const changes = priceHistory(catalog, modelName, capacityGb, now);
+const history = changes.slice(-16).map(row => ({ ...row, total: priceBreakdown(row)! }));
+// Plot calendar days in Japan, including offers confirmed at different times on the same day.
+const day = (value: string) => new Date(Date.parse(value) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+const historyDays = [...new Set(history.map(row => day(row.observedAt)))];
+const startDay = Date.parse(historyDays[0] ?? "1970-01-01");
+const endDay = Date.parse(historyDays.at(-1) ?? "1970-01-01");
+const dayPosition = (value: string) => startDay === endDay ? 50 : 6 + 88 * (Date.parse(value) - startDay) / (endDay - startDay);
+const historyValues = history.map(row => row.total.switchYen);
+const minYen = Math.min(...historyValues, Infinity);
+const maxYen = Math.max(1, ...historyValues);
+const tickStep = Math.max(1000, Math.ceil((maxYen - (Number.isFinite(minYen) ? minYen : 0)) / 50000) * 10000);
+const lowTick = Math.max(0, Math.floor((minYen - tickStep * .2) / tickStep) * tickStep);
+const highTick = Math.ceil((maxYen + tickStep * .15) / tickStep) * tickStep;
+const tickCount = history.length ? 1 + (highTick - lowTick) / tickStep : 0;
+const ticks = Array.from({ length: tickCount }, (_, i) => highTick - i * tickStep);
+const pricePosition = (amount: number) => 100 * (highTick - amount) / (highTick - lowTick);
+const gridDays = historyDays.length <= 3 ? historyDays : [historyDays[0], historyDays.at(-1)];
+const priceLabelDay = (value: string) => value.slice(5).split("-").map(Number).join("/");
+const yen = (n: number) => n.toLocaleString("ja-JP") + "円";
+const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo", dateStyle: short ? "short" : "medium", ...(short ? {} : { timeStyle: "short" }),
+}).format(new Date(value));
+---
+
+<section class="return-watch" aria-labelledby="return-watch-title" data-return-watch>
+  <div class="watch-overview">
+    <div class="watch-lead">
+      <h2 id="return-watch-title">次は他社へ</h2>
+      {best && <div class="watch-snapshot" data-watch-current>
+        <div class="watch-result-source"><strong>{best.carrier}</strong><span>確認できたオンラインの範囲</span></div>
+        <p class="watch-result"><strong>{best.total!.switchYen.toLocaleString("ja-JP")}<small>円</small></strong></p>
+        <p class="watch-rating">すまラボの買い時判定<strong>{priceRating(best.total!.switchYen, best.conditions)}</strong></p>
+        <p class="watch-result-note">電話番号を引き継いで他社から乗り換え、期限内に返却して端末の状態確認（査定）に通った場合です。回線料と次に買う端末の代金は別です。</p>
+      </div>}
+      <p data-watch-hold hidden={Boolean(best)}>現在、費用と適用条件がそろったオンライン案件を確認中です。</p>
+      {checked && <p class="watch-date">最終調査 <time datetime={checked}>{date(checked)}（日本時間）</time></p>}
+    </div>
+    <slot name="summary" />
+  </div>
+
+  <h2 id="return-comparison">全国オンラインの価格比較</h2>
+  <p data-watch-current>「返却までの端末代」は、返すまでに払い終える分です。返却料や契約料、補償、条件付きポイントは端末代と分けています。</p>
+  {current.length > 0 && <table class="watch-table" role="table" data-watch-current>
+    <caption class="watch-sr">確認済みのオンライン価格を次回他社への乗り換え時の総額順に表示</caption>
+    <thead role="rowgroup"><tr role="row">
+      <th scope="col" role="columnheader">販売先</th>
+      <th scope="col" role="columnheader">返却までの端末代</th>
+      <th scope="col" role="columnheader">指定の買い替えあり</th>
+      <th class="watch-total" scope="col" role="columnheader">次は他社へ</th>
+      <th scope="col" role="columnheader">返却料／契約料</th>
+    </tr></thead>
+    <tbody role="rowgroup">
+      {current.map(row => <tr role="row" data-watch-date={row.observedAt} data-watch-deadline={row.deadline}>
+        <th scope="row" role="rowheader"><a href={row.sources[0].url}>{row.carrier}</a></th>
+        <td role="cell"><span class="watch-mobile" aria-hidden="true">返却までの端末代</span>{yen(row.total!.retainedInstallmentsYen)}</td>
+        <td role="cell"><span class="watch-mobile" aria-hidden="true">指定の買い替えあり</span>{yen(row.total!.sameYen)}</td>
+        <td class="watch-total" role="cell"><span class="watch-mobile" aria-hidden="true">次は他社へ</span><strong>{yen(row.total!.switchYen)}</strong></td>
+        <td role="cell"><span class="watch-mobile" aria-hidden="true">返却料／契約料</span><span class="watch-fee">{yen(row.prices!.returnFeeYen)}</span> ／ <wbr/><span class="watch-fee">{yen(row.prices!.adminYen)}</span></td>
+      </tr>)}
+    </tbody>
+  </table>}
+  {pending.length > 0 && <ul class="watch-pending">
+    {pending.map(row => <li><strong>{row.carrier}</strong> {row.expired ? "掲載期間終了。" : row.stale ? "確認から2日以上経過。" : row.stock === "sold-out" ? "在庫なし。" : "確認中。"} {row.note} <a href={row.sources[0].url}>公式情報</a></li>)}
+  </ul>}
+
+  <h2 id="return-breakdown">返却までの端末代から総額まで</h2>
+  {best && <div class="watch-formula" data-watch-current aria-label="確認できた最小の総額の内訳">
+    <div><small>返却までの端末代</small><strong>{yen(best.prices!.retainedInstallmentsYen)}</strong></div>
+    <span aria-hidden="true">＋</span>
+    <div><small>返却時費用</small><strong>{yen(best.prices!.returnFeeYen)}</strong></div>
+    <span aria-hidden="true">＋</span>
+    <div><small>契約事務手数料</small><strong>{yen(best.prices!.adminYen)}</strong></div>
+    {(best.prices!.optionsYen + best.prices!.insuranceYen) > 0 && <><span aria-hidden="true">＋</span><div><small>必須のオプション・補償</small><strong>{yen(best.prices!.optionsYen + best.prices!.insuranceYen)}</strong></div></>}
+    {best.prices!.cashbackYen > 0 && <><span aria-hidden="true">−</span><div><small>確実な現金還元</small><strong>{yen(best.prices!.cashbackYen)}</strong></div></>}
+    <span aria-hidden="true">＝</span>
+    <div class="watch-formula-total"><small>次は他社へ</small><strong>{yen(best.total!.switchYen)}</strong></div>
+  </div>}
+  <p>端末値引きは分割額に反映済みです。合計には、選んだ返却方式で必須のオプションや補償を含め、条件を満たせば受け取れる現金値引き・還元がある場合は差し引きます。任意の補償、条件付きポイント、査定による追加負担は別です。</p>
+
+  <h2 id="return-carrier-terms">キャリア別の条件</h2>
+  <div class="watch-carriers" data-watch-current>
+    {current.map(row => <article>
+      <header class="watch-carrier-heading">
+        <h3>{row.carrier}</h3>
+        <p><small>次は他社へ</small> <strong>{yen(row.total!.switchYen)}</strong></p>
+        <p><small>指定の買い替えあり</small> <strong>{yen(row.total!.sameYen)}</strong></p>
+      </header>
+      <dl class="watch-carrier-conditions">
+        <dt>申込条件</dt><dd>{row.plan}</dd>
+        <dt>返却</dt><dd>{row.returnTiming}</dd>
+        <dt>指定の買い替え</dt><dd>{row.sameCarrierCondition}</dd>
+        <dt>povoから</dt><dd>{row.povo ?? "条件を確認中"}</dd>
+        {row.prices!.points > 0 && <><dt>条件付きポイント</dt><dd>{row.prices!.points.toLocaleString("ja-JP")}pt。条件は公式サイト参照。</dd></>}
+        <dt>在庫</dt><dd>{row.stock === "available" ? row.note : "色・在庫の状況は申込前に要確認。"}</dd>
+      </dl>
+      <details class="watch-carrier-prices" open>
+        <summary>端末代と手数料の内訳</summary>
+        <p>乗り換え値引き前 {yen(row.total!.listYen)} ／ MNP値引き {yen(row.total!.mnpDiscountYen)}</p>
+        <p><strong>返却までの端末代 {yen(row.total!.retainedInstallmentsYen)}</strong>{row.installmentNote && <small> {row.installmentNote}</small>}</p>
+        <p>端末代 {yen(row.total!.retainedInstallmentsYen)} ＋ 返却料 {yen(row.prices!.returnFeeYen)} ＋ 契約料 {yen(row.prices!.adminYen)}
+          {(row.prices!.optionsYen + row.prices!.insuranceYen) > 0 && <> ＋ 必須費用 {yen(row.prices!.optionsYen + row.prices!.insuranceYen)}</>}
+          {row.prices!.cashbackYen > 0 && <> − 確実な現金還元 {yen(row.prices!.cashbackYen)}</>}
+          {' ＝ '}<strong>{yen(row.total!.switchYen)}</strong>。{row.prices!.sameCarrierWaiverYen > 0 && <>指定の買い替えで {yen(row.prices!.sameCarrierWaiverYen)} 免除、合計 <strong>{yen(row.total!.sameYen)}</strong>。</>}
+        </p>
+      </details>
+      <ul class="watch-sources">{row.sources.map(source => <li><a href={source.url}>{source.name}</a></li>)}</ul>
+    </article>)}
+  </div>
+
+  <h2 id="return-price-history">価格推移</h2>
+  <p>次は他社へ移る場合の端末関連総額です。販売先ごとに確認できた最初の金額と、金額が変わった日を載せています。{changes.length > history.length ? "直近" : "表示は"}{history.length}件です。</p>
+  {history.length > 0 ? <>
+    <figure class="watch-history-figure">
+      <div class="watch-history-plot" aria-hidden="true">
+        {ticks.map(value => <span class="watch-plot-line" style={{ "--y": pricePosition(value) + "%" }}><span>{yen(value)}</span></span>)}
+        {historyDays.map((value, index) => <span class:list={["watch-plot-date", { "watch-plot-date--stagger": index === 1 && historyDays.length === 3 }]} style={{ "--x": dayPosition(value) + "%" }}>
+          {gridDays.includes(value) && <span>{priceLabelDay(value)}</span>}
+        </span>)}
+        {history.map((row, index) => <span class="watch-plot-point" data-carrier={row.carrier}
+          style={{ "--x": dayPosition(day(row.observedAt)) + "%", "--y": pricePosition(row.total.switchYen) + "%" }}>
+          <span>{index + 1}</span>
+        </span>)}
+      </div>
+      <figcaption>点は確認できた日と金額です。番号の順に、下の一覧で出典を確認できます。</figcaption>
+    </figure>
+    <ol class="watch-history">
+      {history.map(row => <li>
+        <a href={row.sources[0].url}>{row.carrier} <time datetime={row.observedAt}>{date(row.observedAt, true)}</time></a>
+        <strong>{yen(row.total.switchYen)}</strong>
+      </li>)}
+    </ol>
+  </> : <p>比較可能な確認日が増えた段階で価格推移を表示します。</p>}
+
+  <h2 id="return-store-status">量販店・地域限定の確認状況</h2>
+  <p>店舗と受付期限、容量、返却前後の支払いを確認できる案件を、この欄で扱います。オンラインの順位とは別です。</p>
+  <ul class="watch-stores">{stores.map(row => <li><a href={row.sources[0].url}>{row.seller}</a> {admission(row) ? yen(row.total!.switchYen) : "確認中。"} {row.note}</li>)}</ul>
+
+  <aside class="watch-device-notes" aria-labelledby="return-device-scope">
+    <h2 id="return-device-scope">この比較の対象と機種</h2>
+    <slot name="scope" />
+    <slot name="device" />
+  </aside>
+</section>
+
+<script>
+  for (const section of document.querySelectorAll("[data-return-watch]")) {
+    const dates = [...section.querySelectorAll<HTMLElement>("[data-watch-date]")];
+    const current = section.querySelectorAll<HTMLElement>("[data-watch-current]");
+    const hold = section.querySelector<HTMLElement>("[data-watch-hold]")!;
+    function checkFreshness() {
+      const now = Date.now();
+      const needCheck = dates.length === 0 || dates.some(row =>
+        now - Date.parse(row.dataset.watchDate!) >= 48 * 60 * 60 * 1000
+        || Boolean(row.dataset.watchDeadline && now >= Date.parse(row.dataset.watchDeadline)));
+      for (const area of current) area.hidden = needCheck;
+      hold.hidden = !needCheck;
+    }
+    checkFreshness();
+    window.addEventListener("pageshow", checkFreshness);
+    window.setInterval(checkFreshness, 60_000);
+  }
+</script>

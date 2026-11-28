@@ -4,6 +4,7 @@ import { siteConfig } from "../config/site";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import DrainageTracking from "../components/DrainageTracking.astro";
 import ForceRefresh from "../components/ForceRefresh.astro";
+import SiteSearch from "../components/SiteSearch.astro";
 import { BUILD_ID } from "../lib/build-id";
 
 interface Props {
@@ -14,6 +15,8 @@ interface Props {
   canonicalPath?: string;
   /** true で robots に noindex を付ける（社内確認ページ用） */
   noindex?: boolean;
+  /** true で Google だけに noindex を伝える（<meta name="googlebot">。速報記事用） */
+  googlebotNoindex?: boolean;
   paper?: boolean;
 }
 
@@ -24,6 +27,7 @@ const {
   ogType = "website",
   canonicalPath,
   noindex = false,
+  googlebotNoindex = false,
   paper = false,
 } = Astro.props;
 const robotsContent = noindex ? "noindex, nofollow" : "max-image-preview:large";
@@ -45,6 +49,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
     <meta name="author" content={siteConfig.authorName} />
     <meta name="theme-color" content="#0f1720" />
     <meta name="robots" content={robotsContent} />
+    {googlebotNoindex && <meta name="googlebot" content="noindex" />}
     {
       siteConfig.googleSiteVerification && (
         <meta name="google-site-verification" content={siteConfig.googleSiteVerification} />
@@ -99,7 +104,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
     <DrainageTracking />
     <title>{pageTitle}</title>
   </head>
-  <body class:list={[{"renewal-paper":paper}]}>
+  <body class:list={[{ "renewal-paper": paper, "editorial-page": ogType === "article" }]}>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/" aria-label="すまラボ トップへ">
@@ -112,7 +117,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
           </span>
         </a>
         <nav class:list={["site-nav", {"site-nav--scroll": siteConfig.scrollNavigation}]} aria-label="メインナビゲーション">
-          <a href="/">ホーム</a>
+          <a href="/" aria-current={canonicalPathname === "/" ? "page" : undefined}>ホーム</a>
           <a href="/ai/">AI比較</a>
           <a href="/articles/mobile-plan-cost-comparison/#mobile-campaigns">携帯キャンペーン</a>
           <a href="/categories/news/">ニュース</a>
@@ -121,6 +126,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
           <a href="/categories/smartphone/">スマホ選び</a>
           <a href="/categories/gadgets/">周辺機器</a>
         </nav>
+        <SiteSearch />
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="ライト/ダーク切り替え">
           <span class="theme-toggle-icon" aria-hidden="true"></span>
         </button>
@@ -178,7 +184,40 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
 </html>
 
 <style is:global>
+body.editorial-page:not(.renewal-paper) {
+  --bg: #faf9f6;
+  --bg-elev: #fffefa;
+  --bg-sunk: #efede8;
+  --line: #dfdbd3;
+  --line-strong: #bfc2c4;
+  --line-soft: #ece8e0;
+}
+html.dark body.editorial-page:not(.renewal-paper) {
+  --bg: #101721;
+  --bg-elev: #161f2c;
+  --bg-sunk: #121a26;
+  --line: #313d4d;
+  --line-strong: #536278;
+  --line-soft: #293445;
+}
+body.editorial-page { background: var(--bg); }
+body.editorial-page .site-header { border-bottom-color: var(--line-strong); }
 .site-nav.site-nav--scroll{display:flex;flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;padding-right:36px;mask-image:linear-gradient(to right,#000 88%,transparent);-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);scrollbar-width:thin;overscroll-behavior-inline:contain}.site-nav.site-nav--scroll a{flex:0 0 auto;white-space:nowrap}.header-inner:has(.site-nav--scroll){min-width:0}.header-inner:has(.site-nav--scroll)>*{min-width:0}@media(max-width:720px){.header-inner:has(.site-nav--scroll){grid-template-columns:minmax(0,1fr) auto}.site-nav.site-nav--scroll{width:100%;grid-column:1/-1;order:3}}
+
+@media (min-width: 1280px) {
+  .header-inner:has(.site-nav--scroll) {
+    width: min(1360px, calc(100% - 6vw));
+    gap: clamp(12px, 1.5vw, 24px);
+  }
+  .site-nav.site-nav--scroll {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-right: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .site-nav.site-nav--scroll a { padding-inline: 8px; }
+}
 </style>
 
 <style is:global>
