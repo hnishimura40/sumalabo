@@ -19,7 +19,23 @@ const best = current[0];
 const checked = quotes.map(row => row.observedAt).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
 const changes = priceHistory(catalog, modelName, capacityGb, now);
 const history = changes.slice(-16).map(row => ({ ...row, total: priceBreakdown(row)! }));
-const high = Math.max(1, ...history.map(row => row.total.switchYen));
+// Plot calendar days in Japan, including offers confirmed at different times on the same day.
+const day = (value: string) => new Date(Date.parse(value) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+const historyDays = [...new Set(history.map(row => day(row.observedAt)))];
+const startDay = Date.parse(historyDays[0] ?? "1970-01-01");
+const endDay = Date.parse(historyDays.at(-1) ?? "1970-01-01");
+const dayPosition = (value: string) => startDay === endDay ? 50 : 6 + 88 * (Date.parse(value) - startDay) / (endDay - startDay);
+const historyValues = history.map(row => row.total.switchYen);
+const minYen = Math.min(...historyValues, Infinity);
+const maxYen = Math.max(1, ...historyValues);
+const tickStep = Math.max(1000, Math.ceil((maxYen - (Number.isFinite(minYen) ? minYen : 0)) / 50000) * 10000);
+const lowTick = Math.max(0, Math.floor((minYen - tickStep * .2) / tickStep) * tickStep);
+const highTick = Math.ceil((maxYen + tickStep * .15) / tickStep) * tickStep;
+const tickCount = history.length ? 1 + (highTick - lowTick) / tickStep : 0;
+const ticks = Array.from({ length: tickCount }, (_, i) => highTick - i * tickStep);
+const pricePosition = (amount: number) => 100 * (highTick - amount) / (highTick - lowTick);
+const gridDays = historyDays.length <= 3 ? historyDays : [historyDays[0], historyDays.at(-1)];
+const priceLabelDay = (value: string) => value.slice(5).split("-").map(Number).join("/");
 const yen = (n: number) => n.toLocaleString("ja-JP") + "円";
 const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo", dateStyle: short ? "short" : "medium", ...(short ? {} : { timeStyle: "short" }),
@@ -30,11 +46,11 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
   <div class="watch-overview">
     <div class="watch-lead">
       <h2 id="return-watch-title">次は他社へ</h2>
-      {best && <div data-watch-current>
+      {best && <div class="watch-snapshot" data-watch-current>
+        <div class="watch-result-source"><strong>{best.carrier}</strong><span>確認できたオンラインの範囲</span></div>
         <p class="watch-result"><strong>{best.total!.switchYen.toLocaleString("ja-JP")}<small>円</small></strong></p>
-        <p class="watch-result-source"><strong>{best.carrier}</strong> 確認できたオンラインの範囲</p>
+        <p class="watch-rating">すまラボの買い時判定<strong>{priceRating(best.total!.switchYen, best.conditions)}</strong></p>
         <p class="watch-result-note">電話番号を引き継いで他社から乗り換え、期限内に返却して端末の状態確認（査定）に通った場合です。回線料と次に買う端末の代金は別です。</p>
-        <p class="watch-rating">すまラボの買い時判定 <strong>{priceRating(best.total!.switchYen, best.conditions)}</strong></p>
       </div>}
       <p data-watch-hold hidden={Boolean(best)}>現在、費用と適用条件がそろったオンライン案件を確認中です。</p>
       {checked && <p class="watch-date">最終調査 <time datetime={checked}>{date(checked)}（日本時間）</time></p>}
@@ -87,8 +103,9 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
       <header class="watch-carrier-heading">
         <h3>{row.carrier}</h3>
         <p><small>次は他社へ</small> <strong>{yen(row.total!.switchYen)}</strong></p>
+        <p><small>指定の買い替えあり</small> <strong>{yen(row.total!.sameYen)}</strong></p>
       </header>
-      <dl>
+      <dl class="watch-carrier-conditions">
         <dt>申込条件</dt><dd>{row.plan}</dd>
         <dt>返却</dt><dd>{row.returnTiming}</dd>
         <dt>指定の買い替え</dt><dd>{row.sameCarrierCondition}</dd>
@@ -96,7 +113,7 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
         {row.prices!.points > 0 && <><dt>条件付きポイント</dt><dd>{row.prices!.points.toLocaleString("ja-JP")}pt。条件は公式サイト参照。</dd></>}
         <dt>在庫</dt><dd>{row.stock === "available" ? row.note : "色・在庫の状況は申込前に要確認。"}</dd>
       </dl>
-      <details class="watch-carrier-prices">
+      <details class="watch-carrier-prices" open>
         <summary>端末代と手数料の内訳</summary>
         <p>乗り換え値引き前 {yen(row.total!.listYen)} ／ MNP値引き {yen(row.total!.mnpDiscountYen)}</p>
         <p><strong>返却までの端末代 {yen(row.total!.retainedInstallmentsYen)}</strong>{row.installmentNote && <small> {row.installmentNote}</small>}</p>
@@ -112,13 +129,27 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
 
   <h2 id="return-price-history">価格推移</h2>
   <p>次は他社へ移る場合の端末関連総額です。販売先ごとに確認できた最初の金額と、金額が変わった日を載せています。{changes.length > history.length ? "直近" : "表示は"}{history.length}件です。</p>
-  {history.length > 0 ? <ul class="watch-history">
-    {history.map(row => <li data-carrier={row.carrier}>
-      <a href={row.sources[0].url}>{row.carrier} <time datetime={row.observedAt}>{date(row.observedAt, true)}</time></a>
-      <span class="watch-bar" aria-hidden="true"><span style={{ width: (100 * row.total.switchYen / high) + "%" }}></span></span>
-      <strong>{yen(row.total.switchYen)}</strong>
-    </li>)}
-  </ul> : <p>比較可能な確認日が増えた段階で価格推移を表示します。</p>}
+  {history.length > 0 ? <>
+    <figure class="watch-history-figure">
+      <div class="watch-history-plot" aria-hidden="true">
+        {ticks.map(value => <span class="watch-plot-line" style={{ "--y": pricePosition(value) + "%" }}><span>{yen(value)}</span></span>)}
+        {historyDays.map((value, index) => <span class:list={["watch-plot-date", { "watch-plot-date--stagger": index === 1 && historyDays.length === 3 }]} style={{ "--x": dayPosition(value) + "%" }}>
+          {gridDays.includes(value) && <span>{priceLabelDay(value)}</span>}
+        </span>)}
+        {history.map((row, index) => <span class="watch-plot-point" data-carrier={row.carrier}
+          style={{ "--x": dayPosition(day(row.observedAt)) + "%", "--y": pricePosition(row.total.switchYen) + "%" }}>
+          <span>{index + 1}</span>
+        </span>)}
+      </div>
+      <figcaption>点は確認できた日と金額です。番号の順に、下の一覧で出典を確認できます。</figcaption>
+    </figure>
+    <ol class="watch-history">
+      {history.map(row => <li>
+        <a href={row.sources[0].url}>{row.carrier} <time datetime={row.observedAt}>{date(row.observedAt, true)}</time></a>
+        <strong>{yen(row.total.switchYen)}</strong>
+      </li>)}
+    </ol>
+  </> : <p>比較可能な確認日が増えた段階で価格推移を表示します。</p>}
 
   <h2 id="return-store-status">量販店・地域限定の確認状況</h2>
   <p>店舗と受付期限、容量、返却前後の支払いを確認できる案件を、この欄で扱います。オンラインの順位とは別です。</p>
