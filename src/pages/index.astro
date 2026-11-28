@@ -5,6 +5,7 @@ import ArticleCard from "../components/ArticleCard.astro";
 import StapleGuideCard from "../components/StapleGuideCard.astro";
 import AiGuideEntry from "../components/AiGuideEntry.astro";
 import { buildStapleCards } from "../lib/staple-cards";
+import { getListStapleTargets } from "../lib/related-guides";
 import { buildHomeGraph } from "../lib/structured-data";
 
 const all = await getCollection("articles");
@@ -12,9 +13,13 @@ const sorted = (await import("../lib/articles")).getSortedVisibleArticles(all);
 // ヒーロー = 最新1本、新着グリッド = その次から
 const [lead, ...restAll] = sorted;
 const rest = restAll.slice(0, 6);
-// D: ニュースセクション直下の「定番ガイド」枠
+// トップの「定番ガイド」で、端末選びの2記事を先頭に並べる。
+const excludedHomeStaples = new Set([
+  "202607-gemini-spark-pro-us-japan-ultra",
+  "202607-school-ai-class-proposal-explained",
+  "ai-model-benchmark-cost-guide-2026",
+]);
 const stapleCards = [
-  ...buildStapleCards(all),
   ...buildStapleCards(sorted, [
     {
       slug: "mnp-smartphone-price-comparison",
@@ -27,6 +32,7 @@ const stapleCards = [
       blurb: "返却までの端末代と手数料を、確認できたオンライン販売先ごとに比較。",
     },
   ]),
+  ...buildStapleCards(all, getListStapleTargets().filter(({ slug }) => !excludedHomeStaples.has(slug))),
 ];
 
 // ヒーローの「30秒サマリー先頭1行」は description の1文目を使う
