@@ -1,5 +1,5 @@
 ---
-import "../styles/phone-return-editorial.css";
+import "../styles/comparison-editorial.css";
 import BaseLayout from "./BaseLayout.astro";
 import { isGooglebotNoindexArticle } from "../lib/google-noindex";
 import ArticleNavigation from "../components/ArticleNavigation.astro";
@@ -48,14 +48,21 @@ const { article, previousArticle, nextArticle, headings = [], renewal = false } 
 const isCampaignGuide = article.slug === "mobile-plan-cost-comparison";
 const isMnpGuide = article.slug === "mnp-smartphone-price-comparison";
 const isReturnPriceWatch = article.slug === "iphone-18-pro-return-price-watch";
-const isPriceGuide = isMnpGuide || isReturnPriceWatch;
+const isEditorialGuide = isMnpGuide || isReturnPriceWatch || isCampaignGuide;
+const usesSharedEditorial = isMnpGuide || isCampaignGuide;
 const heroImage = article.heroIllustration || article.thumbnail;
 const showHeroImage = !renewal && Boolean(heroImage);
 const hasIllustratedHero = showHeroImage && Boolean(article.heroIllustration);
 const watchTitle = isReturnPriceWatch ? article.title.match(/^(.+の)(2年返却.+?)(【.+】)$/) : null;
+const editorialTitle = isMnpGuide
+  ? article.title.match(/^(.+で)(安く買えるスマホ)$/)
+  : isCampaignGuide ? article.title.match(/^([^｜]+)｜(.+)$/) : null;
+const heroWidth = isEditorialGuide && hasIllustratedHero ? 1920 : hasIllustratedHero ? 1536 : 1280;
+const heroHeight = isEditorialGuide && hasIllustratedHero ? 724 : hasIllustratedHero ? 1024 : 720;
 const sectionLinks = isMnpGuide ? [
-  { href: "#mnp-prices-title", text: "端末価格を比べる" },
-  { href: "#mnp-scatter-title", text: "価格と性能の散布図" },
+  { href: "#mnp-prices-title", text: "端末価格" },
+  { href: "#mnp-scatter-title", text: "価格と性能" },
+  { href: "#mnp-buy-checks", text: "申込前の確認" },
 ] : isReturnPriceWatch ? [
   { href: "#return-comparison", text: "価格比較" },
   { href: "#return-breakdown", text: "費用の内訳" },
@@ -63,16 +70,15 @@ const sectionLinks = isMnpGuide ? [
   { href: "#return-scratches", text: "返却の査定" },
   { href: "#return-buy-timing", text: "買い時" },
 ] : isCampaignGuide ? [
-  { href: "#mobile-campaigns", text: "キャンペーンを比べる" },
-  { href: "#plan-diagnosis", text: "3問で料金を見直す" },
+  { href: "#mobile-campaigns", text: "特典比較" },
+  { href: "#plan-diagnosis", text: "料金診断" },
+  { href: "#campaign-normal-fees", text: "通常料金" },
+  { href: "#campaign-switch-checklist", text: "申込前の確認" },
 ] : [];
 
 // 目次は h2 のみ・2 個以上あるときだけ出す（v3: モバイルは折りたたみ、PCは開いた状態）
 const tocHeadings = headings.filter((h) => h.depth === 2);
-if (isCampaignGuide && !tocHeadings.some(h => h.slug === "mobile-campaigns")) {
-  tocHeadings.unshift({ depth: 2, slug: "mobile-campaigns", text: "携帯キャンペーンの早見表" });
-}
-const showToc = !isReturnPriceWatch && tocHeadings.length >= 2;
+const showToc = !isEditorialGuide && tocHeadings.length >= 2;
 
 // 内部レーン名（土台/収益/流入=foundation/revenue/news）は運用分類であり、
 // 公開ページには出さない（カテゴリのみ表示）。2026-07-19。
@@ -120,14 +126,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--renewal":renewal, "article-shell--comparison":isPriceGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch}]}>
+  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch}]}>
     {!renewal && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">ホーム</a>
       <span aria-hidden="true">›</span>
       {articleCategory ? <a href={`/categories/${articleCategory.slug}/`}>{articleCategory.name}</a> : <a href="/articles/">記事一覧</a>}
     </nav>}
     {
-      article.hasAffiliate && !isMnpGuide && (
+      article.hasAffiliate && !usesSharedEditorial && (
         <p class="ad-disclosure" role="note">
           本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a>
         </p>
@@ -140,8 +146,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           <span>{watchTitle ? "定点観測 ／ 256GB" : renewal && article.type!=="news" ? `毎月更新 ／ ${article.updated.slice(0,4)}年${Number(article.updated.slice(5,7))}月号` : article.category}</span>
           <time datetime={article.updated}>更新日: {article.updated}</time>
         </div>
-        <h1 data-pagefind-weight="10">{renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : article.title}</h1>
-        {isMnpGuide && article.hasAffiliate && <p class="ad-disclosure mnp-disclosure" role="note" data-pagefind-ignore="all"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
+        <h1 data-pagefind-weight="10">{renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : article.title}</h1>
+        {usesSharedEditorial && article.hasAffiliate && <p class="ad-disclosure editorial-disclosure" role="note" data-pagefind-ignore="all"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
         <p class:list={{"mnp-intro": isMnpGuide}} data-pagefind-ignore="all">{article.description}</p>
       </div>
       {showHeroImage && (
@@ -152,8 +158,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
             alt={hasIllustratedHero ? "" : article.thumbnailAlt || ""}
             loading="eager"
             fetchpriority="high"
-            width={watchTitle ? 1920 : hasIllustratedHero ? 1536 : 1280}
-            height={watchTitle ? 724 : hasIllustratedHero ? 1024 : 720}
+            width={heroWidth}
+            height={heroHeight}
           />
           {hasIllustratedHero && <figcaption class="hero-illustration-note">イメージ（AI生成）</figcaption>}
         </figure>
@@ -433,16 +439,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   .article-shell--renewal .article-heading { padding: 0; }
 
-  .article-shell--mnp .article-header .mnp-disclosure {
-    margin: .65rem 0 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    font-size: .875rem;
-    line-height: 1.5;
-    color: var(--fg);
-  }
-
   .article-shell--mnp .mnp-intro { margin-top: .8rem; }
   .article-hero-media { margin: 0; min-width: 0; }
   .article-hero-media figcaption {
@@ -578,20 +574,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   }
 
   /* Wide editorial images fade into a solid text surface on desktop. */
-  .article-shell--mnp {
-    --hero-base: #f5efe5;
-    --hero-ink: #19212a;
-    --hero-copy: #3e454a;
-    --hero-accent: #175b52;
-  }
-
-  :global(html.dark) .article-shell--mnp {
-    --hero-base: #132020;
-    --hero-ink: #f2f5f6;
-    --hero-copy: #c6d5d2;
-    --hero-accent: #9ed0c2;
-  }
-
   .article-header--illustrated {
     --hero-veil: color-mix(in srgb, var(--hero-base) 94%, transparent);
     isolation: isolate;
