@@ -84,7 +84,17 @@
       "specUrl": "https://jp.nothing.tech/products/phone-4b",
       "status": "verified",
       "checkedAt": "2026-11-28T02:23:09.579Z",
-      "returnNote": "この価格は買い切り。返却を条件にした価格は掲載なし"
+      "returnNote": "この価格は買い切り。返却を条件にした価格は掲載なし",
+      "photo": {
+        "src": "/images/articles/mnp-smartphone-price-comparison/nothing-phone-4b-back.webp",
+        "alt": "手に持った黒いNothing Phone (4b)の背面。海外版の実機",
+        "credit": "Erik MV",
+        "title": "Este Nothing cuesta menos, pero conserva lo mejor de la serie 4.",
+        "source": "https://www.youtube.com/watch?v=xYRnUX1z3lA&t=5s",
+        "edits": "海外版の実機映像0:05から切り出し・WebP化",
+        "licenseLabel": "CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "id": "rakuten-nothing-phone-3-256",
@@ -145,7 +155,17 @@
       "specUrl": "https://www.oppo.com/jp/smartphones/series-reno/reno16/specs/",
       "status": "verified",
       "checkedAt": "2026-11-28T02:23:09.579Z",
-      "returnNote": "この価格は買い切り。返却を条件にした価格は掲載なし"
+      "returnNote": "この価格は買い切り。返却を条件にした価格は掲載なし",
+      "photo": {
+        "src": "/images/articles/mnp-smartphone-price-comparison/oppo-reno16-back.webp",
+        "alt": "紫系のOPPO Reno16 5Gの背面。海外版の実機",
+        "credit": "IT Buddy",
+        "title": "OPPO Reno16 vs vivo V70 รุ่นไหนคุ้มกว่า? เทียบให้ชัดก่อนซื้อ",
+        "source": "https://www.youtube.com/watch?v=5DJjGPIlGV8&t=186s",
+        "edits": "海外版の実機映像3:06から切り出し・WebP化",
+        "licenseLabel": "CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "id": "ahamo-galaxy-s25-256",

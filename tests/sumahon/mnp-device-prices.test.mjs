@@ -21,6 +21,22 @@ test("要求された五社の公式価格と返却条件が有効", () => {
   assert.throws(() => reconcilePrices({ ...base, rows: [{ ...row, normalYen: 0 }] }, { observations: [] }));
 });
 
+test("映像からの実機写真には公開元・作品名・切り出しの明記が必要", () => {
+  const device = catalog.rows.find(row => row.id === "iijmio-nothing-phone-4b-128");
+  const { photo } = device;
+  const withPhoto = photo => ({ ...base, rows: [{ ...device, photo }] });
+  assert.doesNotThrow(() => validateCatalog(withPhoto(photo)));
+  for (const change of [
+    { source: "https://example.org/watch?v=xYRnUX1z3lA&t=5s" },
+    { source: "https://www.youtube.com/watch?v=xYRnUX1z3lA" },
+    { licenseLabel: "CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    { title: "" },
+    { edits: "" },
+  ]) {
+    assert.throws(() => validateCatalog(withPhoto({ ...photo, ...change })), /写真の出典またはライセンス/);
+  }
+});
+
 test("未取得・ゼロ円・非公式の参照先では前回の額と確認日時を保持", () => {
   for (const result of [
     reconcile(),

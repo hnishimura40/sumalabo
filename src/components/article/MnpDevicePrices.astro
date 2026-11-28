@@ -82,7 +82,8 @@ const points = activeRows.map(row => ({
               {"photo" in row && row.photo && <figure class="mnp-photo">
                 <img src={row.photo.src} alt={row.photo.alt} width="112" height="136" loading="lazy" decoding="async" />
                 <figcaption>
-                  <a href={row.photo.source}>写真出典</a> · <a href={row.photo.license}>{row.photo.licenseLabel ?? "CC BY-SA 4.0"}</a>
+                  <a href={row.photo.source} title={"title" in row.photo ? row.photo.title : undefined}>{"title" in row.photo ? "映像出典" : "写真出典"}</a>
+                  {" · "}<a href={row.photo.license}>{row.photo.licenseLabel ?? "CC BY-SA 4.0"}</a>
                   <span>{row.photo.credit}（{row.photo.edits ?? "WebP化"}）</span>
                 </figcaption>
               </figure>}
@@ -152,7 +153,11 @@ const points = activeRows.map(row => ({
           return <li data-mnp-reference-id={row.id} class:list={{ "mnp-reference-with-photo": "photo" in row && row.photo }}>
             {"photo" in row && row.photo && <figure class="mnp-reference-photo">
               <img src={row.photo.src} alt={row.photo.alt} width="112" height="136" loading="lazy" decoding="async" />
-              <figcaption><a href={row.photo.source}>写真出典</a> · <a href={row.photo.license}>{row.photo.licenseLabel ?? "CC BY-SA 4.0"}</a><br/>{row.photo.credit}（{row.photo.edits ?? "WebP化"}）</figcaption>
+              <figcaption>
+                <a href={row.photo.source} title={"title" in row.photo ? row.photo.title : undefined}>{"title" in row.photo ? "映像出典" : "写真出典"}</a>
+                {" · "}<a href={row.photo.license}>{row.photo.licenseLabel ?? "CC BY-SA 4.0"}</a>
+                <br/>{row.photo.credit}（{row.photo.edits ?? "WebP化"}）
+              </figcaption>
             </figure>}
             <div class="mnp-reference-content">
               <span class="mnp-reference-label">{detail.label}</span>
