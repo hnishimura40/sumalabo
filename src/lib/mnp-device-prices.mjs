@@ -11,6 +11,7 @@ const forbidden = /最安|絶対お得|MNP\s*弾|せどり|転売|短期解約/i
 const isPrice = value => Number.isSafeInteger(value) && value > 0;
 const date = value => typeof value === "string" && /(?:Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value));
 const photoLicenses = {
+  "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
   "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
   "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
   "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -27,6 +28,13 @@ export function officialUrl(value, allowed) {
 
 function words(...strings) {
   return strings.every(s => typeof s === "string" && s.trim() && !forbidden.test(s));
+}
+
+function isPhotoSource(photo) {
+  if (officialUrl(photo.source, ["commons.wikimedia.org"])) return true;
+  return /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}&t=\d+s$/.test(photo.source)
+    && photo.licenseLabel === "CC BY 4.0"
+    && words(photo.title, photo.edits);
 }
 
 export function isDeviceOfferEnded({ status, endsAt }, now) {
@@ -58,7 +66,7 @@ export function validateCatalog(catalog) {
       throw Error("補足の仕様または返却価格の注記が不正です: " + row.id);
     const { photo } = row;
     if (photo && (!/^\/images\/articles\/mnp-smartphone-price-comparison\/[a-z0-9-]+\.webp$/.test(photo.src)
-        || !officialUrl(photo.source, ["commons.wikimedia.org"])
+        || !isPhotoSource(photo)
         || !words(photo.alt, photo.credit)
         || (photo.edits != null && !words(photo.edits))
         || photo.license !== photoLicenses[photo.licenseLabel ?? "CC BY-SA 4.0"]))
