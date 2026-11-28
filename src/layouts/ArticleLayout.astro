@@ -161,7 +161,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
             width={heroWidth}
             height={heroHeight}
           />
-          {hasIllustratedHero && <figcaption class="hero-illustration-note">イメージ（AI生成）</figcaption>}
         </figure>
       )}
     </header>
@@ -617,16 +616,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   .article-header--illustrated .article-hero-media { position: relative; }
   .article-header--illustrated .article-thumbnail { border-radius: 0; }
 
-  .article-hero-media .hero-illustration-note {
-    position: absolute;
-    z-index: 1;
-    inset: auto .7rem .55rem auto;
-    border-radius: 3px;
-    padding: .15rem .45rem;
-    background: #151923;
-    color: #f4f5fa;
-    font-size: .68rem;
-  }
 
   @media (min-width: 900px) {
     .article-header--illustrated {
