@@ -80,7 +80,6 @@ const homeGraph = buildHomeGraph();
       <span class="campaign-entry-action">早見表を見る <span aria-hidden="true">→</span></span>
       <span class="campaign-entry-art" aria-hidden="true">
         <img src="/images/home/mobile-campaign-entry.webp" alt="" width="1200" height="400" decoding="async" />
-        <span>AI生成イメージ</span>
       </span>
     </a>
 
@@ -287,16 +286,6 @@ const homeGraph = buildHomeGraph();
   .campaign-entry-action span { margin-inline-start: .15em; }
   .campaign-entry-art { position: relative; align-self: stretch; min-height: 104px; }
   .campaign-entry-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .campaign-entry-art > span {
-    position: absolute;
-    inset: auto 5px 5px auto;
-    border-radius: 4px;
-    padding: 1px 4px;
-    background: #142631;
-    color: #fff;
-    font-size: 10px;
-    line-height: 1.4;
-  }
   .campaign-entry:hover .campaign-entry-action { text-decoration: underline; }
   .campaign-entry:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 3px; }
 
