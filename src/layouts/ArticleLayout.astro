@@ -70,10 +70,10 @@ const sectionLinks = isMnpGuide ? [
   { href: "#return-scratches", text: "返却の査定" },
   { href: "#return-buy-timing", text: "買い時" },
 ] : isCampaignGuide ? [
-  { href: "#mobile-campaigns", text: "特典比較" },
-  { href: "#plan-diagnosis", text: "料金診断" },
-  { href: "#campaign-normal-fees", text: "通常料金" },
-  { href: "#campaign-switch-checklist", text: "申込前の確認" },
+  { href: "#mobile-campaigns", text: "キャンペーンを比べる" },
+  { href: "#plan-diagnosis", text: "3問で料金を見直す" },
+  { href: "#campaign-normal-fees", text: "主要7社の通常料金" },
+  { href: "#campaign-switch-checklist", text: "乗り換え前の確認" },
 ] : [];
 
 // 目次は h2 のみ・2 個以上あるときだけ出す（v3: モバイルは折りたたみ、PCは開いた状態）
@@ -147,8 +147,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           <time datetime={article.updated}>更新日: {article.updated}</time>
         </div>
         <h1 data-pagefind-weight="10">{renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : article.title}</h1>
-        {usesSharedEditorial && article.hasAffiliate && <p class="ad-disclosure editorial-disclosure" role="note" data-pagefind-ignore="all"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
-        <p class:list={{"mnp-intro": isMnpGuide}} data-pagefind-ignore="all">{article.description}</p>
+        {isMnpGuide && article.hasAffiliate && <p class="ad-disclosure editorial-disclosure" role="note" data-pagefind-ignore="all"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
+        {!(isCampaignGuide || isReturnPriceWatch) && <p class:list={{"mnp-intro": isMnpGuide}} data-pagefind-ignore="all">{article.description}</p>}
       </div>
       {showHeroImage && (
         <figure class="article-hero-media" data-pagefind-ignore="all">
@@ -165,6 +165,11 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         </figure>
       )}
     </header>
+
+    {(isCampaignGuide || isReturnPriceWatch) && <div class="comparison-intro" data-pagefind-ignore="all">
+      {isCampaignGuide && article.hasAffiliate && <p class="comparison-pr" role="note"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
+      <p>{article.description}</p>
+    </div>}
 
     {sectionLinks.length > 0 && <nav class="article-section-links" aria-label="記事内の案内" data-pagefind-ignore="all">
       {sectionLinks.map(link => <a href={link.href}>{link.text}<span aria-hidden="true">↓</span></a>)}
@@ -644,6 +649,11 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       inset: 0;
       background: linear-gradient(90deg, var(--hero-base), var(--hero-veil) 25%, transparent 66%);
       content: "";
+    }
+
+    :is(.article-shell--price-watch, .article-shell--campaign-guide) .article-header--illustrated .article-hero-media::after {
+      background: linear-gradient(90deg, var(--hero-base) 3%, color-mix(in srgb, var(--hero-base) 60%, transparent) 36%, transparent 69%),
+        linear-gradient(105deg, transparent 50%, rgb(44 149 134 / 35%));
     }
 
     .article-header--illustrated .article-thumbnail { object-position: right 43%; }
