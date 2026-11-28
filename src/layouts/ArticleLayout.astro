@@ -144,9 +144,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <div class="article-heading">
         <div class="meta-row" data-pagefind-ignore="all">
           <span>{watchTitle ? "定点観測 ／ 256GB" : renewal && article.type!=="news" ? `毎月更新 ／ ${article.updated.slice(0,4)}年${Number(article.updated.slice(5,7))}月号` : article.category}</span>
-          <time datetime={article.updated}>更新日: {article.updated}</time>
+          {!isMnpGuide && <time datetime={article.updated}>更新日: {article.updated}</time>}
         </div>
         <h1 data-pagefind-weight="10">{renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : article.title}</h1>
+        {isMnpGuide && <time class="mnp-hero-date" datetime={article.updated} data-pagefind-ignore="all">更新 {article.updated.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, year, month, day) => year + "年" + Number(month) + "月" + Number(day) + "日")}</time>}
         {!isEditorialGuide && <p data-pagefind-ignore="all">{article.description}</p>}
       </div>
       {showHeroImage && (

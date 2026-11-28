@@ -385,6 +385,65 @@ html.dark .article-shell.article-shell--comparison {
 
 /* Phone and plan guides use the same opening spread. */
 .article-shell.article-shell--mnp { --guide-links: 3; }
+
+.article-shell.article-shell--mnp .article-header .mnp-hero-date {
+  display: block;
+  margin-top: .85em;
+  color: var(--hero-copy);
+  font: 650 clamp(.95rem, 1.55vw, 1.25rem)/1.3 var(--guide-display);
+}
+.article-shell.article-shell--mnp .article-section-links a {
+  font: 800 clamp(.9rem, 1.6vw, 1.28rem)/1.35 var(--guide-display);
+}
+.article-shell.article-shell--mnp a.mnp-related-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .3rem 1.3rem;
+  padding: .9rem 0;
+  border-block: 1px solid var(--guide-rule);
+  color: var(--fg);
+  text-decoration: none;
+}
+.article-shell.article-shell--mnp .mnp-related-guide strong {
+  font: 800 clamp(1.05rem, 2vw, 1.45rem)/1.4 var(--guide-display);
+}
+.article-shell.article-shell--mnp .mnp-related-guide > span { color: var(--guide-accent); text-decoration: underline; }
+.article-shell.article-shell--mnp .mnp-related-guide:is(:hover,:focus-visible) strong { text-decoration: underline; }
+.article-shell.article-shell--mnp .character-dialogue {
+  grid-template-columns: clamp(4rem, 13vw, 8.25rem) minmax(0, 1fr);
+  gap: .9rem;
+  padding: .7rem 0;
+  border: 0;
+  border-block-end: 1px solid var(--guide-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.article-shell.article-shell--mnp .character-dialogue img { margin: 0; }
+.article-shell.article-shell--mnp .character-dialogue .dialogue-lines { gap: 0; }
+.article-shell.article-shell--mnp .character-dialogue .dialogue-lines p {
+  padding: .45rem 0;
+  grid-template-columns: minmax(4.2rem, auto) minmax(0, 1fr);
+}
+.article-shell.article-shell--mnp .character-dialogue .dialogue-lines p + p { border-top: 1px solid var(--guide-rule); }
+.article-shell.article-shell--mnp .character-dialogue strong {
+  background: transparent;
+  padding: 0;
+  color: var(--guide-accent);
+}
+@media (max-width: 480px) {
+  .article-shell.article-shell--mnp .character-dialogue .dialogue-lines p { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+}
+@media (min-width: 900px) {
+  .article-shell.article-shell--mnp .article-header.article-header--illustrated {
+    min-height: clamp(20rem, 25vw, 24rem);
+  }
+  .article-shell.article-shell--mnp .article-header--illustrated .article-hero-media::after {
+    background: linear-gradient(90deg, var(--hero-base) 2%, color-mix(in srgb, var(--hero-base) 56%, transparent) 40%, transparent 68%);
+  }
+}
 .article-shell.article-shell--campaign-guide { --guide-links: 4; }
 
 .article-shell.article-shell--editorial-guide .article-header .editorial-title-sub {
@@ -403,7 +462,6 @@ html.dark .article-shell.article-shell--comparison {
 .article-shell.article-shell--mnp .article-content :is(#mnp-prices-title, #mnp-scatter-title),
 .article-shell.article-shell--campaign-guide .article-content #mobile-campaigns { margin-top: 0; }
 
-.article-shell.article-shell--mnp .mnp-filters,
 .article-shell.article-shell--campaign-guide .campaign-filters {
   background: transparent;
   border-radius: 0;
