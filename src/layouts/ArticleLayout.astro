@@ -1,4 +1,5 @@
 ---
+import "../styles/phone-return-editorial.css";
 import BaseLayout from "./BaseLayout.astro";
 import { isGooglebotNoindexArticle } from "../lib/google-noindex";
 import ArticleNavigation from "../components/ArticleNavigation.astro";
@@ -56,9 +57,11 @@ const sectionLinks = isMnpGuide ? [
   { href: "#mnp-prices-title", text: "端末価格を比べる" },
   { href: "#mnp-scatter-title", text: "価格と性能の散布図" },
 ] : isReturnPriceWatch ? [
-  { href: "#return-comparison", text: "価格を比べる" },
-  { href: "#return-scratches", text: "返却時の査定" },
+  { href: "#return-comparison", text: "価格比較" },
+  { href: "#return-breakdown", text: "費用の内訳" },
   { href: "#return-price-history", text: "価格推移" },
+  { href: "#return-scratches", text: "返却の査定" },
+  { href: "#return-buy-timing", text: "買い時" },
 ] : isCampaignGuide ? [
   { href: "#mobile-campaigns", text: "キャンペーンを比べる" },
   { href: "#plan-diagnosis", text: "3問で料金を見直す" },
@@ -134,10 +137,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     <header class:list={["article-header", { "article-header--with-image": showHeroImage, "article-header--illustrated": hasIllustratedHero }]} data-pagefind-body>
       <div class="article-heading">
         <div class="meta-row" data-pagefind-ignore="all">
-          <span>{renewal && article.type!=="news" ? `毎月更新 ／ ${article.updated.slice(0,4)}年${Number(article.updated.slice(5,7))}月号` : article.category}</span>
+          <span>{watchTitle ? "定点観測 ／ 256GB" : renewal && article.type!=="news" ? `毎月更新 ／ ${article.updated.slice(0,4)}年${Number(article.updated.slice(5,7))}月号` : article.category}</span>
           <time datetime={article.updated}>更新日: {article.updated}</time>
         </div>
-        <h1 data-pagefind-weight="10">{renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span><span class="article-title-series">{watchTitle[3]}</span></> : article.title}</h1>
+        <h1 data-pagefind-weight="10">{renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : article.title}</h1>
         {isMnpGuide && article.hasAffiliate && <p class="ad-disclosure mnp-disclosure" role="note" data-pagefind-ignore="all"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
         <p class:list={{"mnp-intro": isMnpGuide}} data-pagefind-ignore="all">{article.description}</p>
       </div>
@@ -149,8 +152,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
             alt={hasIllustratedHero ? "" : article.thumbnailAlt || ""}
             loading="eager"
             fetchpriority="high"
-            width={hasIllustratedHero ? 1536 : 1280}
-            height={hasIllustratedHero ? 1024 : 720}
+            width={watchTitle ? 1920 : hasIllustratedHero ? 1536 : 1280}
+            height={watchTitle ? 724 : hasIllustratedHero ? 1024 : 720}
           />
           {hasIllustratedHero && <figcaption class="hero-illustration-note">イメージ（AI生成）</figcaption>}
         </figure>
@@ -582,26 +585,11 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     --hero-accent: #175b52;
   }
 
-  .article-shell--price-watch {
-    --hero-base: #eeeff9;
-    --hero-ink: #181d32;
-    --hero-copy: #404761;
-    --hero-accent: #414e8f;
-  }
-
   :global(html.dark) .article-shell--mnp {
     --hero-base: #132020;
     --hero-ink: #f2f5f6;
     --hero-copy: #c6d5d2;
     --hero-accent: #9ed0c2;
-  }
-
-  :global(html.dark) .article-shell--price-watch {
-    --hero-base: #111725;
-    --hero-ink: #f4f5fa;
-    --hero-copy: #d1d6e7;
-    --hero-accent: #bdc6fa;
-    --article-accent: #bdc6fa;
   }
 
   .article-header--illustrated {
