@@ -5,6 +5,7 @@ type: "foundation"
 category: "通信費を下げる"
 description: "携帯会社のキャンペーンを、MNP・新しい番号・再契約で絞り込み。特典、申込期限、必要な手続きを早見表で比較し、月額料金・手数料・受取条件まで確認できます。通常料金の3問診断も掲載。"
 thumbnail: "/images/thumbnails/mobile-plan-cost-comparison.webp"
+heroIllustration: "/images/articles/mobile-plan-cost-comparison/hero-editorial-navy.webp"
 thumbnailAlt: "通信費3問診断のサムネイル。ひまりとらぼまるが、データ量・料金と品質のバランス・店舗サポートの3つの基準でスマホ回線を比較しているイラスト"
 status: "ready"
 priority: 1
@@ -37,32 +38,22 @@ import CharacterDialogue from "../../src/components/characters/CharacterDialogue
 import MobileCarrierCTA from "../../src/components/article/MobileCarrierCTA.astro";
 import ComparisonTable from "../../src/components/article/ComparisonTable.astro";
 
-携帯キャンペーンとは、回線の契約や乗り換えなど、決められた条件を満たすとポイントや料金割引を受けられる仕組みです。今使っている会社や契約方法によって対象が変わるので、早見表で候補を探し、気になる特典の条件を確認してください。
-
-<Summary30>
-  <ol>
-    <li><strong>これは何？</strong>携帯会社の特典を、対象者・申込期限・必要な手続きで比べるガイドです。</li>
-    <li><strong>何があった？</strong>キャンペーンは各項目の公式確認日を見てください。通常料金の比較表は8月4日時点の情報です。</li>
-    <li><strong>誰に関係ある？</strong>容量が余る人、毎月の回線料金が気になる人、乗り換え時の特典と条件を比べたい人です。</li>
-    <li><strong>結局どうなの？</strong>先に実使用量・通話・サポートで候補を決め、その中で自分が受け取れる特典を比べましょう。</li>
-  </ol>
+<div class="editorial-opening">
+<div>
+  <h2>契約方法から特典を探す</h2>
+  <p>携帯キャンペーンとは、回線の契約や乗り換えなど、決められた条件を満たすとポイントや料金割引を受けられる仕組みです。</p>
+  <p data-reader-scope="relevant">今の料金が気になる人や、毎月の容量が余る人は、早見表で申し込める特典を見て、候補の月額も比べてみてください。</p>
+  <p data-reader-scope="unaffected">今の料金・容量・つながり方に満足している人は、特典のために急いで乗り換える必要はありません。</p>
+</div>
+<Summary30 title="早見表で見るところ">
+  <ul>
+    <li data-summary-point="answer"><strong>契約方法</strong>　MNP（電話番号を変えずに携帯会社を乗り換える手続き）・新しい番号・再契約から選びます。</li>
+    <li data-summary-point="subject"><strong>期限と手続き</strong>　申込期限と、開通やエントリーがいつまでに必要かを確認します。</li>
+    <li data-summary-point="audience"><strong>受け取り方</strong>　PayPayポイント（PayPayの支払いなどに使う特典）は、受取手続きや利用条件を見ておきましょう。</li>
+    <li data-summary-point="context"><strong>確認日</strong>　特典は各項目の公式確認日に、通常料金は8月4日時点に基づきます。</li>
+  </ul>
 </Summary30>
-
-**関係がある人**：毎月の容量が余る人、料金に不満がある人、特典を含めて乗り換え先を選びたい人。
-
-**あまり関係がない人**：今の料金・容量・つながり方に満足している人。特典だけを理由に急いで乗り換える必要はありません。
-
-早見表では、MNP（電話番号を変えずに携帯会社を乗り換える手続き）と、新しい番号での契約を分けています。PayPayポイント（PayPayの支払いなどに使う特典）は現金と異なり、受取手続きと期限も確認が必要です。
-
-<CharacterDialogue
-  image="/images/characters/duo_talk_half.webp"
-  lines={[
-    { speaker: "ひまり", text: "2万ポイントって書いてあるけど、私も受け取れるの？" },
-    { speaker: "らぼまる", text: "まず契約方法を選んで、対象と条件の列を見よう。特典額と毎月の支払いを一緒に比べると選びやすいよ。" },
-  ]}
-/>
-
-[回線と一緒にスマホを買う人向けの端末価格比較](/articles/mnp-smartphone-price-comparison/)では、一括価格と返却時の負担額を確認できます。
+</div>
 
 {/* mobile-campaigns:start */}
 <section class="mobile-campaigns" aria-labelledby="mobile-campaigns" data-campaign-version="f3cbc63c8f45c5da3a440e6a">
@@ -912,7 +903,15 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 </section>
 {/* mobile-campaigns:end */}
 
-<div id="plan-diagnosis"></div>
+<CharacterDialogue
+  image="/images/characters/duo_talk_half.webp"
+  lines={[
+    { speaker: "ひまり", text: "2万ポイントって書いてあるけど、私も受け取れるの？" },
+    { speaker: "らぼまる", text: "まず契約方法を選んで、対象と条件の列を見よう。特典額と毎月の支払いを一緒に比べると選びやすいよ。" },
+  ]}
+/>
+
+[回線と一緒にスマホを買う人向けの端末価格比較](/articles/mnp-smartphone-price-comparison/)では、一括価格と返却時の負担額を確認できます。
 
 ## 料金を見直す前に、請求額と使用量を確認しよう
 
@@ -934,7 +933,11 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
   <p><strong>いちばん大事なのは契約容量ではなく実使用量です。</strong>30GBプランを契約していても毎月3GBしか使っていないなら、見直し余地があります。反対に、毎月上限ぎりぎりなら、安さだけで容量を減らすと使いにくくなります。</p>
 </Callout>
 
-## 3問診断：自分に合う回線の方向を決める
+<h2 id="plan-diagnosis">3問診断：自分に合う回線の方向を決める</h2>
+
+<div class="campaign-diagnosis-grid">
+
+<section>
 
 ### Q1. 月に使うデータ量は？
 
@@ -942,17 +945,29 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 - **3〜20GB**：SNS、地図、音楽、時々動画。料金と品質のバランスを優先
 - **20GB以上・無制限**：外でも動画やテザリングをよく使う。大容量の上限と速度制御を確認
 
+</section>
+
+<section>
+
 ### Q2. 何をいちばん重視する？
 
 - **料金の安さ**：オンライン手続きや初期設定を自分でできるなら、格安SIMやオンライン専用プラン
 - **通信品質**：昼休みや通勤時間も使うなら、回線の混雑傾向や自分の生活圏でのつながりやすさ
 - **店舗サポート**：対面相談が必要なら、Y!mobileやUQ mobileなど店舗がある候補
 
+</section>
+
+<section>
+
 ### Q3. 今はどこと契約している？
 
 - **大手キャリア**：家族割、固定回線とのセット、端末の分割残額を先に確認
 - **サブブランド**：十分安い場合も多い。容量が余っているか、割引終了後の通常料金を見る
 - **格安SIM**：さらに安くするより、速度・通話・サポートの不満を解消できるかで選ぶ
+
+</section>
+
+</div>
 
 <CharacterBubble speaker="himari" mood="curious">私なら、使う量と困っていることから決めればいいの？</CharacterBubble>
 
@@ -1003,7 +1018,7 @@ povoは基本料0円ですが、0GB時は最大128kbpsで、180日間以上有�
 
 ただし、店舗で無料対応される範囲は手続きによって異なります。訪問前に、予約の要否とサポート料金を公式サイトで確認してください。
 
-## 主要7社の通常料金を容量帯で比較
+<h2 id="campaign-normal-fees">主要7社の通常料金を容量帯で比較</h2>
 
 <p class="lead">以下は<strong>2026年8月4日時点</strong>に各社公式サイトで確認した税込の通常料金です。期間限定キャンペーンや家族・固定回線・カードの割引は入れていません。</p>
 
@@ -1025,7 +1040,7 @@ povoは基本料0円ですが、0GB時は最大128kbpsで、180日間以上有�
   <p>「通常料金が安い順」だけで決めないでください。通話込みか、店舗があるか、昼休みに使いやすいか、固定回線などの割引条件を満たせるかで、実際の満足度は変わります。</p>
 </Callout>
 
-## 乗り換え前に確認する5つのこと
+<h2 id="campaign-switch-checklist">乗り換え前に確認する5つのこと</h2>
 
 ### 1. MNP予約番号が必要か
 

@@ -1,0 +1,506 @@
+/* Shared editorial layout for mobile comparison guides, with return-guide details. */
+main .article-shell.article-shell--comparison {
+  --hero-base: #0d1826;
+  --hero-ink: #f8f8fa;
+  --hero-copy: #e0e7f0;
+  --hero-accent: #e3ecf7;
+  --guide-accent: #183e9d;
+  --watch-bar: #365ab2;
+  --watch-teal: #20847e;
+  --guide-rule: color-mix(in srgb, var(--fg) 30%, var(--line));
+  --guide-display: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", Georgia, serif;
+  --article-accent: var(--guide-accent);
+}
+
+html.dark .article-shell.article-shell--comparison {
+  --guide-accent: #aec4ff;
+  --watch-bar: #86a9ec;
+  --watch-teal: #76c3b8;
+  --guide-rule: color-mix(in srgb, var(--fg) 25%, var(--line));
+  --article-accent: var(--guide-accent);
+}
+
+.article-shell.article-shell--comparison .article-header.article-header--illustrated {
+  margin-block-end: 0;
+  border-color: var(--hero-base);
+  border-radius: 13px;
+}
+.article-shell.article-shell--comparison .article-header .article-heading { padding: clamp(1.3rem, 4vw, 3.75rem); }
+.article-shell.article-shell--comparison .article-header h1 {
+  max-width: 18em;
+  font: 800 clamp(2rem, 4.5vw, 4.25rem)/1.13 var(--guide-display);
+  letter-spacing: -.035em;
+}
+.article-shell.article-shell--comparison .article-header .meta-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .5rem 1.1rem;
+  align-items: center;
+  letter-spacing: .08em;
+}
+.article-shell.article-shell--comparison .article-header .meta-row span {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: .95rem;
+}
+.article-shell.article-shell--comparison .article-header .meta-row::after {
+  content: "";
+  grid-column: 1 / -1;
+  width: 3.8rem;
+  height: 1px;
+  margin-block: .3rem .25rem;
+  background: var(--hero-accent);
+}
+.article-shell.article-shell--comparison .article-header .article-heading p {
+  font-size: clamp(.91rem, 1.45vw, 1.08rem);
+  line-height: 1.7;
+}
+.article-shell.article-shell--comparison .article-section-links {
+  display: grid;
+  grid-template-columns: repeat(var(--guide-links, 5), minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  border-bottom: 1px solid var(--guide-rule);
+}
+.article-shell.article-shell--comparison .article-section-links a {
+  justify-content: center;
+  padding: .95rem .3rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+  color: var(--fg);
+  white-space: normal;
+}
+.article-shell.article-shell--comparison .article-section-links a:is(:hover,:focus-visible) {
+  text-decoration: underline;
+  color: var(--guide-accent);
+}
+.article-shell.article-shell--comparison .article-section-links a span { display: none; }
+.article-shell.article-shell--comparison .article-content {
+  overflow: visible;
+  margin-top: 0;
+  padding: 0 clamp(.1rem, 1.3vw, 1.4rem) 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.article-shell.article-shell--comparison .article-content h2 {
+  scroll-margin-top: 8.5rem;
+  margin-block: clamp(2.4rem, 5vw, 4rem) .85rem;
+  padding: 0 0 0 .5em;
+  border-inline-start: .12em solid var(--guide-accent);
+  font: 800 clamp(1.55rem, 2.9vw, 2.15rem)/1.25 var(--guide-display);
+  letter-spacing: -.025em;
+}
+.article-shell.article-shell--comparison .article-content p { line-height: 1.7; }
+.article-shell.article-shell--comparison .article-content:has(.return-watch) > p { max-width: 61rem; }
+.article-shell.article-shell--price-watch .return-watch [hidden] { display: none !important; }
+
+.article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.8rem);
+  padding: clamp(1.55rem, 3.5vw, 2.9rem) 0;
+  border-bottom: 1px solid var(--guide-rule);
+}
+.article-shell.article-shell--comparison :is(.watch-lead, .editorial-opening > div:first-child) h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.7rem, 3.2vw, 2.75rem);
+}
+.article-shell.article-shell--price-watch .watch-lead p { margin: .45rem 0; }
+.article-shell.article-shell--price-watch .watch-result strong {
+  display: block;
+  color: var(--guide-accent);
+  font: 800 clamp(3.25rem, 8vw, 7.25rem)/1.02 Georgia, var(--guide-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.article-shell.article-shell--price-watch .watch-result small { margin-inline-start: .18em; font-size: .47em; }
+.article-shell.article-shell--price-watch .watch-result-source strong { margin-inline-end: .5em; font-size: 1.3em; }
+.article-shell.article-shell--price-watch .watch-date,
+.article-shell.article-shell--price-watch .watch-result-note,
+.article-shell.article-shell--price-watch .watch-rating { color: var(--fg-mid); font-size: .85rem; }
+.article-shell.article-shell--price-watch .watch-rating strong { color: var(--fg); }
+.article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) .summary {
+  margin: 0;
+  padding: 0 0 0 clamp(1.2rem, 3vw, 2.8rem);
+  border: 0;
+  border-inline-start: 1px solid var(--guide-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) .summary-head {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: 800 clamp(1.45rem, 2.6vw, 2.3rem)/1.28 var(--guide-display);
+}
+.article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) .summary-head span { display: none; }
+.article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) .summary ul { padding: 0; margin: .65rem 0 0; list-style: none; }
+.article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) .summary li { padding: .34rem 0; color: var(--fg-mid); line-height: 1.65; }
+.article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) .summary li + li { margin-block-start: .22rem; }
+.article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) .summary li::before { content: none; }
+.article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) .summary li strong { color: var(--fg); }
+
+.article-shell.article-shell--price-watch table.watch-table,
+.article-shell.article-shell--price-watch .watch-assessment table {
+  width: 100%;
+  border: 0;
+  border-collapse: collapse;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.article-shell.article-shell--price-watch .watch-table :is(th, td),
+.article-shell.article-shell--price-watch .watch-assessment table :is(th, td) {
+  padding: .72rem .65rem;
+  border: 0;
+  border-bottom: 1px solid var(--guide-rule);
+  background: transparent;
+  color: var(--article-table-ink);
+  vertical-align: middle;
+}
+.article-shell.article-shell--price-watch .watch-table :is(thead, tbody, tr),
+.article-shell.article-shell--price-watch .watch-assessment table :is(thead, tbody, tr) { background: transparent; }
+.article-shell.article-shell--price-watch .watch-table thead th { text-align: end; border-top: 1px solid var(--guide-rule); }
+.article-shell.article-shell--price-watch .watch-table :is(th, td):first-child { text-align: start; }
+.article-shell.article-shell--price-watch .watch-table tbody td { text-align: end; font-variant-numeric: tabular-nums; }
+.article-shell.article-shell--price-watch .watch-table tbody th a { color: inherit; text-underline-offset: .24em; }
+.article-shell.article-shell--price-watch .watch-table td.watch-total strong {
+  color: var(--guide-accent);
+  font-size: clamp(1.06rem, 1.9vw, 1.44rem);
+  white-space: nowrap;
+}
+.article-shell.article-shell--price-watch .watch-fee { white-space: nowrap; }
+.article-shell.article-shell--price-watch .watch-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.article-shell.article-shell--price-watch .watch-mobile { display: none; }
+.article-shell.article-shell--price-watch .watch-pending { margin: 1rem 0; font-size: .88rem; }
+
+.article-shell.article-shell--price-watch .watch-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .7rem clamp(.5rem, 1.4vw, 1.4rem);
+  padding-block: clamp(.8rem, 2.3vw, 1.65rem);
+  border-block: 1px solid var(--guide-rule);
+  font: 700 clamp(1.25rem, 3vw, 2.25rem)/1.3 var(--guide-display);
+}
+.article-shell.article-shell--price-watch .watch-formula small { display: block; font: 600 .82rem/1.4 var(--font-sans); }
+.article-shell.article-shell--price-watch .watch-formula strong { display: block; margin-top: .16rem; font-variant-numeric: tabular-nums; }
+.article-shell.article-shell--price-watch .watch-formula-total strong { color: var(--guide-accent); font-size: 1.25em; }
+
+.article-shell.article-shell--price-watch .watch-carriers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .85rem;
+}
+.article-shell.article-shell--price-watch .watch-carriers article {
+  min-width: 0;
+  padding: .85rem clamp(.85rem, 2vw, 1.25rem);
+  border: 1px solid var(--guide-rule);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.article-shell.article-shell--price-watch .watch-carrier-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .2rem .55rem;
+}
+.article-shell.article-shell--price-watch .watch-carrier-heading h3 { margin: 0; font: 800 1.35rem/1.35 var(--guide-display); }
+.article-shell.article-shell--price-watch .watch-carrier-heading p { margin: 0; }
+.article-shell.article-shell--price-watch .watch-carrier-heading small { color: var(--fg-mid); }
+.article-shell.article-shell--price-watch .watch-carrier-heading strong { color: var(--guide-accent); font-size: 1.15rem; }
+.article-shell.article-shell--price-watch .watch-carriers dl {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, .26fr) minmax(0, 1fr);
+  margin-block: .65rem .45rem;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+.article-shell.article-shell--price-watch .watch-carriers dl :is(dt, dd) {
+  margin: 0;
+  padding: .35rem .25rem;
+  border-top: 1px solid var(--line);
+}
+.article-shell.article-shell--price-watch .watch-carriers dt { font-weight: 700; }
+.article-shell.article-shell--price-watch .watch-carrier-prices summary {
+  cursor: pointer;
+  padding-block: .46rem;
+  border-block: 1px solid var(--line);
+  color: var(--guide-accent);
+  font-size: .87rem;
+  font-weight: 700;
+}
+.article-shell.article-shell--price-watch .watch-carrier-prices p { margin-block: .4rem; font-size: .84rem; }
+.article-shell.article-shell--price-watch .watch-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .75rem;
+  margin: .6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .8rem;
+}
+.article-shell.article-shell--price-watch .watch-sources li { margin: 0; }
+.article-shell.article-shell--price-watch .watch-history {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--guide-rule);
+  list-style: none;
+}
+.article-shell.article-shell--price-watch .watch-history li {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(1rem, 1fr) minmax(6rem, auto);
+  align-items: center;
+  gap: clamp(.35rem, 1.5vw, .85rem);
+  margin: 0;
+  padding: .5rem .25rem;
+  border-bottom: 1px solid var(--guide-rule);
+  font-variant-numeric: tabular-nums;
+}
+.article-shell.article-shell--price-watch .watch-history time { padding-inline-start: .35rem; color: var(--fg-mid); }
+.article-shell.article-shell--price-watch .watch-history strong { text-align: end; white-space: nowrap; }
+.article-shell.article-shell--price-watch .watch-bar span { display: block; height: .56rem; background: var(--watch-bar); }
+.article-shell.article-shell--price-watch .watch-history li[data-carrier="楽天モバイル"] .watch-bar span { background: var(--watch-teal); }
+
+.article-shell.article-shell--price-watch .watch-stores { padding: 0; list-style: none; border-top: 1px solid var(--guide-rule); }
+.article-shell.article-shell--price-watch .watch-stores li { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.article-shell.article-shell--price-watch .watch-stores a { margin-inline-end: .35rem; font-weight: 700; }
+
+.article-shell.article-shell--price-watch .watch-device-notes {
+  margin-block: 2.3rem 1.25rem;
+  padding: .85rem clamp(.75rem, 1.8vw, 1.3rem);
+  border: 1px solid var(--guide-rule);
+  border-radius: 8px;
+}
+.article-shell.article-shell--price-watch .watch-device-notes h2 { margin: 0; font-size: 1.19rem; }
+.article-shell.article-shell--price-watch .watch-device-notes p { margin: .65rem 0; font-size: .9rem; }
+.article-shell.article-shell--price-watch .watch-device-photo {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: .8rem;
+  align-items: center;
+  margin: .85rem 0 0;
+}
+.article-shell.article-shell--price-watch .watch-device-photo img { width: 64px; height: auto; margin: 0; border-radius: 5px; }
+.article-shell.article-shell--price-watch .watch-device-photo figcaption { color: var(--fg-mid); text-align: start; }
+.article-shell.article-shell--price-watch .watch-device-photo p { margin: .2rem 0; }
+
+.article-shell.article-shell--price-watch :is(.watch-plan-costs, .watch-rating-scale, .watch-buy-pair) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: .95rem 1.1rem;
+  border-block: 1px solid var(--guide-rule);
+}
+.article-shell.article-shell--price-watch .watch-plan-costs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.article-shell.article-shell--price-watch .watch-rating-scale { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.article-shell.article-shell--price-watch :is(.watch-plan-costs, .watch-rating-scale, .watch-buy-pair) > * {
+  min-width: 0;
+  border-inline-end: 1px solid var(--line);
+  padding: .75rem clamp(.48rem, 1.4vw, 1rem);
+}
+.article-shell.article-shell--price-watch :is(.watch-plan-costs, .watch-rating-scale, .watch-buy-pair) > :last-child { border-inline-end: 0; }
+.article-shell.article-shell--price-watch :is(.watch-plan-costs, .watch-rating-scale) dt { font-weight: 700; }
+.article-shell.article-shell--price-watch :is(.watch-plan-costs, .watch-rating-scale) dd { margin: .2rem 0 0; }
+.article-shell.article-shell--price-watch .watch-plan-costs dd { color: var(--guide-accent); font-weight: 800; font-size: 1.22rem; }
+.article-shell.article-shell--price-watch .watch-rating-scale { line-height: 1.5; font-size: .88rem; }
+.article-shell.article-shell--price-watch .watch-buy-pair h3 { color: var(--guide-accent); margin: 0; }
+.article-shell.article-shell--price-watch .watch-buy-pair p { margin: .4rem 0 0; }
+.article-shell.article-shell--price-watch .watch-reference-links { border-top: 1px solid var(--guide-rule); }
+.article-shell.article-shell--price-watch .watch-reference-links p { margin: 0; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.article-shell.article-shell--price-watch .watch-reference-links strong { margin-inline-end: .55em; }
+
+@media (min-width: 900px) {
+  .article-shell.article-shell--comparison .article-header.article-header--illustrated { min-height: clamp(22rem, 32vw, 29.2rem); }
+  .article-shell.article-shell--comparison .article-header--illustrated .article-hero-media { inset-inline-start: 5%; }
+  .article-shell.article-shell--comparison .article-header--illustrated .article-hero-media::after {
+    background: linear-gradient(90deg, var(--hero-base), transparent 59%);
+  }
+}
+@media (max-width: 899px) {
+  .article-shell.article-shell--comparison .article-header .article-thumbnail {
+    aspect-ratio: 2.25;
+    object-position: 87% center;
+  }
+}
+@media (max-width: 768px) {
+  .article-shell.article-shell--comparison .article-content { padding-inline: .3rem; }
+  .article-shell.article-shell--comparison .article-section-links a { font-size: .74rem; line-height: 1.35; padding: .8rem .1rem; }
+  .article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) .summary {
+    padding: 1rem 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--guide-rule);
+  }
+  .article-shell.article-shell--price-watch .watch-carriers,
+  .article-shell.article-shell--price-watch .watch-buy-pair { grid-template-columns: minmax(0, 1fr); }
+  .article-shell.article-shell--price-watch .watch-buy-pair > * { border-inline-end: 0; }
+  .article-shell.article-shell--price-watch .watch-buy-pair > :first-child { border-bottom: 1px solid var(--line); }
+  .article-shell.article-shell--price-watch .watch-rating-scale { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .article-shell.article-shell--price-watch .watch-rating-scale > :nth-child(3n) { border-inline-end: 0; }
+  .article-shell.article-shell--price-watch .watch-rating-scale > :nth-child(n+4) { border-top: 1px solid var(--line); }
+  .article-shell.article-shell--price-watch .watch-assessment .cmp-card { background: transparent; box-shadow: none; }
+  .article-shell.article-shell--price-watch .watch-assessment .cmp-card dl { grid-template-columns: minmax(0, 5.3rem) minmax(0, 1fr); }
+  .article-shell.article-shell--price-watch .watch-assessment .cmp-card :is(.cc-title, dt, dd, dd.cmp-value--nowrap) {
+    color: var(--article-table-ink);
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 610px) {
+  .article-shell.article-shell--price-watch .watch-table,
+  .article-shell.article-shell--price-watch .watch-table tbody { display: block; }
+  .article-shell.article-shell--price-watch .watch-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: .55rem 0;
+    border-top: 1px solid var(--guide-rule);
+  }
+  .article-shell.article-shell--price-watch .watch-table tbody tr:last-child { border-bottom: 1px solid var(--guide-rule); }
+  .article-shell.article-shell--price-watch .watch-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .article-shell.article-shell--price-watch .watch-table tbody :is(th,td) { border: 0; padding: .3rem .28rem; text-align: start; }
+  .article-shell.article-shell--price-watch .watch-table tbody th { grid-column: 1 / -1; font-size: 1.13rem; }
+  .article-shell.article-shell--price-watch .watch-table td.watch-total { grid-area: 2 / 1; }
+  .article-shell.article-shell--price-watch .watch-mobile { display: block; font-size: .74rem; font-weight: 650; }
+  .article-shell.article-shell--price-watch .watch-formula { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article-shell.article-shell--price-watch .watch-formula > span { display: none; }
+  .article-shell.article-shell--price-watch .watch-history li { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .45rem; font-size: .9rem; }
+  .article-shell.article-shell--price-watch .watch-history .watch-bar { grid-area: 2 / 1 / 3 / -1; }
+  .article-shell.article-shell--price-watch .watch-plan-costs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article-shell.article-shell--price-watch .watch-plan-costs > :nth-child(2) { border-inline-end: 0; }
+  .article-shell.article-shell--price-watch .watch-plan-costs > :last-child { grid-column: 1 / -1; border-top: 1px solid var(--line); }
+}
+
+/* Phone and plan guides use the same opening spread. */
+.article-shell.article-shell--mnp { --guide-links: 3; }
+.article-shell.article-shell--campaign-guide { --guide-links: 4; }
+
+.article-shell.article-shell--editorial-guide .article-header .editorial-title-sub {
+  margin-block-start: .3em;
+  font-size: .49em;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.article-shell.article-shell--editorial-guide .article-header .article-heading .editorial-disclosure {
+  margin-block: .85rem .35rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hero-copy);
+  font-size: .83rem;
+}
+.article-shell.article-shell--editorial-guide .editorial-disclosure strong { margin-inline-end: .35em; color: inherit; }
+.article-shell.article-shell--editorial-guide .editorial-disclosure a { margin-inline-start: .35em; }
+
+.article-shell.article-shell--editorial-guide .editorial-opening { margin-block-end: clamp(1.6rem, 3.8vw, 2.8rem); }
+.article-shell.article-shell--editorial-guide .editorial-opening > div > p {
+  margin: .55rem 0 0;
+  max-width: 38rem;
+}
+
+.article-shell.article-shell--mnp .article-content :is(#mnp-prices-title, #mnp-scatter-title),
+.article-shell.article-shell--campaign-guide .article-content #mobile-campaigns { margin-top: 0; }
+
+.article-shell.article-shell--mnp .mnp-filters,
+.article-shell.article-shell--campaign-guide .campaign-filters {
+  background: transparent;
+  border-radius: 0;
+  border-inline: 0;
+}
+
+.article-shell.article-shell--mnp .mnp-table thead { border-block: 1px solid var(--guide-rule); }
+.article-shell.article-shell--mnp .article-content .mnp-table :is(.mnp-buy, .mnp-return) strong.mnp-yen {
+  color: var(--guide-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.article-shell.article-shell--editorial-guide .article-content :is(.campaign-table, .mnp-table, .cmp-wrap table) {
+  box-shadow: none;
+  background: transparent;
+}
+.article-shell.article-shell--editorial-guide .article-content :is(.campaign-table, .mnp-table, .cmp-wrap table) :is(thead, tbody, tr, th, td),
+.article-shell.article-shell--editorial-guide .article-content .cmp-wrap .cmp-card {
+  background: transparent;
+}
+
+.article-shell.article-shell--campaign-guide .mobile-campaigns .campaign-table :is(th, td) {
+  border-inline: 0;
+  border-bottom-color: var(--guide-rule);
+}
+.article-shell.article-shell--campaign-guide .campaign-options button[aria-pressed="true"] {
+  border-color: var(--guide-accent);
+  background: transparent;
+  color: var(--guide-accent);
+  box-shadow: inset 0 -2px 0 var(--guide-accent);
+}
+.article-shell.article-shell--campaign-guide .campaign-offer > summary,
+.article-shell.article-shell--campaign-guide .campaign-offer-body dt {
+  background: transparent;
+}
+.article-shell.article-shell--campaign-guide .campaign-offer {
+  box-shadow: none;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .article-shell.article-shell--campaign-guide .article-content .cmp-wrap .cmp-card dl {
+    grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
+  }
+  .article-shell.article-shell--campaign-guide .article-content .cmp-wrap .cmp-card :is(.cc-title, dt, dd) {
+    color: var(--article-table-ink);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.article-shell.article-shell--campaign-guide .campaign-diagnosis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-block: 1rem;
+  border-block: 1px solid var(--guide-rule);
+}
+.article-shell.article-shell--campaign-guide .campaign-diagnosis-grid > section {
+  padding: 1rem clamp(.8rem, 2vw, 1.4rem);
+  border-inline-end: 1px solid var(--line);
+}
+.article-shell.article-shell--campaign-guide .campaign-diagnosis-grid > :last-child { border-inline-end: 0; }
+.article-shell.article-shell--campaign-guide .campaign-diagnosis-grid h3 {
+  margin: 0 0 .6rem;
+  color: var(--guide-accent);
+}
+.article-shell.article-shell--campaign-guide .campaign-diagnosis-grid ul { margin: 0; }
+@media (max-width: 768px) {
+  .article-shell.article-shell--campaign-guide .campaign-diagnosis-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .article-shell.article-shell--campaign-guide .campaign-diagnosis-grid > section { border-inline-end: 0; }
+  .article-shell.article-shell--campaign-guide .campaign-diagnosis-grid > section + section { border-top: 1px solid var(--line); }
+}

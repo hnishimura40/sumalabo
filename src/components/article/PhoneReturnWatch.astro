@@ -29,16 +29,15 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
 <section class="return-watch" aria-labelledby="return-watch-title" data-return-watch>
   <div class="watch-overview">
     <div class="watch-lead">
-      <h2 id="return-watch-title">次は他社へ。2年返却でいくら払う？</h2>
-      <div class="watch-lead-body">
-        <p class="watch-date">最終調査 <time datetime={checked}>{checked && date(checked)}（日本時間）</time></p>
-        {best && <div data-watch-current>
-          <p class="watch-result">次に他社へ移る場合、確認できた中で負担が小さかったのは<strong>{best.carrier} {yen(best.total!.switchYen)}</strong></p>
-          <p>期限内の返却と、端末の状態確認（査定）に通った場合の金額です。回線料と次に買う端末の代金は別。ドコモ直販と量販店は確認中です。</p>
-          <p class="watch-rating">すまラボの買い時判定 <strong>{priceRating(best.total!.switchYen, best.conditions)}</strong></p>
-        </div>}
-        <p data-watch-hold hidden={Boolean(best)}>現在、費用と適用条件がそろったオンライン案件を確認中です。</p>
-      </div>
+      <h2 id="return-watch-title">次は他社へ</h2>
+      {best && <div data-watch-current>
+        <p class="watch-result"><strong>{best.total!.switchYen.toLocaleString("ja-JP")}<small>円</small></strong></p>
+        <p class="watch-result-source"><strong>{best.carrier}</strong> 確認できたオンラインの範囲</p>
+        <p class="watch-result-note">電話番号を引き継いで他社から乗り換え、期限内に返却して端末の状態確認（査定）に通った場合です。回線料と次に買う端末の代金は別です。</p>
+        <p class="watch-rating">すまラボの買い時判定 <strong>{priceRating(best.total!.switchYen, best.conditions)}</strong></p>
+      </div>}
+      <p data-watch-hold hidden={Boolean(best)}>現在、費用と適用条件がそろったオンライン案件を確認中です。</p>
+      {checked && <p class="watch-date">最終調査 <time datetime={checked}>{date(checked)}（日本時間）</time></p>}
     </div>
     <slot name="summary" />
   </div>
@@ -51,7 +50,7 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
       <th scope="col" role="columnheader">販売先</th>
       <th scope="col" role="columnheader">返却までの端末代</th>
       <th scope="col" role="columnheader">指定の買い替えあり</th>
-      <th scope="col" role="columnheader">次は他社へ</th>
+      <th class="watch-total" scope="col" role="columnheader">次は他社へ</th>
       <th scope="col" role="columnheader">返却料／契約料</th>
     </tr></thead>
     <tbody role="rowgroup">
@@ -59,7 +58,7 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
         <th scope="row" role="rowheader"><a href={row.sources[0].url}>{row.carrier}</a></th>
         <td role="cell"><span class="watch-mobile" aria-hidden="true">返却までの端末代</span>{yen(row.total!.retainedInstallmentsYen)}</td>
         <td role="cell"><span class="watch-mobile" aria-hidden="true">指定の買い替えあり</span>{yen(row.total!.sameYen)}</td>
-        <td role="cell"><span class="watch-mobile" aria-hidden="true">次は他社へ</span><strong>{yen(row.total!.switchYen)}</strong></td>
+        <td class="watch-total" role="cell"><span class="watch-mobile" aria-hidden="true">次は他社へ</span><strong>{yen(row.total!.switchYen)}</strong></td>
         <td role="cell"><span class="watch-mobile" aria-hidden="true">返却料／契約料</span><span class="watch-fee">{yen(row.prices!.returnFeeYen)}</span> ／ <wbr/><span class="watch-fee">{yen(row.prices!.adminYen)}</span></td>
       </tr>)}
     </tbody>
@@ -68,10 +67,7 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
     {pending.map(row => <li><strong>{row.carrier}</strong> {row.expired ? "掲載期間終了。" : row.stale ? "確認から2日以上経過。" : row.stock === "sold-out" ? "在庫なし。" : "確認中。"} {row.note} <a href={row.sources[0].url}>公式情報</a></li>)}
   </ul>}
 
-  <slot name="scope" />
-  <slot name="device" />
-
-  <h2>返却までの端末代から総額まで</h2>
+  <h2 id="return-breakdown">返却までの端末代から総額まで</h2>
   {best && <div class="watch-formula" data-watch-current aria-label="確認できた最小の総額の内訳">
     <div><small>返却までの端末代</small><strong>{yen(best.prices!.retainedInstallmentsYen)}</strong></div>
     <span aria-hidden="true">＋</span>
@@ -81,21 +77,17 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
     {(best.prices!.optionsYen + best.prices!.insuranceYen) > 0 && <><span aria-hidden="true">＋</span><div><small>必須のオプション・補償</small><strong>{yen(best.prices!.optionsYen + best.prices!.insuranceYen)}</strong></div></>}
     {best.prices!.cashbackYen > 0 && <><span aria-hidden="true">−</span><div><small>確実な現金還元</small><strong>{yen(best.prices!.cashbackYen)}</strong></div></>}
     <span aria-hidden="true">＝</span>
-    <div><small>次は他社へ</small><strong>{yen(best.total!.switchYen)}</strong></div>
+    <div class="watch-formula-total"><small>次は他社へ</small><strong>{yen(best.total!.switchYen)}</strong></div>
   </div>}
   <p>端末値引きは分割額に反映済みです。合計には、選んだ返却方式で必須のオプションや補償を含め、条件を満たせば受け取れる現金値引き・還元がある場合は差し引きます。任意の補償、条件付きポイント、査定による追加負担は別です。</p>
 
-  <h2>キャリア別の条件</h2>
+  <h2 id="return-carrier-terms">キャリア別の条件</h2>
   <div class="watch-carriers" data-watch-current>
     {current.map(row => <article>
-      <h3>{row.carrier}</h3>
-      <p>乗り換え値引き前 {yen(row.total!.listYen)} ／ MNP値引き {yen(row.total!.mnpDiscountYen)}</p>
-      <p><strong>返却までの端末代 {yen(row.total!.retainedInstallmentsYen)}</strong>{row.installmentNote && <small> {row.installmentNote}</small>}</p>
-      <p>端末代 {yen(row.total!.retainedInstallmentsYen)} ＋ 返却料 {yen(row.prices!.returnFeeYen)} ＋ 契約料 {yen(row.prices!.adminYen)}
-        {(row.prices!.optionsYen + row.prices!.insuranceYen) > 0 && <> ＋ 必須費用 {yen(row.prices!.optionsYen + row.prices!.insuranceYen)}</>}
-        {row.prices!.cashbackYen > 0 && <> − 確実な現金還元 {yen(row.prices!.cashbackYen)}</>}
-        {' ＝ '}<strong>{yen(row.total!.switchYen)}</strong>。{row.prices!.sameCarrierWaiverYen > 0 && <>指定の買い替えで {yen(row.prices!.sameCarrierWaiverYen)} 免除、合計 <strong>{yen(row.total!.sameYen)}</strong>。</>}
-      </p>
+      <header class="watch-carrier-heading">
+        <h3>{row.carrier}</h3>
+        <p><small>次は他社へ</small> <strong>{yen(row.total!.switchYen)}</strong></p>
+      </header>
       <dl>
         <dt>申込条件</dt><dd>{row.plan}</dd>
         <dt>返却</dt><dd>{row.returnTiming}</dd>
@@ -104,6 +96,16 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
         {row.prices!.points > 0 && <><dt>条件付きポイント</dt><dd>{row.prices!.points.toLocaleString("ja-JP")}pt。条件は公式サイト参照。</dd></>}
         <dt>在庫</dt><dd>{row.stock === "available" ? row.note : "色・在庫の状況は申込前に要確認。"}</dd>
       </dl>
+      <details class="watch-carrier-prices">
+        <summary>端末代と手数料の内訳</summary>
+        <p>乗り換え値引き前 {yen(row.total!.listYen)} ／ MNP値引き {yen(row.total!.mnpDiscountYen)}</p>
+        <p><strong>返却までの端末代 {yen(row.total!.retainedInstallmentsYen)}</strong>{row.installmentNote && <small> {row.installmentNote}</small>}</p>
+        <p>端末代 {yen(row.total!.retainedInstallmentsYen)} ＋ 返却料 {yen(row.prices!.returnFeeYen)} ＋ 契約料 {yen(row.prices!.adminYen)}
+          {(row.prices!.optionsYen + row.prices!.insuranceYen) > 0 && <> ＋ 必須費用 {yen(row.prices!.optionsYen + row.prices!.insuranceYen)}</>}
+          {row.prices!.cashbackYen > 0 && <> − 確実な現金還元 {yen(row.prices!.cashbackYen)}</>}
+          {' ＝ '}<strong>{yen(row.total!.switchYen)}</strong>。{row.prices!.sameCarrierWaiverYen > 0 && <>指定の買い替えで {yen(row.prices!.sameCarrierWaiverYen)} 免除、合計 <strong>{yen(row.total!.sameYen)}</strong>。</>}
+        </p>
+      </details>
       <ul class="watch-sources">{row.sources.map(source => <li><a href={source.url}>{source.name}</a></li>)}</ul>
     </article>)}
   </div>
@@ -118,9 +120,15 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
     </li>)}
   </ul> : <p>比較可能な確認日が増えた段階で価格推移を表示します。</p>}
 
-  <h2>量販店・地域限定の確認状況</h2>
+  <h2 id="return-store-status">量販店・地域限定の確認状況</h2>
   <p>店舗と受付期限、容量、返却前後の支払いを確認できる案件を、この欄で扱います。オンラインの順位とは別です。</p>
-  <ul>{stores.map(row => <li><a href={row.sources[0].url}>{row.seller}</a> {admission(row) ? yen(row.total!.switchYen) : "確認中。"} {row.note}</li>)}</ul>
+  <ul class="watch-stores">{stores.map(row => <li><a href={row.sources[0].url}>{row.seller}</a> {admission(row) ? yen(row.total!.switchYen) : "確認中。"} {row.note}</li>)}</ul>
+
+  <aside class="watch-device-notes" aria-labelledby="return-device-scope">
+    <h2 id="return-device-scope">この比較の対象と機種</h2>
+    <slot name="scope" />
+    <slot name="device" />
+  </aside>
 </section>
 
 <script>
@@ -141,104 +149,3 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
     window.setInterval(checkFreshness, 60_000);
   }
 </script>
-
-<style>
-  .return-watch { color: var(--fg); }
-  .return-watch h2[id] { scroll-margin-top: 116px; }
-  .return-watch [hidden] { display: none !important; }
-  .watch-overview {
-    display: grid;
-    gap: .85rem;
-    margin: 0 0 .9rem;
-  }
-
-  .watch-lead,
-  .watch-overview :global(.summary) {
-    margin: 0;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    overflow: clip;
-    background: var(--bg-elev);
-    box-shadow: none;
-  }
-
-  .watch-overview .watch-lead h2,
-  .watch-overview :global(.summary-head) {
-    margin: 0;
-    border: 0;
-    padding: .55rem .9rem;
-    color: #fff;
-    font-size: clamp(.96rem, 1.2vw, 1.12rem);
-    font-weight: 800;
-    line-height: 1.4;
-  }
-
-  .watch-overview .watch-lead h2 { background: linear-gradient(105deg, #154c51, #1e666e); }
-  .watch-overview :global(.summary-head) { background: linear-gradient(105deg, #414581, #50599d); }
-
-  .watch-lead-body,
-  .watch-overview :global(.summary > :is(ol,ul)) {
-    padding: .65rem .9rem .8rem;
-  }
-
-  .watch-lead-body { font-size: .925rem; line-height: 1.55; }
-  .watch-overview :global(.summary li) { font-size: .925rem; line-height: 1.55; }
-  .watch-overview :global(.summary li + li) { margin-block-start: .4rem; }
-  .return-watch :global(.watch-device-photo) {
-    display: grid;
-    grid-template-columns: clamp(80px, 16vw, 132px) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(.7rem, 3vw, 1.4rem);
-    margin: 1.25rem 0;
-    padding: .85rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--bg-elev);
-  }
-  .return-watch :global(.watch-device-photo img) { margin: 0; width: 100%; height: auto; }
-  .return-watch :global(.watch-device-photo figcaption) { text-align: start; color: var(--fg); font-size: .9rem; }
-  .return-watch :global(.watch-device-photo p) { margin: .25rem 0; }
-  .watch-fee { white-space: nowrap; }
-  @media (min-width: 960px) {
-    .watch-overview { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
-  }
-  #return-comparison { margin-block: 1.15rem .45rem; border-inline-start-color: var(--amber); }
-  #return-comparison + p { max-width: 65rem; margin: 0 0 .6rem; font-size: .93rem; line-height: 1.55; }
-  .watch-lead-body p { margin: .32rem 0; }
-  .watch-lead-body > :first-child { margin-top: 0; }
-  .return-watch > :global(p.watch-scope) { max-width: 62rem; margin: .85rem 0 0; color: var(--fg-mid); font-size: .93rem; line-height: 1.65; }
-  .watch-date, .watch-sources, .watch-pending { font-size: .875rem; }
-  .watch-result strong { display: block; font-size: clamp(1.4rem, 3.2vw, 2rem); line-height: 1.2; font-variant-numeric: tabular-nums; }
-  .watch-rating { border-inline-start: 2px solid var(--amber); padding-inline-start: .65rem; }
-  .return-watch table.watch-table { border-collapse: collapse; width: 100%; }
-  .return-watch table.watch-table :is(th,td) { background: transparent; color: var(--article-table-ink); padding: .65rem; border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  .watch-sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
-  .watch-table small, .watch-formula small { display: block; }
-  .watch-mobile { display: none; }
-  .watch-formula { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
-  .watch-formula div { padding: .55rem .75rem; border: 1px solid var(--line); border-radius: 8px; }
-  .watch-formula strong { font-size: 1.1rem; }
-  .watch-carriers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 1rem; }
-  .watch-carriers article { border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: 10px; padding: 1rem; }
-  .watch-carriers h3 { margin: 0; }
-  .watch-carriers dt { font-weight: 700; margin-top: .35rem; }
-  .watch-carriers dd { margin: 0; }
-  .watch-history { list-style: none; padding: 0; }
-  .watch-history li { display: grid; grid-template-columns: minmax(7rem,12rem) minmax(2rem,1fr) auto; gap: .6rem; align-items: center; border-bottom: 1px solid var(--line); padding: .5rem 0; }
-  .watch-bar { display: block; background: var(--bg-sunk); border-radius: 4px; }
-  .watch-bar span { display: block; height: .65rem; background: var(--watch-bar-color, var(--teal)); border-radius: 4px; }
-  .watch-history li[data-carrier="ソフトバンク"] { --watch-bar-color: var(--brand); }
-  .watch-history li[data-carrier="au"] { --watch-bar-color: var(--amber); }
-  .watch-history li[data-carrier="楽天モバイル"] { --watch-bar-color: var(--slate); }
-  @media (max-width: 610px) {
-    .return-watch table.watch-table, .watch-table tbody { display: block; }
-    .watch-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin-bottom: .65rem; border: 1px solid var(--line); border-radius: 10px; }
-    .watch-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
-    .watch-table tbody th { grid-column: 1 / -1; }
-    .watch-mobile { display: block; font-size: .8rem; font-weight: 650; }
-    .watch-formula div { flex: 1 1 38%; }
-    .watch-formula > span { display: none; }
-    .watch-history li { grid-template-columns: minmax(7rem,1fr) minmax(1rem,.5fr) auto; gap: .3rem; font-size: .875rem; }
-  }
-</style>
