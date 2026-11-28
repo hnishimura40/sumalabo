@@ -144,13 +144,27 @@ const { points } = Astro.props;
       if (!shown.length) return;
       const maxX = Math.max(50000, Math.ceil(Math.max(...shown.map(point => point.yen)) / 50000) * 50000);
       const maxY = Math.max(step, Math.ceil(Math.max(...shown.map(point => point[axis]!)) / step) * step);
-      const labels = (axis: HTMLElement, values: number[]) => axis.replaceChildren(...values.map(value => {
-        const span = document.createElement("span");
-        span.textContent = format(value);
-        return span;
-      }));
-      labels(x, [0, maxX / 2, maxX]);
-      labels(y, [maxY, maxY / 2, 0]);
+      const divisionsX = Math.max(2, Math.min(6, maxX / 50000));
+      const divisionsY = Math.max(2, Math.min(6, maxY / step));
+      function drawAxis(labels: HTMLElement, divisions: number, limit: number, vertical: boolean) {
+        labels.replaceChildren();
+        for (let i = 0; i <= divisions; i++) {
+          const position = 100 * i / divisions;
+          const tick = document.createElement("span");
+          tick.textContent = format(limit * (vertical ? divisions - i : i) / divisions);
+          tick.style.setProperty("--scatter-at", `${position}%`);
+          tick.classList.toggle("scatter-tick--minor", i !== 0 && i !== divisions && i !== Math.floor(divisions / 2));
+          labels.append(tick);
+          if (i === 0 || i === divisions) continue;
+          const line = document.createElement("span");
+          line.className = vertical ? "scatter-grid-line scatter-grid-line--horizontal" : "scatter-grid-line";
+          line.style.setProperty("--scatter-at", `${position}%`);
+          line.setAttribute("aria-hidden", "true");
+          area.append(line);
+        }
+      }
+      drawAxis(x, divisionsX, maxX, false);
+      drawAxis(y, divisionsY, maxY, true);
       const repeats = new Set(shown.filter((point, index) => shown.findIndex(other => other.name === point.name) !== index).map(point => point.name));
       shown.forEach((point, index) => {
         const button = document.createElement("button");
@@ -201,22 +215,31 @@ const { points } = Astro.props;
   .scatter-controls select { font: inherit; max-width: 100%; min-height: 36px; background: var(--bg-elev); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; }
   .scatter-note, .scatter-x-title, .scatter-controls p { font-size: .85rem; }
   .scatter-frame { display: grid; grid-template-columns: 3.2rem minmax(0,1fr); gap: .15rem .45rem; margin-top: 1rem; }
-  .scatter-y, .scatter-x { color: var(--fg); display: flex; justify-content: space-between; font-size: .78rem; font-variant-numeric: tabular-nums; }
-  .scatter-y { flex-direction: column; align-items: end; }
-  .scatter-x { grid-column: 2; }
-  .scatter-area { position: relative; min-height: 230px; border: 1px solid var(--line); border-inline-start-color: currentColor; border-bottom-color: currentColor; background: linear-gradient(to right, transparent 49.9%, var(--line) 50%, transparent 50.1%), linear-gradient(to bottom, transparent 49.9%, var(--line) 50%, transparent 50.1%); }
+  .scatter-y, .scatter-x { position: relative; color: var(--fg); font-size: .78rem; font-variant-numeric: tabular-nums; }
+  .scatter-y :global(span) { position: absolute; inset: var(--scatter-at) 0 auto auto; transform: translateY(-50%); }
+  .scatter-x { grid-column: 2; min-height: 1.3em; }
+  .scatter-x :global(span) { position: absolute; inset: 0 auto auto var(--scatter-at); transform: translateX(-50%); white-space: nowrap; }
+  .scatter-x :global(span:first-child) { transform: none; }
+  .scatter-x :global(span:last-child) { transform: translateX(-100%); }
+  .scatter-area { position: relative; min-height: 230px; border: 1px solid var(--line); border-inline-start-color: currentColor; border-bottom-color: currentColor; }
+  .scatter-area :global(.scatter-grid-line) { position: absolute; inset: 0 auto 0 var(--scatter-at); border-inline-start: 1px solid var(--guide-rule); pointer-events: none; }
+  .scatter-area :global(.scatter-grid-line--horizontal) { inset: var(--scatter-at) 0 auto; border: 0; border-top: 1px solid var(--guide-rule); }
   .scatter-area :global(.scatter-dot) { position: absolute; z-index: 1; transform: translate(-50%, 50%); width: 1.25rem; height: 1.25rem; border: 1px solid currentColor; border-radius: 50%; color: var(--fg); background: var(--bg-elev); font: 700 .7rem/1 system-ui; padding: 0; cursor: pointer; }
   .scatter-area :global(.scatter-dot:is(:hover,:focus-visible)) { z-index: 2; outline: 2px solid currentColor; outline-offset: 2px; }
   .scatter-area :global(.scatter-name), .scatter-area :global(.scatter-leader) { display: none; }
   .scatter-area.scatter-named { min-height: 420px; }
-  .scatter-area.scatter-named :global(.scatter-dot) { font-size: 0; width: .78rem; height: .78rem; }
+  .scatter-area.scatter-named :global(.scatter-dot) { font-size: 0; width: .78rem; height: .78rem; background: var(--guide-navy); border-color: var(--guide-sheet); }
+  .scatter-area.scatter-named :global(.scatter-dot--reference) { background: var(--guide-mint); }
   .scatter-area.scatter-named :global(.scatter-dot--reference) { width: .95rem; height: .95rem; border-width: 2px; }
   .scatter-area.scatter-named :global(.scatter-name) { display: block; position: absolute; z-index: 2; padding: 2px 4px; white-space: nowrap; line-height: 1.25; font-size: .78rem; cursor: pointer; color: var(--fg); background: var(--bg-elev); border-radius: 3px; }
   .scatter-area.scatter-named :global(.scatter-name--reference) { font-weight: 750; text-decoration: underline; text-underline-offset: .16em; }
   .scatter-area.scatter-named :global(.scatter-leader) { display: block; position: absolute; border-top: 1px solid currentColor; opacity: .45; transform-origin: left center; pointer-events: none; }
-  .scatter-area :global(.scatter-dot--stale) { border-style: dashed; }
+  .scatter-area :global(.scatter-dot--stale), .scatter-area.scatter-named :global(.scatter-dot--stale) { border-style: dashed; border-color: currentColor; background: var(--bg-elev); }
   .scatter-x-title { text-align: right; }
   .scatter-selection { padding: .45rem .7rem; border-inline-start: 2px solid currentColor; min-height: 2.3rem; }
   .scatter [hidden], .scatter-area :global([hidden]) { display: none !important; }
-  @media (max-width: 420px) { .scatter-frame { grid-template-columns: 2.65rem minmax(0,1fr); } }
+  @media (max-width: 560px) {
+    .scatter-frame { grid-template-columns: 2.65rem minmax(0,1fr); }
+    .scatter-frame :global(.scatter-tick--minor) { display: none; }
+  }
 </style>

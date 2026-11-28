@@ -147,8 +147,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           <time datetime={article.updated}>更新日: {article.updated}</time>
         </div>
         <h1 data-pagefind-weight="10">{renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : article.title}</h1>
-        {isMnpGuide && article.hasAffiliate && <p class="ad-disclosure editorial-disclosure" role="note" data-pagefind-ignore="all"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
-        {!(isCampaignGuide || isReturnPriceWatch) && <p class:list={{"mnp-intro": isMnpGuide}} data-pagefind-ignore="all">{article.description}</p>}
+        {!isEditorialGuide && <p data-pagefind-ignore="all">{article.description}</p>}
       </div>
       {showHeroImage && (
         <figure class="article-hero-media" data-pagefind-ignore="all">
@@ -166,8 +165,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       )}
     </header>
 
-    {(isCampaignGuide || isReturnPriceWatch) && <div class="comparison-intro" data-pagefind-ignore="all">
-      {isCampaignGuide && article.hasAffiliate && <p class="comparison-pr" role="note"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
+    {isEditorialGuide && <div class="comparison-intro" data-pagefind-ignore="all">
+      {usesSharedEditorial && article.hasAffiliate && <p class="comparison-pr" role="note"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
       <p>{article.description}</p>
     </div>}
 
@@ -444,7 +443,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   .article-shell--renewal .article-heading { padding: 0; }
 
-  .article-shell--mnp .mnp-intro { margin-top: .8rem; }
   .article-hero-media { margin: 0; min-width: 0; }
   .article-hero-media figcaption {
     padding: .4rem .75rem;
@@ -651,7 +649,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       content: "";
     }
 
-    :is(.article-shell--price-watch, .article-shell--campaign-guide) .article-header--illustrated .article-hero-media::after {
+    .article-shell--comparison .article-header--illustrated .article-hero-media::after {
       background: linear-gradient(90deg, var(--hero-base) 3%, color-mix(in srgb, var(--hero-base) 60%, transparent) 36%, transparent 69%),
         linear-gradient(105deg, transparent 50%, rgb(44 149 134 / 35%));
     }

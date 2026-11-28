@@ -394,17 +394,6 @@ html.dark .article-shell.article-shell--comparison {
   letter-spacing: 0;
 }
 
-.article-shell.article-shell--editorial-guide .article-header .article-heading .editorial-disclosure {
-  margin-block: .85rem .35rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--hero-copy);
-  font-size: .83rem;
-}
-.article-shell.article-shell--editorial-guide .editorial-disclosure strong { margin-inline-end: .35em; color: inherit; }
-.article-shell.article-shell--editorial-guide .editorial-disclosure a { margin-inline-start: .35em; }
-
 .article-shell.article-shell--editorial-guide .editorial-opening { margin-block-end: clamp(1.6rem, 3.8vw, 2.8rem); }
 .article-shell.article-shell--editorial-guide .editorial-opening > div > p {
   margin: .55rem 0 0;
@@ -423,7 +412,7 @@ html.dark .article-shell.article-shell--comparison {
 
 .article-shell.article-shell--mnp .mnp-table thead { border-block: 1px solid var(--guide-rule); }
 .article-shell.article-shell--mnp .article-content .mnp-table :is(.mnp-buy, .mnp-return) strong.mnp-yen {
-  color: var(--guide-accent);
+  color: var(--article-table-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -491,27 +480,27 @@ html.dark .article-shell.article-shell--comparison {
   .article-shell.article-shell--campaign-guide .campaign-diagnosis-grid > section + section { border-top: 1px solid var(--line); }
 }
 
-/* The price watch and campaign guide share the paper-and-ink treatment. */
-main .article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) {
+/* Paper-and-ink palette for the three comparison guides. */
+main .article-shell.article-shell--comparison {
   --guide-sheet: #fbf8f2;
   --guide-accent: #145e65;
   --guide-navy: #173953;
   --guide-mint: #4c9697;
 }
-html.dark main .article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) {
+html.dark main .article-shell.article-shell--comparison {
   --guide-sheet: #191e24;
   --guide-accent: #9adbd6;
   --guide-navy: #a8c9e4;
   --guide-mint: #82c7c5;
 }
-.article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) {
+.article-shell.article-shell--comparison {
   background: var(--guide-sheet);
 }
-.article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) .article-header .meta-row::after {
+.article-shell.article-shell--comparison .article-header .meta-row::after {
   width: 3rem;
   margin-block: .1rem;
 }
-.article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) .article-header .article-heading {
+.article-shell.article-shell--comparison .article-header .article-heading {
   padding: clamp(1rem, 3.25vw, 3rem);
 }
 .comparison-intro {
@@ -523,15 +512,15 @@ html.dark main .article-shell:is(.article-shell--price-watch, .article-shell--ca
 .comparison-intro .comparison-pr { font-size: .88rem; }
 .comparison-pr strong { margin-inline-end: .5em; }
 .comparison-pr a { margin-inline-start: .4em; }
-.article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) .article-section-links a + a {
+.article-shell.article-shell--comparison .article-section-links a + a {
   border-inline-start: 1px solid var(--guide-rule);
 }
-.article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) .article-content h2 {
+.article-shell.article-shell--comparison .article-content h2 {
   color: var(--article-table-ink);
   border-inline-start-color: var(--guide-navy);
 }
 @media (min-width: 900px) {
-  .article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) .article-header.article-header--illustrated {
+  .article-shell.article-shell--comparison .article-header.article-header--illustrated {
     min-height: clamp(15rem, 23vw, 21rem);
     grid-template-columns: minmax(0, 64%) minmax(0, 1fr);
     align-items: center;
@@ -769,9 +758,10 @@ html.dark main .article-shell:is(.article-shell--price-watch, .article-shell--ca
   .article-shell.article-shell--price-watch .watch-timing-grid > section { border-inline-start: 0; padding-inline-start: 0; }
 }
 @media (max-width: 610px) {
-  .article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) .article-section-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) .article-section-links a:nth-child(odd) { border-inline-start: 0; }
-  .article-shell:is(.article-shell--price-watch, .article-shell--campaign-guide) .article-section-links a:nth-child(n+3) { border-top: 1px solid var(--guide-rule); }
+  .article-shell.article-shell--comparison .article-section-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article-shell.article-shell--comparison .article-section-links a:nth-child(odd) { border-inline-start: 0; }
+  .article-shell.article-shell--comparison .article-section-links a:nth-child(n+3) { border-top: 1px solid var(--guide-rule); }
+  .article-shell--mnp .article-section-links a:last-child { grid-column: 1 / -1; }
   .article-shell.article-shell--price-watch .watch-snapshot { gap: .3rem .65rem; }
   .article-shell.article-shell--price-watch .watch-formula { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
   .article-shell.article-shell--price-watch .watch-formula > div { width: 100%; padding: .45rem .2rem; }
