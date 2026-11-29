@@ -1,8 +1,8 @@
 // Representative individual plans, not the lowest or every available paid tier.
 // Price/free-limit review is separate from the older feature and benchmark snapshots.
-export const featuredPricingCheckedAt='2026-11-16';
+export const featuredPricingCheckedAt='2026-11-29';
 // Reference JPY conversion only where the official page shows USD only (re-checked 2026-11-28).
-export const featuredFxNote='参考換算は、公式ページに円価格の表示がないClaude・Grokのみ。三菱UFJリサーチ＆コンサルティング公表の2026-11-27の米ドル仲値（TTS 160.39円・TTB 158.39円の平均 159.39円）で計算し、10円単位に丸めた目安です。税・決済手数料・為替変動で実際の請求額は変わります。ChatGPTとMuseは今回公式ページで価格を再確認できなかったため、換算を載せていません。';
+export const featuredFxNote='参考換算は、公式ページに円価格の表示がないClaude・Grokのみ。三菱UFJリサーチ＆コンサルティング公表の2026-11-27の米ドル仲値（TTS 160.39円・TTB 158.39円の平均 159.39円）で計算し、10円単位に丸めた目安です。税・決済手数料・為替変動で実際の請求額は変わります。ChatGPT PlusとMuse Powerは公式案内で月$20を確認。日本円での請求額は地域・税・購入経路の表示を確認してください。';
 export const featuredPricing:Record<string,{free:string;paid:string;example:string;source:string}>={
  gemini:{free:'文章・相談、画像の生成と編集、Deep Research、Liveを無料枠で使える。',paid:'利用量と上位モデルを拡大。AI Plusから動画生成、ProはGemini 4 Neon、UltraはCarbonやNeonの上位アクセス。',example:'AI Plus ¥725/月',source:'https://gemini.google/jp/subscriptions/?hl=ja'},
  chatgpt:{free:'文章・相談に加え、画像生成・調査・デスクトップ版Workなどを制限付きの枠で試せる。',paid:'PlusからChat向けGPT-6.2を順次提供し、調査・画像等の枠を拡大。Spaceは18歳以上に順次提供。ProはAPIクレジット付き。常時秘書Dots（アプリを閉じても用事を進めるOpenAIのAI秘書）は対象Proの別入口。',example:'Plus $20/月',source:'https://chatgpt.com/pricing/'},
