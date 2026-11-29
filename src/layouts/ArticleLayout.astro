@@ -5,6 +5,7 @@ import { isGooglebotNoindexArticle } from "../lib/google-noindex";
 import ArticleNavigation from "../components/ArticleNavigation.astro";
 import PreviewVetoButton from "../components/PreviewVetoButton.astro";
 import RelatedGuides from "../components/RelatedGuides.astro";
+import AiIntroSeries from "../components/AiIntroSeries.astro";
 import SameCategoryLatest from "../components/SameCategoryLatest.astro";
 import MobileCampaignPresentation from "../components/article/MobileCampaignPresentation.astro";
 
@@ -322,6 +323,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       <slot />
     </div>
     {isCampaignGuide && <MobileCampaignPresentation />}
+    {isGuideEditorial && <AiIntroSeries currentSlug={article.slug} />}
 
     {!renewal && <RelatedGuides
       slug={article.slug}
