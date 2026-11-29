@@ -7,6 +7,7 @@ import AiStrengthStories from './AiStrengthStories.astro';
 import AiModelsAndBenchmarks from './AiModelsAndBenchmarks.astro';
 import AiTypeGuide from './AiTypeGuide.astro';
 import {comparisonPlans,planCapabilities,planCapabilityAxes,planCapabilitiesCheckedAt} from '../data/ai-plan-capabilities';
+import { serviceGuidePath } from '../data/ai-service-guides';
 ---
 <section class="featured-section" id="major" aria-labelledby="major-heading">
  <div class="featured-heading"><div><p class="ai-eyebrow">毎日の相棒を選ぶ</p><h2 id="major-heading">まずは、この6つから。</h2></div><a href="#major-compare">機能を横に並べる ↓</a></div>
@@ -18,7 +19,7 @@ import {comparisonPlans,planCapabilities,planCapabilityAxes,planCapabilitiesChec
   <dl class="featured-plans"><div data-free-summary={p.id}><dt>無料でできること</dt><dd>{p.pricing.free}</dd></div><div data-paid-summary={p.id}><dt>有料で増えること</dt><dd>{p.pricing.paid}</dd></div></dl><p class="featured-price">有料の例：{p.pricing.example}</p>
   <p class="featured-tradeoff">{p.tradeoff}</p>
   <a class="featured-story-link" href="#strengths" data-show-strength={p.id}>ひまりと強みを見る →</a>
-  <a class="featured-detail-link" href={`#major-detail-${p.id}`} data-open-featured={p.id}>機能・料金・日本での条件 <span aria-hidden="true">↗</span></a>
+  <a class="featured-detail-link" href={serviceGuidePath(p.id)}>{p.name}の詳しい使い方・料金</a>
  </article>)}
  </div>
  <p class="featured-note">この6つは、すまラボが入口として取り上げるサービスです。掲載順は性能順位ではありません。選びどころは公式機能をもとにした編集上の整理です。主要6サービスの料金・無料枠は{featuredPricingCheckedAt}確認。無料枠には上限があり、有料価格は代表例です。通貨・税・契約条件は下の詳細へ。</p>

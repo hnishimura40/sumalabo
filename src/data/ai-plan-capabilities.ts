@@ -17,6 +17,7 @@ const limited=(text:string,source:string)=>fact('limited',text,source);
 const google='https://support.google.com/gemini/answer/16275805?hl=en';
 const googleTasks='https://support.google.com/gemini/answer/17094507?hl=en';
 const chat='https://chatgpt.com/pricing/';
+const chatTasks='https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt';
 const claude='https://claude.com/ja/pricing';
 const claudeVoice='https://support.claude.com/en/articles/11101966-use-voice-mode';
 const grok='https://x.ai/pricing';
@@ -39,7 +40,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    research:yes('検索・Deep Researchに無料枠',chat),
    image:yes('画像生成に無料枠',chat),
    voice:yes('音声会話に無料枠',chat),
-   automation:no('予約TasksはPlus以上。常時秘書Dotsも有料',chat),
+   automation:limited('予約タスクは同時3件・1日1回まで。実行時刻は時間帯で指定',chatTasks),
   },
   claude:{...capabilityFacts.claude,
    files:yes('ファイル作成・Docs・Slides・Artifacts。無料枠内',claude),
@@ -85,7 +86,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    research:yes('Plus以上：Deep Researchの枠を拡大',chat),
    image:yes('Plus以上：画像生成の利用枠を拡大',chat),
    voice:yes('Go・Plus以上：音声会話の枠を拡大',chat),
-   automation:yes('TasksはPlus以上。Dotsは対象Pro等・段階提供',chat),
+   automation:yes('対象有料枠で時刻指定など。DotsはPro・一部Plusで別提供',chatTasks),
   },
   claude:{...capabilityFacts.claude,
    files:yes('Pro以上：使用量を拡大。Sheets・Whiteboardsも利用可（ベータ）',claude),
