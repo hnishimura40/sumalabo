@@ -7,6 +7,7 @@ import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { OUTCOMES, outcomeFile, recordRunOutcome } from "./night-run-contract.mjs";
 import { inspectRunnerHygiene } from "./runner-hygiene.mjs";
+import { runNpmSync, processFailureDetail } from "./npm-process.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ENVIRONMENT_FILE = path.join(ROOT, "config", "night-environment.json");
@@ -100,9 +101,9 @@ async function main() {
         const lockHash = existsSync(lockFile) ? crypto.createHash("sha256").update(readFileSync(lockFile)).digest("hex") : "no-lockfile";
         const installedHash = existsSync(marker) ? readFileSync(marker, "utf8").trim() : "";
         if (!existsSync(nodeModules) || installedHash !== lockHash) {
-          const install = run("npm.cmd", ["ci", "--no-audit", "--no-fund"]);
+          const install = runNpmSync(["ci", "--no-audit", "--no-fund"], { cwd: ROOT, encoding: "utf8", windowsHide: true });
           if (install.status !== 0) {
-            fail(runId, startedAt, "runner_clone_dependency_install_failed", String(install.stderr || install.stdout || "").trim().slice(-4000));
+            fail(runId, startedAt, "runner_clone_dependency_install_failed", processFailureDetail(install));
           } else {
             mkdirSync(path.dirname(marker), { recursive: true });
             writeFileSync(marker, `${lockHash}\n`, "utf8");
