@@ -7,7 +7,6 @@ import StapleGuideCard from "../components/StapleGuideCard.astro";
 import AiGuideEntry from "../components/AiGuideEntry.astro";
 import { buildStapleCards } from "../lib/staple-cards";
 import { getListStapleTargets } from "../lib/related-guides";
-import { buildHomeGraph } from "../lib/structured-data";
 
 const all = await getCollection("articles");
 const sorted = (await import("../lib/articles")).getSortedVisibleArticles(all);
@@ -69,15 +68,11 @@ const homeCategories = [
   },
 ];
 
-// JSON-LD（M3 SEO基盤 → 2026-07-25 指名検索対策で WebSite + Organization の @graph に拡張）。
-// 検索結果のサイト名を「すまラボ」で出すための最優先シグナル。alternateName で表記ゆれも宣言する。
-const homeGraph = buildHomeGraph();
 ---
 
 <BaseLayout canonicalPath="/">
-  <script type="application/ld+json" set:html={JSON.stringify(homeGraph)} />
   <section class="page-shell home-editorial">
-    <h1 class="sr-only">すまラボ — スマホ・AI・ガジェットをやさしく整理</h1>
+    <h1 class="sr-only">すまラボ — スマホ・AI・携帯料金をやさしく整理</h1>
     <AiGuideEntry />
     <a class="campaign-entry" href="/articles/mobile-plan-cost-comparison/#mobile-campaigns">
       <span class="campaign-entry-copy">

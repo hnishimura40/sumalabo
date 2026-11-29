@@ -31,7 +31,8 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { updateIndexCoverage } from './search-index-coverage.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -125,6 +126,7 @@ function getPropertyId(siteId) {
 /* -------------------------------------------------------------------------- */
 
 const SC_API_BASE = 'https://searchconsole.googleapis.com/webmasters/v3';
+const SC_INSPECTION_BASE = 'https://searchconsole.googleapis.com/v1';
 const SC_SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
 /** 集計ウィンドウ (直近N日) */
 const SC_DAYS = 28;
@@ -150,7 +152,7 @@ function jstDateAgo(n) {
  * google-auth-library がトークン取得/更新を面倒見るので、こちらは
  * リクエストごとに getRequestHeaders() を呼ぶだけでよい。
  */
-async function createScClient(creds) {
+export async function createScClient(creds) {
   const { GoogleAuth } = await import('google-auth-library');
   const auth = new GoogleAuth({
     credentials: {
@@ -162,12 +164,13 @@ async function createScClient(creds) {
   const authed = await auth.getClient();
   return {
     /** @param {string} path  SC_API_BASE 以下のパス  @param {object} [body]  あれば POST */
-    async request(path, body) {
+    async request(path, body, base = SC_API_BASE) {
       const raw = await authed.getRequestHeaders();
       // google-auth-library v10 は Headers、旧版は plain object を返すので両対応
       const authHeaders =
         typeof raw?.entries === 'function' ? Object.fromEntries(raw.entries()) : raw;
-      const res = await fetch(`${SC_API_BASE}${path}`, {
+      const res = await fetch(base + path, {
+        signal: AbortSignal.timeout(30_000),
         method: body ? 'POST' : 'GET',
         headers: { ...authHeaders, 'Content-Type': 'application/json' },
         body: body ? JSON.stringify(body) : undefined,
@@ -178,11 +181,19 @@ async function createScClient(creds) {
       }
       return res.json();
     },
+    async inspectIndex(property, url) {
+      const result = await this.request('/urlInspection/index:inspect', {
+        inspectionUrl: url,
+        siteUrl: property,
+        languageCode: 'ja',
+      }, SC_INSPECTION_BASE);
+      return result.inspectionResult?.indexStatusResult;
+    },
   };
 }
 
 /** sites.list — サービスアカウントに見えている SC プロパティ一覧 (未検証は除外) */
-async function listScProperties(sc) {
+export async function listScProperties(sc) {
   const data = await sc.request('/sites');
   return (data.siteEntry || []).filter(
     (e) => e.permissionLevel && e.permissionLevel !== 'siteUnverifiedUser',
@@ -195,7 +206,7 @@ async function listScProperties(sc) {
  * なければ URL プレフィックスプロパティのホスト一致を使う。
  * 見つからなければ null。
  */
-function resolveScProperty(siteUrl, entries) {
+export function resolveScProperty(siteUrl, entries) {
   const host = hostOf(siteUrl || '');
   if (!host) return null;
   let domainMatch = null;
@@ -1013,6 +1024,23 @@ async function main() {
     sc = null;
   }
 
+  const sumalaboProperty = resolveScProperty(sampleBySite.get('sumalab').site.url, scEntries);
+  const inspect = sumalaboProperty
+    ? async (url) => (await sc.inspectIndex(sumalaboProperty, url))?.verdict
+    : null;
+  let indexCoverage = null;
+  try {
+    indexCoverage = await updateIndexCoverage(inspect);
+  } catch (err) {
+    const msg = `Google URL Inspection unavailable: ${err.message}`;
+    console.warn(`[fetch-dashboard-data] ${msg}`);
+    warnings.push(msg);
+    indexCoverage = await updateIndexCoverage(null).catch(() => null);
+  }
+  if (indexCoverage) {
+    console.log(`[fetch-dashboard-data] Sumalabo Google index: ${indexCoverage.indexed}/${indexCoverage.total}, unknown=${indexCoverage.unknown}, checked=${indexCoverage.checkedAt}`);
+  }
+
   const siteStatsBlocks = [];
   const newSites = [];
   let liveCount = 0;
@@ -1115,6 +1143,7 @@ async function main() {
     },
     // 追加のみ (既存キーには触れない)。取得できなかったときは null
     simulator,
+    indexCoverage,
   };
 
   await write(snapshot);
@@ -1126,7 +1155,9 @@ async function write(snapshot) {
   console.log(`[fetch-dashboard-data] Wrote ${OUT_PATH}`);
 }
 
-main().catch((err) => {
-  console.error('[fetch-dashboard-data] Failed:', err);
-  process.exit(1);
-});
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  main().catch((err) => {
+    console.error('[fetch-dashboard-data] Failed:', err);
+    process.exitCode = 1;
+  });
+}

@@ -279,7 +279,16 @@ export interface SimulatorStats {
   fetchedAt: string;
 }
 
+export interface IndexCoverage {
+  indexed: number;
+  total: number;
+  unknown: number;
+  checkedAt: string;
+  previousDelta: number | null;
+}
+
 export interface DashboardSnapshot {
+  indexCoverage?: IndexCoverage | null;
   generatedAt: string;
   /** 既存 UI 互換のサイト別表示データ */
   sites: SiteDashboard[];

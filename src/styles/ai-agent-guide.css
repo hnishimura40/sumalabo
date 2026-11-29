@@ -709,8 +709,6 @@ html.dark .agent-editorial-intro p:first-child strong {
 }
 
 @media (max-width: 699px) {
-  .article-shell--guide-editorial .article-breadcrumb span[aria-current] { display: none; }
-  .article-shell--guide-editorial .article-breadcrumb span:nth-last-child(2) { display: none; }
   .article-content .agent-chapter > h2::after { display: none; }
   .agent-sidebar-cards { display: none; }
   .agent-guide-takeaways strong { min-width: 0; }

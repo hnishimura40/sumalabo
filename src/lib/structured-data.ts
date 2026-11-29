@@ -34,7 +34,7 @@ export function buildOrganizationSchema() {
 }
 
 /**
- * トップページに置く WebSite。検索結果のサイト名表示はこれが最優先シグナル。
+ * 共通レイアウトに置く WebSite。トップでは検索結果のサイト名にも使われる。
  * alternateName は「優先度の高い順」に並べる（Google 仕様で複数指定可）。
  */
 export function buildWebSiteSchema() {
@@ -47,11 +47,18 @@ export function buildWebSiteSchema() {
     description: siteConfig.siteDescription,
     publisher: { "@id": ORGANIZATION_ID },
     inLanguage: "ja",
+    ...(siteConfig.siteSearch ? {
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: siteConfig.siteUrl + "/search/?q={search_term_string}" },
+        "query-input": "required name=search_term_string",
+      },
+    } : {}),
   };
 }
 
-/** トップページ用。WebSite と Organization を 1 つの @graph にまとめて出力する。 */
-export function buildHomeGraph() {
+/** WebSite と Organization を共通の @graph にまとめる。 */
+export function buildSiteGraph() {
   return {
     "@context": "https://schema.org",
     "@graph": [buildWebSiteSchema(), buildOrganizationSchema()],

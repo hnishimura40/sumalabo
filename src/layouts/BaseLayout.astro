@@ -6,6 +6,7 @@ import DrainageTracking from "../components/DrainageTracking.astro";
 import ForceRefresh from "../components/ForceRefresh.astro";
 import SiteSearch from "../components/SiteSearch.astro";
 import { BUILD_ID } from "../lib/build-id";
+import { buildSiteGraph } from "../lib/structured-data";
 
 interface Props {
   title?: string;
@@ -31,8 +32,11 @@ const {
   paper = false,
 } = Astro.props;
 const robotsContent = noindex ? "noindex, nofollow" : "max-image-preview:large";
-const pageTitle = title === siteConfig.siteName ? title : `${title} | ${siteConfig.siteName}`;
 const canonicalPathname = canonicalPath ?? Astro.url.pathname;
+const pageTitle = title === siteConfig.siteName
+  ? (canonicalPathname === "/" ? siteConfig.homeTitle : title)
+  : title + " | " + siteConfig.siteName;
+const siteJsonLd = JSON.stringify(buildSiteGraph()).replace(/</g, "\\u003c");
 const hasSiteUrl = siteConfig.siteUrl.length > 0;
 // TODO: 本番公開URL確定後は src/config/site.ts の siteUrl を設定し、canonical/OGP URLを絶対URLで出力する。
 const canonicalUrl = hasSiteUrl ? new URL(canonicalPathname, siteConfig.siteUrl).toString() : canonicalPathname;
@@ -103,6 +107,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
     <GoogleAnalytics />
     <DrainageTracking />
     <title>{pageTitle}</title>
+    <script type="application/ld+json" set:html={siteJsonLd} />
   </head>
   <body class:list={[{ "renewal-paper": paper, "editorial-page": ogType === "article" }]}>
     <header class="site-header">
@@ -163,6 +168,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
           <a href="/disclaimer/">免責事項</a>
           <a href="/privacy-policy/">プライバシーポリシー</a>
           <a href="/contact/">お問い合わせ</a>
+          <a href={siteConfig.sameAs[0]}>公式X（@suma_labo）</a>
           <a href="/disclosure/">広告・アフィリエイトについて</a>
         </nav>
       </div>

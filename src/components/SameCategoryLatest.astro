@@ -31,7 +31,7 @@ const items = getSortedVisibleArticles(await getCollection("articles"))
           <li>
             <a href={`/articles/${item.slug}/`} data-drainage="same-category" data-drainage-target={item.slug}>
               {item.thumbnail && (
-                <img src={item.thumbnail} alt="" loading="lazy" decoding="async" width="160" height="90" />
+                <img src={item.thumbnail} alt={item.thumbnailAlt} loading="lazy" decoding="async" width="160" height="90" />
               )}
               <span class="same-category__body">
                 <span class="same-category__name">{item.title}</span>

@@ -13,7 +13,8 @@ export const siteConfig = {
   googlebotNoindexNews: true,
   googlebotNoindexCategory: "ニュースをかみくだく",
   siteName: "すまラボ",
-  siteDescription: "むずかしいスマホ・AI・ガジェットの話を、わかりやすく。",
+  homeTitle: "すまラボ｜スマホ・AI・携帯料金をやさしく整理",
+  siteDescription: "スマホの機種選び、主要AIの無料・有料プラン、携帯料金や乗り換え特典を、公式情報と比較表でやさしく整理します。ガジェット選びと実際に使った検証記事もあります。",
   siteUrl: "https://sumalabo.com",
   // 検索結果のサイト名表示に使う別名（Google「サイト名」仕様・2026-07-25 指名検索対策）。
   // トップの WebSite 構造化データの alternateName に、この順（優先度が高い順）で出力する。
