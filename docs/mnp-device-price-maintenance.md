@@ -11,6 +11,8 @@
 
 観測は `{ "observations": [{ "id": "...", "outcome": "verified", "checkedAt": "<ISO日時>", "evidenceUrl": "<公式URL>", "evidenceNote": "<何を選び何と照合したか>", "values": { ... } }] }` の形式。 `values` にはデータファイルの `normalYen, mnpYen, real, plan, option, eligibility, period, endsAt, officialUrl, termsUrl` を同じキーで入れる。返却価格を掲載しないときは `real: null`。終了の観測は `outcome: "ended"` と公式証拠、取得不能は `outcome: "unavailable"` を使う。大幅変動の再確認時は公式の別表示・再取得と照合し、`confirmedLarge` の項目に機種ID、`status: "confirmed"`、独立照合した通常・一括・返却の税込額（`prices.normalYen, prices.mnpYen, prices.realYen`）、公式の `url`、 `checkedAt` と `note` を記録する。確認中を一度反映済みの行だけ、新価格へ切り替えられる。
 
+本番では Cloudflare Pages Function が閲覧時にも期限を判定し、該当する価格行・比較カード・散布図データを配信するHTMLから取り除く。ページを開いたままの場合はブラウザーが期限に合わせて非表示にする。
+
 作業記録は `logs/scout/mnp-device-prices/` などの非公開領域へ保存する。
 
 ## Codexアプリの8:00定期実行に追記する指示文

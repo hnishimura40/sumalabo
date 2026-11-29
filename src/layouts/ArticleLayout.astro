@@ -10,7 +10,7 @@ import MobileCampaignPresentation from "../components/article/MobileCampaignPres
 
 import { siteConfig } from "../config/site";
 import { getCategoryByName } from "../lib/categories";
-import { buildBreadcrumbSchema, ORGANIZATION_ID } from "../lib/structured-data";
+import { articleDateMetadata, buildBreadcrumbSchema, ORGANIZATION_ID } from "../lib/structured-data";
 
 type ArticleData = {
   title: string;
@@ -24,6 +24,7 @@ type ArticleData = {
   heroIllustrationAlt?: string;
   hasAffiliate?: boolean;
   updated: string;
+  updatedAt?: string;
   pubDate?: string;
   publishAt?: string;
   tags?: string[];
@@ -125,19 +126,15 @@ if (isAgentEditorial) {
 // 内部レーン名（土台/収益/流入=foundation/revenue/news）は運用分類であり、
 // 公開ページには出さない（カテゴリのみ表示）。2026-07-19。
 
-// 画面と JSON-LD は同じ公開日を使用する。旧記事では既存の更新日を初出日の代わりに使う。
-const firstPublication = new Date(article.publishAt || "");
-const publishedDate = article.pubDate || (Number.isFinite(firstPublication.getTime())
-  ? new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(firstPublication)
-  : article.updated);
+const { publishedDate, datePublished, dateModified } = articleDateMetadata(article);
 const articleUrl = new URL(`/articles/${article.slug}/`, siteConfig.siteUrl).toString();
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: article.title,
   description: article.description,
-  datePublished: publishedDate,
-  dateModified: article.updated,
+  datePublished,
+  dateModified,
   ...(article.thumbnail
     ? { image: [new URL(article.thumbnail, siteConfig.siteUrl).toString()] }
     : {}),
@@ -186,13 +183,13 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       <div class="article-heading">
         {isGithubEditorial ? <p class="github-cover-label" data-pagefind-ignore="all">AIでつくる開発のはじめの一歩</p> : <div class="meta-row" data-pagefind-ignore="all">
           <span>{watchTitle ? "定点観測 ／ 256GB" : renewal && article.type!=="news" ? `毎月更新 ／ ${article.updated.slice(0,4)}年${Number(article.updated.slice(5,7))}月号` : article.category}</span>
-          {!isMnpGuide && <time class="article-published" datetime={publishedDate}>公開日 {publishedDate}</time>}
-          {!isMnpGuide && <time class="article-updated" datetime={article.updated}>更新日 {article.updated}</time>}
+          {!isMnpGuide && <time class="article-published" datetime={datePublished}>公開日 {publishedDate}</time>}
+          {!isMnpGuide && <time class="article-updated" datetime={dateModified}>更新日 {article.updated}</time>}
         </div>}
         <h1 data-pagefind-weight="10">{guideTitle ? <><span class="agent-editorial-title">{guideTitle[1]}</span>{" "}<span class="agent-editorial-title-detail">{guideTitle[2]}</span></> : renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : article.title}</h1>
         {isMnpGuide && <div class="mnp-hero-date" data-pagefind-ignore="all">
-          <time class="article-published" datetime={publishedDate}>公開日 {publishedDate}</time>
-          <time class="article-updated" datetime={article.updated}>更新日 {article.updated}</time>
+          <time class="article-published" datetime={datePublished}>公開日 {publishedDate}</time>
+          <time class="article-updated" datetime={dateModified}>更新日 {article.updated}</time>
         </div>}
         {!isEditorialGuide && !isGithubEditorial && <p data-pagefind-ignore="all">{article.description}</p>}
         {isGuideEditorial && <nav class="agent-guide-nav" aria-label="読みたいところへ" data-pagefind-ignore="all">
@@ -222,7 +219,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
         <a href={articleCollection.path}>{articleCollection.name}</a><span aria-hidden="true">›</span>
         <span aria-current="page">{article.title}</span>
       </nav>}
-      {isGithubEditorial && <span><time class="article-published" datetime={publishedDate}>公開日 {publishedDate}</time> <time class="article-updated" datetime={article.updated}>更新日 {article.updated}</time></span>}
+      {isGithubEditorial && <span><time class="article-published" datetime={datePublished}>公開日 {publishedDate}</time> <time class="article-updated" datetime={dateModified}>更新日 {article.updated}</time></span>}
       <span>公式情報の確認日 <time datetime={guideSourceChecked}>2026年11月29日</time></span>
       <nav aria-label="記事の操作"><a href="#article-toc">目次へ</a><a href="#article-share">共有</a></nav>
     </div>}

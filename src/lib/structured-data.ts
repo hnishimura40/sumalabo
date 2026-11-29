@@ -57,6 +57,29 @@ export function buildWebSiteSchema() {
   };
 }
 
+const jstOffsetMs = 9 * 60 * 60 * 1000;
+
+function timestampInJst(value?: string) {
+  if (!value || !/T\d{2}:\d{2}.*(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return undefined;
+  const timestamp = Date.parse(value);
+  if (!Number.isFinite(timestamp)) return undefined;
+  return new Date(timestamp + jstOffsetMs).toISOString().slice(0, 19) + "+09:00";
+}
+
+export function articleDateMetadata(article: { pubDate?: string; publishAt?: string; updated: string; updatedAt?: string }) {
+  const recordedPublication = timestampInJst(article.publishAt);
+  const recordedUpdate = timestampInJst(article.updatedAt);
+  const publishedDate = article.pubDate || recordedPublication?.slice(0, 10) || article.updated;
+  // A day-only record is represented by the beginning of that same calendar day in Japan.
+  const datePublished = recordedPublication?.slice(0, 10) === publishedDate
+    ? recordedPublication
+    : publishedDate + "T00:00:00+09:00";
+  const dateModified = recordedUpdate?.slice(0, 10) === article.updated
+    ? recordedUpdate
+    : article.updated === publishedDate ? datePublished : article.updated + "T00:00:00+09:00";
+  return { publishedDate, datePublished, dateModified };
+}
+
 /** WebSite と Organization を共通の @graph にまとめる。 */
 export function buildSiteGraph() {
   return {

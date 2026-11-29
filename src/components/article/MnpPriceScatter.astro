@@ -1,14 +1,4 @@
----
-interface Point {
-  id: string; name: string; carrier: string; yen: number;
-  cpu: number | null; weight: number | null; screen: number | null;
-  reference: boolean;
-}
-interface Props { points: Point[] }
-const { points } = Astro.props;
----
-
-<section class="scatter" aria-labelledby="mnp-scatter-title" data-mnp-scatter data-points={JSON.stringify(points)} hidden>
+<section class="scatter" aria-labelledby="mnp-scatter-title" data-mnp-scatter hidden>
   <h2 id="mnp-scatter-title">価格とスペックの散布図</h2>
   <p>右ほど乗り換え一括価格が高く、上ほど選んだ数値が大きくなります。機種を選ぶと価格と数値を確認できます。</p>
   <div class="scatter-controls">
@@ -47,7 +37,8 @@ const { points } = Astro.props;
 
   for (const section of document.querySelectorAll<HTMLElement>("[data-mnp-scatter]")) {
     const parent = section.closest<HTMLElement>("[data-mnp-prices]")!;
-    const points: Point[] = JSON.parse(section.dataset.points!);
+    const points: Point[] = [...parent.querySelectorAll<HTMLElement>("[data-mnp-point]")]
+      .map(row => JSON.parse(row.dataset.mnpPoint!));
     const metric = section.querySelector<HTMLSelectElement>("[data-scatter-metric]")!;
     const count = section.querySelector<HTMLElement>("[data-scatter-count]")!;
     const area = section.querySelector<HTMLElement>("[data-scatter-area]")!;
