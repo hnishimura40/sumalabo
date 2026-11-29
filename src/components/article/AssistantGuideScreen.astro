@@ -1,0 +1,116 @@
+---
+const sourceUrl = "https://help.openai.com/ja-jp/articles/10291617-scheduled-tasks-in-chatgpt";
+
+const screenshots = {
+  scheduled: {
+    src: "https://images.ctfassets.net/j22is2dtoxu1/lbas_img_41AnGQaSirDy5x8f76sGSND5T-LAdeLF99fO_DDf9a4/7297d7c380da8809131ec597205ff4ab/lbas_img_41AnGQaSirDy5x8f76sGSND5T-LAdeLF99fO_DDf9a4.png?fm=webp&q=80&w=1142",
+    title: "新しいタスクを作る画面",
+    alt: "ChatGPTのサイドバーでScheduledが選ばれ、タスク一覧の上部にNew taskボタンが表示されている。",
+    caption: "左側の「スケジュール済み（Scheduled）」を開き、一覧上部の「新しいタスク（New task）」を選びます。",
+    width: 1142,
+    height: 310,
+  },
+  created: {
+    src: "https://images.ctfassets.net/j22is2dtoxu1/lbas_img_VNW2cNYnLxWdIGuKRpWbQZFJ608WzgYBPFJWVDCBrlQ/e1fc807ce407aa2ba4723c014ae273d2/lbas_img_VNW2cNYnLxWdIGuKRpWbQZFJ608WzgYBPFJWVDCBrlQ.png?fm=webp&q=80&w=1344",
+    title: "登録が済んだときの画面",
+    alt: "タスクの作成後、ChatGPTの会話内に荷物の配達を確認するタスクのカードが表示されている。",
+    caption: "画面は荷物の配達を確認するタスクの例です。自分のタスク名がカードに表示されたら、タスク一覧で次回実行予定を確認します。",
+    width: 1344,
+    height: 381,
+  },
+  notification: {
+    src: "https://images.ctfassets.net/j22is2dtoxu1/lbas_img_qbtGu-HOtL3LKL1u8d-OZGMbS5T3slsGmFAKYLrvhcY/81306eeed7c852c59e2d7ded65823941/lbas_img_qbtGu-HOtL3LKL1u8d-OZGMbS5T3slsGmFAKYLrvhcY.png?fm=webp&q=80&w=1344",
+    title: "通知の受け取り方を選ぶ画面",
+    alt: "通知設定のTasks欄にPushとManage tasksのリンクが表示されている。",
+    caption: "「設定」から「通知」を開き、タスクの通知方法を選びます。画像ではプッシュ通知（Push）が選択されています。",
+    width: 1344,
+    height: 258,
+  },
+  pause: {
+    src: "https://images.ctfassets.net/j22is2dtoxu1/lbas_img_M6A3vtN-CoMiHqGxTZ4aQqy2bGEC8oOzSYweAVAihYg/60408b6cca009983ebb1512d1f42ffdf/lbas_img_M6A3vtN-CoMiHqGxTZ4aQqy2bGEC8oOzSYweAVAihYg.png?fm=webp&q=80&w=1344",
+    title: "定期タスクを一時停止する画面",
+    alt: "登録済みのタスクの詳細に繰り返し設定や終了条件が並び、画面上部に一時停止の操作が表示されている。",
+    caption: "登録済みタスクを開き、右上にある、丸の中に縦線が2本入った一時停止ボタンを使います。画像は誕生日の通知タスクの例です。",
+    width: 1344,
+    height: 1059,
+  },
+} as const;
+
+interface Props {
+  kind: keyof typeof screenshots;
+}
+
+const { kind } = Astro.props;
+const screen = screenshots[kind];
+---
+
+<figure class="assistant-screen" data-screen={kind}>
+  <img
+    src={screen.src}
+    width={screen.width}
+    height={screen.height}
+    alt={screen.alt}
+    loading="lazy"
+    decoding="async"
+    referrerpolicy="no-referrer"
+  />
+  <figcaption>
+    <strong>{screen.title}</strong>
+    <span class="screen-caption">{screen.caption}</span>
+    <span class="screen-source">
+      <span>英語版の画面例</span>
+      <a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`${screen.title}の画像を拡大（新しいタブ）`}>画像を拡大</a>
+      <a href={sourceUrl}>出典 OpenAI公式ヘルプ</a>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .assistant-screen {
+    display: grid;
+    gap: 0;
+    margin: 1.25rem 0 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--agent-rule);
+    border-radius: .7rem;
+    background: var(--agent-paper);
+  }
+
+  .assistant-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .assistant-screen[data-screen="pause"] img {
+    max-width: 42rem;
+  }
+
+  .assistant-screen figcaption {
+    display: grid;
+    gap: .25rem;
+    padding: .72rem .88rem;
+    border: 0;
+    border-top: 1px solid var(--agent-rule);
+    background: var(--agent-wash);
+    color: var(--agent-text);
+    font-size: .9rem;
+    line-height: 1.58;
+  }
+
+  .screen-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .14rem .84rem;
+    margin-top: .24rem;
+    font-size: .8rem;
+  }
+
+  .screen-source a {
+    color: var(--assistant-accent);
+    text-underline-offset: .16em;
+  }
+</style>

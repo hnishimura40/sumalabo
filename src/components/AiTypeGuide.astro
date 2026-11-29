@@ -84,6 +84,11 @@ const types = [
             <ol class="type-flow" aria-label={`${type.name}の進め方`}>
               {type.flow.map(step => <li>{step}</li>)}
             </ol>
+            {type.id === 'companion' && (
+              <div class="type-related">
+                <a href="/articles/always-on-ai-assistant-guide/">AI秘書入門を読む</a>
+              </div>
+            )}
             <details class="type-explanation">
               <summary>会話と依頼文を見る</summary>
               <div class="type-conversation">
