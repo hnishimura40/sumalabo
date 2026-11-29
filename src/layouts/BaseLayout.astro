@@ -20,6 +20,7 @@ interface Props {
   /** true で Google だけに noindex を伝える（<meta name="googlebot">。速報記事用） */
   googlebotNoindex?: boolean;
   paper?: boolean;
+  featureTheme?: boolean;
 }
 
 const {
@@ -31,6 +32,7 @@ const {
   noindex = false,
   googlebotNoindex = false,
   paper = false,
+  featureTheme = false,
 } = Astro.props;
 const robotsContent = noindex ? "noindex, nofollow" : "max-image-preview:large";
 const canonicalPathname = canonicalPath ?? Astro.url.pathname;
@@ -46,7 +48,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
 ---
 
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-theme-key={featureTheme ? "sumalabo-feature-theme" : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,8 +66,9 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
       // テーマ初期化（ペイント前に実行。localStorage → OS設定の順）
       (function () {
         try {
-          var saved = localStorage.getItem("sumalabo-theme");
-          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var themeKey = document.documentElement.dataset.themeKey;
+          var saved = localStorage.getItem(themeKey || "sumalabo-theme");
+          var dark = saved ? saved === "dark" : !themeKey && window.matchMedia("(prefers-color-scheme: dark)").matches;
           if (dark) document.documentElement.classList.add("dark");
         } catch (e) {}
       })();
@@ -149,7 +152,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
         btn.addEventListener("click", function () {
           var dark = document.documentElement.classList.toggle("dark");
           try {
-            localStorage.setItem("sumalabo-theme", dark ? "dark" : "light");
+            localStorage.setItem(document.documentElement.dataset.themeKey || "sumalabo-theme", dark ? "dark" : "light");
           } catch (e) {}
         });
       })();

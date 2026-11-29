@@ -32,6 +32,12 @@ const articles = defineCollection({
     description: z.string(),
     thumbnail: z.string().default(""),
     thumbnailAlt: z.string().default(""),
+    thumbnailFit: z.literal("contain").optional(),
+    featureArticle: z.object({
+      label: z.string().min(1),
+      takeaway: z.string().min(1).optional(),
+      firstSectionJump: z.boolean().optional(),
+    }).optional(),
     heroIllustration: z.string().startsWith("/images/").optional(),
     heroIllustrationAlt: z.string().default(""),
     draft: z.boolean().default(false),
