@@ -1,0 +1,91 @@
+[
+  {
+    "id": "A",
+    "facility": "わくわく科学館（架空）",
+    "open_on_visit_day": "1",
+    "one_way_minutes": "45",
+    "adult_roundtrip_yen": "1200",
+    "child_roundtrip_yen": "600",
+    "adult_admission_yen": "1800",
+    "child_admission_yen": "900",
+    "reservation": "不要",
+    "transit": 3600,
+    "admission": 5400,
+    "total": 9000,
+    "remaining": 3000,
+    "eligible": true,
+    "reasons": []
+  },
+  {
+    "id": "B",
+    "facility": "星の体験館（架空）",
+    "open_on_visit_day": "0",
+    "one_way_minutes": "35",
+    "adult_roundtrip_yen": "900",
+    "child_roundtrip_yen": "450",
+    "adult_admission_yen": "1200",
+    "child_admission_yen": "600",
+    "reservation": "不要",
+    "transit": 2700,
+    "admission": 3600,
+    "total": 6300,
+    "remaining": 5700,
+    "eligible": false,
+    "reasons": [
+      "指定日は休館"
+    ]
+  },
+  {
+    "id": "C",
+    "facility": "森の屋内広場（架空）",
+    "open_on_visit_day": "1",
+    "one_way_minutes": "65",
+    "adult_roundtrip_yen": "1500",
+    "child_roundtrip_yen": "750",
+    "adult_admission_yen": "800",
+    "child_admission_yen": "400",
+    "reservation": "不要",
+    "transit": 4500,
+    "admission": 2400,
+    "total": 6900,
+    "remaining": 5100,
+    "eligible": true,
+    "reasons": []
+  },
+  {
+    "id": "D",
+    "facility": "海の学び館（架空）",
+    "open_on_visit_day": "1",
+    "one_way_minutes": "80",
+    "adult_roundtrip_yen": "1600",
+    "child_roundtrip_yen": "800",
+    "adult_admission_yen": "1900",
+    "child_admission_yen": "950",
+    "reservation": "必要",
+    "transit": 4800,
+    "admission": 5700,
+    "total": 10500,
+    "remaining": 1500,
+    "eligible": true,
+    "reasons": []
+  },
+  {
+    "id": "E",
+    "facility": "未来の遊び場（架空）",
+    "open_on_visit_day": "1",
+    "one_way_minutes": "55",
+    "adult_roundtrip_yen": "1800",
+    "child_roundtrip_yen": "900",
+    "adult_admission_yen": "2900",
+    "child_admission_yen": "1450",
+    "reservation": "必要",
+    "transit": 5400,
+    "admission": 8700,
+    "total": 14100,
+    "remaining": -2100,
+    "eligible": false,
+    "reasons": [
+      "予算超過"
+    ]
+  }
+]

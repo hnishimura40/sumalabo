@@ -48,6 +48,14 @@ const { article, previousArticle, nextArticle, headings = [], renewal = false } 
 const isCampaignGuide = article.slug === "mobile-plan-cost-comparison";
 const isMnpGuide = article.slug === "mnp-smartphone-price-comparison";
 const isReturnPriceWatch = article.slug === "iphone-18-pro-return-price-watch";
+const isAgentEditorial = article.slug === "ai-agent-guide";
+const agentTitle = isAgentEditorial ? article.title.match(/^(.+？)\s*(.+)$/u) : null;
+const agentSourceChecked = "2026-11-29";
+const agentQuickLinks = [
+  { href: "#実際の成果物を見てみよう", text: "成果物を見る", symbol: "document" },
+  { href: "#なぜaiが仕事を進められるの", text: "仕組みを知る", symbol: "flow" },
+  { href: "#無料で試す手順", text: "無料で試す", symbol: "play" },
+];
 const isEditorialGuide = isMnpGuide || isReturnPriceWatch || isCampaignGuide;
 const usesSharedEditorial = isMnpGuide || isCampaignGuide;
 const heroImage = article.heroIllustration || article.thumbnail;
@@ -79,6 +87,22 @@ const sectionLinks = isMnpGuide ? [
 // 目次は h2 のみ・2 個以上あるときだけ出す（v3: モバイルは折りたたみ、PCは開いた状態）
 const tocHeadings = headings.filter((h) => h.depth === 2);
 const showToc = !isEditorialGuide && tocHeadings.length >= 2;
+const agentTocSubheadings = new Map<string, Heading[]>();
+if (isAgentEditorial) {
+  const selected = new Set([
+    "作業を進めるための6つの要素", "方法A：Gemini Tasksで試す", "方法B：Manusの無料Agentモードで試す",
+    "まずは短い依頼文で試してみよう", "まとめ：まず一つ、仕事を任せてみよう",
+  ]);
+  let chapter: Heading[] = [];
+  for (const h of headings) {
+    if (h.depth === 2) {
+      chapter = [];
+      agentTocSubheadings.set(h.slug, chapter);
+    } else if (h.depth === 3 && selected.has(h.text)) {
+      chapter.push(h);
+    }
+  }
+}
 
 // 内部レーン名（土台/収益/流入=foundation/revenue/news）は運用分類であり、
 // 公開ページには出さない（カテゴリのみ表示）。2026-07-19。
@@ -126,11 +150,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch}]}>
+  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--agent-editorial":isAgentEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch}]}>
     {!renewal && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">ホーム</a>
       <span aria-hidden="true">›</span>
       {articleCategory ? <a href={`/categories/${articleCategory.slug}/`}>{articleCategory.name}</a> : <a href="/articles/">記事一覧</a>}
+      {isAgentEditorial && <><span aria-hidden="true">›</span><span aria-current="page">{article.title}</span></>}
     </nav>}
     {
       article.hasAffiliate && !usesSharedEditorial && (
@@ -144,11 +169,16 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <div class="article-heading">
         <div class="meta-row" data-pagefind-ignore="all">
           <span>{watchTitle ? "定点観測 ／ 256GB" : renewal && article.type!=="news" ? `毎月更新 ／ ${article.updated.slice(0,4)}年${Number(article.updated.slice(5,7))}月号` : article.category}</span>
-          {!isMnpGuide && <time datetime={article.updated}>更新日: {article.updated}</time>}
+          {!isMnpGuide && !isAgentEditorial && <time datetime={article.updated}>更新日: {article.updated}</time>}
         </div>
-        <h1 data-pagefind-weight="10">{renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : article.title}</h1>
+        <h1 data-pagefind-weight="10">{agentTitle ? <><span class="agent-editorial-title">{agentTitle[1]}</span>{" "}<span class="agent-editorial-title-detail">{agentTitle[2]}</span></> : renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : article.title}</h1>
         {isMnpGuide && <time class="mnp-hero-date" datetime={article.updated} data-pagefind-ignore="all">更新 {article.updated.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, year, month, day) => year + "年" + Number(month) + "月" + Number(day) + "日")}</time>}
         {!isEditorialGuide && <p data-pagefind-ignore="all">{article.description}</p>}
+        {isAgentEditorial && <nav class="agent-guide-nav" aria-label="読みたいところへ" data-pagefind-ignore="all">
+          {agentQuickLinks.map(({ href, text, symbol }) => <a href={href}>
+            <span class:list={["agent-nav-icon", `agent-nav-icon--${symbol}`]} aria-hidden="true"></span><span>{text}</span>
+          </a>)}
+        </nav>}
       </div>
       {showHeroImage && (
         <figure class="article-hero-media" data-pagefind-ignore="all">
@@ -165,6 +195,11 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       )}
     </header>
 
+    {isAgentEditorial && <div class="agent-editorial-meta" data-pagefind-ignore="all">
+      <span>公式情報の確認日 <time datetime={agentSourceChecked}>2026年11月29日</time></span>
+      <nav aria-label="記事の操作"><a href="#article-toc">目次へ</a><a href="#article-share">共有</a></nav>
+    </div>}
+
     {isEditorialGuide && <div class="comparison-intro" data-pagefind-ignore="all">
       {usesSharedEditorial && article.hasAffiliate && <p class="comparison-pr" role="note"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
       <p>{article.description}</p>
@@ -179,12 +214,31 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         <details class="article-toc" id="article-toc">
           <summary>目次</summary>
           <ol>
-            {tocHeadings.map((h) => (
+            {tocHeadings.map((h, index) => (
               <li>
+                {isAgentEditorial && <span class="agent-index-number" aria-hidden="true">{index + 1}</span>}
                 <a href={`#${h.slug}`}>{h.text}</a>
+                {Boolean(agentTocSubheadings.get(h.slug)?.length) && <ul class="agent-index-subheads">
+                  {agentTocSubheadings.get(h.slug)?.map((subheading) => <li><a href={`#${subheading.slug}`}>{subheading.text}</a></li>)}
+                </ul>}
               </li>
             ))}
           </ol>
+          {isAgentEditorial && <div class="agent-sidebar-cards">
+            <section class="agent-sidebar-card">
+              <strong>この記事のポイント</strong>
+              <ul>
+                <li>AIエージェントの基本とチャットAIとの違い</li>
+                <li>旅行の例で分かる仕組みと成果物</li>
+                <li>無料で試す手順と安全に頼むコツ</li>
+              </ul>
+            </section>
+            <section class="agent-sidebar-card">
+              <strong>関連記事</strong>
+              <a href="/ai/">AI比較ガイド</a>
+              <a href="/ai/agents/">作業エージェントの比較</a>
+            </section>
+          </div>}
         </details>
       )
     }
@@ -213,7 +267,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           : "本サイトの記事・図解はAIの支援を受けて制作し、公開前に人間が確認しています。詳しくは"}<a href="/ai-policy/">本サイトのAI利用について</a>をご覧ください。
     </p>
 
-    <div class="article-share" aria-label="この記事をシェア">
+    <div class="article-share" aria-label="この記事をシェア" id={isAgentEditorial ? "article-share" : undefined}>
       <span class="article-share-label">この記事をシェア</span>
       <div class="article-share-buttons">
         <a
@@ -261,8 +315,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   // 目次: PC幅では開いた状態にする（モバイルは折りたたみのまま）
   {
     const toc = document.getElementById("article-toc") as HTMLDetailsElement | null;
-    if (toc && window.matchMedia("(min-width: 1080px)").matches) {
-      toc.open = true;
+    if (toc) {
+      const agentArticle = toc.closest(".article-shell--agent-editorial");
+      if (window.matchMedia(agentArticle ? "(min-width: 1000px)" : "(min-width: 1080px)").matches) {
+        toc.open = true;
+      }
+      agentArticle?.querySelector('.agent-editorial-meta a[href="#article-toc"]')?.addEventListener("click", () => {
+        toc.open = true;
+      });
     }
   }
 

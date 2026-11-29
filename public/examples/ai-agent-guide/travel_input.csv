@@ -1,0 +1,6 @@
+﻿id,facility,open_on_visit_day,one_way_minutes,adult_roundtrip_yen,child_roundtrip_yen,adult_admission_yen,child_admission_yen,reservation
+A,わくわく科学館（架空）,1,45,1200,600,1800,900,不要
+B,星の体験館（架空）,0,35,900,450,1200,600,不要
+C,森の屋内広場（架空）,1,65,1500,750,800,400,不要
+D,海の学び館（架空）,1,80,1600,800,1900,950,必要
+E,未来の遊び場（架空）,1,55,1800,900,2900,1450,必要
