@@ -7,6 +7,7 @@ import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { ENTRY_ROOT, NIGHT_ENVIRONMENT, RUNNER_ROOT } from "./night-environment.mjs";
 import { classifyRunnerStatus } from "./runner-hygiene.mjs";
+import { runNpmSync, processFailureDetail } from "./npm-process.mjs";
 
 const SOURCE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export { ENTRY_ROOT, RUNNER_ROOT };
@@ -61,10 +62,14 @@ export function prepareRunner() {
   if (classified.dangerous.length) throw new Error(`dedicated runner clone is dirty:\n${classified.dangerous.join("\n")}`);
   run("git", ["fetch", "origin", "main", "--prune"], RUNNER_ROOT);
   run("git", ["checkout", "--detach", "origin/main"], RUNNER_ROOT);
-  if (!existsSync(path.join(RUNNER_ROOT, "node_modules"))) run("npm.cmd", ["ci", "--no-audit", "--no-fund"], RUNNER_ROOT);
   const lockFile = path.join(RUNNER_ROOT, "package-lock.json");
   const lockHash = existsSync(lockFile) ? crypto.createHash("sha256").update(readFileSync(lockFile)).digest("hex") : "no-lockfile";
   const lockMarker = path.join(RUNNER_ROOT, "logs", "night", "runner-package-lock.sha256");
+  const installedHash = existsSync(lockMarker) ? readFileSync(lockMarker, "utf8").trim() : "";
+  if (!existsSync(path.join(RUNNER_ROOT, "node_modules")) || installedHash !== lockHash) {
+    const install = runNpmSync(["ci", "--no-audit", "--no-fund"], { cwd: RUNNER_ROOT, encoding: "utf8", windowsHide: true });
+    if (install.status !== 0) throw new Error(`runner dependency install failed: ${processFailureDetail(install)}`);
+  }
   mkdirSync(path.dirname(lockMarker), { recursive: true });
   writeFileSync(lockMarker, `${lockHash}\n`, "utf8");
 

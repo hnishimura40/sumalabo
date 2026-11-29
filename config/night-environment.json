@@ -129,5 +129,15 @@
     "chrome_profile",
     "x_login_href",
     "dom_read"
-  ]
+  ],
+  "nodeDependencies": {
+    "windowsLauncher": "node_npm_cli",
+    "source": "npm CLI bundled beside process.execPath",
+    "installArgs": [
+      "ci",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "note": "No shell or direct npm.cmd launch; lock hash marker advances only after install succeeds."
+  }
 }
