@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="285pt" height="431pt" viewBox="0.00 0.00 285.00 431.00">
+<title>変更を取り消して復旧を確認する</title>
+<desc>原稿内のMermaid図を、ラベルと矢印の意味を保って静的SVGに書き出した図です。</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 413)">
+<title>G</title>
+<polygon fill="#fffdf8" stroke="transparent" points="-18,18 -18,-413 267,-413 267,18 -18,18" />
+
+<g id="edge-1" class="edge">
+<title>A-&gt;B</title>
+<path fill="none" stroke="#b1842b" stroke-width="1.3" d="M124.5,-354.78C124.5,-347.75 124.5,-339.66 124.5,-332.08" />
+<polygon fill="#b1842b" stroke="#b1842b" stroke-width="1.3" points="127.13,-331.62 124.5,-324.12 121.88,-331.62 127.13,-331.62" />
+</g>
+
+<g id="edge-2" class="edge">
+<title>B-&gt;C</title>
+<path fill="none" stroke="#b1842b" stroke-width="1.3" d="M124.5,-283.78C124.5,-276.75 124.5,-268.66 124.5,-261.08" />
+<polygon fill="#b1842b" stroke="#b1842b" stroke-width="1.3" points="127.13,-260.62 124.5,-253.12 121.88,-260.62 127.13,-260.62" />
+</g>
+
+<g id="edge-3" class="edge">
+<title>C-&gt;D</title>
+<path fill="none" stroke="#b1842b" stroke-width="1.3" d="M124.5,-212.78C124.5,-205.75 124.5,-197.66 124.5,-190.08" />
+<polygon fill="#b1842b" stroke="#b1842b" stroke-width="1.3" points="127.13,-189.62 124.5,-182.12 121.88,-189.62 127.13,-189.62" />
+</g>
+
+<g id="edge-4" class="edge">
+<title>D-&gt;E</title>
+<path fill="none" stroke="#b1842b" stroke-width="1.3" d="M124.5,-141.78C124.5,-134.75 124.5,-126.66 124.5,-119.08" />
+<polygon fill="#b1842b" stroke="#b1842b" stroke-width="1.3" points="127.13,-118.62 124.5,-111.12 121.88,-118.62 127.13,-118.62" />
+</g>
+
+<g id="edge-5" class="edge">
+<title>E-&gt;F</title>
+<path fill="none" stroke="#b1842b" stroke-width="1.3" d="M124.5,-70.78C124.5,-63.75 124.5,-55.66 124.5,-48.08" />
+<polygon fill="#b1842b" stroke="#b1842b" stroke-width="1.3" points="127.13,-47.62 124.5,-40.12 121.88,-47.62 127.13,-47.62" />
+</g>
+
+<g id="node1" class="node">
+<title>A</title>
+<g id="a_node1"><a xlink:title="正常な版">
+<path fill="#fffdf8" stroke="#28394f" stroke-width="1.4" d="M158.5,-395C158.5,-395 90.5,-395 90.5,-395 84.5,-395 78.5,-389 78.5,-383 78.5,-383 78.5,-367 78.5,-367 78.5,-361 84.5,-355 90.5,-355 90.5,-355 158.5,-355 158.5,-355 164.5,-355 170.5,-361 170.5,-367 170.5,-367 170.5,-383 170.5,-383 170.5,-389 164.5,-395 158.5,-395" />
+<text text-anchor="middle" x="124.5" y="-371.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#172642">正常な版</text>
+</a>
+</g>
+</g>
+
+<g id="node2" class="node">
+<title>B</title>
+<g id="a_node2"><a xlink:title="AIの追加修正を取り込む">
+<path fill="#e9f4ee" stroke="#2f746d" stroke-width="1.4" d="M212.5,-324C212.5,-324 36.5,-324 36.5,-324 30.5,-324 24.5,-318 24.5,-312 24.5,-312 24.5,-296 24.5,-296 24.5,-290 30.5,-284 36.5,-284 36.5,-284 212.5,-284 212.5,-284 218.5,-284 224.5,-290 224.5,-296 224.5,-296 224.5,-312 224.5,-312 224.5,-318 218.5,-324 212.5,-324" />
+<text text-anchor="middle" x="124.5" y="-300.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#15534d">AIの追加修正を取り込む</text>
+</a>
+</g>
+</g>
+
+<g id="node3" class="node">
+<title>C</title>
+<g id="a_node3"><a xlink:title="不具合を発見">
+<path fill="#fffdf8" stroke="#28394f" stroke-width="1.4" d="M174,-253C174,-253 75,-253 75,-253 69,-253 63,-247 63,-241 63,-241 63,-225 63,-225 63,-219 69,-213 75,-213 75,-213 174,-213 174,-213 180,-213 186,-219 186,-225 186,-225 186,-241 186,-241 186,-247 180,-253 174,-253" />
+<text text-anchor="middle" x="124.5" y="-229.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#172642">不具合を発見</text>
+</a>
+</g>
+</g>
+
+<g id="node4" class="node">
+<title>D</title>
+<g id="a_node4"><a xlink:title="Revertの修正案を確認">
+<path fill="#fff3d9" stroke="#b1842b" stroke-width="1.4" d="M206,-182C206,-182 43,-182 43,-182 37,-182 31,-176 31,-170 31,-170 31,-154 31,-154 31,-148 37,-142 43,-142 43,-142 206,-142 206,-142 212,-142 218,-148 218,-154 218,-154 218,-170 218,-170 218,-176 212,-182 206,-182" />
+<text text-anchor="middle" x="124.5" y="-158.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#6d4a13">Revertの修正案を確認</text>
+</a>
+</g>
+</g>
+
+<g id="node5" class="node">
+<title>E</title>
+<g id="a_node5"><a xlink:title="取り込む・必要なら再デプロイ">
+<path fill="#fff3d9" stroke="#b1842b" stroke-width="1.4" d="M237,-111C237,-111 12,-111 12,-111 6,-111 0,-105 0,-99 0,-99 0,-83 0,-83 0,-77 6,-71 12,-71 12,-71 237,-71 237,-71 243,-71 249,-77 249,-83 249,-83 249,-99 249,-99 249,-105 243,-111 237,-111" />
+<text text-anchor="middle" x="124.5" y="-87.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#6d4a13">取り込む・必要なら再デプロイ</text>
+</a>
+</g>
+</g>
+
+<g id="node6" class="node">
+<title>F</title>
+<g id="a_node6"><a xlink:title="実際に復旧したか確認">
+<path fill="#fffdf8" stroke="#28394f" stroke-width="1.4" d="M205.5,-40C205.5,-40 43.5,-40 43.5,-40 37.5,-40 31.5,-34 31.5,-28 31.5,-28 31.5,-12 31.5,-12 31.5,-6 37.5,0 43.5,0 43.5,0 205.5,0 205.5,0 211.5,0 217.5,-6 217.5,-12 217.5,-12 217.5,-28 217.5,-28 217.5,-34 211.5,-40 205.5,-40" />
+<text text-anchor="middle" x="124.5" y="-16.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#172642">実際に復旧したか確認</text>
+</a>
+</g>
+</g>
+</g>
+</svg>

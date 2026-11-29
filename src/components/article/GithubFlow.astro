@@ -1,0 +1,22 @@
+---
+interface Props {
+  label: string;
+  steps: {
+    title: string;
+    text: string;
+    icon?: "device" | "branch" | "window";
+    tone?: "navy" | "mint" | "gold";
+  }[];
+}
+const { label, steps } = Astro.props;
+---
+
+<ol class="github-flow" aria-label={label}>
+  {steps.map(({ title, text, icon, tone }) => (
+    <li data-tone={tone}>
+      {icon && <span class:list={["github-flow-icon", `github-flow-icon--${icon}`]} aria-hidden="true"></span>}
+      <strong>{title}</strong>
+      <span>{text}</span>
+    </li>
+  ))}
+</ol>

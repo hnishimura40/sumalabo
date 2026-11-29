@@ -2,14 +2,15 @@
 interface Props {
   label: string;
   prompt: string;
+  heading?: boolean;
 }
 
-const { label, prompt } = Astro.props;
+const { label, prompt, heading = false } = Astro.props;
 ---
 
 <div class="copyable-prompt" data-copyable-prompt>
   <div class="prompt-toolbar">
-    <strong>{label}</strong>
+    {heading ? <h3>{label}</h3> : <strong>{label}</strong>}
     <button type="button" aria-label={`${label}をコピー`} hidden>コピー</button>
   </div>
   <pre><code>{prompt}</code></pre>

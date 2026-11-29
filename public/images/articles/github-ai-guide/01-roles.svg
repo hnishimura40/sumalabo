@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="329pt" height="391pt" viewBox="0.00 0.00 329.00 391.00">
+<title>AIとGitHubと公開サイトの役割</title>
+<desc>原稿内のMermaid図を、ラベルと矢印の意味を保って静的SVGに書き出した図です。</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 373)">
+<title>G</title>
+<polygon fill="#fffdf8" stroke="transparent" points="-18,18 -18,-373 311,-373 311,18 -18,18" />
+
+<g id="edge-1" class="edge">
+<title>A-&gt;B</title>
+<path fill="none" stroke="#b1842b" stroke-width="1.3" d="M166.14,-296.84C155.61,-288.07 143.89,-278.33 132.97,-269.25" />
+<polygon fill="#b1842b" stroke="#b1842b" stroke-width="1.3" points="134.45,-267.06 127,-264.28 131.09,-271.1 134.45,-267.06" />
+</g>
+
+<g id="edge-4" class="edge">
+<title>A-&gt;C</title>
+<path fill="none" stroke="#b1842b" stroke-width="1.3" d="M203.98,-296.7C209.55,-257.11 219,-190 219,-190 219,-190 219,-177 219,-177 219,-177 213.24,-172.39 205.44,-166.15" />
+<polygon fill="#b1842b" stroke="#b1842b" stroke-width="1.3" points="206.64,-163.75 199.14,-161.11 203.36,-167.85 206.64,-163.75" />
+<text text-anchor="middle" x="252.5" y="-231.9" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="12.00" fill="#594525">変更案を確認</text>
+</g>
+
+<g id="edge-2" class="edge">
+<title>B-&gt;C</title>
+<path fill="none" stroke="#b1842b" stroke-width="1.3" d="M102.34,-198.49C105.39,-186.93 108,-177 108,-177 108,-177 114.1,-172.21 122.28,-165.78" />
+<polygon fill="#b1842b" stroke="#b1842b" stroke-width="1.3" points="99.78,-197.91 100.41,-205.83 104.86,-199.25 99.78,-197.91" />
+<polygon fill="#b1842b" stroke="#b1842b" stroke-width="1.3" points="123.94,-167.81 128.22,-161.11 120.7,-163.68 123.94,-167.81" />
+<text text-anchor="middle" x="162.5" y="-180.4" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="12.00" fill="#594525">ファイル・変更履歴</text>
+</g>
+
+<g id="edge-3" class="edge">
+<title>C-&gt;D</title>
+<path fill="none" stroke="#b1842b" stroke-width="1.3" d="M164,-102.87C164,-91.47 164,-78.17 164,-66.08" />
+<polygon fill="#b1842b" stroke="#b1842b" stroke-width="1.3" points="166.63,-65.83 164,-58.33 161.38,-65.83 166.63,-65.83" />
+<text text-anchor="middle" x="218.5" y="-77.4" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="12.00" fill="#594525">公開先との連携設定</text>
+</g>
+
+<g id="node1" class="node">
+<title>A</title>
+<g id="a_node1"><a xlink:title="あなた｜作りたいものを伝える">
+<path fill="#fffdf8" stroke="#28394f" stroke-width="1.4" d="M281,-355C281,-355 119,-355 119,-355 113,-355 107,-349 107,-343 107,-343 107,-309 107,-309 107,-303 113,-297 119,-297 119,-297 281,-297 281,-297 287,-297 293,-303 293,-309 293,-309 293,-343 293,-343 293,-349 287,-355 281,-355" />
+<text text-anchor="middle" x="200" y="-331.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#172642">あなた｜</text>
+<text text-anchor="middle" x="200" y="-313.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#172642">作りたいものを伝える</text>
+</a>
+</g>
+</g>
+
+<g id="node2" class="node">
+<title>B</title>
+<g id="a_node2"><a xlink:title="AI｜ファイルを作る・直す">
+<path fill="#fffdf8" stroke="#2f746d" stroke-width="1.4" d="M174,-264C174,-264 12,-264 12,-264 6,-264 0,-258 0,-252 0,-252 0,-218 0,-218 0,-212 6,-206 12,-206 12,-206 174,-206 174,-206 180,-206 186,-212 186,-218 186,-218 186,-252 186,-252 186,-258 180,-264 174,-264" />
+<text text-anchor="middle" x="93" y="-240.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#15534d">AI｜</text>
+<text text-anchor="middle" x="93" y="-222.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#15534d">ファイルを作る・直す</text>
+</a>
+</g>
+</g>
+
+<g id="node3" class="node">
+<title>C</title>
+<g id="a_node3"><a xlink:title="GitHub｜作品を管理する">
+<path fill="#fffdf8" stroke="#2f746d" stroke-width="1.4" d="M221.5,-161C221.5,-161 106.5,-161 106.5,-161 100.5,-161 94.5,-155 94.5,-149 94.5,-149 94.5,-115 94.5,-115 94.5,-109 100.5,-103 106.5,-103 106.5,-103 221.5,-103 221.5,-103 227.5,-103 233.5,-109 233.5,-115 233.5,-115 233.5,-149 233.5,-149 233.5,-155 227.5,-161 221.5,-161" />
+<text text-anchor="middle" x="164" y="-137.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#15534d">GitHub｜</text>
+<text text-anchor="middle" x="164" y="-119.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#15534d">作品を管理する</text>
+</a>
+</g>
+</g>
+
+<g id="node4" class="node">
+<title>D</title>
+<g id="a_node4"><a xlink:title="公開サイト｜訪問者が見る">
+<path fill="#fffdf8" stroke="#2f746d" stroke-width="1.4" d="M213.5,-58C213.5,-58 114.5,-58 114.5,-58 108.5,-58 102.5,-52 102.5,-46 102.5,-46 102.5,-12 102.5,-12 102.5,-6 108.5,0 114.5,0 114.5,0 213.5,0 213.5,0 219.5,0 225.5,-6 225.5,-12 225.5,-12 225.5,-46 225.5,-46 225.5,-52 219.5,-58 213.5,-58" />
+<text text-anchor="middle" x="164" y="-34.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#15534d">公開サイト｜</text>
+<text text-anchor="middle" x="164" y="-16.2" font-family="Noto Sans CJK JP, Yu Gothic, Meiryo, sans-serif" font-size="16.00" fill="#15534d">訪問者が見る</text>
+</a>
+</g>
+</g>
+</g>
+</svg>
