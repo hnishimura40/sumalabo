@@ -1,5 +1,6 @@
 ---
 import "../styles/comparison-editorial.css";
+import "../styles/article-feature.css";
 import BaseLayout from "./BaseLayout.astro";
 import { isGooglebotNoindexArticle } from "../lib/google-noindex";
 import ArticleNavigation from "../components/ArticleNavigation.astro";
@@ -21,6 +22,8 @@ type ArticleData = {
   category: string;
   thumbnail?: string;
   thumbnailAlt?: string;
+  thumbnailFit?: "contain";
+  featureArticle?: { label: string; takeaway?: string; firstSectionJump?: boolean };
   heroIllustration?: string;
   heroIllustrationAlt?: string;
   hasAffiliate?: boolean;
@@ -119,6 +122,8 @@ const sectionLinks = isMnpGuide ? [
 
 // 目次は h2 のみ・2 個以上あるときだけ出す（v3: モバイルは折りたたみ、PCは開いた状態）
 const tocHeadings = headings.filter((h) => h.depth === 2);
+const featureJump = article.featureArticle?.firstSectionJump ? tocHeadings[0] : undefined;
+const featureTitle = article.featureArticle && article.title.match(/^(.+?)(｜|(?<=？) )(.+)$/u);
 const showToc = !isEditorialGuide && tocHeadings.length >= 2;
 const agentTocSubheadings = new Map<string, Heading[]>();
 if (isAgentEditorial) {
@@ -172,12 +177,13 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
   image={article.thumbnail}
   ogType="article"
   canonicalPath={`/articles/${article.slug}/`}
+  featureTheme={Boolean(article.featureArticle)}
   paper={renewal}
   googlebotNoindex={isGooglebotNoindexArticle(article)}
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema).replace(/</g, "\\u003c")} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")} />
-  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch}]}>
+  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle}]}>
     {!isGithubEditorial && !isAssistantEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">{siteConfig.siteName}</a>
       <span aria-hidden="true">›</span>
@@ -196,11 +202,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     <header class:list={["article-header", { "article-header--with-image": showHeroImage, "article-header--illustrated": hasIllustratedHero }]} data-pagefind-body>
       <div class="article-heading">
         {isGithubEditorial ? <p class="github-cover-label" data-pagefind-ignore="all">AIでつくる開発のはじめの一歩</p> : isAssistantEditorial ? <p class="assistant-cover-label" data-pagefind-ignore="all">すまラボ｜AI入門シリーズ</p> : <div class="meta-row" data-pagefind-ignore="all">
+          {article.featureArticle && <span class="feature-part">{article.featureArticle.label}</span>}
           <span>{watchTitle ? "定点観測 ／ 256GB" : renewal && article.type!=="news" ? `毎月更新 ／ ${article.updated.slice(0,4)}年${Number(article.updated.slice(5,7))}月号` : article.category}</span>
           {!isMnpGuide && <time class="article-published" datetime={datePublished}>公開日 {publishedDate}</time>}
           {!isMnpGuide && <time class="article-updated" datetime={dateModified}>更新日 {article.updated}</time>}
         </div>}
-        <h1 data-pagefind-weight="10">{assistantTitle ? <>
+        <h1 data-pagefind-weight="10">{featureTitle ? <>
+          <span class="feature-title-main">{featureTitle[1].split(/(「[^」]+」)$/u).map(part => part.startsWith("「") ? <span class="feature-title-phrase">{part}</span> : part)}</span><span class="feature-title-divider">{featureTitle[2]}</span><span class="feature-title-sub">{featureTitle[3]}</span>
+        </> : assistantTitle ? <>
           <span class="agent-editorial-title">{assistantTitle[1]}</span>{" "}
           <span class="agent-editorial-title-detail">{assistantTitle[2]}<span class="assistant-title-join">の</span></span>
           <span class="assistant-title-secondary">{assistantTitle[3]}</span>
@@ -210,6 +219,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
           <time class="article-updated" datetime={dateModified}>更新日 {article.updated}</time>
         </div>}
         {!isEditorialGuide && !isGithubEditorial && !isAssistantEditorial && <p data-pagefind-ignore="all">{article.description}</p>}
+        {featureJump && <a class="feature-jump" href={`#${featureJump.slug}`} data-pagefind-ignore="all">{featureJump.text}<span aria-hidden="true">↓</span></a>}
         {isAssistantEditorial && <p class="assistant-cover-date" data-pagefind-ignore="all">公式情報の確認日 <time datetime={guideSourceChecked}>2026年11月29日</time></p>}
         {isGuideEditorial && !isAssistantEditorial && <nav class="agent-guide-nav" aria-label="読みたいところへ" data-pagefind-ignore="all">
           {guideQuickLinks.map(({ href, text, symbol }) => <a href={href}>
@@ -223,7 +233,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
             <source media="(min-width: 900px)" srcset={assistantDesktopCover} width="688" height="180" />
             <img class="article-thumbnail" src={heroImage} alt={article.thumbnailAlt || ""} loading="eager" fetchpriority="high" width="1280" height="720" />
           </picture> : <img
-            class="article-thumbnail"
+            class:list={["article-thumbnail", article.thumbnailFit === "contain" && "article-thumbnail--contain"]}
             src={heroImage}
             alt={hasIllustratedHero ? article.heroIllustrationAlt || "" : article.thumbnailAlt || ""}
             loading="eager"
@@ -234,6 +244,13 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
         </figure>
       )}
     </header>
+
+    {article.featureArticle?.takeaway && (
+      <aside class="feature-takeaway" aria-label="この記事の要点" data-pagefind-ignore="all">
+        <strong>この記事の要点</strong>
+        <p>{article.featureArticle.takeaway}</p>
+      </aside>
+    )}
 
     {isAssistantEditorial && <nav class="assistant-jumps" aria-label="記事の目次" data-pagefind-ignore="all">
       <span class="assistant-jumps-label" aria-hidden="true">目次</span>

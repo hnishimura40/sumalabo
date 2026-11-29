@@ -1,0 +1,275 @@
+---
+title: "情報漏えいが相次ぐのはなぜ？ 2026年の事件から学ぶAI時代の新しい脅威"
+slug: "202611-data-breach-ai-security"
+type: "news"
+category: "ニュースをかみくだく"
+description: "身近な企業で相次ぐ情報漏えい。実際の事件から、企業のシステムが狙われる理由、AI悪用の実態、漏れた情報の二次被害と個人ができる対策を整理します。"
+thumbnail: "/images/thumbnails/202611-data-breach-ai-security-incident.webp"
+thumbnailAlt: "前提編。情報漏えい、なぜ相次ぐ？ 警報が鳴り、個人情報を表す紙が飛び散る中、ひまりとらぼまるが慌てている。"
+thumbnailFit: "contain"
+featureArticle:
+  label: "前提編"
+  takeaway: "委託先や、以前利用したサービスに残る情報も漏えることがあります。漏れた情報による被害を減らすために、利用者にも今日からできる備えがあります。"
+draft: false
+status: "published"
+priority: 2
+characterUse:
+  recommended: true
+  count: 2
+  primary: "himari-curious.webp"
+  secondary: "labo-worried.webp"
+related:
+  - "202611-personal-data-leak-protection"
+  - "202611-scout-mwqsykka"
+  - "password-manager-guide"
+tags:
+  - "セキュリティ"
+  - "情報漏えい"
+  - "AI"
+  - "フィッシング"
+updated: "2026-11-29"
+pubDate: "2026-11-29"
+publishAt: "2026-11-29T19:56:26+09:00"
+hasAffiliate: false
+---
+
+import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
+
+<section className="feature-section feature-section--summary">
+
+<div className="feature-summary-heading">
+
+## 30秒サマリー
+
+怪しいサイトは開かない。パスワードは他人に教えない。買い物は信頼できるお店でする。
+
+それでも、自分の情報が漏れることがあります。2026年秋、国内では身近な通販、通信、金融などのサービスで情報漏えいが相次いで公表されました。
+
+情報漏えいとは、企業などが管理している情報が、権限のない人に見られたり、外部に持ち出されたりすることです。なぜ起きるのか、どんな被害につながるのかを、実際の事例から見ていきます。
+
+</div>
+
+<div className="feature-summary-copy">
+
+<ol className="feature-summary-points" role="list">
+  <li><strong>これは何？</strong> 委託先や、公開前のシステムを試す開発環境からも、個人情報が漏れることがあります。</li>
+  <li><strong>何があった？</strong> システムの安全上の弱点や情報管理上の不備が関係した事例が公表されました。一部の攻撃ではAIの関与を示す痕跡も報告されています。</li>
+  <li><strong>誰に関係ある？</strong> 昔の利用者や贈り物の届け先も対象になることがあります。氏名や連絡先はなりすましの材料になります。</li>
+  <li><strong>結局どうなの？</strong> メールの保護、パスワードの使い分け、公式アプリでの確認、決済通知で、漏えい後の被害を減らせます。</li>
+</ol>
+
+- **関係がある人**は、事業者から連絡が来た人や、過去の利用時期が対象に含まれる人です。企業の公式発表で自分の利用状況と対象情報を確認してください。
+- **急いで気にしなくてよい人**は、その事案で対象外と確認できた人です。普段の認証や利用通知を見直すところから始められます。
+
+**身に覚えのない決済・送金がある方は、カード会社・金融機関の公式窓口へ直ちに連絡してください。** 端末の遠隔操作が疑われる場合は通信を切り、別の安全な端末から連絡します。 [実践編の初動を読む](/articles/202611-personal-data-leak-protection/#いま被害が疑われるときはここから)
+
+</div>
+
+</section>
+
+<section className="feature-section">
+
+## まず知ってほしい3つの事件
+
+<div className="feature-case-grid">
+
+<div className="feature-case">
+
+### アララ：知らない会社からも漏れる
+
+通販サイトから届くセールの案内などは、外部のメール配信サービスを経由することがあります。その一つがアララです。
+
+2026年11月6日の発表では、持ち出された、またはそのおそれがあるメールアドレスは約8,133万件。契約企業によっては連絡先などの情報も含まれていました。さらに、同社のメール配信サービスを悪用し、カード会社を装った不審メールが最大約713万通送信されました。
+
+メールアドレス数は区分間の重複を除いた数で、人数ではありません。不審メールの送信数も、金銭被害に遭った人数ではありません。詳細な侵入原因は発表時点で調査中です。
+
+**学べること：** 自分が直接利用していない会社からも情報が漏れる。送信元や文面だけで本物と判断しない。
+
+[アララ公式発表（11月6日）](https://www.arara.com/news/info/20261106_arara)
+
+</div>
+
+<div className="feature-case">
+
+### Peach：昔の情報が今になって漏れる
+
+航空会社のPeachが以前利用していた外部サービスKARTEで不正アクセスが発生しました。契約は2025年8月末に終了していましたが、委託先に残っていた顧客情報が漏えい。2026年11月26日の発表では、対象は最大約944万件（延べ件数）です。2019〜2023年頃に利用されていたデータが対象で、カード・パスポート情報は含まれません。
+
+Peach自身の基幹システムが攻撃された事案ではありません。
+
+**学べること：** 利用しなくなってからも情報が残る場合がある。
+
+[Peach公式発表（11月26日、PDF）](https://www.flypeach.com/application/files/3617/9568/1472/20261126_INFO_JP.pdf)
+
+</div>
+
+<div className="feature-case">
+
+### 六花亭：本物の通販サイトでもカード情報が漏れる可能性
+
+六花亭のオンラインショップではプログラムが改ざんされました。カード情報をサーバーに保存していなかったにもかかわらず、買い物客が入力した情報が外部へ渡った可能性があります。
+
+11月21日の第2報では、顧客からの申し出によるカード不正利用1件が確認され、対象カードの再発行が案内されました。初めの侵入原因は、この発表だけでは特定できません。
+
+**学べること：** 正規サイトで買い物をすることに加え、利用通知や明細の確認、対象者への再発行案内に従うことが重要。
+
+[六花亭公式発表（11月21日）](https://www.rokkatei.co.jp/news/info/20261121-25796/) ／ [すまラボの詳しい解説](/articles/202611-scout-mwqsykka/)
+
+</div>
+
+</div>
+
+<div className="feature-conversation" role="group" aria-label="ひまりとらぼまるの会話">
+  <CharacterBubble speaker="himari" mood="curious">本物のお店で買い物をしていても、危ないことがあるんだね。</CharacterBubble>
+  <CharacterBubble speaker="labo" mood="worried">そう。企業が情報を守ることと、私たちが漏れた後の被害に備えることを分けて考えよう。</CharacterBubble>
+</div>
+
+</section>
+
+<section className="feature-section">
+
+## 企業から情報が漏れるのはなぜ？
+
+<div className="feature-pair">
+<div>
+
+不正アクセスという言葉だけでは、侵入の原因は分かりません。どんな問題が重なったのか、二つの事案から見てみます。
+
+### ZOZO：開発環境の弱点と認証情報の管理
+
+アプリや通販サイトを作る企業は、実際に顧客が使うシステムとは別に、開発や検証用の仕組みを持っています。
+
+ZOZOの11月27日の発表では、開発環境の安全上の弱点が悪用され、システムを利用するための認証情報も取得されました。その影響は本番環境にも及んでいます。開発環境には過去の顧客データが複製されていました。
+
+本番データベースで確認された漏えいは1人分。一方、開発環境では最大約594万人分に漏えいのおそれがありました。開発環境の氏名や連絡先などは伏せ字にされており、同社は当該情報だけでは個人を特定できないと説明しています。画像やWEARの検証環境などは別区分です。カード情報、口座情報、パスワードは対象外とされています。
+
+利用者が設定を見直すことでは、企業側の開発環境の弱点は直せません。企業による対策が必要です。
+
+[ZOZO公式発表（11月27日）](https://corp.zozo.com/information/20261127-029115/)
+
+### Peach：外部委託先の弱点とデータの残存
+
+Peachの事案では、委託先のサーバーの脆弱性（システムの安全上の弱点）が悪用され、データが外部に読み出されました。加えて、契約終了後に削除されるべき情報が委託先の管理上の不備により残っていたと説明されています。
+
+問題は、攻撃への備えだけではありません。委託先を含め、情報をいつまで持つのか、誰が管理するのかを徹底することも重要なのです。
+
+### 攻撃されなくても漏れることがある
+
+つくば市が11月26日に公表した事案では、行政文書を開示する際のPDFの黒塗り処理が不十分で、氏名308人分が閲覧できる状態になっていました。攻撃ではなく、文書の取り扱いが原因です。
+
+[つくば市公式発表（11月26日、PDF）](https://www.city.tsukuba.lg.jp/material/files/group/177/No120_261126_HP.pdf)
+
+原因が明らかになっていない事件もあります。流出元や件数が似ていても、同じ攻撃だと決めつけることはできません。
+
+</div>
+
+<figure class="article-slide-figure article-slide-figure--portrait">
+  <img src="/images/articles/202611-data-breach-ai-security/a-01-imagegen.webp" width="1122" height="1402" alt="通販・旅行予約・通信などから外部委託先に情報が渡る場合がある。" loading="lazy" decoding="async" />
+  <figcaption>委託関係はサービスによって異なります。概念図。</figcaption>
+</figure>
+
+</div>
+
+</section>
+
+<section className="feature-section">
+
+## なぜ2026年秋に相次いでいる？ AIは何を変えたのか
+
+<div className="feature-pair">
+<div>
+
+サイバー攻撃への対応を支援するJPCERT/CCは10月15日、国内外のサービスを狙った一部の攻撃で、攻撃者がAIを使ってシステムの弱点を調べたり攻撃したりしていたことを確認したと報告しました。
+
+AIが調査や判断、繰り返し作業を支援することで、攻撃者の作業が効率化される懸念があります。ただし、今回紹介した事件のすべてでAIが使われたと判明しているわけではなく、AIが関与した割合や増加への寄与は分かっていません。自動化された攻撃はAI以前から存在します。
+
+また、情報通信研究機構（NICT）は10月13日、公開アプリの情報を手掛かりに企業のサーバーを狙う攻撃について報告しました。アプリは会員情報などを企業のシステムから取得することがあります。狙われているのはその裏側です。
+
+<div className="feature-conversation" role="group" aria-label="ひまりとらぼまるの会話">
+  <CharacterBubble speaker="himari" mood="curious">それならAndroidからiPhoneに変えた方がいいの？</CharacterBubble>
+  <CharacterBubble speaker="labo" mood="worried">企業のシステムが狙われる問題だから、スマホを買い替えるだけでは解決できないよ。</CharacterBubble>
+</div>
+
+[参考：JPCERT/CC（10月15日）](https://blogs.jpcert.or.jp/ja/2026/10/web_api_attacks.html) ／ [参考：NICT（10月13日）](https://www.nict.go.jp/press/2026/10/13-1.html)
+
+</div>
+
+<figure class="article-slide-figure article-slide-figure--portrait">
+  <img src="/images/articles/202611-data-breach-ai-security/a-03-imagegen.webp" width="1122" height="1402" alt="既存の自動化に加え、AIが調査・分析を支援する形で悪用される場合がある。" loading="lazy" decoding="async" />
+  <figcaption>AIの関与は一部の攻撃で確認。数値比較ではありません。概念図。</figcaption>
+</figure>
+
+</div>
+
+</section>
+
+<section className="feature-section">
+
+## 漏れた情報が、どんな被害につながるのか
+
+<div className="feature-pair">
+<div>
+
+情報漏えいと不正利用は別の段階です。漏れたからといって必ず金銭被害が起きるわけではありません。反対に、金銭被害がまだ確認されていなくても、警戒する意味があります。
+
+- **氏名・住所・電話番号**は、なりすましの連絡に使われることがあります。連絡の真偽は公式窓口で確認します。
+- **メールアドレスとパスワード**が漏れ、使い回していると、別のサービスにも不正ログインされるおそれがあります。
+- **注文や宿泊予約の情報**は、本物らしい追加請求の材料になります。予約先や店舗へ別経路で確認します。
+- **カード情報**が対象なら、利用通知や明細を確認し、必要に応じてカード会社に連絡します。
+- **本人確認書類**が対象なら、書類の種類や画像の状態を確かめ、事業者の案内に沿って相談します。
+
+</div>
+
+<figure class="article-slide-figure article-slide-figure--portrait">
+  <img src="/images/articles/202611-data-breach-ai-security/a-02-imagegen.webp" width="1122" height="1402" alt="企業からの漏えい、悪用、被害発生を分けて考える。個人の対策は主に悪用と被害を減らす。" loading="lazy" decoding="async" />
+  <figcaption>すべての漏えいが二次被害につながるわけではありません。概念図。</figcaption>
+</figure>
+
+</div>
+
+実際の事例もあります。
+
+- **佐川急便（10月23日）：** 最大約5,323万件（重複を含む）の流出のおそれ。送り主だけでなく荷物の届け先も対象です。配送に関する不審な連絡は公式窓口で確認しましょう。[公式発表](https://www2.sagawa-exp.co.jp/information/detail/430/)
+- **カプコン（10月22日発表）：** CAPCOM IDの196アカウントでパスワードが不正に変更されました。この発表時点では、利用者が元々設定したパスワードの漏えいは確認されていません。変更通知や登録情報の確認にも意味があります。[公式発表](https://www.capcom.co.jp/ir/news/html/261022.html)
+
+- **ニトリ（11月9日）：** 最大3,762万件の漏えいのおそれ。パスワード・カード情報は対象外でも、連絡先や注文情報が詐欺に悪用される可能性があります。[公式PDF](https://www.nitorihd.co.jp/news/items/2b702dbe4d438f7fef74945d68e5bd27_3.pdf)
+- **手間いらず（10月9日）：** 宿泊予約情報など最大約445万人が対象となる可能性。予約者宛ての関連が疑われる不審メッセージが複数施設から報告されました。[公式PDF](https://www.temairazu.co.jp/pdf/1212/ir-news)
+- **無印良品（11月9日）：** 外部で取得された可能性のある認証情報を用いた多数のログイン試行を確認。不正ログインの成功は可能性として公表。元のアプリ漏えいとの因果関係は断定できません。[公式発表](https://www.ryohin-keikaku.jp/news/articles/2026_1109_01)
+- **ロート製薬（11月6日）：** 通販に関わる電話・顧客管理システムの情報が漏えい。カード番号と有効期限を含む通話音声の対象者は9,715人です。[公式発表](https://www.rohto.co.jp/news/whatsnew/2026/1106_01/)
+
+情報漏えいや新しい認証方式への変更を口実とする詐欺も報告されています。設定変更を案内された場合も、届いたメールのリンクではなく、自分で公式アプリや公式サイトを開いてください。[フィッシング対策協議会（11月17日）](https://www.antiphishing.jp/news/alert/sec_20261117.html)
+
+</section>
+
+<section className="feature-section">
+
+## 自分が対象かを確認するとき
+
+企業の公式発表では、発表日だけでなく、対象サービス、利用した時期、漏えいした情報の項目を見ます。「漏えいを確認した」「漏えいのおそれがある」「不正利用を確認した」は、それぞれ何が分かっているかが違います。件数には重複を含むものもあり、人数や口座数とは区別します。複数の続報がある場合は、最新の個別案内を確認してください。
+
+</section>
+
+<section className="feature-section">
+
+## 個人でできることと、企業がすべきこと
+
+情報を預かった企業には、情報を適切に管理する責任があります。強いパスワードを使っていても、企業側のシステムから氏名が漏れることを防げるとは限りません。
+
+そのうえで、個人が減らせるのは、漏れた情報が次の被害につながる危険です。正規の配信元が悪用されることがあるので、連絡を受けたら公式アプリを自分で開く。使い回したパスワードが別の口座に通らないよう、一つずつ変える。正規の店で買い物をしていても異変に気づけるよう、カードの利用通知をオンにする。この三つは、前の事例を読んだ今日からできます。
+
+**今日の一手は、普段使うクレジットカードの利用通知をオンにすることです。** カード会社の公式アプリか会員サイトから設定します。メール通知が使える場合は、有効にしておきましょう。
+
+<aside className="feature-series-link" id="next-practice" aria-label="シリーズの次の記事">
+  <a href="/articles/202611-personal-data-leak-protection/">
+    <strong className="feature-button">実践編へ進む<span aria-hidden="true"> →</span></strong>
+    <span className="feature-series-title">今日から自分と家族を守る3段階</span>
+  </a>
+</aside>
+
+[参考：IPA 個人情報が漏えいした際の対処と日頃の対策](https://www.ipa.go.jp/security/anshin/attention/2026/mgdayori20261026.html)
+
+---
+
+2026年11月29日に確認した公表資料を基に作成。各社の調査により対象範囲・原因・対応が変わる場合があります。
+
+</section>
