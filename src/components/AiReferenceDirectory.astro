@@ -1,0 +1,102 @@
+---
+const references = [
+  {
+    id: 'benchmarks',
+    href: '/ai/benchmarks/',
+    title: 'ベンチマーク',
+    description: '外部評価の点数と、試験ごとに何を測ったか。',
+  },
+  {
+    id: 'models',
+    href: '/ai/models/',
+    title: '公開モデル',
+    description: 'モデルの規模・文脈長・ライセンス・開発国。',
+  },
+  {
+    id: 'tests',
+    href: '/ai/tests/#past-record-heading',
+    title: '文章課題の検証記録',
+    description: 'すまラボが同じ日本語課題で試した結果と回答原文。',
+  },
+];
+---
+
+<section class="reference-directory" id="evaluate" aria-labelledby="heading-evaluate">
+  <h2 id="heading-evaluate">詳しく選びたい方へ。</h2>
+  <nav aria-label="詳しい比較資料">
+    <ul class="reference-list" role="list">
+      {references.map(reference => (
+        <li>
+          <a class="reference-link" data-reference={reference.id} href={reference.href}
+             aria-labelledby={`reference-title-${reference.id}`}
+             aria-describedby={`reference-description-${reference.id}`}>
+            <img class="reference-art" src={`/images/ai-guide/reference-${reference.id}.webp`}
+                 alt="" width="180" height="150" loading="lazy" decoding="async" />
+            <h3 id={`reference-title-${reference.id}`}>{reference.title}</h3>
+            <p class="reference-description" id={`reference-description-${reference.id}`}>{reference.description}</p>
+            <span class="reference-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <p class="reference-related"><a href="/articles/github-ai-guide/">GitHub入門 →</a></p>
+</section>
+
+<style>
+  .reference-directory {
+    margin-top: var(--guide-section-space);
+    padding-top: var(--guide-section-inset);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 110px;
+  }
+  .reference-directory h2 {
+    margin: 0 0 9px;
+    font-size: var(--guide-heading-size);
+    line-height: 1.3;
+    letter-spacing: -.025em;
+  }
+  .reference-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .reference-list li + li { border-inline-start: 1px solid var(--line); }
+  .reference-link {
+    display: grid;
+    grid-template-columns: 37px minmax(0, 1fr) auto;
+    grid-template-areas: "art title arrow" "art description arrow";
+    align-items: center;
+    align-content: center;
+    gap: 2px 8px;
+    box-sizing: border-box;
+    min-height: 64px;
+    height: 100%;
+    padding: 6px 10px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .reference-link:hover, .reference-link:focus-visible {
+    background: color-mix(in srgb, var(--teal) 6%, transparent);
+  }
+  .reference-link:hover h3, .reference-link:focus-visible h3 { text-decoration: underline; }
+  .reference-art { grid-area: art; display: block; width: 100%; height: auto; }
+  .reference-link h3 { grid-area: title; margin: 0; font-size: 1rem; line-height: 1.35; }
+  .reference-link .reference-description {
+    grid-area: description;
+    margin: 0;
+    color: var(--fg-mid);
+    font-size: .8125rem;
+    line-height: 1.55;
+  }
+  .reference-arrow { grid-area: arrow; color: var(--teal-deep); }
+  .reference-related { margin: 7px 0 0; font-size: .875rem; }
+  .reference-related a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 800px) {
+    .reference-list { grid-template-columns: minmax(0, 1fr); }
+    .reference-list li + li { border-inline-start: 0; border-top: 1px solid var(--line); }
+    .reference-link { min-height: 57px; padding-inline: 0 5px; }
+  }
+</style>

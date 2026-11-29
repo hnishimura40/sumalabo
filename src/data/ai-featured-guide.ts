@@ -62,7 +62,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
   video:no('SoraはWeb・アプリ2026年4月26日、API2026年9月24日に終了','https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation'),
   music:no('専用の楽曲生成なし。歌詞や音声会話とは別',chatTools),
   voice:yes('Liveなどで会話。利用モード・枠はプラン別','https://help.openai.com/en/articles/20001274-chatgpt-voice'),
-  automation:limited('TasksはPlus以上。常時秘書DotsはPro $100/月〜',chatPlans),
+  automation:limited('予約タスクに無料枠。Dotsは対象Pro・一部Plusに提供','https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt'),
  },
  claude:{
   free:yes('Web検索・ファイル作成・Artifactsに無料枠',claudePlans),

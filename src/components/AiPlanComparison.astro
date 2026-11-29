@@ -1,0 +1,547 @@
+---
+import { featured } from '../data/ai-featured';
+import { capabilityLabels } from '../data/ai-featured-guide';
+import { featuredPricingCheckedAt, featuredFxNote } from '../data/ai-featured-pricing';
+import { comparisonPlans, planCapabilities, planCapabilityAxes, planCapabilitiesCheckedAt } from '../data/ai-plan-capabilities';
+
+const shortAxes: Record<(typeof planCapabilityAxes)[number]['key'], string> = {
+  files: '文章・資料',
+  research: 'Web調査',
+  image: '画像生成',
+  video: '動画生成',
+  music: '音楽生成',
+  voice: '音声会話',
+  automation: '継続実行',
+};
+const statusLabels = { yes: '対応', limited: '条件付き', no: '対象外' };
+---
+
+<section class="featured-comparison" id="major-compare" aria-labelledby="major-compare-heading">
+  <header class="comparison-heading">
+    <slot />
+    <img class="comparison-ribbon" src="/images/ai-guide/comparison-ribbon.webp" alt="" width="672" height="224" loading="lazy" decoding="async" />
+  </header>
+  <div class="comparison-toolbar">
+    <nav class="plan-jumps" aria-label="無料・有料の比較表">
+      {comparisonPlans.map(plan => <a href={`#compare-${plan.id}`} data-select-plan={plan.id}>{plan.id === 'free' ? '無料枠' : '有料プラン'}</a>)}
+    </nav>
+    <details class="plan-filters" hidden>
+      <summary>表示するAI <span id="featured-table-status" aria-live="polite">6件</span></summary>
+      <fieldset class="featured-filter">
+        <legend class="comparison-sr-only">無料・有料の両方に表示するAI</legend>
+        {featured.map(p => <label><input type="checkbox" value={p.id} checked data-featured-toggle />{p.name}</label>)}
+        <button type="button" id="featured-show-all">6つすべて表示</button>
+      </fieldset>
+    </details>
+  </div>
+  <p id="featured-table-empty" hidden>「表示するAI」で比較したいサービスを選んでください。</p>
+
+  {comparisonPlans.map(plan => (
+    <section class="plan-comparison" id={`compare-${plan.id}`} data-plan-panel={plan.id} aria-labelledby={`compare-${plan.id}-heading`}>
+      <div class="plan-masthead">
+        <h3 id={`compare-${plan.id}-heading`}>{plan.id === 'free' ? '無料枠の機能' : '有料プランの機能'}</h3>
+        <div class="plan-key">
+          <ul aria-label="比較表の凡例">
+            {Object.entries(statusLabels).map(([status, label]) => <li><strong>{capabilityLabels[status as keyof typeof capabilityLabels]}</strong> {label}</li>)}
+          </ul>
+          <p class="compact-instructions">記号を選んで条件を確認</p>
+        </div>
+      </div>
+      <div class="ai-table-wrap ai-plain-table-wrap featured-table-wrap" tabindex="0" role="region" aria-label={`主要6サービス・${plan.label}機能表`}>
+        <table class="ai-compare-table ai-plain-table featured-table" data-plan-table={plan.id}>
+          <caption class="comparison-sr-only">{plan.title}（提供範囲の確認日 {planCapabilitiesCheckedAt}）</caption>
+          <thead><tr>
+            <th scope="col">機能</th>
+            {featured.map(p => (
+              <th scope="col" data-featured-column={p.id}>
+                <a class="plan-service" href={`#major-detail-${p.id}`} data-open-featured={p.id} aria-label={`${p.name}の料金・利用条件`}>
+                  <img class="plan-service-art" src={`/images/ai-guide/${p.id}-card.webp`} alt="" width="336" height="200" loading="lazy" decoding="async" />
+                  <span class="plan-service-name">{p.name}</span>
+                  {p.id === 'chatgpt' && <span class="plan-service-short" aria-hidden="true">GPT</span>}
+                </a>
+              </th>
+            ))}
+          </tr></thead>
+          <tbody>
+            {planCapabilityAxes.map(axis => (
+              <tr data-capability={axis.key}>
+                <th scope="row">
+                  <span class="capability-heading">{axis.label}</span>
+                  <span class="capability-heading-short" aria-hidden="true">{shortAxes[axis.key]}</span>
+                  <small class="capability-scope">{axis.scope}</small>
+                </th>
+                {featured.map(p => {
+                  const cell = planCapabilities[plan.id][p.id][axis.key];
+                  const status = `${capabilityLabels[cell.status]} ${statusLabels[cell.status]}`;
+                  return (
+                    <td data-featured-column={p.id} data-capability-status={cell.status}>
+                      <span class="capability-symbol"><span aria-hidden="true">{capabilityLabels[cell.status]}</span><span class="comparison-sr-only">{statusLabels[cell.status]}</span></span>
+                      <a class="capability-description" href={cell.source} target="_blank" rel="noopener noreferrer">
+                        <span class="capability-text">{cell.text}</span> <span aria-hidden="true">↗</span>
+                      </a>
+                      <button type="button" class="capability-button" data-choose-condition
+                        aria-expanded="false" aria-controls={`condition-${plan.id}`}
+                        aria-label={`${p.name}・${axis.label}・${status}`}
+                        data-condition-title={`${p.name} / ${shortAxes[axis.key]}`}
+                        data-condition-status={status}>{capabilityLabels[cell.status]}</button>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+            <tr class="plan-condition-row" data-condition-row hidden>
+              <td colspan={featured.length + 1}>
+                <div class="plan-condition" id={`condition-${plan.id}`}>
+                  <div class="plan-condition-heading">
+                    <strong data-condition-heading tabindex="-1"></strong>
+                    <span data-condition-status-text></span>
+                  </div>
+                  <div class="plan-condition-copy">
+                    <p data-condition-text></p>
+                    <p class="plan-condition-scope" data-condition-scope></p>
+                  </div>
+                  <a data-condition-source target="_blank" rel="noopener noreferrer">公式の説明 ↗</a>
+                  <button type="button" data-close-condition>閉じる <span aria-hidden="true">×</span></button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="plan-prices" data-plan-prices>
+        <summary>{plan.id === 'free' ? '無料枠の料金・利用条件' : '有料プランの料金例'}</summary>
+        <p>{plan.intro}</p>
+        <dl>
+          {featured.map(p => (
+            <div data-featured-column={p.id}>
+              <dt>{p.name}</dt>
+              <dd>
+                <strong>{plan.id === 'free' ? '月額0円' : p.pricing.example}</strong>
+                <a href={p.pricing.source} target="_blank" rel="noopener noreferrer">公式の料金・条件 ↗</a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p>主要6サービスの料金・無料枠は{featuredPricingCheckedAt}確認。{plan.id === 'free' ? '使用量に上限があり、回復条件はサービスごとに異なります。' : '有料価格は代表例です。'}</p>
+        {plan.id === 'paid' && <p>{featuredFxNote} <a href="https://www.murc-kawasesouba.jp/fx/past_3month_result.php?d=27&amp;m=11&amp;y=2026" target="_blank" rel="noopener noreferrer">換算レートの出典 ↗</a></p>}
+      </details>
+    </section>
+  ))}
+
+  <details class="plan-method">
+    <summary>比較の対象と判定基準</summary>
+    <p>○はその表の無料枠・対象有料プランで対応、△は地域・段階提供などの条件付き、×はその表の対象プランでは非対応。○でも使用量の上限があります。日本の個人利用を基本に、地域限定は明記。外部アプリ・API・コードでの代替制作は含めません。無料・有料の提供範囲は{planCapabilitiesCheckedAt}確認。</p>
+  </details>
+</section>
+
+<script>
+  const comparison = document.querySelector<HTMLElement>('#major-compare')!;
+  const planLinks = [...comparison.querySelectorAll<HTMLAnchorElement>('[data-select-plan]')];
+  const panels = [...comparison.querySelectorAll<HTMLElement>('[data-plan-panel]')];
+  const toggles = [...comparison.querySelectorAll<HTMLInputElement>('[data-featured-toggle]')];
+  const tableStatus = comparison.querySelector<HTMLElement>('#featured-table-status')!;
+  const empty = comparison.querySelector<HTMLElement>('#featured-table-empty')!;
+
+  const selectPlan = (id: string) => {
+    for (const panel of panels) panel.hidden = panel.dataset.planPanel !== id;
+    for (const link of planLinks) {
+      if (link.dataset.selectPlan === id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  const syncPlan = () => {
+    const linkedPlan = planLinks.find(link => link.hash === location.hash);
+    if (linkedPlan) {
+      selectPlan(linkedPlan.dataset.selectPlan!);
+      requestAnimationFrame(() => {
+        if (location.hash === linkedPlan.hash) comparison.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
+    } else if (!location.hash || location.hash === '#major-compare') selectPlan('free');
+  };
+  selectPlan('free');
+  syncPlan();
+  window.addEventListener('hashchange', syncPlan);
+  if (document.readyState !== 'complete') window.addEventListener('load', syncPlan, { once: true });
+  for (const link of planLinks) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectPlan(link.dataset.selectPlan!);
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    });
+  }
+
+  const columns = [...comparison.querySelectorAll<HTMLElement>('[data-featured-column]')];
+  const filteredSections = [...comparison.querySelectorAll<HTMLElement>('.featured-table-wrap, [data-plan-prices]')];
+  const updateColumns = () => {
+    const selected = new Set(toggles.filter(toggle => toggle.checked).map(toggle => toggle.value));
+    for (const column of columns) column.hidden = !selected.has(column.dataset.featuredColumn!);
+    for (const section of filteredSections) section.hidden = selected.size === 0;
+    empty.hidden = selected.size > 0;
+    tableStatus.textContent = `${selected.size}件`;
+    for (const control of conditionRows) control.updateColumns(selected);
+  };
+
+  const conditionRows = panels.map(panel => {
+    const row = panel.querySelector<HTMLTableRowElement>('[data-condition-row]')!;
+    const heading = row.querySelector<HTMLElement>('[data-condition-heading]')!;
+    const status = row.querySelector<HTMLElement>('[data-condition-status-text]')!;
+    const text = row.querySelector<HTMLElement>('[data-condition-text]')!;
+    const scope = row.querySelector<HTMLElement>('[data-condition-scope]')!;
+    const source = row.querySelector<HTMLAnchorElement>('[data-condition-source]')!;
+    let active: HTMLButtonElement | null = null;
+
+    const close = (restoreFocus = false) => {
+      active?.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) active?.focus();
+      row.hidden = true;
+      active = null;
+    };
+    panel.addEventListener('click', event => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-choose-condition]');
+      if (!button) return;
+      if (button === active) {
+        close();
+        return;
+      }
+      close();
+      const cell = button.closest('td')!;
+      const feature = cell.closest('tr')!;
+      const description = cell.querySelector<HTMLAnchorElement>('.capability-description')!;
+      heading.textContent = button.dataset.conditionTitle ?? '';
+      status.textContent = button.dataset.conditionStatus ?? '';
+      text.textContent = description.querySelector('.capability-text')!.textContent;
+      scope.textContent = feature.querySelector('.capability-scope')!.textContent;
+      source.href = description.href;
+      feature.after(row);
+      row.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      active = button;
+      if (event.detail === 0) heading.focus({ preventScroll: true });
+      row.scrollIntoView({ block: 'nearest' });
+    });
+    row.querySelector('[data-close-condition]')!.addEventListener('click', () => close(true));
+    return {
+      updateColumns(selected: Set<string>) {
+        row.cells[0].colSpan = selected.size + 1;
+        const activeService = active?.closest('td')?.dataset.featuredColumn;
+        if (activeService && !selected.has(activeService)) close();
+      },
+    };
+  });
+  for (const toggle of toggles) toggle.addEventListener('change', updateColumns);
+  comparison.querySelector('#featured-show-all')!.addEventListener('click', () => {
+    for (const toggle of toggles) toggle.checked = true;
+    updateColumns();
+  });
+  comparison.querySelector<HTMLElement>('.plan-filters')!.hidden = false;
+  comparison.dataset.planReady = '';
+  updateColumns();
+</script>
+
+<style>
+  .featured-comparison, .plan-comparison { scroll-margin-top: 110px; }
+  .featured-comparison {
+    --matrix-ink: #000;
+    --matrix-rule: color-mix(in srgb, var(--matrix-ink) 28%, transparent);
+    margin-top: var(--guide-section-space);
+    padding-top: var(--guide-section-inset);
+    border-top: 1px solid var(--line);
+  }
+  :global(html.dark) .featured-comparison { --matrix-ink: var(--fg); }
+  .comparison-heading { display: flex; align-items: center; gap: 10px; }
+  .comparison-ribbon { display: none; }
+
+  .comparison-toolbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin: clamp(14px, 2vw, 22px) 0 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--matrix-rule);
+  }
+  .plan-jumps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 24rem);
+    border: 1px solid var(--matrix-rule);
+    border-radius: 12px;
+  }
+  .plan-jumps a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--fg);
+    font-size: .9375rem;
+    font-weight: 750;
+    text-decoration: none;
+    position: relative;
+  }
+  .plan-jumps a + a { border-inline-start: 1px solid var(--matrix-rule); }
+  .plan-jumps a[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset: auto 7px 2px;
+    height: 3px;
+    background: var(--teal);
+    border-radius: 2px;
+  }
+  .plan-jumps a:hover { text-decoration: underline; }
+  .plan-filters summary, .plan-prices summary, .plan-method summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 750;
+  }
+  .plan-filters summary::-webkit-details-marker,
+  .plan-prices summary::-webkit-details-marker,
+  .plan-method summary::-webkit-details-marker { display: none; }
+  .plan-filters summary::after,
+  .plan-prices summary::after,
+  .plan-method summary::after {
+    content: '';
+    flex: 0 0 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  .plan-filters summary {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--matrix-rule);
+    border-radius: 12px;
+    font-size: .875rem;
+  }
+  #featured-table-status { margin-inline-start: 4px; font-weight: 500; }
+  .plan-filters summary::after { margin-inline-start: auto; }
+  .featured-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    max-width: 28rem;
+    margin: 8px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .featured-filter label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 34px;
+    font-size: .875rem;
+    cursor: pointer;
+  }
+  .featured-filter input { accent-color: var(--teal); }
+  .featured-filter button {
+    padding: 4px 9px;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+    font-size: .8125rem;
+  }
+
+  .plan-comparison { margin-top: 16px; }
+  .plan-masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px 24px;
+    margin-bottom: 3px;
+  }
+  .plan-masthead h3 { margin: 0; font-size: clamp(1.125rem, 2.2vw, 1.75rem); line-height: 1.35; }
+  .plan-key {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1px 12px;
+  }
+  .plan-key ul { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; padding: 0; list-style: none; }
+  .plan-key li, .plan-key p { font-size: .8125rem; margin: 0; }
+  .plan-key strong { font-size: 1rem; }
+  .compact-instructions { color: var(--fg-mid); }
+
+  .featured-table-wrap {
+    border: 0;
+    border-radius: 0;
+    border-bottom: 2px solid var(--matrix-ink);
+  }
+  .featured-table { --feature-column-width: 17%; table-layout: fixed; }
+  .featured-table :is(th, td) {
+    padding: 8px;
+    min-width: 0;
+    border-right: 0;
+    font-size: .875rem;
+  }
+  .featured-table thead tr:last-child > th {
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: 2px solid var(--matrix-ink);
+  }
+  .featured-table thead tr:last-child > th:first-child { width: var(--feature-column-width); text-align: start; }
+  .featured-table tbody th { position: static; font-weight: 750; vertical-align: middle; }
+  .featured-table tbody tr[data-capability] > * { border-bottom: 1px solid var(--matrix-rule); }
+  .featured-table tbody tr[data-capability] > th { border-inline-end: 1px solid var(--matrix-rule); }
+  .featured-table tbody tr:nth-last-child(1 of [data-capability]) > * { border-bottom: 0; }
+  .plan-service {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    font-size: clamp(.8rem, 1.6vw, 1.2rem);
+    font-weight: 750;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .plan-service:hover { text-decoration: underline; }
+  .plan-service-art { display: block; width: min(100%, 144px); height: auto; }
+  .capability-symbol { display: block; font-size: 1.375rem; font-weight: 800; line-height: 1.2; margin-bottom: 3px; }
+  .capability-description { display: block; line-height: 1.65; text-decoration: none; }
+  .capability-description:hover { text-decoration: underline; }
+  .capability-scope { display: block; margin-top: 5px; font-size: .6875rem; font-weight: 400; line-height: 1.5; }
+  .capability-button { background: transparent; color: inherit; }
+  .capability-button, .capability-heading-short, .plan-service-short, .compact-instructions, .plan-condition-row { display: none; }
+  [data-plan-ready] .featured-table tbody :is(th, td) { padding-block: 0; }
+  [data-plan-ready] .capability-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [data-plan-ready] :is(.capability-scope, .capability-symbol, .capability-description) { display: none; }
+  [data-plan-ready] .capability-heading-short { display: block; font-size: clamp(.75rem, 1.42vw, 1.125rem); line-height: 1.4; }
+  [data-plan-ready] .capability-button {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 11px;
+    font-size: clamp(1.1875rem, 2vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  [data-plan-ready] .capability-button:is(:hover, [aria-expanded="true"]) {
+    outline: 1.5px solid currentColor;
+    outline-offset: -4px;
+  }
+  [data-plan-ready] .capability-button[aria-expanded="true"] { outline-width: 2px; }
+  [data-plan-ready] .capability-button:focus-visible { outline: 2px solid var(--teal); outline-offset: -4px; }
+  [data-plan-ready] .plan-condition-row:not([hidden]) { display: table-row; }
+  [data-plan-ready] .featured-table .plan-condition-row td { padding: 6px 0; border-bottom: 1px solid var(--matrix-rule); }
+  .plan-condition {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
+    align-items: center;
+    gap: 6px clamp(10px, 1.6vw, 22px);
+    margin-inline: 4px;
+    padding: 6px 10px 6px 12px;
+    border-inline-start: 2px solid currentColor;
+  }
+  .plan-condition-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+  }
+  .plan-condition-heading strong { font-size: .9375rem; }
+  .plan-condition button {
+    min-height: 35px;
+    padding: 0 4px;
+    border: 0;
+    border-inline-start: 1px solid var(--matrix-rule);
+    padding-inline-start: 10px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: .8125rem;
+    white-space: nowrap;
+  }
+  .plan-condition button:hover { text-decoration: underline; }
+  .plan-condition p { margin: 0; line-height: 1.55; }
+  .plan-condition .plan-condition-scope { margin-top: 3px; font-size: .75rem; }
+  .plan-condition > a { font-weight: 650; }
+
+  .plan-prices, .plan-method { border-bottom: 1px solid var(--matrix-rule); }
+  .plan-prices { margin-top: 16px; border-top: 1px solid var(--matrix-rule); }
+  .plan-prices summary, .plan-method summary {
+    justify-content: space-between;
+    min-height: 42px;
+    padding: 0 8px;
+  }
+  .plan-prices p, .plan-method p { margin: 8px 8px 12px; font-size: .8125rem; color: var(--fg-mid); }
+  .plan-prices dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 10px 8px;
+  }
+  .plan-prices dl > div { padding: 8px 10px 8px 0; border-top: 1px solid var(--matrix-rule); font-size: .875rem; }
+  .plan-prices dt { font-weight: 750; }
+  .plan-prices dd { margin: 0; }
+  .plan-prices dd a { display: block; font-size: .8125rem; }
+  .featured-comparison [hidden] { display: none; }
+  .comparison-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 850px) {
+    .featured-comparison:not([data-plan-ready]) .featured-table { min-width: 830px; }
+    .plan-masthead { display: block; }
+    .plan-key { margin-top: 6px; }
+    [data-plan-ready] .compact-instructions { display: block; font-size: .75rem; }
+    .plan-service { font-size: clamp(.5625rem, 2.4vw, .875rem); white-space: nowrap; }
+    .plan-service-art { width: min(100%, 72px); }
+    [data-plan-ready] .featured-table { --feature-column-width: 23%; }
+    [data-plan-ready] .featured-table :is(th, td) { padding-inline: 0; }
+    [data-plan-ready] .featured-table thead th:first-child { padding-inline: 5px; font-size: .75rem; }
+    [data-plan-ready] .featured-table tbody th { padding-inline: 5px; }
+    [data-plan-ready] .capability-button { min-height: 42px; border-radius: 9px; }
+    .plan-condition { grid-template-columns: minmax(0, 1fr) max-content; }
+    .plan-condition button { grid-area: 1 / 2; border: 0; padding-inline-start: 0; }
+    .plan-condition-copy { grid-column: 1 / -1; }
+    .plan-condition-copy p { text-wrap: pretty; }
+    .plan-condition > a { grid-column: 1 / -1; justify-self: start; }
+  }
+
+  @media (max-width: 570px) {
+    .comparison-ribbon { display: block; width: 23%; height: auto; flex-shrink: 0; }
+    .comparison-toolbar { display: block; margin-top: 12px; padding-bottom: 4px; }
+    .plan-jumps { width: 100%; box-sizing: border-box; }
+    .plan-filters summary { min-height: 40px; border: 0; padding: 0 4px; }
+    .plan-filters summary::after { margin-inline-start: 3px; }
+    .plan-comparison { margin-top: 10px; }
+    .plan-masthead h3 { display: flex; align-items: baseline; gap: .65em; }
+    .plan-masthead h3::before {
+      content: '';
+      flex: 0 0 .61em;
+      height: .76em;
+      background: linear-gradient(90deg, var(--teal) 0 30%, transparent 30% 54%, var(--teal) 54%);
+      transform: skewX(-26deg);
+    }
+    .plan-key ul { gap: 2px 9px; }
+    .plan-key li { font-size: .75rem; }
+    .plan-prices dl { grid-template-columns: minmax(0, 1fr); }
+    .plan-prices dl > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 8px; }
+  }
+  @media (max-width: 365px) {
+    [data-plan-ready] .featured-table { --feature-column-width: 26%; }
+    [data-plan-ready] .plan-service-short { display: inline; }
+    [data-plan-ready] [data-featured-column="chatgpt"] .plan-service-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+</style>

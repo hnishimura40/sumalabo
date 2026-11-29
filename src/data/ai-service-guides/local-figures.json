@@ -1,0 +1,155 @@
+{
+  "gemini": {
+    "Nano Bananaで画像を作って直す": [
+      {
+        "file": "01_Nano_Banana_2.jpeg", "width": 1024, "height": 1024,
+        "alt": "宇宙を題材にしたNano Banana 2の画像生成紹介ポスター",
+        "caption": "Nano Banana 2の画像生成例。画像内のモデル名は作例の表記です。"
+      }
+    ],
+    "Gemini Omniで短い映像を作る": [
+      {
+        "file": "02_Gemini_Omni.png", "width": 1300, "height": 731,
+        "alt": "Gemini Omniの文字と、さまざまな映像のカットを並べた紹介画像",
+        "caption": "Gemini Omniの紹介イメージ。作りたい場面ごとに参照素材や動きを指定できます。"
+      }
+    ],
+    "Lyria 3.5で音楽を作る": [
+      {
+        "file": "03_Lyria_3_5.png", "width": 1440, "height": 810,
+        "alt": "Lyria 3.5の名前と楽曲のカバーアート",
+        "caption": "Lyria 3.5の楽曲生成イメージ。歌声を入れるか、楽器だけにするかを指定できます。"
+      }
+    ],
+    "Gemini Liveで見せながら相談する": [
+      {
+        "file": "04_Gemini_Live.png", "width": 1200, "height": 800,
+        "alt": "Gemini Liveでスマートフォンのカメラを使って会話する様子",
+        "caption": "Gemini Liveのカメラ共有のイメージ。左にカメラ、右に画面共有を示すアイコンが見えます。"
+      }
+    ]
+  },
+  "chatgpt": {
+    "Workで資料・表・スライドを作る": [
+      {
+        "file": "01_work_research.png", "width": 750, "height": 430,
+        "alt": "ChatGPT Workがプロジェクト資料を読み利用傾向を要約している画面",
+        "caption": "複数の資料をもとに利用傾向を整理したWorkの旧画面。画面内のモデル名も当時の表示です。"
+      },
+      {
+        "file": "02_work_powerpoint.jpeg", "width": 1529, "height": 860,
+        "alt": "ChatGPT Workの指示欄とPowerPointのスライドを並べた画面",
+        "caption": "調査した内容をPowerPointの資料へ反映する作業例。画像内のモデル名と操作画面は当時の表示です。"
+      }
+    ],
+    "Codexでコードを直して検証する": [
+      {
+        "file": "03_codex.png", "width": 1280, "height": 860,
+        "alt": "コードの修正履歴と、変更を記録する前の承認を表示したCodexの画面",
+        "caption": "Codexがコードを変更し、Gitで記録する前に承認を求めた画面例。承認の有無は設定によって変わります。"
+      }
+    ],
+    "予約タスクとDotsで時間をまたぐ": [
+      {
+        "file": "04_dots.png", "width": 1200, "height": 680,
+        "alt": "Dotsへの依頼方法、専用クラウド環境、接続先アプリの関係を整理した図",
+        "caption": "Dotsが依頼を受け、クラウドで作業し、許可済みアプリを使う関係を示した参考図。モデル名とアプリ数は発表時の情報で、テキストメッセージ連携には地域条件があります。"
+      }
+    ]
+  },
+  "claude": {
+    "Artifacts・Docs・Slidesで作りながら修正する": [
+      {
+        "file": "03-slide-comment.png", "width": 857, "height": 482,
+        "alt": "グラフ入りのスライドの特定箇所にコメントを付けたClaudeの画面",
+        "caption": "修正したいスライドにコメントを付け、対象と指示を伝える画面例。"
+      }
+    ],
+    "Claude Designとダッシュボードで見せ方を詰める": [
+      {
+        "file": "04-design-canvas.png", "width": 780, "height": 509,
+        "alt": "左の会話と右のデザインキャンバスでレイアウト案を調整するClaudeの画面",
+        "caption": "会話の横でデザイン案を確認して修正するClaude Designの画面例。"
+      }
+    ],
+    "スマホから相談し、必要なアプリだけつなぐ": [
+      {
+        "file": "07-mobile-research-voice.png", "width": 1529, "height": 860,
+        "alt": "Claudeのスマートフォン向け検索・会話・音声の画面を並べた紹介画像",
+        "caption": "スマホ版Claudeの検索と音声会話の例。表示される機能や操作は端末・アカウントによって変わります。"
+      }
+    ]
+  },
+  "grok": {
+    "Imagineで画像を編集し、短い動画を作る": [
+      {
+        "file": "02_imagine_image_2.png", "width": 1264, "height": 848,
+        "alt": "Imagine Image 2.0の名前と画像編集を示すアイコン",
+        "caption": "Imagine Image 2.0の画像生成・編集を表した紹介イメージ。"
+      },
+      {
+        "file": "03_imagine_workspace.jpeg", "width": 1529, "height": 860,
+        "alt": "複数の生成素材がボードに並ぶImagineの制作画面",
+        "caption": "画像や映像の候補をボードで見比べる制作画面の参考例。表示は利用環境で変わります。"
+      }
+    ],
+    "AutomationsとGrok Botで作業を任せる": [
+      {
+        "file": "04_grok_bot.png", "width": 1274, "height": 860,
+        "alt": "Meet Grok Botの見出しとタスクの会話画面",
+        "caption": "Grok Botの紹介画面。Botは通常のGrokとは別の入口から開きます。"
+      }
+    ],
+    "Excel・Word・Google Workspace内で編集する": [
+      {
+        "file": "05_grok_for_excel.png", "width": 1140, "height": 670,
+        "alt": "Excelの財務表を右側のGrokパネルから分析する画面",
+        "caption": "開いているExcelのブックを、横に表示したGrokのパネルから分析する例。"
+      }
+    ]
+  },
+  "copilot": {
+    "無料のチャットで相談・添付を試す": [
+      {
+        "file": "05_copilot_home.png", "width": 1529, "height": 860,
+        "alt": "質問を入力する欄があるCopilotのホーム画面",
+        "caption": "Copilotのホーム画面の例。表示される入口は契約やアカウントによって変わります。"
+      }
+    ],
+    "Officeアプリ内で既存ファイルを編集する": [
+      {
+        "file": "02_office_apps.png", "width": 630, "height": 630,
+        "alt": "Word、Excel、PowerPoint、OneDriveのアプリアイコン",
+        "caption": "Word・Excel・PowerPointは編集に使うアプリ、OneDriveはファイルの保管先です。"
+      },
+      {
+        "file": "03_excel_copilot.png", "width": 1290, "height": 860,
+        "alt": "Excelの予算表と、回答が表示されたCopilotパネル",
+        "caption": "Microsoft Excelの予算表を開いたまま、Copilotに数値について質問する画面例。"
+      }
+    ],
+    "Researcher・Analyst・Notebooksを使い分ける": [
+      {
+        "file": "04_analyst.png", "width": 800, "height": 500,
+        "alt": "Microsoft 365 CopilotのAnalystの入口とデータ分析の出力例",
+        "caption": "Analystにデータの集計・分析を頼む画面例。個人向けの契約条件は本文に記載しています。"
+      }
+    ]
+  },
+  "muse": {
+    "専用クラウドで調べものを続ける": [
+      {
+        "file": "01_muse_overview.png", "width": 1529, "height": 860,
+        "alt": "Museのロゴの周りに、依頼内容を示す短い吹き出しを配した紹介画像",
+        "caption": "Museに調査や日常の用事を任せるイメージ。"
+      }
+    ],
+    "メール、カレンダー、旅行先のサービスをつなぐ": [
+      {
+        "file": "02_muse_travel_example.png", "width": 960, "height": 640,
+        "alt": "スマートフォンのMuseで旅行について相談し、候補を表示した例",
+        "caption": "旅行の候補をMuseで整理する参考画面。日本での連携先と予約の条件は利用画面で確認してください。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,302 @@
+---
+import { featured } from '../data/ai-featured';
+import { negativeEvidence } from '../data/ai-featured-guide';
+import { featuredPricingCheckedAt } from '../data/ai-featured-pricing';
+import { comparisonPlans, planCapabilities, planCapabilityAxes } from '../data/ai-plan-capabilities';
+import { serviceGuidePath } from '../data/ai-service-guides';
+
+const sentences = (text: string) => text.split(/(?<=。)\s*/u).filter(Boolean);
+const pricePhrase = /([¥￥$€£]\s?\d+(?:,\d{3})*(?:\.\d+)?(?:\/[月年])?)/u;
+---
+
+<section class="service-terms" id="major-details" aria-labelledby="major-details-heading">
+  <slot />
+  <p class="terms-intro">各行の価格は有料プランの例です。</p>
+  <div class="terms-list">
+    {featured.map(profile => {
+      const priceParts = profile.pricing.example.match(/^(.*?)\s+([¥￥$€£]\S+?)(?:（(.*)）)?$/u);
+      const planName = priceParts?.[1];
+      const amount = priceParts?.[2] ?? profile.pricing.example;
+      const priceNote = priceParts?.[3];
+      const excluded = comparisonPlans.flatMap(plan =>
+        planCapabilityAxes.filter(axis => planCapabilities[plan.id][profile.id][axis.key].status === 'no').map(axis => ({
+          plan: plan.label,
+          label: axis.label,
+          cell: planCapabilities[plan.id][profile.id][axis.key],
+          evidence: negativeEvidence[`${profile.id}.${axis.key}`],
+        })),
+      );
+      const serviceSources = [...new Map(profile.entry.sources.map(source => [source.url, source])).values()];
+
+      return (
+        <details class="terms-service" id={`major-detail-${profile.id}`} data-ai-brand={profile.id}>
+          <summary class="terms-summary">
+            <img class="terms-art" src={`/images/ai-guide/${profile.id}-card.webp`} alt="" width="336" height="200" loading="lazy" decoding="async" />
+            <span class="terms-identity">
+              <strong>{profile.name}</strong>
+              <span class="terms-lead">{profile.lead}</span>
+            </span>
+            <span class="terms-price">
+              <span class="terms-price-main">
+                {planName && <span class="terms-plan-name">{planName}</span>}
+                <strong class:list={['terms-amount', { 'terms-amount-standard': Boolean(planName) }]}>{amount}</strong>
+              </span>
+              {priceNote && <small class="terms-price-note">（{priceNote}）</small>}
+            </span>
+            <span class="terms-chevron" aria-hidden="true"></span>
+          </summary>
+
+          <div class="terms-content">
+            <div class="terms-key-grid">
+              <section class="terms-key-block">
+                <h3>料金・利用枠</h3>
+                <ul class="terms-points" role="list">
+                  {sentences(profile.entry.cost).map(sentence => (
+                    <li>{sentence.split(pricePhrase).map((part, index) => index % 2 === 1 ? <strong>{part}</strong> : part)}</li>
+                  ))}
+                </ul>
+                <p class="terms-rate-source">
+                  <a href={profile.pricing.source} target="_blank" rel="noopener noreferrer">料金・無料枠の公式説明 ↗</a>
+                  <small><time datetime={featuredPricingCheckedAt}>{featuredPricingCheckedAt}</time>確認</small>
+                </p>
+              </section>
+              <section class="terms-key-block">
+                <h3>日本で使う条件</h3>
+                <ul class="terms-points" role="list">
+                  {sentences(profile.entry.availability).map(sentence => <li>{sentence}</li>)}
+                </ul>
+              </section>
+              <section class="terms-key-block">
+                <h3>無料でできること</h3>
+                <p data-free-summary={profile.id}>{profile.pricing.free}</p>
+              </section>
+              <section class="terms-key-block">
+                <h3>有料で増えること</h3>
+                <p data-paid-summary={profile.id}>{profile.pricing.paid}</p>
+              </section>
+            </div>
+
+            <div class="terms-actions">
+              <a class="terms-guide-link" href={serviceGuidePath(profile.id)}>{profile.name}の詳しい使い方・料金 <span aria-hidden="true">→</span></a>
+              <details class="terms-evidence">
+                <summary>提供元・一次資料・判定根拠 <span class="terms-chevron" aria-hidden="true"></span></summary>
+                <div class="terms-evidence-body">
+                  <dl>
+                    <dt>提供元・国</dt><dd>{profile.entry.provider}／{profile.entry.country}。{profile.entry.countryNote}</dd>
+                    <dt>向いている人</dt><dd>{profile.fit}</dd>
+                    <dt>できること</dt><dd>{profile.entry.distinction}</dd>
+                    <dt>選ぶ前の注意</dt><dd>{profile.tradeoff}<br />{profile.entry.caution}</dd>
+                  </dl>
+                  <h3>公式資料 <small><time datetime={profile.entry.checkedAt}>{profile.entry.checkedAt}</time>確認</small></h3>
+                  <ul class="terms-source-links">
+                    {serviceSources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}
+                  </ul>
+                  <h3>×の対象プランと判定根拠</h3>
+                  {excluded.length ? (
+                    <ul class="terms-negative-list">
+                      {excluded.map(({ plan, label, cell, evidence }) => (
+                        <li>
+                          <strong>× {plan}・{label}</strong>
+                          <p>{evidence ? `${evidence.basis}。 ${evidence.reason}` : cell.text}</p>
+                          <a href={cell.source} target="_blank" rel="noopener noreferrer">公式の説明・一覧 ↗</a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : <p>無料・有料の両表に×の項目はありません。○・△にもプランや利用枠の条件があります。</p>}
+                  <nav class="terms-related" aria-label={`${profile.name}の関連リンク`}>
+                    <a href="#strengths" data-show-strength={profile.id}>ひまりと強みを見る →</a>
+                    {profile.related.map(([label, url]) => <a href={url}>{label}の比較</a>)}
+                    <a href={profile.website} target="_blank" rel="noopener noreferrer">公式サービスへ ↗</a>
+                  </nav>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+      );
+    })}
+  </div>
+  <p class="terms-note">6つともオンラインのサービスです。記載の国は提供組織の拠点で、データの保存先・処理先とは別です。公開モデルや自分のPCで動かす道具は、下の用途別から探せます。</p>
+</section>
+
+<style>
+  .service-terms {
+    --terms-rule: color-mix(in srgb, var(--fg) 28%, transparent);
+    margin-top: var(--guide-section-space);
+    padding-top: var(--guide-section-inset);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 110px;
+  }
+  .terms-intro { margin: 5px 0 14px; font-size: .9375rem; }
+  .terms-list { border-top: 1px solid var(--terms-rule); }
+  .terms-service { position: relative; border-bottom: 1px solid var(--terms-rule); scroll-margin-top: 110px; }
+  .terms-summary, .terms-evidence > summary { cursor: pointer; list-style: none; }
+  .terms-summary::-webkit-details-marker, .terms-evidence > summary::-webkit-details-marker { display: none; }
+  .terms-summary {
+    display: grid;
+    grid-template-columns: clamp(66px, 8vw, 106px) minmax(0, 1fr) minmax(0, 1fr) 16px;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 8px 12px 8px 5px;
+    min-height: 64px;
+  }
+  .terms-art { display: block; width: 100%; height: auto; }
+  .terms-identity, .terms-price, .terms-price-main { min-width: 0; }
+  .terms-identity > strong {
+    display: block;
+    font-size: clamp(1.125rem, 2.6vw, 1.9rem);
+    line-height: 1.12;
+    letter-spacing: -.025em;
+  }
+  .terms-summary:hover .terms-identity > strong { text-decoration: underline; text-underline-offset: 4px; }
+  .terms-lead { display: block; margin-top: 3px; font-size: .875rem; line-height: 1.35; }
+  .terms-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 2px 10px;
+    text-align: end;
+  }
+  .terms-price-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px .38em;
+    font-size: clamp(1.0625rem, 2.25vw, 1.625rem);
+    font-weight: 750;
+    line-height: 1.16;
+  }
+  .terms-amount { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .terms-amount-standard { white-space: nowrap; }
+  .terms-price-note { color: var(--fg-mid); font-size: .75rem; line-height: 1.35; }
+  .terms-chevron {
+    justify-self: center;
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 0 1.75px 1.75px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  details[open] > summary > .terms-chevron { transform: translateY(2px) rotate(225deg); }
+
+  .terms-content {
+    margin: 0 0 12px 6px;
+    padding: 0 clamp(12px, 3.8vw, 52px);
+    border-inline-start: 3px solid var(--ai-brand-accent);
+  }
+  .terms-key-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--terms-rule);
+  }
+  .terms-key-block { min-width: 0; padding-block: 13px; border-bottom: 1px solid var(--terms-rule); }
+  .terms-key-block:nth-child(odd) { padding-inline-end: clamp(12px, 2.6vw, 32px); }
+  .terms-key-block:nth-child(even) {
+    padding-inline-start: clamp(12px, 2.6vw, 32px);
+    border-inline-start: 1px solid var(--terms-rule);
+  }
+  .terms-key-block:nth-child(n+3) { border-bottom: 0; }
+  .terms-key-block h3, .terms-evidence-body h3 { margin: 0 0 4px; font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.4; }
+  .terms-key-block h3::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    margin-bottom: 5px;
+    background: var(--ai-brand-accent);
+  }
+  .terms-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: .9375rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .terms-points li { position: relative; padding-inline-start: 16px; }
+  .terms-points li + li { margin-top: 4px; }
+  .terms-points li::before {
+    content: '';
+    position: absolute;
+    inset: .8em auto auto 0;
+    width: 8px;
+    border-top: 1px solid currentColor;
+  }
+  .terms-points strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .terms-key-block p { margin: 0; font-size: .9375rem; line-height: 1.7; overflow-wrap: anywhere; }
+  .terms-key-block .terms-rate-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-top: 6px; }
+  .terms-rate-source a { font-weight: 700; }
+  .terms-rate-source small, .terms-evidence-body h3 small { font-size: .75rem; font-weight: 500; color: var(--fg-mid); }
+
+  .terms-actions {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: start;
+    column-gap: 18px;
+    padding-bottom: 3px;
+  }
+  .terms-guide-link { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 44px; font-weight: 800; text-decoration-color: var(--ai-brand-accent); }
+  .terms-evidence { display: grid; grid-column: 2; }
+  .terms-evidence > summary {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 44px;
+    padding-inline-start: 18px;
+    font-size: .875rem;
+    font-weight: 700;
+  }
+  .terms-evidence > summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .terms-evidence > summary .terms-chevron { width: 7px; height: 7px; }
+  .terms-evidence[open] { grid-column: 1 / -1; }
+  .terms-evidence[open] > summary { padding-inline-start: 0; }
+  .terms-evidence-body { padding: 6px 0 14px; font-size: .875rem; }
+  .terms-evidence-body dl { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 7px 11px; margin: 0 0 15px; }
+  .terms-evidence-body dt { font-weight: 750; }
+  .terms-evidence-body dd { margin: 0; overflow-wrap: anywhere; }
+  .terms-evidence-body h3 { margin-top: 12px; font-size: 1rem; }
+  .terms-evidence-body p { margin: 4px 0; }
+  .terms-source-links { display: flex; flex-wrap: wrap; gap: 3px 16px; list-style: none; margin: 4px 0 12px; padding: 0; }
+  .terms-negative-list { margin: 6px 0 10px; padding-inline-start: 18px; }
+  .terms-negative-list li + li { margin-top: 10px; }
+  .terms-related { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; }
+  .terms-note { margin: 10px 0 0; color: var(--fg-mid); font-size: .75rem; }
+
+  @media (max-width: 650px) {
+    .terms-intro { margin-bottom: 11px; font-size: .875rem; }
+    .terms-summary {
+      grid-template-columns: clamp(40px, 12vw, 66px) minmax(0, .85fr) minmax(0, 1.25fr) 10px;
+      gap: 6px;
+      padding: 8px 7px 8px 3px;
+      min-height: 59px;
+    }
+    .terms-identity > strong { font-size: clamp(1rem, 4.4vw, 1.375rem); }
+    .terms-lead { display: none; }
+    .terms-price {
+      display: block;
+      padding-inline-start: 10px;
+      text-align: start;
+      border-inline-start: 1px solid var(--terms-rule);
+    }
+    .terms-price-main { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .terms-plan-name { font-size: .8125rem; font-weight: 550; }
+    .terms-amount { font-size: clamp(1.0625rem, 4.55vw, 1.5rem); }
+    .terms-price-note { display: block; margin-top: 2px; font-size: .6875rem; }
+    .terms-content { margin: 0; padding-inline: 10px 3px; }
+    .terms-key-grid { grid-template-columns: minmax(0, 1fr); }
+    .terms-key-block:nth-child(n) { padding: 11px 2px; border-inline-start: 0; border-bottom: 1px solid var(--terms-rule); }
+    .terms-key-block:last-child { border-bottom: 0; }
+    .terms-key-block h3 { display: flex; align-items: center; gap: 8px; }
+    .terms-key-block h3::before { flex: 0 0 18px; margin: 0; }
+    .terms-key-block p, .terms-points { font-size: .875rem; text-wrap: pretty; }
+    .terms-key-block .terms-rate-source { flex-direction: column; align-items: flex-start; }
+    .terms-actions { display: block; padding-bottom: 0; }
+    .terms-guide-link { font-size: .9375rem; }
+    .terms-evidence { border-top: 1px solid var(--terms-rule); }
+    .terms-evidence > summary { padding-inline-start: 0; }
+    .terms-evidence > summary .terms-chevron { order: -1; margin-inline-start: 2px; }
+    .terms-evidence-body dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .terms-evidence-body dd { margin-bottom: 7px; }
+  }
+</style>

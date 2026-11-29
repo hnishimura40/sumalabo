@@ -5,6 +5,7 @@ import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import DrainageTracking from "../components/DrainageTracking.astro";
 import ForceRefresh from "../components/ForceRefresh.astro";
 import SiteSearch from "../components/SiteSearch.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import { BUILD_ID } from "../lib/build-id";
 import { buildSiteGraph } from "../lib/structured-data";
 
@@ -140,39 +141,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
     <main>
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a class="brand" href="/" aria-label="すまラボ トップへ">
-            <span class="brand-mark" aria-hidden="true">
-              <img src="/images/brand/sumalab-symbol.svg" alt="" />
-            </span>
-            <span>
-              <strong>すまラボ</strong>
-              <small>スマホ・AI・ガジェットの整理メディア</small>
-            </span>
-          </a>
-          <p>むずかしい話を、選びやすさと損しにくさにつながる形で整理します。</p>
-        </div>
-        <nav class="footer-links" aria-label="フッターナビゲーション">
-          <a href="/ai/">AI比較ガイド</a>
-          <a href="/articles/">記事一覧</a>
-          <a href="/categories/news/">ニュースをかみくだく</a>
-          <a href="/categories/hands-on/">やってみた・検証</a>
-          <a href="/categories/smartphone/">スマホの選び方</a>
-          <a href="/categories/mobile-plan/">通信費を下げる</a>
-          <a href="/categories/gadgets/">周辺機器・ガジェット</a>
-          <a href="/characters/">らぼまる・ひまりについて</a>
-          <a href="/about/">すまラボについて</a>
-          <a href="/ai-policy/">AI利用ポリシー</a>
-          <a href="/disclaimer/">免責事項</a>
-          <a href="/privacy-policy/">プライバシーポリシー</a>
-          <a href="/contact/">お問い合わせ</a>
-          <a href={siteConfig.sameAs[0]}>公式X（@suma_labo）</a>
-          <a href="/disclosure/">広告・アフィリエイトについて</a>
-        </nav>
-      </div>
-    </footer>
+    <SiteFooter currentPath={canonicalPathname} />
     <script is:inline>
       (function () {
         var btn = document.getElementById("theme-toggle");

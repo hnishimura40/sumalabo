@@ -15,9 +15,11 @@ const build=(hub.text.match(/<meta[^>]+name="sumalabo-build"[^>]+content="([^"]+
 checks.build=Boolean(build)&&home.text.includes(`name="sumalabo-build" content="${build}"`)&&(!args['expected-commit']||build===args['expected-commit'].slice(0,12));
 const graph=h=>[...h.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m=>{const j=JSON.parse(m[1]);return j['@graph']||[j];});
 const payload=JSON.parse(hub.text.match(/<script[^>]+id="ai-guide-directory-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
-const routes=['/ai/',...payload.sections.map(s=>`/ai/${s.slug}/`),'/ai/benchmarks/','/ai/tests/'];
+const serviceRoutes=payload.featured.map(id=>`/ai/services/${id}/`);
+const routes=['/ai/',...payload.sections.map(s=>`/ai/${s.slug}/`),'/ai/benchmarks/','/ai/tests/',...serviceRoutes];
 checks.homeEntry=home.status===200&&home.text.includes('data-ai-home-entry')&&home.text.indexOf('data-ai-home-entry')<home.text.indexOf('class="lead-hero"');
 checks.homeServiceLinks=payload.featured.every(id=>home.text.includes(`href="/ai/#major-detail-${id}"`));
+checks.hubServiceGuides=serviceRoutes.every(route=>hub.text.includes(`href="${route}"`));
 checks.robots=robots.status===200&&/^Allow:\s*\//m.test(robots.text)&&!/^Disallow:\s*\/(?:ai\/?)?\s*$/m.test(robots.text)&&robots.text.includes('Sitemap: https://sumalabo.com/sitemap.xml');
 checks.sitemap=sitemap.status===200&&routes.every(route=>sitemap.text.includes(`<loc>https://sumalabo.com${route}</loc>`));
 checks.stableLastmod=routes.every(route=>{const block=sitemap.text.split('<url>').find(b=>b.includes(`<loc>https://sumalabo.com${route}</loc>`));return block?.includes(`<lastmod>${publication.dateModified}T00:00:00.000Z</lastmod>`);});

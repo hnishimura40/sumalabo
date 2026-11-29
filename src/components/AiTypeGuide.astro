@@ -1,27 +1,329 @@
 ---
 import CharacterBubble from './article/CharacterBubble.astro';
-const types=[
- {id:'chat',number:'01',name:'チャット型',verb:'相談する',summary:'対話を重ねて、考えや文章を整える。',question:'「旅行の行き先を相談したい」「この文章を読みやすくして」なら？',answer:'まずチャット型。質問すると答えが返り、追加の条件を伝えて一緒に詰めていく。何をするかを自分で決めながら進めたいときに合うよ。',example:'「京都へ日帰り。雨でも楽しめる行き先を3つ提案して」',flow:['質問する','答えを受け取る','条件を足して相談'],services:'Gemini・ChatGPT・Claude・Grok・Copilotなど',href:'/ai/chat/',link:'相談・文章のAIを比べる',source:'https://chatgpt.com/pricing/'},
- {id:'agent',number:'02',name:'エージェント型',verb:'作業を任せる',summary:'目標を伝え、調査から成果物まで進めてもらう。',question:'候補を答えるだけでなく、調べて比較表まで作ってほしいな。',answer:'それがエージェント型の出番。必要な手順を組み立て、Webやファイル、連携アプリを使って作業する。完成した表や資料を受け取って、自分で内容を確かめるんだ。',example:'「3つの旅行先の交通費と営業時間を調べ、出典付きの比較表を作って」',flow:['目標を伝える','複数の手順を実行','成果物を確認'],services:'ChatGPT Work・Claude Cowork・Manusなど',href:'/ai/agents/',link:'作業を任せるAIを比べる',source:'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'},
- {id:'companion',number:'03',name:'常時動くAI秘書型',verb:'継続して見守る',summary:'Dots・Museのように、離れている間も用事を進める。',question:'アプリを閉じた後も、旅行の料金が下がるのを見守ってほしい！',answer:'DotsやMuseは、記憶や接続したアプリを使い、クラウドで仕事を続けるAI秘書。変化や確認が必要な場面を知らせてくれる。Museは無料の使用量内から始められるのが強みだよ。',example:'「この旅行先の予算を覚えて、条件に合う料金になったら知らせて」',flow:['用事・条件を共有','離れている間も継続','変化・結果を受け取る'],services:'Dots（対象Pro等）・Muse（無料枠あり）など',href:'/ai/companions/',link:'Dots・MuseなどのAI秘書を比べる',source:'https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/'},
+
+const types = [
+  {
+    id: 'chat',
+    name: 'チャット型',
+    outcome: ['相談に答える'],
+    situation: '雨の日に行ける場所を相談',
+    summary: '対話を重ねて、考えや文章を整える。',
+    question: '「旅行の行き先を相談したい」「この文章を読みやすくして」なら？',
+    answer: 'まずチャット型。質問すると答えが返り、追加の条件を伝えて一緒に詰めていく。何をするかを自分で決めながら進めたいときに合うよ。',
+    example: '「京都へ日帰り。雨でも楽しめる行き先を3つ提案して」',
+    flow: ['質問する', '答えを受け取る', '条件を足して相談'],
+    services: 'Gemini・ChatGPT・Claude・Grok・Copilotなど',
+    href: '/ai/chat/',
+    link: '相談・文章のAIを比べる',
+    source: 'https://chatgpt.com/pricing/',
+  },
+  {
+    id: 'agent',
+    name: 'エージェント型',
+    outcome: ['成果物まで作る'],
+    situation: '交通費と営業時間を比較表に',
+    summary: '目標を伝え、調査から成果物まで進めてもらう。',
+    question: '候補を答えるだけでなく、調べて比較表まで作ってほしいな。',
+    answer: 'それがエージェント型の出番。必要な手順を組み立て、Webやファイル、連携アプリを使って作業する。完成した表や資料を受け取って、自分で内容を確かめるんだ。',
+    example: '「3つの旅行先の交通費と営業時間を調べ、出典付きの比較表を作って」',
+    flow: ['目標を伝える', '複数の手順を実行', '成果物を確認'],
+    services: 'ChatGPT Work・Claude Cowork・Manusなど',
+    href: '/ai/agents/',
+    link: '作業を任せるAIを比べる',
+    source: 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex',
+  },
+  {
+    id: 'companion',
+    name: '常時動くAI秘書型',
+    outcome: ['条件を見守って', '知らせる'],
+    situation: '旅費が予算内になったら通知',
+    summary: 'Dots・Museのように、離れている間も用事を進める。',
+    question: 'アプリを閉じた後も、旅行の料金が下がるのを見守ってほしい！',
+    answer: 'DotsやMuseは、記憶や接続したアプリを使い、クラウドで仕事を続けるAI秘書。変化や確認が必要な場面を知らせてくれる。Museは無料の使用量内から始められるのが強みだよ。',
+    example: '「この旅行先の予算を覚えて、条件に合う料金になったら知らせて」',
+    flow: ['用事・条件を共有', '離れている間も継続', '変化・結果を受け取る'],
+    services: 'Dots（対象Pro等）・Muse（無料枠あり）など',
+    href: '/ai/companions/',
+    link: 'Dots・MuseなどのAI秘書を比べる',
+    source: 'https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/',
+  },
 ];
 ---
+
 <section class="type-guide" id="ai-types" aria-labelledby="ai-types-heading">
- <p class="ai-eyebrow">ひまりとらぼまるのAI入門</p>
- <h2 id="ai-types-heading">AIの3つの使い方。どこまで任せたい？</h2>
- <p class="type-intro">同じ旅行の準備でも、「相談する」「表まで作る」「その後も見守る」で選び方が変わります。同じサービスが複数の使い方に対応することもあります。</p>
- <nav class="type-shortcuts" aria-label="AIの使い方を選ぶ">{types.map(t=><a href={`#ai-type-${t.id}`}><span>{t.number}</span>{t.verb}<small>{t.name}</small></a>)}</nav>
- {types.map(t=><article class="type-card" id={`ai-type-${t.id}`} data-ai-type={t.id} aria-labelledby={`type-heading-${t.id}`}>
-  <header><span class="type-number" aria-hidden="true">{t.number}</span><div><p>{t.verb}</p><h3 id={`type-heading-${t.id}`}>{t.name}</h3><p class="type-summary">{t.summary}</p></div></header>
-  <ol class="type-flow" aria-label={`${t.name}の進め方`}>{t.flow.map(step=><li>{step}</li>)}</ol>
-  <div class="type-conversation"><CharacterBubble speaker="himari" mood="curious">{t.question}</CharacterBubble><CharacterBubble speaker="labo" mood="point">{t.answer}</CharacterBubble></div>
-  <div class="type-example"><strong>こんな頼み方</strong><p>{t.example}</p></div>
-  <footer><p>{t.services}</p>{t.id==='agent'&&<a href="/articles/ai-agent-guide/">AIエージェントの仕組みと頼み方を読む</a>}<a href={t.href}>{t.link} →</a><a class="type-source" href={t.source} target="_blank" rel="noopener noreferrer">公式の説明 ↗</a></footer>
- </article>)}
- <p class="type-note">これは使い方の整理で、性能の順位や厳密な製品分類ではありません。エージェントでもクラウド実行や予約に対応する場合があります。AI秘書も無制限・永久に動くわけではなく、利用枠・対象プラン・地域・連携権限に従います。単発の予約通知と、記憶やアプリ連携を伴う継続作業は区別しましょう。</p>
- <p class="type-note">Dotsは対象Pro・Business Premium・Enterprise等で段階提供。Museは無料枠の回復を待って再開でき、有料は使用量を拡大します。任せる作業の範囲や送信・購入の確認方法も、利用前に決めておきましょう。</p>
+  <header class="type-guide-heading">
+    <div>
+      <slot />
+      <p class="type-intro"><span>同じ旅行の準備で、</span><span>どこまで任せるかを比べます。</span></p>
+    </div>
+  </header>
+
+  <nav class="type-shortcuts" aria-label="AIの使い方を選ぶ">
+    {types.map(type => (
+      <a class="type-choice" data-type-tone={type.id} href={`#ai-type-${type.id}`}>
+        <div class="type-choice-copy">
+          <strong>{type.name}</strong>
+          <span class="type-outcome">{type.outcome.map(phrase => <span>{phrase}</span>)}</span>
+        </div>
+        <img class="type-illustration" src={`/images/ai-guide/type-${type.id}.webp`} alt="" width="384" height="288" loading="lazy" decoding="async" />
+        <span class="type-situation">{type.situation}</span>
+        <span class="type-choice-arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="type-chapters">
+    {types.map(type => (
+      <article class="type-chapter" id={`ai-type-${type.id}`} data-ai-type={type.id} data-type-tone={type.id} aria-labelledby={`type-heading-${type.id}`}>
+        <details class="type-panel" open={type.id === 'chat'}>
+          <summary class="type-panel-title">
+            <h3 id={`type-heading-${type.id}`}>{type.name}</h3>
+          </summary>
+          <div class="type-panel-body">
+            <p class="type-summary">{type.summary}</p>
+            <ol class="type-flow" aria-label={`${type.name}の進め方`}>
+              {type.flow.map(step => <li>{step}</li>)}
+            </ol>
+            <details class="type-explanation">
+              <summary>会話と依頼文を見る</summary>
+              <div class="type-conversation">
+                <CharacterBubble speaker="himari" mood="curious">{type.question}</CharacterBubble>
+                <CharacterBubble speaker="labo" mood="point">{type.answer}</CharacterBubble>
+              </div>
+              <div class="type-example">
+                <strong>こんな頼み方</strong>
+                <p>{type.example}</p>
+              </div>
+              <footer class="type-related">
+                <p>{type.services}</p>
+                {type.id === 'agent' && (
+                  <a href="/articles/ai-agent-guide/">AIエージェントの仕組みと頼み方を読む</a>
+                )}
+                <a href={type.href}>{type.link} →</a>
+                <a href={type.source} target="_blank" rel="noopener noreferrer">公式の説明 ↗</a>
+              </footer>
+            </details>
+          </div>
+        </details>
+      </article>
+    ))}
+  </div>
+
+  <details class="type-note">
+    <summary>分類の読み方と利用条件</summary>
+    <p>同じサービスが複数の使い方に対応することもあります。これは使い方の整理で、性能の順位や厳密な製品分類ではありません。エージェントでもクラウド実行や予約に対応する場合があります。AI秘書も無制限・永久に動くわけではなく、利用枠・対象プラン・地域・連携権限に従います。単発の予約通知と、記憶やアプリ連携を伴う継続作業は区別しましょう。</p>
+    <p>個人向けのDotsは18歳以上のPro・一部Plusが対象です。Museには無料枠があり、有料で使用量が増えます。上限に達したら、枠の回復後にタスクの履歴を確認しましょう。</p>
+  </details>
 </section>
+
+<script>
+  const typeGuide = document.querySelector<HTMLElement>('#ai-types')!;
+  const typeLinks = [...typeGuide.querySelectorAll<HTMLAnchorElement>('.type-shortcuts a')];
+  const openType = (hash: string) => {
+    const chapter = document.getElementById(hash.slice(1));
+    const panel = chapter?.querySelector<HTMLDetailsElement>('.type-panel');
+    if (panel) panel.open = true;
+  };
+  const restoreType = () => {
+    if (typeLinks.some(link => link.hash === location.hash)) openType(location.hash);
+  };
+  for (const link of typeLinks) {
+    link.addEventListener('click', event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openType(link.hash);
+    });
+  }
+  window.addEventListener('hashchange', restoreType);
+  restoreType();
+</script>
+
 <style>
- .type-guide{margin-top:40px;padding-top:30px;border-top:1px solid var(--line);scroll-margin-top:100px}.type-intro,.type-note{color:var(--fg-mid);line-height:1.9}.type-intro{font-size:14px}.type-note{font-size:12px}.type-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.type-shortcuts a{display:grid;gap:6px;padding:16px;background:var(--bg-elev);border:1px solid var(--line);border-radius:9px;text-decoration:none;font-weight:800}.type-shortcuts span{font-size:12px;color:var(--teal-deep)}.type-shortcuts small{font-size:11px;color:var(--fg-mid);font-weight:400}.type-card{margin-top:20px;padding:26px;background:var(--bg-elev);border:1px solid var(--line);border-radius:12px;scroll-margin-top:100px;min-width:0}.type-card header{display:flex;gap:16px;align-items:flex-start}.type-number{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:var(--teal-tint);color:var(--teal-deep);font-size:15px;font-weight:800}.type-card header p{font-size:12px;color:var(--teal-deep);margin:0 0 4px;font-weight:700}.type-card h3{margin:0;font-size:23px;line-height:1.5}.type-card header .type-summary{color:var(--fg-mid);font-weight:400;font-size:13px;margin-top:7px}.type-flow{display:flex;gap:12px;flex-wrap:wrap;list-style:none;padding:0;margin:20px 0;font-size:12px;color:var(--fg-mid)}.type-flow li+li:before{content:'→';margin-right:12px;color:var(--teal-deep)}.type-conversation{margin:20px 0}.type-example{padding:15px 18px;background:var(--bg-sunk);border-left:3px solid var(--teal);border-radius:4px}.type-example strong{font-size:11px;color:var(--teal-deep)}.type-example p{font-size:14px;line-height:1.8;margin:7px 0 0}.type-card footer{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;margin-top:18px}.type-card footer p{flex-basis:100%;color:var(--fg-mid);margin:0}.type-source{font-size:11px}
- @media(max-width:580px){.type-card{padding:18px 14px}.type-shortcuts{gap:7px}.type-shortcuts a{padding:12px 8px;font-size:12px}.type-shortcuts small{font-size:10px}.type-card h3{font-size:21px}.type-card header{gap:10px}.type-number{width:34px;height:34px;flex-basis:34px}.type-flow{gap:6px;font-size:10px}.type-flow li+li:before{margin-right:6px}.type-example{padding:12px}.type-example p{font-size:13px}}
+  .type-guide {
+    --type-rule: color-mix(in srgb, var(--fg) 27%, transparent);
+    margin-top: var(--guide-section-space);
+    padding-top: var(--guide-section-inset);
+    border-top: 1px solid var(--line);
+  }
+  .type-guide, .type-chapter { scroll-margin-top: 110px; }
+  .type-guide-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .type-intro { margin: 7px 0 0; font-size: .9375rem; }
+  .type-intro span, .type-outcome span { display: inline-block; max-width: 100%; }
+
+  [data-type-tone="chat"] { --type-accent: #258779; --type-ink: #185e55; }
+  [data-type-tone="agent"] { --type-accent: #6669b7; --type-ink: #483786; }
+  [data-type-tone="companion"] { --type-accent: #bd792d; --type-ink: #80501c; }
+  :global(html.dark) [data-type-tone="chat"] { --type-accent: #59c9b4; --type-ink: #adf2e1; }
+  :global(html.dark) [data-type-tone="agent"] { --type-accent: #a3a5f5; --type-ink: #d2d3ff; }
+  :global(html.dark) [data-type-tone="companion"] { --type-accent: #eeb776; --type-ink: #ffdaae; }
+
+  .type-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 16px 0 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--type-rule);
+  }
+  .type-choice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(72px, 36%) 18px;
+    grid-template-areas: "copy illustration illustration" "situation situation arrow";
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    min-height: 146px;
+    padding: 13px 13px 11px 15px;
+    border: 1px solid var(--type-rule);
+    border-radius: 8px;
+    gap: 8px 4px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .type-choice:hover, .type-choice:focus-visible { border-color: var(--line-strong); background: color-mix(in srgb, var(--teal) 5%, transparent); }
+  .type-choice:hover .type-situation { text-decoration: underline; text-underline-offset: 3px; }
+  .type-choice-copy { grid-area: copy; align-self: start; min-width: 0; padding-top: 5px; }
+  .type-choice-copy strong { display: block; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.3; }
+  .type-outcome {
+    display: block;
+    margin-top: 8px;
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    font-weight: 800;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  .type-illustration { grid-area: illustration; display: block; width: 100%; max-width: 150px; height: auto; justify-self: end; }
+  .type-situation {
+    grid-area: situation;
+    align-self: stretch;
+    padding-top: 8px;
+    border-top: 1px solid var(--type-rule);
+    font-size: .875rem;
+    font-weight: 650;
+    line-height: 1.5;
+  }
+  .type-choice-arrow {
+    grid-area: arrow;
+    align-self: stretch;
+    padding-top: 6px;
+    border-top: 1px solid var(--type-rule);
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+
+  .type-chapters { border-top: 1px solid var(--type-rule); }
+  .type-chapter { border-bottom: 1px solid var(--type-rule); }
+  .type-panel-title, .type-explanation > summary, .type-note > summary { list-style: none; cursor: pointer; }
+  .type-panel-title::-webkit-details-marker, .type-explanation > summary::-webkit-details-marker,
+  .type-note > summary::-webkit-details-marker { display: none; }
+  .type-panel-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 57px; padding: 5px 8px 5px 2px; }
+  .type-panel-title h3 { display: flex; align-items: baseline; gap: .56em; margin: 0; font-size: clamp(1.2rem, 2.3vw, 1.78rem); line-height: 1.3; }
+  .type-panel-title h3::before {
+    content: '';
+    flex: 0 0 .64em;
+    height: .78em;
+    background: linear-gradient(90deg, var(--type-accent) 0 30%, transparent 30% 54%, var(--type-accent) 54%);
+    transform: skewX(-26deg);
+  }
+  .type-panel-title::after, .type-explanation > summary::before, .type-note > summary::after {
+    content: '';
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .type-panel[open] > summary::after, .type-explanation[open] > summary::before,
+  .type-note[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  .type-panel-title:hover h3, .type-explanation > summary:hover, .type-note > summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .type-panel-body { padding: 0 0 12px; }
+  .type-summary { margin: 0; font-size: .9375rem; }
+  .type-flow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 12px 0 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--type-rule);
+    border-radius: 9px;
+    list-style: none;
+  }
+  .type-flow li {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    min-width: 0;
+    padding: 4px 5px;
+    text-align: center;
+    font-size: .875rem;
+    font-weight: 750;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .type-flow li + li::before {
+    content: '→';
+    position: absolute;
+    inset-inline-start: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--type-ink);
+    font-size: 1.05rem;
+  }
+
+  .type-explanation > summary, .type-note > summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding-inline: 6px;
+    font-size: .875rem;
+    font-weight: 700;
+  }
+  .type-explanation[open] > summary { border-bottom: 1px solid var(--type-rule); }
+  .type-conversation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-block: 8px; }
+  .type-conversation :global(.talk) { margin: 5px 0; }
+  .type-example { padding: 10px 14px; border-inline-start: 3px solid var(--type-accent); }
+  .type-example strong { color: var(--type-ink); font-size: .8125rem; }
+  .type-example p { margin: 3px 0 0; font-size: .9375rem; }
+  .type-related {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 16px;
+    margin-top: 12px;
+    font-size: .8125rem;
+  }
+  .type-related p { flex-basis: 100%; margin: 0; color: var(--fg-mid); }
+  .type-related a { display: inline-flex; align-items: center; min-height: 36px; }
+  .type-note > summary { justify-content: space-between; }
+  .type-note p { margin: 0 6px 8px; color: var(--fg-mid); font-size: .8125rem; }
+
+  @media (max-width: 850px) {
+    .type-shortcuts { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 10px 0 12px; padding: 0; border: 0; }
+    .type-choice {
+      grid-template-columns: clamp(52px, 15vw, 82px) minmax(0, 1fr) 15px;
+      grid-template-areas: "illustration copy arrow" "illustration situation arrow";
+      grid-template-rows: auto auto;
+      gap: 3px 10px;
+      min-height: 76px;
+      padding: 6px 5px 6px 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+    }
+    .type-illustration { max-width: none; }
+    .type-choice-copy { align-self: end; padding: 0 0 0 8px; border-inline-start: 1px solid var(--type-rule); }
+    .type-choice-copy strong { font-size: .9375rem; }
+    .type-outcome { margin-top: 3px; font-size: clamp(1.02rem, 3.8vw, 1.2rem); }
+    .type-situation { align-self: start; padding: 0 0 0 8px; border-top: 0; border-inline-start: 1px solid var(--type-rule); font-size: .8125rem; font-weight: 550; }
+    .type-choice-arrow { align-self: center; padding: 0; border: 0; }
+    .type-conversation { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+
+  @media (max-width: 580px) {
+    .type-intro, .type-summary { font-size: .875rem; }
+    .type-panel-title { min-height: 49px; }
+    .type-flow { padding: 0; border: 0; }
+    .type-flow li { font-size: .75rem; }
+    .type-explanation { border-top: 1px solid var(--type-rule); }
+  }
 </style>

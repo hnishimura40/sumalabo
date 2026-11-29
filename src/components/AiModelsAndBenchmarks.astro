@@ -1,14 +1,269 @@
 ---
 import AiServiceLogo from './AiServiceLogo.astro';
 import CharacterBubble from './article/CharacterBubble.astro';
-import {serviceModelRows,serviceModelsCheckedAt} from '../data/ai-featured-guide';
+import { serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
 import snapshot from '../../public/data/ai-benchmarks/current.json';
-const {mode='all'}=Astro.props;
-const benchmarkRows=[...snapshot.rows].sort((a,b)=>b.score-a.score);
+
+interface Props { mode?: 'all' | 'benchmarks'; }
+const { mode = 'all' } = Astro.props;
+const inGuide = mode === 'all';
+const benchmarkRows = [...snapshot.rows].sort((a, b) => b.score - a.score);
+const rulerMax = Math.max(10, Math.ceil((benchmarkRows[0]?.score ?? 0) / 10) * 10);
+const BenchmarkNotes = inGuide ? 'details' : 'div';
 ---
-{mode==='all'&&<section class="major-evidence" id="major-models" aria-labelledby="major-models-heading"><p class="ai-eyebrow">サービス名と、頭脳の名前を分ける</p><h2 id="major-models-heading">どのAIで、どのモデルを使う？</h2><p class="major-evidence-lead">サービスは入口、モデルは考える頭脳。同じサービスでも無料・有料、軽い相談・難しい仕事、画像・動画・音楽で使うモデルが違います。</p><div class="ai-table-wrap ai-plain-table-wrap" role="region" tabindex="0" aria-label="主要6サービスとモデルの対応"><table class="ai-compare-table ai-plain-table model-service-table"><caption>主要6サービスと関連モデル・日本向けプランの関係 · 各行に確認日を表示</caption><thead><tr><th scope="col">サービス</th><th scope="col">主なモデル</th><th scope="col">使い分け・利用入口</th><th scope="col">画像・動画・音楽など</th></tr></thead><tbody>{serviceModelRows.map(r=><tr data-service-model={r.id}><th scope="row"><AiServiceLogo id={r.id} size={26} /> {r.name}<small class="model-checked">確認{r.checkedAt||serviceModelsCheckedAt}</small></th><td><strong>{r.models}</strong><p class="evidence-cell-note">{r.note}</p></td><td>{r.access}</td><td>{r.media}<a class="detail-link" href={r.source} target="_blank" rel="noopener noreferrer">モデル・提供条件の公式根拠 ↗</a>{r.extraSource&&<a class="detail-link" href={r.extraSource} target="_blank" rel="noopener noreferrer">Chatで使うモデル・プランの公式根拠 ↗</a>}{r.id==='muse'&&<a class="detail-link" href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse" target="_blank" rel="noopener noreferrer">Spark 1.3の公開設計 ↗</a>}</td></tr>)}</tbody></table></div><p class="ai-small-note">CopilotのResearcherにはGPT・Claudeの選択があり、全機能に一つの固定バージョンを割り当てるものではありません。APIの最大文脈長や評価設定が、そのまま無料アプリの仕様になるわけではありません。</p><p class="major-evidence-links"><a href="/ai/models/">公開モデル10件の規模・ライセンス・開発国を見る →</a></p></section>}
-<section class="major-evidence" id="major-benchmarks" aria-labelledby="major-benchmarks-heading"><p class="ai-eyebrow">同じ試験・同じ版の公表値（測定日はモデルごとに異なる）</p><h2 id="major-benchmarks-heading">モデルの実力を、数字でも見る。</h2><p class="major-evidence-lead">Artificial Analysis Intelligence Index <strong>v{snapshot.version}</strong>の掲載値。知識労働・開発・科学などを組み合わせた指数で、数値が高いほど好成績です。確認日は{snapshot.checkedAt}。同一日に全モデルを再測定した結果ではありません。</p><div class="ai-table-wrap ai-plain-table-wrap" role="region" tabindex="0" aria-label="主要モデルの共通ベンチマーク"><table class="ai-compare-table ai-plain-table common-benchmark-table"><caption>同一指数 v{snapshot.version} · 掲載{benchmarkRows.length}モデルを高い順に表示 · 外部測定</caption><thead><tr><th scope="col">評価されたモデル</th><th scope="col">指数</th><th scope="col">推論設定</th><th scope="col">文脈長</th><th scope="col">どの利用面の数字？</th></tr></thead><tbody>{benchmarkRows.map(r=><tr data-frontier-benchmark={r.model}><th scope="row"><AiServiceLogo id={r.serviceId} size={26} /> <a href={r.source} target="_blank" rel="noopener noreferrer">{r.model} ↗</a></th><td class="benchmark-score"><strong>{r.score}</strong></td><td>{r.effort}</td><td>{r.context} tokens</td><td>{r.access}</td></tr>)}</tbody></table></div><p class="ai-small-note">1M＝100万、500k＝50万tokens。文脈長は掲載されたモデルの上限で、プラン内の会話上限とは別。Default Fallbackを含む設定名は測定元の表記です。推論設定が違えば点数・待ち時間・費用も変わります。Copilotは複数モデルを使うサービスのため、独立した一つの点数を付けていません。</p><CharacterBubble speaker="himari" mood="curious">点数が高いAIを選べば、それで決まり？</CharacterBubble><CharacterBubble speaker="labo" mood="point">難しい問題を考える力を見る材料にはなるよ。でも、無料で用事を続けてくれるMuse、画像・動画・曲を作れるGemini、Officeに近いCopilotの便利さは、この一つの指数では決まらない。まず使いたいこと、その次にモデルの実力で選ぼう。</CharacterBubble><div class="major-evidence-links"><a href="/data/ai-benchmarks/current.json" download>数値・版・出典のデータを保存</a><a href="/ai/benchmarks/#benchmark-snapshots">Arena・開発・PC操作など、別の試験も見る →</a><a href="/ai/tests/">既存の文章課題の参考記録・生回答を見る →</a></div></section>
+
+{inGuide && (
+  <>
+    <nav class="evidence-jumps" aria-label="モデル・ベンチマーク内の移動">
+      <a href="#major-models">使えるモデル <span aria-hidden="true">↓</span></a>
+      <a href="#major-benchmarks">共通ベンチマーク <span aria-hidden="true">↓</span></a>
+    </nav>
+
+    <section class="guide-evidence" id="major-models" aria-labelledby="major-models-heading">
+      <h3 class="evidence-title" id="major-models-heading">どのAIで、どのモデルを使う？</h3>
+      <p class="major-evidence-lead">同じサービスでも、プランや使う機能によって選べるモデルが違います。各行を開くと利用条件と公式出典を確認できます。</p>
+      <table class="ai-plain-table evidence-ledger model-ledger">
+        <caption class="evidence-sr-only">主要6サービスで使えるモデルと日本向けの利用条件</caption>
+        <thead><tr><th scope="col">サービス</th><th scope="col">主な利用モデル</th></tr></thead>
+        <tbody>
+          {serviceModelRows.map(row => (
+            <tr data-service-model={row.id}>
+              <th scope="row">
+                <div class="model-service">
+                  <img src={`/images/ai-guide/${row.id}-card.webp`} alt="" width="336" height="200" loading="lazy" decoding="async" />
+                  <div>
+                    <strong>{row.name}</strong>
+                    <small>確認 <time datetime={row.checkedAt ?? serviceModelsCheckedAt}>{row.checkedAt ?? serviceModelsCheckedAt}</time></small>
+                  </div>
+                </div>
+              </th>
+              <td>
+                <details class="model-disclosure">
+                  <summary>
+                    <strong class="model-names">{row.models}</strong>
+                    <span class="evidence-disclosure-label">利用条件・出典</span>
+                  </summary>
+                  <div class="evidence-row-body">
+                    <dl>
+                      <div><dt>使い分け・利用入口</dt><dd>{row.access}</dd></div>
+                      <div><dt>画像・動画・音楽など</dt><dd>{row.media}</dd></div>
+                    </dl>
+                    <p>{row.note}</p>
+                    <div class="evidence-row-sources">
+                      <a href={row.source} target="_blank" rel="noopener noreferrer">モデル・提供条件の公式根拠 ↗</a>
+                      {row.extraSource && <a href={row.extraSource} target="_blank" rel="noopener noreferrer">{row.id === 'chatgpt' ? 'Chatで使うモデル・プランの公式根拠' : 'プラン・提供面の追加資料'} ↗</a>}
+                      {row.id === 'muse' && <a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse" target="_blank" rel="noopener noreferrer">Spark 1.3の公開設計 ↗</a>}
+                    </div>
+                  </div>
+                </details>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="ai-small-note evidence-note">CopilotのResearcherにはGPT・Claudeの選択があります。無料アプリの利用枠と、APIモデルの最大文脈長や評価設定は別です。</p>
+      <p class="major-evidence-links"><a href="/ai/models/">公開モデル10件の規模・ライセンス・開発国を見る →</a></p>
+    </section>
+  </>
+)}
+
+<section class:list={[inGuide ? 'guide-evidence' : 'major-evidence', { 'guide-metrics': inGuide }]}
+  id="major-benchmarks" aria-labelledby="major-benchmarks-heading">
+  {inGuide ? (
+    <>
+      <h3 class="evidence-title" id="major-benchmarks-heading">モデルの実力を、数字でも見る。</h3>
+      <p class="benchmark-provenance">
+        <span>外部評価 <strong>Artificial Analysis Intelligence Index v{snapshot.version}</strong></span>
+        <span>数値の確認日 <time datetime={snapshot.checkedAt}>{snapshot.checkedAt}</time></span>
+      </p>
+      <p class="major-evidence-lead">知識労働・開発・科学などを組み合わせた指数で、高いほど好成績です。評価対象はモデル単位で、測定日はモデルごとに異なります。</p>
+      <table class="ai-plain-table evidence-ledger score-ledger">
+        <caption class="evidence-sr-only">同一指数 v{snapshot.version}・掲載{benchmarkRows.length}モデルを高い順に表示</caption>
+        <thead><tr>
+          <th scope="col">モデル・推論設定・文脈長</th>
+          <th scope="col" class="score-heading">指数 <small>目盛 0〜{rulerMax}</small></th>
+        </tr></thead>
+        <tbody>
+          {benchmarkRows.map(row => (
+            <tr data-frontier-benchmark={row.model}>
+              <th scope="row">
+                <div class="score-model-line">
+                  <strong>{row.model}</strong>
+                  <small>{row.effort} · {row.context} tokens</small>
+                </div>
+                <details class="score-disclosure">
+                  <summary class="evidence-disclosure-label">評価条件・出典</summary>
+                  <div class="evidence-row-body">
+                    <p>{row.access}</p>
+                    <a href={row.source} target="_blank" rel="noopener noreferrer">測定元のモデル別ページ ↗</a>
+                  </div>
+                </details>
+              </th>
+              <td>
+                <div class="score-reading">
+                  <strong>{row.score}</strong>
+                  <span class="score-ruler" style={`--score-position:${row.score / rulerMax * 100}%`} aria-hidden="true"></span>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ) : (
+    <>
+      <p class="ai-eyebrow">同じ試験・同じ版の公表値（測定日はモデルごとに異なる）</p>
+      <h2 id="major-benchmarks-heading">モデルの実力を、数字でも見る。</h2>
+      <p class="major-evidence-lead">Artificial Analysis Intelligence Index <strong>v{snapshot.version}</strong>の掲載値。知識労働・開発・科学などを組み合わせた指数で、数値が高いほど好成績です。確認日は{snapshot.checkedAt}。同一日に全モデルを再測定した結果ではありません。</p>
+      <div class="ai-table-wrap ai-plain-table-wrap" role="region" tabindex="0" aria-label="主要モデルの共通ベンチマーク">
+        <table class="ai-compare-table ai-plain-table common-benchmark-table">
+          <caption>同一指数 v{snapshot.version} · 掲載{benchmarkRows.length}モデルを高い順に表示 · 外部測定</caption>
+          <thead><tr><th scope="col">評価されたモデル</th><th scope="col">指数</th><th scope="col">推論設定</th><th scope="col">文脈長</th><th scope="col">どの利用面の数字？</th></tr></thead>
+          <tbody>{benchmarkRows.map(row => <tr data-frontier-benchmark={row.model}>
+            <th scope="row"><AiServiceLogo id={row.serviceId} size={26} /> <a href={row.source} target="_blank" rel="noopener noreferrer">{row.model} ↗</a></th>
+            <td class="benchmark-score"><strong>{row.score}</strong></td>
+            <td>{row.effort}</td><td>{row.context} tokens</td><td>{row.access}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </>
+  )}
+  {inGuide && <p class="ai-small-note evidence-note">Copilotは複数モデルを使うサービスのため、独立した一つの点数を付けていません。</p>}
+  <BenchmarkNotes class={inGuide ? 'benchmark-explainer' : undefined}>
+    {inGuide && <summary class="evidence-disclosure-label">指数の読み方と注意点</summary>}
+    <p class="ai-small-note">1M＝100万、500k＝50万tokens。文脈長は掲載されたモデルの上限で、プラン内の会話上限とは別。Default Fallbackを含む設定名は測定元の表記です。推論設定が違えば点数・待ち時間・費用も変わります。{!inGuide && 'Copilotは複数モデルを使うサービスのため、独立した一つの点数を付けていません。'}</p>
+    <CharacterBubble speaker="himari" mood="curious">点数が高いAIを選べば、それで決まり？</CharacterBubble>
+    <CharacterBubble speaker="labo" mood="point">難しい問題を考える力を見る材料にはなるよ。でも、無料で用事を続けてくれるMuse、画像・動画・曲を作れるGemini、Officeに近いCopilotの便利さは、この一つの指数では決まらない。まず使いたいこと、その次にモデルの実力で選ぼう。</CharacterBubble>
+  </BenchmarkNotes>
+  <div class="major-evidence-links">
+    <a href="/data/ai-benchmarks/current.json" download>数値・版・出典のデータを保存</a>
+    <a href="/ai/benchmarks/#benchmark-snapshots">Arena・開発・PC操作など、別の試験も見る →</a>
+    <a href="/ai/tests/">既存の文章課題の参考記録・生回答を見る →</a>
+  </div>
+</section>
+
 <style>
- .model-checked{display:block;font-size:10px;font-weight:400;color:var(--fg-mid);margin-top:7px}.major-evidence{scroll-margin-top:100px;margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}.major-evidence-lead{font-size:14px;color:var(--fg-mid);max-width:920px}.model-service-table tbody th{min-width:130px}.model-service-table td{min-width:190px;max-width:280px}.evidence-cell-note{font-size:11px;color:var(--fg-mid);margin:10px 0 0}.common-benchmark-table tbody th{min-width:220px}.common-benchmark-table td{min-width:105px}.common-benchmark-table td:last-child{min-width:240px;max-width:320px}.common-benchmark-table .benchmark-score{min-width:60px;font-size:24px;color:var(--teal-deep)}.major-evidence-links{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:12px;margin-top:20px}.major-evidence .detail-link{display:block}.major-evidence :global(.talk){max-width:900px}
- @media(max-width:600px){.major-evidence h2{font-size:23px}.major-evidence-lead{font-size:13px}.model-service-table tbody th{min-width:110px}.model-service-table td{min-width:180px}.common-benchmark-table tbody th{min-width:170px}}
+  .major-evidence { scroll-margin-top: 100px; margin-top: 38px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .major-evidence-lead { font-size: .875rem; color: var(--fg-mid); max-width: 920px; }
+  .common-benchmark-table tbody th { min-width: 220px; }
+  .common-benchmark-table td { min-width: 105px; }
+  .common-benchmark-table td:last-child { min-width: 240px; max-width: 320px; }
+  .common-benchmark-table .benchmark-score { min-width: 60px; font-size: 24px; color: var(--teal-deep); }
+  .major-evidence-links { display: flex; gap: 9px 24px; flex-wrap: wrap; font-size: .8125rem; margin: 12px 0 0; }
+  .major-evidence :global(.talk), .guide-evidence :global(.talk) { max-width: 900px; }
+
+  .evidence-jumps { display: flex; flex-wrap: wrap; gap: 2px 24px; margin: 3px 0 14px; }
+  .evidence-jumps a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-size: .9375rem; font-weight: 750; }
+  .guide-evidence { --evidence-rule: color-mix(in srgb, var(--fg) 29%, transparent); scroll-margin-top: 110px; }
+  .guide-metrics { margin-top: 24px; }
+  .evidence-title { display: flex; align-items: baseline; gap: .55em; margin: 0; font-size: clamp(1.15rem, 2.25vw, 1.8rem); line-height: 1.4; }
+  .evidence-title::before {
+    content: '';
+    flex: 0 0 .61em;
+    height: .76em;
+    background: linear-gradient(90deg, var(--teal) 0 30%, transparent 30% 54%, var(--teal) 54%);
+    transform: skewX(-26deg);
+  }
+  .guide-evidence .major-evidence-lead { margin: 5px 0 11px; }
+  .evidence-ledger {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-block: 1px solid var(--evidence-rule);
+    text-align: start;
+  }
+  .evidence-ledger :is(th, td) {
+    min-width: 0;
+    padding: 8px 11px;
+    border-bottom: 1px solid var(--evidence-rule);
+    text-align: start;
+    vertical-align: top;
+    font-size: .875rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .evidence-ledger thead th { font-weight: 750; }
+  .model-ledger th:first-child { width: 20%; border-inline-end: 1px solid var(--evidence-rule); }
+  .model-ledger tbody th { vertical-align: middle; }
+  .model-service { display: flex; align-items: center; gap: 6px; }
+  .model-service img { display: block; flex: 0 0 auto; width: min(38%, 60px); height: auto; }
+  .model-service strong { display: block; font-size: clamp(.875rem, 1.4vw, 1.125rem); line-height: 1.2; }
+  .model-service small { display: block; margin-top: 3px; font-size: .6875rem; font-weight: 500; }
+  .model-service time, .benchmark-provenance time { white-space: nowrap; }
+
+  .model-disclosure > summary, .score-disclosure > summary, .benchmark-explainer > summary { list-style: none; cursor: pointer; }
+  .model-disclosure > summary::-webkit-details-marker, .score-disclosure > summary::-webkit-details-marker,
+  .benchmark-explainer > summary::-webkit-details-marker { display: none; }
+  .model-disclosure > summary { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: 2px 16px; min-height: 42px; }
+  .model-names { line-height: 1.5; }
+  .evidence-disclosure-label { display: flex; align-items: center; gap: 8px; font-weight: 650; white-space: nowrap; }
+  .evidence-disclosure-label::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  details[open] > .evidence-disclosure-label::after,
+  details[open] > summary > .evidence-disclosure-label::after { transform: translateY(2px) rotate(225deg); }
+  .evidence-row-body { margin-top: 4px; padding: 8px 0 3px; border-top: 1px solid var(--evidence-rule); font-weight: 400; font-size: .8125rem; }
+  .evidence-row-body dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 15px; margin: 0; }
+  .evidence-row-body dt { font-weight: 750; }
+  .evidence-row-body dd { margin: 2px 0 0; }
+  .evidence-row-body p { margin: 6px 0; line-height: 1.55; }
+  .evidence-row-sources { display: flex; flex-wrap: wrap; gap: 3px 14px; }
+
+  .benchmark-provenance { display: flex; flex-wrap: wrap; gap: 1px 18px; margin: 6px 0 0; font-size: .875rem; }
+  .benchmark-provenance span { overflow-wrap: anywhere; }
+  .score-ledger th.score-heading { width: 38%; }
+  .score-heading small { font-size: .75rem; font-weight: 500; margin-inline-start: 7px; white-space: nowrap; }
+  .score-model-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 2px 10px; }
+  .score-model-line strong { font-size: clamp(.875rem, 1.5vw, 1.125rem); }
+  .score-model-line small { font-size: .75rem; font-weight: 500; }
+  .score-disclosure summary { min-height: 26px; justify-content: start; width: fit-content; padding-inline-end: 8px; font-size: .75rem; }
+  .score-reading { display: grid; grid-template-columns: 2.5ch minmax(0, 1fr); gap: 7px; align-items: center; font-size: clamp(1.3rem, 3vw, 2.05rem); line-height: 1.3; }
+  .score-reading strong { text-align: end; font-variant-numeric: tabular-nums; }
+  .score-ruler { position: relative; display: block; height: 7px; margin-inline: 2px 4px; border-inline: 1px solid currentColor; }
+  .score-ruler::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: 1px solid currentColor; opacity: .56; }
+  .score-ruler::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: var(--score-position);
+    width: 7px;
+    height: 7px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .evidence-note { margin: 8px 0 0; }
+  .benchmark-explainer { margin-top: 8px; border-block: 1px solid var(--evidence-rule); }
+  .benchmark-explainer summary { min-height: 44px; width: fit-content; padding-inline-end: 8px; font-size: .875rem; }
+  .evidence-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 650px) {
+    .evidence-jumps { gap: 2px 14px; margin-bottom: 9px; }
+    .evidence-jumps a { font-size: .875rem; }
+    .evidence-ledger :is(th, td) { padding: 7px 6px; }
+    .model-ledger th:first-child { width: max(25%, 78px); }
+    .model-service { flex-direction: column; align-items: flex-start; gap: 0; }
+    .model-service img { width: min(90%, 45px); }
+    .model-service small { font-size: .625rem; }
+    .model-disclosure > summary { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+    .model-disclosure .evidence-disclosure-label { width: fit-content; min-height: 24px; font-size: .75rem; }
+    .evidence-row-body dl { grid-template-columns: minmax(0, 1fr); }
+    .benchmark-provenance { font-size: .8125rem; }
+    .score-ledger th.score-heading { width: 34%; }
+    .score-heading small { margin-inline-start: 3px; font-size: .625rem; }
+    .score-model-line { grid-template-columns: minmax(0, 1fr); }
+    .score-reading { gap: 3px; }
+    .score-ruler { margin-inline-end: 2px; }
+  }
+  @media (max-width: 600px) {
+    .major-evidence h2 { font-size: 23px; }
+    .major-evidence-lead { font-size: .8125rem; }
+    .common-benchmark-table tbody th { min-width: 170px; }
+  }
 </style>

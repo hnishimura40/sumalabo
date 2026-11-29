@@ -1,0 +1,48 @@
+import type { ServiceGuide } from './types';
+
+const work = ['ChatGPT WorkとCodexの利用条件', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'] as const;
+const dots = ['Dotsの利用条件と設定', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'] as const;
+const tasks = ['予約タスクの上限・通知', 'https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt'] as const;
+const data = ['ChatGPTのデータ管理', 'https://help.openai.com/ja-jp/articles/7730893-data-controls-in-chatgpt'] as const;
+
+export default {
+  headline: '相談から、手直しできる成果物まで',
+  summary: '短い相談はChat、複数の資料を読んで報告書を作るならWork、コードの編集とテストはCodex。毎週の確認や先回りの調査を任せたいときは、予約タスクとDotsの利用条件を確認します。',
+  fit: '文章の下書き、調べもの、ファイル整理を一つのサービスから始めたい人。',
+  free: '日常の相談に加え、検索・画像・ファイル・調査を利用枠内で試せます。予約タスクやデスクトップのローカル作業にも無料で試せる範囲があります。',
+  upgrade: '日常の添付や画像の回数が足りないならGo、クラウドで資料作成や開発を任せたいならPlusから確認。Proは長い案件で利用枠が繰り返し足りなくなってから。',
+  conversation: {
+    question: '会議資料を作ってもらうなら、いつものチャットから始めていい？',
+    answer: '要点や構成を相談するならChatで始められるよ。複数のファイルを読み、後で編集できる資料にするならWork。できたら元の数字と照合して、スライド上で文字や表を選べるか確かめよう。',
+  },
+  features: [
+    { name: 'ChatとDeep Research', access: 'ChatGPTの通常チャット・ツールメニュー', description: '短い質問、画像の読み取り、添付ファイルの要約は通常Chatから。情報源を集めて比較したいときはDeep Researchを使い、リンクを開いて料金や提供条件が根拠と一致するか読みます。画像生成や音声会話にはそれぞれ利用条件があります。', example: '携帯の料金を調べるなら、現行の公式ページと適用条件を一組ずつ出してもらう。', sources: [['Deep Researchの使い方', 'https://help.openai.com/ja-jp/articles/10500283-deep-research-in-chatgpt']] },
+    { name: 'Workで資料・表・スライドを作る', access: 'ChatGPT Work・対象のローカル／クラウド環境', description: '調べて終わる依頼から、文書・表計算・プレゼンを作る依頼まで進められます。ローカルのフォルダーやアプリを使う仕事は、PCが稼働し接続できることが条件。クラウド側で完結する仕事は対象プランから委任できます。', example: '架空の売上CSVを読み、分類別の集計表と会議向けの要点を作る。出力後に数式、文字化け、編集できる範囲を確認する。', sources: [work, ['Workでのファイル作成・編集', 'https://help.openai.com/ja-jp/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work']] },
+    { name: 'Codexでコードを直して検証する', access: 'Codex・対象のローカル／クラウド環境', description: 'コードの読解、変更、テスト、差分の確認まで進める開発向けの入口です。Chatでコード例を受け取る場合と比べ、実際のファイルや実行環境へのアクセスを伴います。実行場所、許可範囲、利用枠はアカウントと設定で変わります。', example: '変更してほしいファイルと合格条件を示し、実行したテストと変更差分を確認する。', sources: [work, ['Codexの料金と利用枠', 'https://developers.openai.com/codex/pricing/']] },
+    { name: '予約タスクとDotsで時間をまたぐ', access: 'ChatGPTのタスク・Dotsが表示される対象アカウント', description: '決まった日時の通知は予約タスク。目標や文脈を覚え、許可したアプリと専用クラウドを使って継続的に進める入口がDotsです。対象は18歳以上のProと一部のPlus。日本からでも画面に入口があるか確認してください。', example: '翌日の持ち物確認は予約タスクへ。公開情報を継続して調べてもらう場合は、対象・期限・通知条件を明示し、履歴を確認する。', sources: [tasks, dots] },
+    { name: 'OfficeやSpaceで直接編集する', access: '対象のアドイン・ChatGPT Space', description: 'チャットからExcelやPowerPointファイルを受け取る方法のほか、ExcelやGoogle Sheetsの編集画面内で使う入口があります。Spaceでスライドを編集・共有する場合は、対象プランとSpaceの閲覧権限が必要です。', example: '納品先がPowerPointなら、共有リンクの閲覧可否と .pptx の編集性をそれぞれ確かめる。', sources: [['ChatGPTのリリースノート', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'], ['ChatGPTのプラン比較', 'https://chatgpt.com/ja-JP/pricing/']] },
+  ],
+  plans: [
+    { name: 'Free', price: '0円', use: '相談・画像・ファイル・予約タスクを利用枠内で試す。' },
+    { name: 'Go', price: '¥1,400', use: '添付や画像など、日常のツールをより多く使う。' },
+    { name: 'Plus', price: '¥3,000', use: '対象のWork・Codexをクラウドで使い、調査などの枠も増やす。' },
+    { name: 'Pro 100 / 200 / 500', price: '¥16,800 / ¥30,000 / ¥84,000', use: '推論・エージェント作業を頻繁に使う。階層によって使用量や高速実行の対象が変わる。' },
+  ],
+  pricingNote: '円額は日本のApp Storeに掲載されたアプリ内購入額の例です。Web、Android、購入周期の条件は各購入画面で確認してください。Webの公式案内ではPlus月$20。通常Chat、Work・Codex、APIの利用条件はそれぞれ確認してください。',
+  pricingSources: [['日本のApp Store', 'https://apps.apple.com/jp/app/chatgpt/id6448311069'], ['公式プラン比較', 'https://chatgpt.com/ja-JP/pricing/'], ['Proの利用条件', 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers']],
+  trial: {
+    intro: '会話だけで終わらず、後から更新できる表を作れるか試します。架空データを使い、同じファイルを他のAIにも渡せます。',
+    prompt: '添付したCSVを読み込み、単価×数量で各行の売上を計算してください。元データと分類別・全体の集計を別シートにしたExcelファイルを作り、数量を変えると数式で再集計できるようにしてください。',
+    checks: ['食品6,200円、日用品2,800円、家電3,000円、合計12,000円になるか。', '最初の食品の数量を2から3へ変えると、合計が13,200円になるか。', '提出先のExcelで開き、数式と表示を確認できるか。'],
+  },
+  evidence: {
+    label: '提供された成果物の確認',
+    description: '添付のサンプルは架空CSVの6行と、元データ・集計の2シートを含むExcelです。保存された数式と合計12,000円を確認できました。今回の確認範囲はファイルの読み取りで、Excel画面での再計算と各プランの成功率は未検証です。',
+    links: [['共通の架空売上CSV', '/data/ai-service-guides/common-sales.csv'], ['提供されたChatGPTのExcel出力例', '/data/ai-service-guides/chatgpt-sales-example.xlsx']],
+  },
+  faqs: [
+    { question: 'パソコンを閉じても仕事は進みますか？', answer: '対象のクラウド作業や予約タスクはクライアントを閉じた後も実行されます。ローカルで処理する場合はPCと接続が必要です。スマホで途中経過を見るRemoteは、実行場所をクラウドへ切り替える機能とは別です。', sources: [work, tasks] },
+    { question: '学習設定を切れば、共有した会話も消えますか？', answer: 'モデル改善、会話履歴、メモリ、保存したファイル、共有リンクはそれぞれ設定があります。外部への共有を止めたい場合は、共有リンクの状態も確認してください。', sources: [data] },
+    { question: '動画や音楽を作るならどの入口ですか？', answer: '静止画、GIF、音声会話にはそれぞれ対応する機能があります。動画・楽曲の生成が主目的なら、対応機能が明示されているGeminiや、短い動画のGrokも比較できます。', sources: [['Geminiの解説', '/ai/services/gemini/'], ['Grokの解説', '/ai/services/grok/']] },
+  ],
+} satisfies ServiceGuide;

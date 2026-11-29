@@ -21,3 +21,16 @@
 .ai-guide table.ai-plain-table{color:#000}
 .ai-guide table.ai-plain-table :is(th,td,caption,a,span,small,strong,p){color:inherit!important;background:transparent!important}
 html.dark .ai-guide table.ai-plain-table{color:var(--fg)}
+
+.ai-directory [data-ai-brand="gemini"] { --ai-brand-ink: #285374; --ai-brand-accent: #83c1d1; }
+.ai-directory [data-ai-brand="chatgpt"] { --ai-brand-ink: #18574d; --ai-brand-accent: #62a491; }
+.ai-directory [data-ai-brand="claude"] { --ai-brand-ink: #8a442b; --ai-brand-accent: #c07758; }
+.ai-directory [data-ai-brand="grok"] { --ai-brand-ink: #2d506b; --ai-brand-accent: #739eaf; }
+.ai-directory [data-ai-brand="copilot"] { --ai-brand-ink: #564091; --ai-brand-accent: #9476bc; }
+.ai-directory [data-ai-brand="muse"] { --ai-brand-ink: #2b4c96; --ai-brand-accent: #708bc3; }
+html.dark .ai-directory [data-ai-brand="gemini"] { --ai-brand-ink: #a9ecf2; --ai-brand-accent: #4cb7c5; }
+html.dark .ai-directory [data-ai-brand="chatgpt"] { --ai-brand-ink: #a3efd8; --ai-brand-accent: #5eceb5; }
+html.dark .ai-directory [data-ai-brand="claude"] { --ai-brand-ink: #ffd1b4; --ai-brand-accent: #ed9d72; }
+html.dark .ai-directory [data-ai-brand="grok"] { --ai-brand-ink: #beecff; --ai-brand-accent: #86c9e5; }
+html.dark .ai-directory [data-ai-brand="copilot"] { --ai-brand-ink: #e0d1ff; --ai-brand-accent: #ba9cfa; }
+html.dark .ai-directory [data-ai-brand="muse"] { --ai-brand-ink: #c2d8ff; --ai-brand-accent: #8caef7; }

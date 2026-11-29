@@ -1,0 +1,42 @@
+import type { ServiceGuide } from './types';
+
+const plans = ['Anthropicの公式プラン比較', 'https://claude.com/ja/pricing'] as const;
+const cowork = ['Claudeでタスクを委任する', 'https://claude.com/product/cowork'] as const;
+const code = ['Claude Codeの公式ドキュメント', 'https://code.claude.com/docs/en/overview'] as const;
+
+export default {
+  headline: '長い資料を読み、文章・スライド・コードを仕上げる',
+  summary: '複数の資料から根拠を拾い、文章を推敲して、後から編集できる成果物にするのが選びどころです。チャット、スライドやデザインの編集面、タスクを任せる入口は、作りたいものに合わせて選べます。',
+  fit: '資料の根拠を追いながら、報告書やプレゼンを何度か手直しして仕上げたい人。',
+  free: '文章・Web検索、ファイル作成、Artifactsを利用枠内で使えます。最初は短い資料で、要約と出力ファイルの読みやすさを試せます。',
+  upgrade: '長い資料で上限に繰り返し届く、ファイルを扱う仕事を委任する、Claude Codeでリポジトリを編集する、といった使い方が増えたときにProから確認。',
+  conversation: {
+    question: '報告書の赤入れと、同じ内容のスライド作成はどこから始めよう？',
+    answer: 'チャットに元資料を渡して、根拠と要点を固めよう。スライドでは修正したいページや要素を指定する。最後に、元資料の数値とスライドを見比べてね。',
+  },
+  features: [
+    { name: 'チャットで資料を読み、編集できるファイルにする', access: 'Claudeのチャットとファイル作成', description: '文書の要点や矛盾点を整理し、文書、表、スライドなどのファイルにまとめられます。前処理として資料の版をそろえ、ページや見出し単位で根拠を求めると確認しやすくなります。ファイルを出力したら、使うアプリで開いて確認します。', example: '二つの架空の手順書を渡し、異なる箇所をページ番号付きで示してから、解説文書を作る。', sources: [plans] },
+    { name: 'Artifacts・Docs・Slidesで作りながら修正する', access: 'チャット横のArtifacts、対象のDocs・Slides', description: 'Artifactsでは下書きやインタラクティブな成果物をチャットと並べて見られます。文書やスライドは作業面を開いて、文章や該当スライドを指示しながら修正します。使える機能と書き出し方法はプランや入口で違います。', example: 'スライドの結論とグラフだけを直す。書き出したファイルで文字や図を個別に選択できるか確かめる。', sources: [plans] },
+    { name: 'Claude Designとダッシュボードで見せ方を詰める', access: '対象のClaude Design・ダッシュボード', description: 'レイアウトの案や画面の試作をキャンバスで確認し、指示で構成を変えられます。データを見せるなら、チャットのファイル出力、Artifactsの可視化、対象のダッシュボードを使い分けます。過去の画面にある設定や機能名は現在の表示と異なることがあります。', example: '見積比較の画面を試作し、スマホで先に見るべき条件とグラフの計算根拠を確認する。', sources: [['Claude Designの公式紹介', 'https://claude.com/product/design'], plans] },
+    { name: 'タスクの委任とClaude Codeを使い分ける', access: 'Claudeのタスク委任・Claude Code', description: '資料の取りまとめやフォルダーを使う事務作業は委任の入口から。Anthropicは従来Coworkと呼んでいた作業機能をClaudeに統合しています。既存のコードを読み、ファイル変更やテストまで進める仕事にはClaude Codeが向きます。', example: '資料の整理は指定フォルダーだけを共有。コードの修正では対象範囲と確認したいテストを先に伝える。', sources: [cowork, code] },
+    { name: 'スマホから相談し、必要なアプリだけつなぐ', access: 'Claudeモバイル・対応する連携先', description: '外出中の調べもの、音声での相談、予定やメールの整理などに使えます。Web検索、マイク、メール・カレンダーの連携はそれぞれ別の権限です。連携できる種類や操作範囲は設定画面から確認します。', example: '会議の予定と公開情報から当日の確認事項を作り、メールは送信前に自分で読み返す。', sources: [plans, ['Claudeのコネクター一覧', 'https://claude.com/connectors']] },
+  ],
+  plans: [
+    { name: 'Free', price: '$0', use: '相談、編集、ファイル作成を利用枠内で試す。' },
+    { name: 'Pro', price: '$20 / 月', use: '使用量を増やし、タスクを委任したりClaude Codeを使ったりする。' },
+    { name: 'Max', price: '$100から / 月', use: 'Claudeを日常的に多く使い、Proより大きな枠が必要な場合。' },
+    { name: 'Ultra', price: '$200 / 月', use: '長い作業が多く、5時間枠や週次枠、認証条件の違いを検討する場合。' },
+  ],
+  pricingNote: '公式の米ドル表示で税別。Proには年$200の一括払いもあります。使用量はモデル・会話の長さ・添付の大きさに左右されます。Max・UltraのAPIクレジットはアプリの使用枠とは別に管理されます。',
+  pricingSources: [plans],
+  trial: {
+    intro: '公開資料や架空の文書を二つ使い、読み取りと文章の手直しを一続きで試します。',
+    prompt: '添付の資料2件を照合し、一致する点、食い違う点、資料にない点を分け、ページ番号を添えてください。その結果から、初めて読む人に向けたA4一枚の報告書を編集できる文書形式で作ってください。',
+    checks: ['同じ結論を裏づけるページが元資料にあるか。', '未記載の条件が推測で補われていないか。', '書き出した文書の日本語、見出し、改ページを確認できるか。'],
+  },
+  faqs: [
+    { question: 'Claudeで図解や写真を作れますか？', answer: 'コードで描く図解や、データから作るグラフはArtifactsや資料の作成機能で扱えます。写真やイラストの画像生成を重視するなら、対応するGeminiなどの画像機能も比較できます。', sources: [plans, ['Geminiの解説', '/ai/services/gemini/']] },
+    { question: '有料にすると使える回数は決まりますか？', answer: '使用量にはモデル、会話の長さ、ファイルなどが影響します。いま使っている作業で、どの枠の回復を待つことが多いかを見て判断できます。', sources: [plans] },
+    { question: '仕事の資料や連携アプリはどこまで渡せますか？', answer: '個人向けアカウントではモデル改善の設定やプライバシー条件を確認してください。組織の文書は、アカウントの契約、所属先の規程、連携先に渡す権限をそれぞれ確認します。', sources: [['Anthropicのプライバシーセンター', 'https://privacy.claude.com/']] },
+  ],
+} satisfies ServiceGuide;

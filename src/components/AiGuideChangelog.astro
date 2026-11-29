@@ -1,0 +1,237 @@
+---
+const updates = [
+  {
+    date: '2026-11-29',
+    title: '主要6サービスの料金・無料枠を再確認',
+    description: 'GPT-6.2のChat展開、Geminiの日本向けモデル対応、Claude・Muse・Copilotの利用条件と共通指数v5.0.2を反映。参考円換算は税・決済条件と分けて掲載。',
+  },
+  {
+    date: '2026-11-26',
+    title: 'Copilotの移行条件を補足',
+    description: '公式情報をもとに、個人Coworkの対象契約、旧Tasksの予約の再有効化、対象コンテンツ保持のためのサインイン期限を説明。',
+  },
+  {
+    date: '2026-11-25',
+    title: 'GPT-6.2のChat展開と共通指数を更新',
+    description: '有料プラン向けChatへの順次展開と、Pro推論・Work・Codexとの違いを反映。全9モデルの指数をv5.0.2で照合し、Gemini 4 Neonを62に更新。旧版は内容ハッシュ付きで保存。',
+  },
+  {
+    date: '2026-11-23',
+    title: 'Muse・Meta AIの提供条件を更新',
+    description: '専用モデルの段階提供と、Spacesの展開地域を反映。API向けWonderとアプリの内部モデル、共通ベンチマークの値を区別。',
+  },
+  {
+    date: '2026-11-22',
+    title: 'ChatGPT SpaceとProの利用条件を更新',
+    description: 'ChatGPT SpaceのPlusへの段階提供と共有条件、ProのAPIクレジットの申請・期限を反映。APIとChatGPT・Codexの枠を区別。',
+  },
+  {
+    date: '2026-11-21',
+    title: 'Claudeのモデル・機能の利用条件を更新',
+    description: 'ClaudeのFable利用条件、Max・UltraのAPIクレジットと申請・期限、Pro以上のSheets・Whiteboards（ベータ）を反映。API枠とアプリの使用量を区別。',
+  },
+  {
+    date: '2026-11-19',
+    title: 'Gemini 4 NeonとMuseの条件を更新',
+    description: 'Gemini 4 Neonの日本向けプランと無料の自動選択を反映。共通指数v5.0.1をNeonを含む9モデルへ更新。Museのプラン別電話枠と地域条件を追記。',
+  },
+  {
+    date: '2026-11-18',
+    title: 'GPT-6.2 Astra・Solの提供先を更新',
+    description: '定期確認でGPT-6.2 Astra・SolのWork／Codexへの段階提供とUltrafastの対象を反映。共通指数v5.0.1を8モデルに更新し、旧値は履歴へ保存。',
+  },
+  {
+    date: '2026-11-18',
+    title: '無料・有料の比較表を分けて掲載',
+    description: '無料・有料を別の7機能表に分離。ひまりとらぼまるが3つの使い方を解説。日本のGemini Tasksの無料提供も反映。',
+  },
+  {
+    date: '2026-11-17',
+    title: 'ChatGPTのモデルと利用枠を整理',
+    description: 'ChatGPTのChatとWork・Codexのモデル・利用枠を分け、GPT-6.1 Terraの提供先を反映。モデル表は行ごとの確認日を表示。',
+  },
+  {
+    date: '2026-11-16',
+    title: '主要6サービスの無料・有料の違いを再確認',
+    description: '公式情報で確認し、モデル・性能・実測は補足に整理。',
+  },
+  {
+    date: '2026-11-15',
+    title: '主要6サービスの比較を追加',
+    description: '主要6サービス、ロゴ、強みの会話、機能判定とモデル・性能表を追加。',
+  },
+];
+
+const latest = updates[0];
+const recent = updates.slice(0, 3);
+const older = updates.slice(3);
+const olderDate = older[0]?.date;
+const olderLabel = olderDate && `${Number(olderDate.slice(5, 7))}月${Number(olderDate.slice(8))}日以前の更新（${older.length}件）`;
+const formatDate = (date: string) => date.replaceAll('-', '.');
+---
+
+<details class="guide-updates" id="updates">
+  <summary class="update-toggle"><h2>確認日と更新内容を見る</h2></summary>
+  <div class="update-content">
+    <p class="update-latest">
+      <span>最終更新</span>
+      <time datetime={latest.date}>{formatDate(latest.date)}</time>
+    </p>
+    {[recent, older].map((entries, groupIndex) => {
+      const timeline = (
+        <ol class="update-timeline" role="list">
+          {entries.map(entry => (
+            <li class:list={['update-entry', { 'update-entry-latest': entry === latest }]}>
+              <time datetime={entry.date}>{formatDate(entry.date)}</time>
+              <div class="update-entry-copy">
+                <h3>{entry.title}</h3>
+                <p>{entry.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
+      return groupIndex === 0 ? timeline : olderLabel && (
+        <details class="update-archive">
+          <summary class="update-toggle">{olderLabel}</summary>
+          {timeline}
+        </details>
+      );
+    })}
+    <p class="update-note">料金・地域・機能が変わった際は、該当項目の確認日と変更内容を更新します。価格例は最安プランや全契約を意味しません。</p>
+  </div>
+</details>
+
+<script>
+  const updateHistory = document.querySelector<HTMLDetailsElement>('#updates');
+  const showLinkedHistory = () => {
+    if (!updateHistory || location.hash !== '#updates') return;
+    updateHistory.open = true;
+    requestAnimationFrame(() => {
+      if (location.hash === '#updates') updateHistory.scrollIntoView({ block: 'start' });
+    });
+  };
+  showLinkedHistory();
+  window.addEventListener('hashchange', showLinkedHistory);
+</script>
+
+<style>
+  .guide-updates {
+    margin-top: var(--guide-section-space);
+    scroll-margin-top: 110px;
+    border-block: 1px solid var(--line);
+  }
+  .update-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 9px 13px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .update-toggle::-webkit-details-marker { display: none; }
+  .update-toggle::after {
+    content: '';
+    flex: 0 0 8px;
+    height: 8px;
+    margin-inline-end: 3px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  details[open] > .update-toggle::after { transform: translateY(2px) rotate(225deg); }
+  .guide-updates > summary { padding-inline: 0 6px; }
+  .guide-updates h2 {
+    margin: 0;
+    font-size: clamp(1.0625rem, 2.2vw, 1.375rem);
+    line-height: 1.35;
+  }
+  .update-content { padding: 0 16px 12px; }
+  .update-latest {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 9px;
+    margin: 0 0 7px;
+    padding: 9px 0 8px;
+    border-bottom: 1px solid var(--line-strong);
+    font-size: .875rem;
+  }
+  .guide-updates time { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .update-timeline {
+    --timeline-axis: 132px;
+    --timeline-dot-y: 23px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .update-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 0 32px;
+    padding: 11px 12px 12px;
+    border-radius: 6px;
+  }
+  .update-entry + .update-entry { border-top: 1px solid var(--line); border-radius: 0; }
+  .update-entry-latest time { color: var(--teal-deep); }
+  .update-entry::before, .update-entry::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: var(--timeline-axis);
+    inset-block-start: var(--timeline-dot-y);
+    transform: translate(-50%, -50%);
+  }
+  .update-entry:not(:last-child)::before {
+    inset-block-end: calc(0px - var(--timeline-dot-y) - 1px);
+    width: 1px;
+    background: color-mix(in srgb, var(--teal) 52%, transparent);
+    transform: translateX(-50%);
+  }
+  .update-entry::after {
+    box-sizing: border-box;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid var(--teal-deep);
+    background: var(--bg);
+  }
+  .update-entry-latest::after { background: var(--teal-deep); }
+  .update-entry time { font-size: .875rem; line-height: 24px; }
+  .update-entry h3 {
+    margin: 0;
+    font-size: clamp(1rem, 1.7vw, 1.25rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .update-entry-copy p {
+    margin: 3px 0 0;
+    color: var(--fg-mid);
+    font-size: .875rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .update-archive { margin-top: 11px; }
+  .update-archive > summary {
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    min-height: 44px;
+    font-size: .875rem;
+    font-weight: 700;
+  }
+  .update-archive[open] > .update-timeline { margin-top: 7px; }
+  .update-note { margin: 9px 0 0; color: var(--fg-mid); font-size: .75rem; }
+
+  @media (max-width: 650px) {
+    .update-content { padding-inline: 10px; }
+    .update-timeline { --timeline-axis: 8px; --timeline-dot-y: 20px; }
+    .update-entry {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1px;
+      padding: 8px 3px 11px 22px;
+    }
+    .update-entry-copy p { font-size: .8125rem; }
+  }
+</style>

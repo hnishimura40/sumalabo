@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AiServiceLogo from '../../../components/AiServiceLogo.astro';
+import CharacterBubble from '../../../components/article/CharacterBubble.astro';
+import { featured } from '../../../data/ai-featured';
+import { serviceGuides, serviceGuidePath } from '../../../data/ai-service-guides';
+import type { ServiceGuide } from '../../../data/ai-service-guides/types';
+import localFigures from '../../../data/ai-service-guides/local-figures.json';
+import '../../../styles/ai-guide.css';
+import '../../../styles/ai-service-guide.css';
+
+export function getStaticPaths() {
+  return featured.map(profile => ({
+    params: { service: profile.id },
+    props: { profile, guide: serviceGuides[profile.id] },
+  }));
+}
+
+interface Props {
+  profile: typeof featured[number];
+  guide: ServiceGuide;
+}
+
+const { profile, guide } = Astro.props;
+type Figure = { file: string; width: number; height: number; alt: string; caption: string };
+const showLocalFigures = process.env.SUMALABO_LOCAL_GUIDE_IMAGES === '1'
+  && process.env.SUMALABO_BUILD_TARGET !== 'production';
+const figures: Record<string, Figure[]> = showLocalFigures ? localFigures[profile.id] : {};
+for (const name of Object.keys(figures)) {
+  if (!guide.features.some(feature => feature.name === name)) {
+    throw new Error(`No matching feature for ${profile.id}: ${name}`);
+  }
+}
+const path = serviceGuidePath(profile.id);
+const heroFile = profile.id === 'gemini' ? 'gemini-hero-glass.webp' : `${profile.id}-hero.webp`;
+const title = `${profile.name}の使い方・料金・できること`;
+const canonical = new URL(path, Astro.site).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'AI比較ガイド', item: new URL('/ai/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: profile.name, item: canonical },
+  ],
+};
+---
+
+<BaseLayout title={title} description={guide.summary} canonicalPath={path} ogType="article">
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  <article class:list={['ai-guide', 'service-guide', `service-${profile.id}`]}>
+    <nav class="ai-breadcrumb" aria-label="パンくず">
+      <a href="/ai/">AI比較ガイド</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{profile.name}</span>
+    </nav>
+
+    <header class="service-hero">
+      <div class="service-hero-copy">
+        <div class="service-identity">
+          <AiServiceLogo id={profile.id} size={48} />
+          <div><strong>{profile.name}</strong><p>{profile.entry.provider} · 日本の個人利用向け</p></div>
+        </div>
+        <h1>{profile.name}でできること</h1>
+        <p class="service-headline">{guide.headline}</p>
+        <p class="service-intro">{guide.summary}</p>
+        <p class="service-edition">初版 <time datetime="2026-11-29">2026年11月29日</time></p>
+      </div>
+      <div class="service-hero-visual" aria-hidden="true">
+        <img src={`/images/ai-guide/${heroFile}`} alt="" width="1056" height={profile.id === 'gemini' ? 629 : 630} decoding="async" fetchpriority="high" />
+      </div>
+      <aside class="service-fit" aria-label="無料と有料の選び方">
+        <dl>
+          <div><dt>向いている人</dt><dd>{guide.fit}</dd></div>
+          <div><dt>無料でできること</dt><dd>{guide.free}</dd></div>
+          <div><dt>有料にする目安</dt><dd>{guide.upgrade}</dd></div>
+        </dl>
+      </aside>
+    </header>
+
+    <nav class="service-jump" aria-label="ページ内の目次">
+      <a href="#features">機能と使い分け</a>
+      <a href="#plans">料金と利用枠</a>
+      <a href="#trial">試し方</a>
+      <a href="#faq">よくある疑問</a>
+    </nav>
+
+    <section class="service-section" id="features" aria-labelledby="features-heading">
+      <h2 id="features-heading">機能と使い分け</h2>
+      {showLocalFigures && (
+        <p class="service-note">画像はローカル確認用の添付資料です。原画像の出典・転載条件には未確認のものが含まれます。</p>
+      )}
+      <div class="service-dialogue">
+        <CharacterBubble speaker="himari" mood="curious">{guide.conversation.question}</CharacterBubble>
+        <CharacterBubble speaker="labo" mood="point">{guide.conversation.answer}</CharacterBubble>
+      </div>
+      <div class="service-feature-grid">
+        {guide.features.map(feature => (
+          <section class="service-feature">
+            <h3>{feature.name}</h3>
+            <p class="service-access">{feature.access}</p>
+            <p class="service-feature-description">{feature.description}</p>
+            {figures[feature.name] && (
+              <div class:list={['service-figures', { 'service-figures-pair': figures[feature.name].length === 2 }]}>
+                {figures[feature.name].map(figure => {
+                  const src = `/local-preview/ai-service-images/${profile.id}/${figure.file}`;
+                  return (
+                    <figure>
+                      <a href={src} aria-label={`${figure.alt}を拡大`}>
+                        <img src={src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
+                      </a>
+                      <figcaption>{figure.caption}</figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+            )}
+            <p class="service-example"><strong>使い方の例</strong> {feature.example}</p>
+            <ul class="service-sources" aria-label="公式資料">
+              {feature.sources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+
+    <section class="service-section" id="plans" aria-labelledby="plans-heading">
+      <h2 id="plans-heading">料金と利用枠</h2>
+      <p>{guide.pricingNote}</p>
+      <div class="service-plan-wrap">
+        <table class="ai-plain-table service-plan-table">
+          <caption class="service-sr-only">{profile.name}の個人向けプラン</caption>
+          <thead><tr><th scope="col">プラン</th><th scope="col">価格</th><th scope="col">選ぶ目安</th></tr></thead>
+          <tbody>
+            {guide.plans.map(plan => (
+              <tr><th scope="row">{plan.name}</th><td>{plan.price}</td><td>{plan.use}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul class="service-sources" aria-label="料金・利用枠の出典">
+        {guide.pricingSources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="service-section" id="trial" aria-labelledby="trial-heading">
+      <h2 id="trial-heading">まず一つ試すなら</h2>
+      <div class="service-trial-grid">
+        <div>
+          <p>{guide.trial.intro}</p>
+          <div class="service-prompt"><h3>依頼文の例</h3><blockquote>{guide.trial.prompt}</blockquote></div>
+        </div>
+        <div>
+          <h3>結果を見るポイント</h3>
+          <ul class="service-checks">{guide.trial.checks.map(check => <li>{check}</li>)}</ul>
+          <a class="service-action" href={profile.website}>{profile.name}の公式サイトで試す</a>
+        </div>
+      </div>
+      {guide.evidence && (
+        <aside class="service-evidence">
+          <h3>{guide.evidence.label}</h3>
+          <p>{guide.evidence.description}</p>
+          {guide.evidence.links && <ul class="service-sources">
+            {guide.evidence.links.map(([label, url]) => (
+              <li><a href={url} download={url.startsWith('/data/') || undefined}>{label}</a></li>
+            ))}
+          </ul>}
+        </aside>
+      )}
+      <p class="service-note">使い方の例は編集部の提案です。実績や成功率は利用時の条件や課題によって変わります。<a href="/ai/tests/">すまラボの独自実測と条件</a></p>
+    </section>
+
+    <section class="service-section" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">よくある疑問</h2>
+      {guide.faqs.map(faq => (
+        <details class="service-faq">
+          <summary>{faq.question}</summary>
+          <p>{faq.answer}</p>
+          {faq.sources && <ul class="service-sources">
+            {faq.sources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
+          </ul>}
+        </details>
+      ))}
+    </section>
+
+    <footer class="service-footer">
+      <h2>ほかのAIも見る</h2>
+      <nav class="service-related" aria-label="ほかのAIの個別ガイド">
+        {featured.filter(other => other.id !== profile.id).map(other => (
+          <a href={serviceGuidePath(other.id)}><AiServiceLogo id={other.id} size={26} />{other.name}</a>
+        ))}
+      </nav>
+      <a href="/ai/#major-compare">6サービスの無料・有料を比較する</a>
+    </footer>
+  </article>
+</BaseLayout>

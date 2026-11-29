@@ -91,8 +91,8 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   dots: {
     country: '米国', countryNote: openaiNote,
-    price: '個人は対象Pro（月$100・$200・$500）の利用条件。Enterpriseは別の定額／従量条件。組織preview無料は11/4〜18限定、11/18課金開始。Work/Codexへの委任は別料金条件。',
-    japan: 'Proは18歳以上・段階提供。除外地域はEEA・スイス・英国で、日本は除外されていない。Business Premium・Enterprise等はワークスペース資格・管理者設定も条件。', japanStatus: 'conditional',
+    price: '対象Proと一部Plus。Enterpriseは別の定額／従量条件。Work/Codexへの委任は別料金条件。',
+    japan: '個人は18歳以上。Plusには段階提供。除外地域はEEA・スイス・英国で、日本は除外されていない。Business Premium・Enterprise等はワークスペース資格・管理者設定も条件。', japanStatus: 'conditional',
     sources: [openaiCountry, openaiJapan, openaiPlans, s('Dots地域・年齢・組織料金・期間条件', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot')],
   },
   muse: {

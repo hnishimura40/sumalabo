@@ -20,7 +20,8 @@ assert.notEqual(planTables.free,planTables.paid);
 const planCell=(plan,axis,id)=>planTables[plan].match(new RegExp('<tr[^>]*data-capability="'+axis+'"[^>]*>([\\s\\S]*?)</tr>'))[1].match(new RegExp('<td[^>]*data-featured-column="'+id+'"[^>]*>([\\s\\S]*?)</td>'))[0];
 assert.match(planCell('free','video','gemini'),/data-capability-status="no"/);
 assert.match(planCell('paid','video','gemini'),/data-capability-status="yes"/);
-assert.match(planCell('free','automation','chatgpt'),/data-capability-status="no"/);
+assert.match(planCell('free','automation','chatgpt'),/data-capability-status="limited"/);
+assert.match(planCell('free','automation','chatgpt'),/同時3件・1日1回まで/);
 assert.match(planCell('paid','automation','chatgpt'),/data-capability-status="yes"/);
 assert.match(planCell('paid','video','grok'),/Premium/);
 assert.match(planCell('free','automation','muse'),/data-capability-status="yes"/);
@@ -59,6 +60,15 @@ for(const id of payload.featured)assert.ok(home.includes(`href="/ai/#major-detai
 assert.ok(html.includes(`<title>${publication.title} | すまラボ</title>`));
 const collection=schema(html).find(n=>n['@type']==='CollectionPage');assert.equal(collection.mainEntity.numberOfItems,6);assert.equal(collection.dateModified,publication.dateModified);
 const covered=new Set();const pages=[['/ai/',html]];
+for (const id of payload.featured) {
+ const route=`/ai/services/${id}/`;
+ assert.ok(html.includes(`href="${route}"`), `Missing AI card link for ${id}`);
+ const page=read(route);
+ assert.match(page, /<table[^>]*service-plan-table/);
+ assert.equal((page.match(/<details[^>]*service-faq/g)||[]).length, 3);
+ assert.ok(payload.featured.filter(other=>other!==id).every(other=>page.includes(`href="/ai/services/${other}/"`)));
+ pages.push([route,page]);
+}
 for(const section of payload.sections){
  assert.ok(html.includes('href="/ai/'+section.slug+'/"'));
  const route='/ai/'+section.slug+'/';const page=read(route);pages.push([route,page]);
