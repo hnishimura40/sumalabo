@@ -44,6 +44,8 @@ import CharacterBubble from "../../src/components/article/CharacterBubble.astro"
 | `Note` | 「調査時点」注記・軽い補足 | 強い注意は `Callout kind="unc"` を使う |
 | `CharacterBubble` | ひまり=読者目線の疑問、らぼまる=整理・注意 | mood: himari `curious/aha/explain`、labo `smile/point/worried`。`labo worried` は unc ボックス併設が定型 |
 
+背景に重ねる吹き出し画像には、[キャラクター表示部品の透過仕様](character_components_spec.md#吹き出し用イラストの背景透過)を適用する。
+
 ## 既存ルールとの関係
 
 - 図解スライド（`article-slide-section` + `slide-reading-note`）の書式は **従来どおり**（CLAUDE.md 準拠）。v3 コンポーネントはそれを置き換えない（併用する）

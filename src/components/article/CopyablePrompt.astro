@@ -1,0 +1,86 @@
+---
+interface Props {
+  label: string;
+  prompt: string;
+}
+
+const { label, prompt } = Astro.props;
+---
+
+<div class="copyable-prompt" data-copyable-prompt>
+  <div class="prompt-toolbar">
+    <strong>{label}</strong>
+    <button type="button" aria-label={`${label}をコピー`} hidden>コピー</button>
+  </div>
+  <pre><code>{prompt}</code></pre>
+  <p class="copy-status" role="status"></p>
+</div>
+
+<script>
+  for (const example of document.querySelectorAll('[data-copyable-prompt]')) {
+    const button = example.querySelector('button');
+    const code = example.querySelector('code');
+    const status = example.querySelector('[role="status"]');
+    if (!button || !code || !status) continue;
+
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        status.textContent = '依頼文をコピーしました。';
+      } catch {
+        const selection = window.getSelection();
+        if (selection) {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        status.textContent = '自動でコピーできませんでした。本文を手動でコピーしてください。';
+      }
+    });
+  }
+</script>
+
+<style>
+  .copyable-prompt {
+    margin: 1.25rem 0 1.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elev);
+  }
+  .prompt-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    padding: .7rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  button {
+    min-height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: .35rem .8rem;
+    background: var(--bg-elev);
+    color: var(--teal-deep);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:hover { background: var(--teal-tint); }
+  button:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .copyable-prompt pre {
+    margin: 0;
+    padding: 1rem;
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .copyable-prompt code { font: inherit; }
+  .copyable-prompt .copy-status { margin: 0; padding: 0 1rem .8rem; color: var(--fg-mid); }
+  .copyable-prompt .copy-status:empty { padding: 0; }
+</style>

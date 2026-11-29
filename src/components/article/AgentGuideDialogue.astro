@@ -1,0 +1,21 @@
+---
+import CharacterBubble from "./CharacterBubble.astro";
+
+interface Props {
+  lines: { speaker: "ひまり" | "らぼまる"; text: string }[];
+}
+
+const { lines } = Astro.props;
+const avatars = {
+  "ひまり": { speaker: "himari", avatarSrc: "/images/characters/faces/himari-curious-agent-guide.webp" },
+  "らぼまる": { speaker: "labo", avatarSrc: "/images/characters/faces/labo-point-agent-guide.webp" },
+} as const;
+---
+
+<div class="agent-dialogue" aria-label="ひまりとらぼまるの会話">
+  {lines.map(({ speaker, text }) => (
+    <CharacterBubble {...avatars[speaker]}>
+      {text}
+    </CharacterBubble>
+  ))}
+</div>

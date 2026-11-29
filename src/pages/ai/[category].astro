@@ -15,6 +15,7 @@ const places={cloud:'クラウド',local:'端末内',hybrid:'端末内／クラ�
 const comparisonData={entries:list.map(e=>({...e,logo:logoSources.find(l=>l.id===e.id)?.path,priceEntrance:priceEntrances[e.id],axes:section.axes.map(a=>axisText(e,a,section.slug))})),axes:section.axes.map(a=>a.label),places,japanLabels};
 ---
 <AiGuideLayout title={section.title} description={section.description} path={`/ai/${section.slug}/`} current={section.shortTitle}>
+ {section.slug==='agents'&&<p class="ai-callout">初めての方は <a href="/articles/ai-agent-guide/">AIエージェント入門</a> へ。チャットAIとの違いを図解し、成果物の見本とそのまま使える依頼文を紹介しています。</p>}
  <details class="ai-callout ai-reading-note"><summary>{section.question} <span>比較の見方</span></summary><p>{section.note}</p></details>
  {isModels?<AiEvidence mode="models" />:<>
  <form id="ai-filters" class="ai-filters" role="search"><label class="search-field">この分類で検索<input id="ai-search" type="search" placeholder="サービス名・特徴" autocomplete="off" /></label><label hidden={countries.length<2}>開発元の国・地域<select id="ai-country" aria-label="開発元の国・地域"><option value="">すべて</option>{countries.map(c=><option value={c}>{c}</option>)}</select></label><label hidden={statusCount<2}>日本で使う条件<select id="ai-japan" aria-label="日本で使う条件"><option value="">すべて</option>{Object.entries(japanLabels).filter(([key])=>list.some(e=>e.japanStatus===key)).map(([key,label])=><option value={key}>{label}</option>)}</select></label><button type="reset">条件を戻す</button></form>
