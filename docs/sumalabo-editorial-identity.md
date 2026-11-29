@@ -135,7 +135,7 @@ AIを主軸にする選定は [記事選定ルール](scout-selection-policy.md)
 
 共通レイアウトで WebSite と Organization を出力する。WebSite の SearchAction は実際のサイト内検索、Organization の sameAs は公式Xを指す。記事テンプレートは Article と BreadcrumbList を出力し、画面にも公開日・更新日と同じ順序・名称のパンくずを表示する。記事タイトル・著者・発行者・画像と同じ情報をJSON-LDに使う。評価や価格など画面に掲載していない情報は追加しない。
 
-公開日は記事の pubDate、設定がなければ publishAt の日本時間の日付を使う。両方の記録がない旧記事には、従来の Article で使われていた更新日を引き継ぐ。比較記事のFAQは、確認した公式資料へのリンクを付けて本文に置く。Google向け noindex と速報の例外は既存の編集方針を適用する。
+公開日は記事の pubDate、設定がなければ publishAt の日本時間の日付を使う。両方の記録がない旧記事には、従来の Article で使われていた更新日を引き継ぐ。JSON-LD と画面の time 要素には、公開日と同じ日の publishAt、更新日と同じ日の updatedAt を日本時間 +09:00 にそろえて出力する。日付しか記録していない場合は、その日の始まり 00:00:00 を日付の表現に使う。比較記事のFAQは、確認した公式資料へのリンクを付けて本文に置く。Google向け noindex と速報の例外は既存の編集方針を適用する。
 
 ## 画像の表示と出典
 

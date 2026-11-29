@@ -29,11 +29,11 @@ const referenceDetails = {
   "ahamo-iphone-18-pro-256": { label: "iPhoneの上位モデル", use: "動画編集や負荷の大きいゲームも使う人。A20 Proと256GB。" },
 };
 const references = activeRows.filter(row => row.status === "verified" && row.id in referenceDetails);
-const points = activeRows.map(row => ({
+const scatterPoint = (row: typeof activeRows[number]) => ({
   id: row.id, name: row.model, carrier: mobileCarrierLinks[row.carrier as MobileCarrierKey].label,
   yen: row.mnpYen, reference: row.id in referenceDetails, cpu: row.benchmark?.score?.multi ?? null,
   weight: numericSpec(row.specs.weight), screen: numericSpec(row.specs.display),
-}));
+});
 ---
 
 <section class="mnp-prices" aria-labelledby="mnp-prices-title" data-mnp-prices>
@@ -76,7 +76,8 @@ const points = activeRows.map(row => ({
     </tr></thead>
     <tbody role="rowgroup">
       {activeRows.map(row => <tr role="row" data-mnp-id={row.id} data-carrier={row.carrier} data-price={row.mnpYen}
-          data-checked={row.checkedAt} data-ends={row.endsAt} data-state={row.status}>
+          data-checked={row.checkedAt} data-mnp-ends={row.endsAt} data-state={row.status}
+          data-mnp-point={JSON.stringify(scatterPoint(row))}>
           <th scope="row" role="rowheader">
             <div class:list={["mnp-device", { "mnp-device--photo": "photo" in row && row.photo }]}>
               {"photo" in row && row.photo && <figure class="mnp-photo">
@@ -142,7 +143,7 @@ const points = activeRows.map(row => ({
     </tbody>
   </table>
   <p data-mnp-empty hidden={activeRows.length > 0}>該当する機種がありません。会社や価格帯を変えてください。</p>
-  <MnpPriceScatter points={points}>
+  <MnpPriceScatter>
     {references.length > 1 && <div class="mnp-reference" data-mnp-references>
       <h3>価格帯ごとに何が違う？</h3>
       <p>乗り換え一括の掲載価格です。最新の受付条件は公式価格で確認できます。</p>
@@ -150,7 +151,7 @@ const points = activeRows.map(row => ({
         {references.map(row => {
           const detail = referenceDetails[row.id as keyof typeof referenceDetails];
           const score = row.benchmark?.score;
-          return <li data-mnp-reference-id={row.id} class:list={{ "mnp-reference-with-photo": "photo" in row && row.photo }}>
+          return <li data-mnp-reference-id={row.id} data-mnp-ends={row.endsAt} class:list={{ "mnp-reference-with-photo": "photo" in row && row.photo }}>
             {"photo" in row && row.photo && <figure class="mnp-reference-photo">
               <img src={row.photo.src} alt={row.photo.alt} width="112" height="136" loading="lazy" decoding="async" />
               <figcaption>
@@ -202,9 +203,9 @@ const points = activeRows.map(row => ({
       let nextExpiry = Infinity;
       for (const row of rows) {
         const price = Number(row.dataset.price);
-        const ended = isDeviceOfferEnded({ status: row.dataset.state, endsAt: row.dataset.ends }, now);
+        const ended = isDeviceOfferEnded({ status: row.dataset.state, endsAt: row.dataset.mnpEnds }, now);
         const stale = now - Date.parse(row.dataset.checked!) >= 48 * 60 * 60 * 1000;
-        const deadline = Date.parse(row.dataset.ends ?? "");
+        const deadline = Date.parse(row.dataset.mnpEnds ?? "");
         if (!ended && deadline > now) nextExpiry = Math.min(nextExpiry, deadline);
         const reference = references.get(row.dataset.mnpId);
         if (reference) reference.hidden = ended;

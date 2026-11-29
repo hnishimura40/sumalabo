@@ -50,6 +50,7 @@ const articles = defineCollection({
     tags: z.array(z.string()).default([]),
     pubDate: z.string().default(""),
     updated: z.string(),
+    updatedAt: z.string().optional(),
     publishAt: z.string().default(""),
     // 広告(アフィリエイトリンク)を含む記事は true にする（ステマ規制対応）。
     // true のとき記事冒頭に「本記事は広告（アフィリエイトリンク）を含みます」を自動表示。
