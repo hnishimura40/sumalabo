@@ -694,7 +694,9 @@ html.dark .theme-toggle-icon {
   font-weight: 700;
   font-size: 15px;
   color: var(--brand);
-  margin-bottom: 10px;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
 }
 
 .summary ol,

@@ -89,6 +89,27 @@ export default function App() {
 
         <SearchInsights sites={snapshot.sites} />
 
+        <section className="rounded-xl border border-white/10 p-4" aria-labelledby="sumalabo-google-index">
+          <h2 id="sumalabo-google-index" className="text-base font-bold">すまラボのGoogle登録状況</h2>
+          {snapshot.indexCoverage ? (
+            <>
+              <p className="mt-2 text-lg font-semibold">
+                登録済み {snapshot.indexCoverage.indexed}件／対象{snapshot.indexCoverage.total}件
+              </p>
+              <p className="mt-1 text-sm text-slate-400">
+                {snapshot.indexCoverage.previousDelta === null
+                  ? '前週比は未集計'
+                  : new Intl.NumberFormat('ja-JP', { signDisplay: 'exceptZero' })
+                      .format(snapshot.indexCoverage.previousDelta) + '件（前週比）'}
+                {snapshot.indexCoverage.unknown > 0 && ` · 判定未取得 ${snapshot.indexCoverage.unknown}件`}
+                {' · 確認 '}{formatDateTime(snapshot.indexCoverage.checkedAt)}
+              </p>
+            </>
+          ) : (
+            <p className="mt-2 text-sm text-slate-400">登録状況の取得結果はまだありません。</p>
+          )}
+        </section>
+
         <Simulator simulator={snapshot.simulator} />
 
         <footer className="pb-4 pt-2 text-center text-[0.7rem] text-slate-500">

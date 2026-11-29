@@ -33,6 +33,7 @@ const articles = defineCollection({
     thumbnail: z.string().default(""),
     thumbnailAlt: z.string().default(""),
     heroIllustration: z.string().startsWith("/images/").optional(),
+    heroIllustrationAlt: z.string().default(""),
     draft: z.boolean().default(false),
     status: articleStatus,
     reviewMethod: z.literal("automated").optional(),

@@ -387,7 +387,9 @@ html.dark .article-shell.article-shell--comparison {
 .article-shell.article-shell--mnp { --guide-links: 3; }
 
 .article-shell.article-shell--mnp .article-header .mnp-hero-date {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
   margin-top: .85em;
   color: var(--hero-copy);
   font: 650 clamp(.95rem, 1.55vw, 1.25rem)/1.3 var(--guide-display);

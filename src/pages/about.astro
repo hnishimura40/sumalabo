@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config/site";
 ---
 
 <BaseLayout
@@ -87,11 +88,24 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </section>
 
       <section class="static-card">
-        <h2>運営者</h2>
-        <p>すまラボ編集部</p>
-        <p>
-          記事制作でのAIの使い方は<a href="/ai-policy/">AI利用ポリシー</a>で、情報の取り扱いは<a href="/disclaimer/">免責事項</a>で明示しています。ご連絡は<a href="/contact/">お問い合わせ</a>からお願いします。
-        </p>
+        <h2>編集体制</h2>
+        <p>すまラボ編集部が、テーマの選定、情報の確認、公開、訂正を担います。資料の整理、下書きや図解にはAIを活用します。確認の方法は記事によって異なり、自動チェックや人による確認を行います。<a href="/ai-policy/">AI利用ポリシー</a></p>
+      </section>
+
+      <section class="static-card">
+        <h2>記事を作って確認する手順</h2>
+        <ol>
+          <li>メーカーの仕様表、提供会社の料金表・適用条件、官公庁の発表など、記事の根拠となる一次情報を確認します。</li>
+          <li>比較する機種・容量・契約区分・確認日をそろえます。端末代、月額、手数料、ポイントは分けて扱い、価格が分からない場合は確認中と示します。</li>
+          <li>公開前に数字、日付、固有名詞、出典へのリンクを照合します。生成図解も、本文と食い違う数字や文言がないかを確認します。</li>
+        </ol>
+      </section>
+
+      <section class="static-card">
+        <h2>更新と訂正</h2>
+        <p>携帯キャンペーンと定点観測の端末価格は、原則として毎日、公式情報の変更を確認します。AI比較も日次で料金や提供内容を確認し、変化を確認できたときに記事を更新します。選び方ガイドは、比較条件や製品が変わったときに見直します。</p>
+        <p>誤りのご連絡は<a href="/contact/">お問い合わせ</a>から受け付けます。該当箇所を一次情報と照合し、誤りが分かり次第訂正します。価格や対象条件など読者の判断に関わる訂正では、必要に応じて日付と変更の要点を記事に示します。</p>
+        <p><a href={siteConfig.sameAs[0]}>すまラボ公式X（@suma_labo）</a> ・ <a href="/disclaimer/">免責事項</a></p>
       </section>
     </div>
   </section>
