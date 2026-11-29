@@ -53,8 +53,10 @@ const isMnpGuide = article.slug === "mnp-smartphone-price-comparison";
 const isReturnPriceWatch = article.slug === "iphone-18-pro-return-price-watch";
 const isAgentEditorial = article.slug === "ai-agent-guide";
 const isGithubEditorial = article.slug === "github-ai-guide";
-const isGuideEditorial = isAgentEditorial || isGithubEditorial;
+const isAssistantEditorial = article.slug === "always-on-ai-assistant-guide";
+const isGuideEditorial = isAgentEditorial || isGithubEditorial || isAssistantEditorial;
 const guideTitle = isGuideEditorial ? article.title.match(/^(.+？)\s*(.+)$/u) : null;
+const assistantTitle = isAssistantEditorial ? article.title.match(/^(.+？)\s*(アプリを閉じても働くAI)の(.+)$/u) : null;
 const guideSourceChecked = "2026-11-29";
 const githubToc = [
   { slug: "github-basics", text: "まず30秒で分かるGitHub" },
@@ -75,11 +77,22 @@ const guideQuickLinks = isGithubEditorial ? [
   { href: "#なぜaiが仕事を進められるの", text: "仕組みを知る", symbol: "flow" },
   { href: "#無料で試す手順", text: "無料で試す", symbol: "play" },
 ];
+const assistantQuickLinks = [
+  { href: "#assistant-modes", text: "AIの3つの使い方" },
+  { href: "#assistant-triggers", text: "何が動いているの？" },
+  { href: "#assistant-runtime", text: "どこで動く？" },
+  { href: "#assistant-comparison", text: "サービス比較" },
+  { href: "#assistant-practice", text: "実践編" },
+  { href: "#assistant-permissions", text: "任せる範囲" },
+  { href: "#assistant-faq", text: "よくある質問" },
+  { href: "#assistant-conclusion", text: "まとめ" },
+];
 const isEditorialGuide = isMnpGuide || isReturnPriceWatch || isCampaignGuide;
 const usesSharedEditorial = isMnpGuide || isCampaignGuide;
-const heroImage = article.heroIllustration || article.thumbnail;
+const assistantDesktopCover = isAssistantEditorial ? article.heroIllustration : undefined;
+const heroImage = isAssistantEditorial ? article.thumbnail : article.heroIllustration || article.thumbnail;
 const showHeroImage = !renewal && Boolean(heroImage);
-const hasIllustratedHero = showHeroImage && Boolean(article.heroIllustration);
+const hasIllustratedHero = showHeroImage && !isAssistantEditorial && Boolean(article.heroIllustration);
 const watchTitle = isReturnPriceWatch ? article.title.match(/^(.+の)(2年返却.+?)(【.+】)$/) : null;
 const editorialTitle = isMnpGuide
   ? article.title.match(/^(.+で)(安く買えるスマホ)$/)
@@ -163,8 +176,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema).replace(/</g, "\\u003c")} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")} />
-  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch}]}>
-    {!isGithubEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
+  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch}]}>
+    {!isGithubEditorial && !isAssistantEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">{siteConfig.siteName}</a>
       <span aria-hidden="true">›</span>
       <a href={articleCollection.path}>{articleCollection.name}</a>
@@ -181,18 +194,23 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     {/* サイト内検索: header はタイトル(h1)だけを索引に入れる。h1 の見出し重みを効かせるため header を索引ルートにする */}
     <header class:list={["article-header", { "article-header--with-image": showHeroImage, "article-header--illustrated": hasIllustratedHero }]} data-pagefind-body>
       <div class="article-heading">
-        {isGithubEditorial ? <p class="github-cover-label" data-pagefind-ignore="all">AIでつくる開発のはじめの一歩</p> : <div class="meta-row" data-pagefind-ignore="all">
+        {isGithubEditorial ? <p class="github-cover-label" data-pagefind-ignore="all">AIでつくる開発のはじめの一歩</p> : isAssistantEditorial ? <p class="assistant-cover-label" data-pagefind-ignore="all">すまラボ｜AI入門シリーズ</p> : <div class="meta-row" data-pagefind-ignore="all">
           <span>{watchTitle ? "定点観測 ／ 256GB" : renewal && article.type!=="news" ? `毎月更新 ／ ${article.updated.slice(0,4)}年${Number(article.updated.slice(5,7))}月号` : article.category}</span>
           {!isMnpGuide && <time class="article-published" datetime={datePublished}>公開日 {publishedDate}</time>}
           {!isMnpGuide && <time class="article-updated" datetime={dateModified}>更新日 {article.updated}</time>}
         </div>}
-        <h1 data-pagefind-weight="10">{guideTitle ? <><span class="agent-editorial-title">{guideTitle[1]}</span>{" "}<span class="agent-editorial-title-detail">{guideTitle[2]}</span></> : renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : article.title}</h1>
+        <h1 data-pagefind-weight="10">{assistantTitle ? <>
+          <span class="agent-editorial-title">{assistantTitle[1]}</span>{" "}
+          <span class="agent-editorial-title-detail">{assistantTitle[2]}<span class="assistant-title-join">の</span></span>
+          <span class="assistant-title-secondary">{assistantTitle[3]}</span>
+        </> : guideTitle ? <><span class="agent-editorial-title">{guideTitle[1]}</span>{" "}<span class="agent-editorial-title-detail">{guideTitle[2]}</span></> : renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : article.title}</h1>
         {isMnpGuide && <div class="mnp-hero-date" data-pagefind-ignore="all">
           <time class="article-published" datetime={datePublished}>公開日 {publishedDate}</time>
           <time class="article-updated" datetime={dateModified}>更新日 {article.updated}</time>
         </div>}
-        {!isEditorialGuide && !isGithubEditorial && <p data-pagefind-ignore="all">{article.description}</p>}
-        {isGuideEditorial && <nav class="agent-guide-nav" aria-label="読みたいところへ" data-pagefind-ignore="all">
+        {!isEditorialGuide && !isGithubEditorial && !isAssistantEditorial && <p data-pagefind-ignore="all">{article.description}</p>}
+        {isAssistantEditorial && <p class="assistant-cover-date" data-pagefind-ignore="all">公式情報の確認日 <time datetime={guideSourceChecked}>2026年11月29日</time></p>}
+        {isGuideEditorial && !isAssistantEditorial && <nav class="agent-guide-nav" aria-label="読みたいところへ" data-pagefind-ignore="all">
           {guideQuickLinks.map(({ href, text, symbol }) => <a href={href}>
             <span class:list={["agent-nav-icon", `agent-nav-icon--${symbol}`]} aria-hidden="true"></span><span>{text}</span>
           </a>)}
@@ -200,7 +218,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       </div>
       {showHeroImage && (
         <figure class="article-hero-media" data-pagefind-ignore="all">
-          <img
+          {assistantDesktopCover ? <picture class="assistant-cover-picture">
+            <source media="(min-width: 900px)" srcset={assistantDesktopCover} width="688" height="180" />
+            <img class="article-thumbnail" src={heroImage} alt={article.thumbnailAlt || ""} loading="eager" fetchpriority="high" width="1280" height="720" />
+          </picture> : <img
             class="article-thumbnail"
             src={heroImage}
             alt={hasIllustratedHero ? article.heroIllustrationAlt || "" : article.thumbnailAlt || ""}
@@ -208,12 +229,19 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
             fetchpriority="high"
             width={heroWidth}
             height={heroHeight}
-          />
+          />}
         </figure>
       )}
     </header>
 
-    {isGuideEditorial && <div class:list={["agent-editorial-meta", { "github-article-meta": isGithubEditorial }]} data-pagefind-ignore="all">
+    {isAssistantEditorial && <nav class="assistant-jumps" aria-label="記事の目次" data-pagefind-ignore="all">
+      <span class="assistant-jumps-label" aria-hidden="true">目次</span>
+      <ul>{assistantQuickLinks.map(({ href, text }, index) =>
+        <li><a href={href}>{index < 7 && <span aria-hidden="true">{index + 1}. </span>}{text}</a></li>
+      )}</ul>
+    </nav>}
+
+    {isGuideEditorial && !isAssistantEditorial && <div class:list={["agent-editorial-meta", { "github-article-meta": isGithubEditorial }]} data-pagefind-ignore="all">
       {isGithubEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト">
         <a href="/">{siteConfig.siteName}</a><span aria-hidden="true">›</span>
         <a href={articleCollection.path}>{articleCollection.name}</a><span aria-hidden="true">›</span>
@@ -234,7 +262,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     </nav>}
 
     {
-      !renewal && showToc && (
+      !renewal && !isAssistantEditorial && showToc && (
         <details class="article-toc" id="article-toc">
           <summary>目次</summary>
           <ol>
@@ -356,6 +384,23 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
 </BaseLayout>
 
 <script>
+  const assistantGuide = document.querySelector(".article-shell--assistant-editorial");
+  if (assistantGuide) {
+    const revealAssistantFold = (hash: string) => {
+      if (!hash.startsWith("#assistant-")) return;
+      const fold = document.getElementById(hash.slice(1))?.closest<HTMLDetailsElement>(".assistant-fold");
+      if (fold && assistantGuide.contains(fold)) fold.open = true;
+    };
+
+    revealAssistantFold(window.location.hash);
+    window.addEventListener("hashchange", () => revealAssistantFold(window.location.hash));
+    assistantGuide.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const jump = event.target.closest<HTMLAnchorElement>('a[href^="#assistant-"]');
+      if (jump) revealAssistantFold(jump.hash);
+    });
+  }
+
   // 目次: PC幅では開いた状態にする（モバイルは折りたたみのまま）
   {
     const toc = document.getElementById("article-toc") as HTMLDetailsElement | null;
