@@ -137,4 +137,31 @@
     .campaign-offer-body dl > div { grid-template-columns: 1fr; }
     .campaign-offer-body :is(dt, dd) { padding: 10px 12px; }
   }
+
+  /* Keep both comparison tables legible on the actual page background.
+     Scoped to this guide so other article/table designs are unaffected. */
+  .article-shell.article-shell--campaign-guide .article-content table :is(th, td, span, strong, a) {
+    color: var(--article-table-ink);
+  }
+  html.dark .article-shell.article-shell--campaign-guide {
+    --campaign-readable-rule: color-mix(in srgb, var(--fg) 55%, var(--bg));
+  }
+  html.dark .article-shell.article-shell--campaign-guide .article-content table :is(th, td) {
+    border-color: var(--campaign-readable-rule);
+  }
+  html.dark .article-shell.article-shell--campaign-guide .mobile-campaigns .campaign-table tbody tr {
+    border-color: var(--campaign-readable-rule);
+  }
+  html.dark .article-shell.article-shell--campaign-guide .mobile-campaigns .campaign-table :is(th, td) {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  html.dark .article-shell.article-shell--campaign-guide .mobile-campaigns .campaign-table :is(.campaign-row-label, tbody th a),
+  html.dark .article-shell.article-shell--campaign-guide .mobile-campaigns .campaign-table td::before {
+    font-size: 14px;
+  }
+  html.dark .article-shell.article-shell--campaign-guide .campaign-table thead th,
+  html.dark .article-shell.article-shell--campaign-guide .campaign-table tbody th {
+    border-bottom-color: var(--fg);
+  }
 </style>
