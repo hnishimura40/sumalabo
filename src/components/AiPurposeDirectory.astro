@@ -1,0 +1,313 @@
+---
+import { guideSections, sectionGroups, sectionEntries, entrySearchTerms } from '../data/ai-guide-sections';
+
+const jumpLabels = {
+  choose: '相談・仕事',
+  create: '画像・動画',
+  build: 'PC・業務連携',
+} satisfies Record<(typeof sectionGroups)[number]['id'], string>;
+
+const cues: Record<string, string> = {
+  chat: '質問・推敲・考えの整理',
+  research: '出典をたどる・手元の資料を読む',
+  agents: '調査から資料・Web制作まで',
+  companions: '会話を閉じた後も用事を続ける',
+  coding: 'コード変更・テスト・確認',
+  images: '画像の生成・編集、参照画像',
+  video: '尺・画質・音声を比べる',
+  music: '歌入り・インスト・商用条件',
+  voice: '音声会話・読み上げ・吹き替え',
+  local: 'モデルを動かす道具を選ぶ',
+  workflow: '社内資料・アプリを手順でつなぐ',
+  models: '規模・文脈長・ライセンス',
+};
+---
+
+<section class="purpose-directory" id="more" aria-labelledby="more-heading">
+  <header class="purpose-intro">
+    <h2 id="more-heading"><span><span>やりたいことから、</span><wbr /><span>もう一歩。</span></span></h2>
+    <p>用途を選ぶと、候補のAIを同じ項目で比べられます。</p>
+  </header>
+
+  <div class="purpose-tools">
+    <nav class="purpose-jumps" aria-label="用途グループへ移動">
+      {sectionGroups.map(group => (
+        <a href={`#${group.id}`} data-purpose-jump={group.id}>
+          <span>{jumpLabels[group.id]}{group.id === 'create' && <span class="purpose-jump-extra">・音声</span>}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      ))}
+    </nav>
+    <form class="purpose-search" role="search" aria-label="AI比較ページを絞る">
+      <label for="directory-query">AI名・用途で絞る</label>
+      <div class="purpose-search-field">
+        <input id="directory-query" type="search" placeholder="例：Suno、資料調査" autocomplete="off" />
+      </div>
+    </form>
+  </div>
+  <p class="purpose-count" id="directory-count" role="status"></p>
+
+  <div class="purpose-groups">
+    {sectionGroups.map(group => (
+      <section class="purpose-group" id={group.id} data-directory-group aria-labelledby={`heading-${group.id}`}>
+        <header class="purpose-group-heading">
+          <img src={`/images/ai-guide/purpose-${group.id}.webp`} alt="" width="144" height="112" loading="lazy" decoding="async" />
+          <h3 id={`heading-${group.id}`}>{group.title}</h3>
+        </header>
+        <ul class="purpose-links">
+          {guideSections.filter(section => section.group === group.id).map(section => {
+            const cue = cues[section.slug] ?? section.description;
+            const searchText = [
+              group.title, group.description, section.title, section.shortTitle, section.description, cue,
+              ...sectionEntries(section).flatMap(entrySearchTerms),
+            ].join(' ').normalize('NFKC').toLocaleLowerCase('ja');
+            return (
+              <li data-directory-card data-search={searchText}>
+                <a class="purpose-link" href={`/ai/${section.slug}/`}
+                   aria-labelledby={`purpose-title-${section.slug}`} aria-describedby={`purpose-cue-${section.slug}`}>
+                  <span class="purpose-link-title" id={`purpose-title-${section.slug}`}>{section.shortTitle}</span>
+                  <span class="purpose-link-cue" id={`purpose-cue-${section.slug}`}>{cue}</span>
+                  <span class="purpose-link-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <p class="purpose-empty" id="directory-empty" hidden>AI名や用途を変えるか、検索欄を空にしてください。</p>
+</section>
+
+<script>
+  const directory = document.querySelector<HTMLElement>('#more');
+  const input = directory?.querySelector<HTMLInputElement>('#directory-query');
+  const count = directory?.querySelector<HTMLElement>('#directory-count');
+  const empty = directory?.querySelector<HTMLElement>('#directory-empty');
+  const jumps = directory?.querySelector<HTMLElement>('.purpose-jumps');
+
+  if (directory && input && count && empty && jumps) {
+    const groups = [...directory.querySelectorAll<HTMLElement>('[data-directory-group]')].map(group => ({
+      element: group,
+      cards: [...group.querySelectorAll<HTMLElement>('[data-directory-card]')],
+      jump: jumps.querySelector<HTMLAnchorElement>(`[data-purpose-jump="${group.id}"]`),
+    }));
+
+    function filter(query: string) {
+      let matches = 0;
+      for (const { element, cards, jump } of groups) {
+        let groupMatches = 0;
+        for (const card of cards) {
+          card.hidden = !(card.dataset.search ?? '').includes(query);
+          if (!card.hidden) groupMatches++;
+        }
+        element.hidden = groupMatches === 0;
+        if (jump) jump.hidden = element.hidden;
+        matches += groupMatches;
+      }
+      return matches;
+    }
+
+    const update = () => {
+      const query = input.value.trim().normalize('NFKC').toLocaleLowerCase('ja');
+      const matches = filter(query);
+      jumps.hidden = matches === 0;
+      empty.hidden = matches !== 0;
+      count.textContent = query ? (matches ? `${matches}件の比較ページ` : '該当する比較ページがありません。') : '';
+    };
+
+    input.addEventListener('input', update);
+    input.form?.addEventListener('submit', event => event.preventDefault());
+    window.addEventListener('pageshow', update);
+  }
+</script>
+
+<style>
+  .purpose-directory {
+    margin-top: var(--guide-section-space);
+    padding-top: var(--guide-section-inset);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 110px;
+  }
+  .purpose-intro h2 {
+    display: flex;
+    align-items: baseline;
+    gap: .55em;
+    margin: 0 0 5px;
+    font-size: var(--guide-heading-size);
+    line-height: 1.3;
+    letter-spacing: -.025em;
+  }
+  .purpose-intro h2::before {
+    content: '';
+    flex: 0 0 .73em;
+    height: .7em;
+    background: linear-gradient(to right, var(--teal) 43%, transparent 43% 57%, var(--teal) 57%);
+    transform: translateY(.04em) skewX(-26deg);
+  }
+  .purpose-intro h2 > span > span { white-space: nowrap; }
+  .purpose-intro p { margin: 0; color: var(--fg-mid); font-size: .9375rem; }
+  .purpose-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin-top: 16px;
+    padding: 5px 0;
+    border-block: 1px solid var(--line);
+  }
+  .purpose-jumps {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(9px, 1.8vw, 24px);
+  }
+  .purpose-jumps a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .27em;
+    min-height: 44px;
+    font-size: .875rem;
+    font-weight: 750;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    line-height: 1.45;
+  }
+  .purpose-jumps a span:first-child { text-wrap: balance; }
+  .purpose-jumps a span[aria-hidden] { text-decoration: none; }
+  .purpose-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 1 380px;
+    margin-inline-start: auto;
+    min-height: 44px;
+  }
+  .purpose-search label { flex: 0 0 auto; font-size: .875rem; font-weight: 750; }
+  .purpose-search-field { position: relative; flex: 1; min-width: 0; }
+  .purpose-search-field::before,
+  .purpose-search-field::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    color: var(--fg-mid);
+  }
+  .purpose-search-field::before {
+    top: calc(50% - 7px);
+    inset-inline-start: 13px;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+  .purpose-search-field::after {
+    top: calc(50% + 4px);
+    inset-inline-start: 22px;
+    width: 6px;
+    height: 1.5px;
+    background: currentColor;
+    transform: rotate(48deg);
+    transform-origin: left;
+  }
+  .purpose-search input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 7px 12px 7px 35px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--bg-elev);
+    font-size: 1rem;
+  }
+  .purpose-search input::placeholder { color: var(--fg-mid); opacity: 1; }
+  .purpose-count { margin: 7px 0 0; font-size: .8125rem; color: var(--fg-mid); }
+  .purpose-count:empty { margin: 0; }
+  .purpose-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 15px;
+  }
+  .purpose-group {
+    min-width: 0;
+    scroll-margin-top: 110px;
+  }
+  .purpose-group:not([hidden]) ~ .purpose-group:not([hidden]) {
+    padding-inline-start: 16px;
+    border-inline-start: 1px solid var(--line);
+  }
+  .purpose-group-heading {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 7px 1px;
+    min-height: 61px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .purpose-group-heading img { display: block; width: 100%; height: auto; }
+  .purpose-group-heading h3 {
+    margin: 0;
+    font-size: clamp(1rem, 1.65vw, 1.2rem);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .purpose-links { margin: 0; padding: 0; list-style: none; }
+  .purpose-links > li + li { border-top: 1px solid var(--line); }
+  .purpose-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title arrow" "cue arrow";
+    align-content: center;
+    align-items: center;
+    gap: 1px 9px;
+    min-height: 54px;
+    padding: 6px 4px;
+    box-sizing: border-box;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .purpose-link:hover,
+  .purpose-link:focus-visible {
+    background: color-mix(in srgb, var(--teal) 6%, transparent);
+  }
+  .purpose-link:hover .purpose-link-title,
+  .purpose-link:focus-visible .purpose-link-title { text-decoration: underline; }
+  .purpose-link-title { grid-area: title; font-size: 1.03rem; font-weight: 800; line-height: 1.35; }
+  .purpose-link-cue { grid-area: cue; font-size: .8125rem; color: var(--fg-mid); line-height: 1.45; }
+  .purpose-link-arrow { grid-area: arrow; color: var(--teal-deep); font-size: 1.2rem; }
+  .purpose-empty { margin: 0; color: var(--fg-mid); font-size: .875rem; }
+  .purpose-directory [hidden] { display: none; }
+
+  @media (max-width: 800px) {
+    .purpose-tools { display: grid; gap: 0; }
+    .purpose-jumps { justify-content: space-between; gap: 6px; }
+    .purpose-jumps a { flex: 1; }
+    .purpose-jumps a:not([hidden]) ~ a:not([hidden]) { border-inline-start: 1px solid var(--line); }
+    .purpose-search { margin: 0; padding-block: 6px; }
+    .purpose-jumps:not([hidden]) + .purpose-search { border-top: 1px solid var(--line); }
+    .purpose-groups { grid-template-columns: minmax(0, 1fr); }
+    .purpose-group:not([hidden]) ~ .purpose-group:not([hidden]) { padding-inline-start: 0; border-inline-start: 0; }
+    .purpose-group-heading {
+      grid-template-columns: 39px minmax(0, 1fr);
+      min-height: 0;
+      padding: 6px 1px;
+    }
+    .purpose-link { min-height: 52px; }
+  }
+  @media (max-width: 420px) {
+    .purpose-intro p { font-size: .875rem; }
+    .purpose-tools { margin-top: 10px; }
+    .purpose-jumps a { font-size: .75rem; }
+    .purpose-search { gap: 7px; }
+    .purpose-search label { font-size: .75rem; }
+    .purpose-link-title { font-size: .975rem; }
+  }
+  @media (max-width: 350px) {
+    .purpose-jumps a { font-size: .6875rem; gap: 2px; }
+    .purpose-jump-extra { display: none; }
+    .purpose-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+</style>

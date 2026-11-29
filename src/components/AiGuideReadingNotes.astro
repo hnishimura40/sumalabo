@@ -1,0 +1,149 @@
+---
+interface Props {
+  entryCount: number;
+}
+
+const { entryCount } = Astro.props;
+const points = [
+  {
+    title: '掲載順は用途を基準に',
+    text: `用途が近い候補をまとめています。複数の分類に載るAIも、掲載総数（${entryCount}件）では1件です。`,
+  },
+  {
+    title: '料金・提供条件は確認日を見る',
+    text: '料金や日本で使える条件は変わります。各ページの確認日と、提供元の一次資料を参照してください。',
+  },
+  {
+    title: '開発拠点とデータの扱い',
+    text: '国は開発組織の拠点を示します。データの保存先や安全性は、サービスごとの資料で確認してください。',
+  },
+  {
+    title: '実測は試した範囲で読む',
+    text: '独自実測は一部のモデル・課題が対象です。試行条件を確認し、その範囲で結果を比べてください。',
+  },
+];
+
+const referenceSites = [
+  {
+    id: 'manapick',
+    name: 'manapick AI',
+    description: '用途・日本語・料金の比較項目',
+    href: 'https://ai.manapick.app/compare/',
+  },
+  {
+    id: 'compare-ninja',
+    name: 'AI Compare Ninja',
+    description: '料金・利用条件への導線',
+    href: 'https://www.aicompare.ninja/ja/',
+  },
+  {
+    id: 'artificial-analysis',
+    name: 'Artificial Analysis',
+    description: 'ベンチマークの測定条件',
+    href: 'https://artificialanalysis.ai/',
+  },
+];
+---
+
+<section class="guide-reading" id="reading-guide" aria-labelledby="reading-guide-heading">
+  <h2 id="reading-guide-heading">このガイドの読み方</h2>
+  <div class="reading-layout">
+    <div class="reading-advice">
+      <ul class="reading-points" role="list">
+        {points.map(point => (
+          <li class="reading-point">
+            <h3>{point.title}</h3>
+            <p>{point.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="reading-choice">まず無料枠で試し、必要な機能や利用上限を確認してから有料を検討できます。</p>
+    </div>
+
+    <nav class="reading-sites" aria-labelledby="reading-sites-heading">
+      <h3 id="reading-sites-heading">参考にしたサイト</h3>
+      <ul class="reading-site-list" role="list">
+        {referenceSites.map(site => (
+          <li>
+            <a class="reading-site-link" href={site.href} target="_blank" rel="noopener noreferrer"
+               aria-labelledby={`reading-site-${site.id}`}
+               aria-describedby={`reading-site-${site.id}-detail reading-site-new-tab`}>
+              <span class="reading-site-name" id={`reading-site-${site.id}`}>{site.name}</span>
+              <span class="reading-site-detail" id={`reading-site-${site.id}-detail`}>{site.description}</span>
+              <span class="reading-site-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <span id="reading-site-new-tab" class="reading-sr-only">外部サイトを新しいタブで開きます。</span>
+      <p class="reading-attribution">ページの配置はすまラボで設計しています。製品情報は提供元の一次資料に基づきます。</p>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .guide-reading {
+    margin-top: var(--guide-section-space);
+    scroll-margin-top: 110px;
+  }
+  .guide-reading h2 {
+    margin: 0 0 11px;
+    font-size: var(--guide-heading-size);
+    line-height: 1.3;
+    letter-spacing: -.025em;
+  }
+  .reading-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: clamp(14px, 2vw, 25px);
+    align-items: start;
+  }
+  .reading-points, .reading-site-list { margin: 0; padding: 0; list-style: none; }
+  .reading-point {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr);
+    gap: 5px 13px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+  }
+  .reading-point h3 { margin: 0; font-size: .9375rem; line-height: 1.5; }
+  .reading-point p { margin: 0; color: var(--fg-mid); font-size: .875rem; line-height: 1.6; }
+  .reading-choice { margin: 5px 0 0; color: var(--fg-mid); font-size: .8125rem; }
+  .reading-sites { min-width: 0; padding-inline-start: 15px; border-inline-start: 1px solid var(--line); }
+  .reading-sites h3 { margin: 0; padding-bottom: 6px; font-size: 1rem; line-height: 1.4; }
+  .reading-site-list li { border-top: 1px solid var(--line); }
+  .reading-site-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name arrow" "detail arrow";
+    align-items: center;
+    align-content: center;
+    gap: 2px 10px;
+    min-height: 49px;
+    padding: 5px 2px;
+    box-sizing: border-box;
+    color: var(--fg);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .reading-site-link:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--teal) 6%, transparent); }
+  .reading-site-name { grid-area: name; font-size: .9375rem; line-height: 1.3; font-weight: 800; }
+  .reading-site-link:is(:hover, :focus-visible) .reading-site-name { text-decoration: underline; }
+  .reading-site-detail { grid-area: detail; color: var(--fg-mid); font-size: .8125rem; line-height: 1.45; }
+  .reading-site-arrow { grid-area: arrow; color: var(--teal-deep); }
+  .reading-sites .reading-attribution {
+    margin: 0;
+    padding-top: 7px;
+    border-top: 1px solid var(--line);
+    color: var(--fg-mid);
+    font-size: .75rem;
+    line-height: 1.55;
+  }
+  .reading-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 800px) {
+    .reading-layout, .reading-point { grid-template-columns: minmax(0, 1fr); }
+    .reading-point { gap: 3px; }
+    .reading-sites { padding-inline-start: 0; border-inline-start: 0; }
+  }
+</style>

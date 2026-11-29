@@ -587,48 +587,6 @@ html.dark .theme-toggle-icon {
   color: #ffffff;
 }
 
-.site-footer {
-  border-top: 1px solid var(--line);
-  background: var(--bg-sunk);
-  margin-top: 72px;
-}
-
-.footer-inner {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 32px;
-  width: min(1200px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 42px 0 34px;
-}
-
-.footer-brand p,
-.footer-links p {
-  margin: 8px 0 0;
-  color: var(--fg-soft);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-  align-content: start;
-  justify-content: end;
-}
-
-.footer-links a {
-  color: var(--fg-mid);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.footer-links a:hover {
-  color: var(--teal);
-}
-
 @media (max-width: 720px) {
   .header-inner {
     width: min(100% - 24px, 1200px);
@@ -649,15 +607,6 @@ html.dark .theme-toggle-icon {
   .article-shell {
     width: min(100% - 24px, 1200px);
     padding-top: 32px;
-  }
-
-  .footer-inner {
-    grid-template-columns: 1fr;
-    width: min(100% - 24px, 1200px);
-  }
-
-  .footer-links {
-    justify-content: start;
   }
 
   .static-grid {

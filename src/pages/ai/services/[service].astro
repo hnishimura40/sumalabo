@@ -5,6 +5,7 @@ import CharacterBubble from '../../../components/article/CharacterBubble.astro';
 import { featured } from '../../../data/ai-featured';
 import { serviceGuides, serviceGuidePath } from '../../../data/ai-service-guides';
 import type { ServiceGuide } from '../../../data/ai-service-guides/types';
+import localFigures from '../../../data/ai-service-guides/local-figures.json';
 import '../../../styles/ai-guide.css';
 import '../../../styles/ai-service-guide.css';
 
@@ -21,7 +22,17 @@ interface Props {
 }
 
 const { profile, guide } = Astro.props;
+type Figure = { file: string; width: number; height: number; alt: string; caption: string };
+const showLocalFigures = process.env.SUMALABO_LOCAL_GUIDE_IMAGES === '1'
+  && process.env.SUMALABO_BUILD_TARGET !== 'production';
+const figures: Record<string, Figure[]> = showLocalFigures ? localFigures[profile.id] : {};
+for (const name of Object.keys(figures)) {
+  if (!guide.features.some(feature => feature.name === name)) {
+    throw new Error(`No matching feature for ${profile.id}: ${name}`);
+  }
+}
 const path = serviceGuidePath(profile.id);
+const heroFile = profile.id === 'gemini' ? 'gemini-hero-glass.webp' : `${profile.id}-hero.webp`;
 const title = `${profile.name}の使い方・料金・できること`;
 const canonical = new URL(path, Astro.site).href;
 const structuredData = {
@@ -54,6 +65,9 @@ const structuredData = {
         <p class="service-intro">{guide.summary}</p>
         <p class="service-edition">初版 <time datetime="2026-11-29">2026年11月29日</time></p>
       </div>
+      <div class="service-hero-visual" aria-hidden="true">
+        <img src={`/images/ai-guide/${heroFile}`} alt="" width="1056" height={profile.id === 'gemini' ? 629 : 630} decoding="async" fetchpriority="high" />
+      </div>
       <aside class="service-fit" aria-label="無料と有料の選び方">
         <dl>
           <div><dt>向いている人</dt><dd>{guide.fit}</dd></div>
@@ -72,6 +86,9 @@ const structuredData = {
 
     <section class="service-section" id="features" aria-labelledby="features-heading">
       <h2 id="features-heading">機能と使い分け</h2>
+      {showLocalFigures && (
+        <p class="service-note">画像はローカル確認用の添付資料です。原画像の出典・転載条件には未確認のものが含まれます。</p>
+      )}
       <div class="service-dialogue">
         <CharacterBubble speaker="himari" mood="curious">{guide.conversation.question}</CharacterBubble>
         <CharacterBubble speaker="labo" mood="point">{guide.conversation.answer}</CharacterBubble>
@@ -81,7 +98,22 @@ const structuredData = {
           <section class="service-feature">
             <h3>{feature.name}</h3>
             <p class="service-access">{feature.access}</p>
-            <p>{feature.description}</p>
+            <p class="service-feature-description">{feature.description}</p>
+            {figures[feature.name] && (
+              <div class:list={['service-figures', { 'service-figures-pair': figures[feature.name].length === 2 }]}>
+                {figures[feature.name].map(figure => {
+                  const src = `/local-preview/ai-service-images/${profile.id}/${figure.file}`;
+                  return (
+                    <figure>
+                      <a href={src} aria-label={`${figure.alt}を拡大`}>
+                        <img src={src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy" decoding="async" />
+                      </a>
+                      <figcaption>{figure.caption}</figcaption>
+                    </figure>
+                  );
+                })}
+              </div>
+            )}
             <p class="service-example"><strong>使い方の例</strong> {feature.example}</p>
             <ul class="service-sources" aria-label="公式資料">
               {feature.sources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
