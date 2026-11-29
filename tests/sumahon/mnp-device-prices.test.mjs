@@ -48,7 +48,7 @@ test("未取得・ゼロ円・非公式の参照先では前回の額と確認�
   }
 });
 
-test("大幅変動は一度確認中にし、正確に一致する別の確認結果でのみ切り替える", () => {
+test("大幅変動は追加の根拠が渡されても日次の公開では保留する", () => {
   const obs = observation({ mnpYen: row.mnpYen - 11_000 });
   const first = reconcile(obs);
   const proof = {
@@ -59,8 +59,8 @@ test("大幅変動は一度確認中にし、正確に一致する別の確認�
   assert.equal(first.catalog.rows[0].mnpYen, row.mnpYen);
   assert.equal(reconcilePrices(base, { observations: [obs] }, { now, confirmedLarge: [proof] }).catalog.rows[0].status, "checking");
   const confirmed = reconcilePrices(first.catalog, { observations: [obs] }, { now, confirmedLarge: [proof] });
-  assert.equal(confirmed.catalog.rows[0].mnpYen, obs.values.mnpYen);
-  assert.equal(confirmed.catalog.rows[0].status, "verified");
+  assert.equal(confirmed.catalog.rows[0].mnpYen, row.mnpYen);
+  assert.equal(confirmed.catalog.rows[0].status, "checking");
 });
 
 test("確認済みの小幅変更を反映しても、他の行は消さない", () => {
@@ -83,4 +83,14 @@ test("IIJmioの2件は21時59分台を含み、22時ちょうどから終了扱�
   const lastSecond = Date.parse("2026-11-30T21:59:59+09:00");
   assert.equal(rows.filter(row => isDeviceOfferEnded(row, lastSecond)).length, 0);
   assert.equal(rows.filter(row => isDeviceOfferEnded(row, lastSecond + 1000)).length, 2);
+});
+
+test("新規の値引きは価格・仕様・期限の根拠が揃った行だけ追加する", () => {
+  const id = "uq-new-device-128";
+  const added = { ...observation(), id, values: { ...observation().values, id } };
+  const partial = { ...added, id: id + "-incomplete", values: { ...added.values, id: id + "-incomplete", specs: undefined } };
+  const result = reconcilePrices(base, { observations: [observation(), added, partial] }, { now });
+  assert.equal(result.catalog.rows.length, 2);
+  assert.deepEqual(result.changes, [{ id, kind: "added" }]);
+  assert.equal(result.issues[0].kind, "held");
 });
