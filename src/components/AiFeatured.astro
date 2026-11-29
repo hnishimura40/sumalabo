@@ -3,6 +3,7 @@ import {featured} from '../data/ai-featured';
 import AiStrengthStories from './AiStrengthStories.astro';
 import AiModelsAndBenchmarks from './AiModelsAndBenchmarks.astro';
 import AiTypeGuide from './AiTypeGuide.astro';
+import AiIntroSeries from './AiIntroSeries.astro';
 import AiPlanComparison from './AiPlanComparison.astro';
 import AiServiceTerms from './AiServiceTerms.astro';
 import { serviceGuidePath } from '../data/ai-service-guides';
@@ -50,6 +51,7 @@ const selectionLabels: Record<(typeof featured)[number]['id'], string[]> = {
 <AiTypeGuide>
  <h2 class="featured-section-heading featured-section-title" id="ai-types-heading">AIの3つの使い方</h2>
 </AiTypeGuide>
+<AiIntroSeries />
 <AiStrengthStories>
  <h2 class="featured-section-heading featured-section-title" id="strengths-heading">あなたにうれしい、そのAIの強み。</h2>
 </AiStrengthStories>
