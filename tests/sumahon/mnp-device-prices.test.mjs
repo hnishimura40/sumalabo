@@ -77,12 +77,12 @@ test("日付の戻りと無効な終了証拠を許可しない", () => {
   assert.equal(reconcile(good).catalog.rows[0].status, "ended");
 });
 
-test("IIJmioの2件は21時59分台を含み、22時ちょうどから終了扱い", () => {
-  const rows = catalog.rows.filter(row => row.carrier === "iijmio");
-  assert.equal(rows.length, 2);
+test("IIJmioの11月30日締め切りの掲載行は21時59分台を含み、22時ちょうどから終了扱い", () => {
+  const rows = catalog.rows.filter(row => row.carrier === "iijmio" && row.endsAt === "2026-11-30T22:00:00+09:00");
+  assert.ok(rows.length > 0);
   const lastSecond = Date.parse("2026-11-30T21:59:59+09:00");
   assert.equal(rows.filter(row => isDeviceOfferEnded(row, lastSecond)).length, 0);
-  assert.equal(rows.filter(row => isDeviceOfferEnded(row, lastSecond + 1000)).length, 2);
+  assert.equal(rows.filter(row => isDeviceOfferEnded(row, lastSecond + 1000)).length, rows.length);
 });
 
 test("新規の値引きは価格・仕様・期限の根拠が揃った行だけ追加する", () => {

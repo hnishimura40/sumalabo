@@ -151,7 +151,8 @@
       "paths": [
         "/cp/",
         "/store/LP/",
-        "/store/sp/sim/"
+        "/store/sp/sim/",
+        "/store/sp/special_sale/"
       ],
       "resources": [
         {
@@ -160,6 +161,10 @@
         },
         {
           "url": "https://www.ymobile.jp/store/sp/sim/",
+          "format": "html"
+        },
+        {
+          "url": "https://www.ymobile.jp/store/sp/special_sale/",
           "format": "html"
         }
       ]
