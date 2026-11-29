@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { appendObservations, currentOffers, priceBreakdown, priceHistory, priceRating, validateObservations } from "../../src/lib/phone-return-watch.mjs";
+import { appendObservations, currentOffers, priceBreakdown, priceHistory, priceRating, reconcilePhoneOffers, validateObservations } from "../../src/lib/phone-return-watch.mjs";
 
 const data = JSON.parse(await readFile(new URL("../../data/phone-return-watch.json", import.meta.url)));
 const now = Date.parse("2026-11-28T13:00:00+09:00");
@@ -50,4 +50,26 @@ test("各社共通の端末代と、同額の再確認を省いた価格履歴",
     ["softbank-online", 52274],
     ["rakuten-online", 131244],
   ]);
+});
+
+test("失敗と大幅変動があっても公式確認済みの別の行を更新し、前回金額と確認日を保持する", () => {
+  const base = { ...data, observations: data.observations.filter(row => Date.parse(row.observedAt) <= now) };
+  const at = "2026-11-29T09:00:00+09:00";
+  const settled = { ...base.observations.findLast(row => row.offerId === "rakuten-online"), observedAt: at };
+  const failed = { ...base.observations.findLast(row => row.offerId === "ahamo-online"), observedAt: at,
+    status: "unconfirmed", prices: null, note: "公式の表示を確認できませんでした。" };
+  const old = base.observations.findLast(row => row.offerId === "au-online");
+  const held = { ...old, observedAt: at, prices: { ...old.prices, adminYen: old.prices.adminYen + 10_000 } };
+  const zero = { ...base.observations.findLast(row => row.offerId === "softbank-online"), observedAt: at,
+    prices: { ...base.observations.findLast(row => row.offerId === "softbank-online").prices, advertisedYen: 0 } };
+  const result = reconcilePhoneOffers(base, [settled, failed, held, zero], { now: Date.parse(at), requireComplete: false });
+  assert.deepEqual(result.issues.map(row => row.kind).sort(), ["failed", "failed", "held"]);
+  const latest = currentOffers(result.catalog, "iPhone 18 Pro", 256, Date.parse(at));
+  assert.equal(latest.find(row => row.offerId === "rakuten-online").status, "verified");
+  const au = latest.find(row => row.offerId === "au-online");
+  assert.equal(au.total, null);
+  assert.equal(au.priceCheckedAt, old.observedAt);
+  assert.equal(au.previousTotal.switchYen, 48750);
+  const stale = currentOffers(result.catalog, "iPhone 18 Pro", 256, Date.parse(old.observedAt) + 172_800_000);
+  assert.equal(stale.find(row => row.offerId === "au-online").stale, true);
 });

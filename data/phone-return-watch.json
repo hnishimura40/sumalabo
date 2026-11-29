@@ -651,6 +651,103 @@
         }
       ],
       "note": "公式オンラインショップの256GBページがメンテナンスへ転送され、オンライン価格・在庫は確認できず順位を保留。"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "capacityGb": 256,
+      "offerId": "ahamo-online",
+      "carrier": "ahamo",
+      "seller": "ahamo公式サイト",
+      "channel": "online",
+      "observedAt": "2026-11-29T05:59:46.824Z",
+      "status": "verified",
+      "stock": "unconfirmed",
+      "deadline": null,
+      "prices": {
+        "listYen": 263230,
+        "mnpDiscountYen": 22000,
+        "retainedInstallmentsYen": 44814,
+        "returnFeeYen": 22000,
+        "adminYen": 0,
+        "optionsYen": 0,
+        "insuranceYen": 0,
+        "cashbackYen": 0,
+        "points": 0,
+        "sameCarrierWaiverYen": 22000,
+        "advertisedYen": 66814
+      },
+      "plan": "ahamoへ他社から乗り換え。JALモバイルオプション同時申込や過去1年以内の対象割引の適用は対象外。返却にはdポイントクラブの継続等が必要。",
+      "returnTiming": "24回払い。23カ月目に返却する場合。",
+      "installmentNote": "乗り換え一括241,230円から、返却で免除される残価196,416円を引いた額。",
+      "sameCarrierCondition": "返却と同時にドコモで対象機種への買い替え条件を満たすと利用料免除。",
+      "povo": "他社MNPの手続き。対象の申込画面および受付条件を確認。",
+      "conditions": "standard",
+      "sources": [
+        {
+          "name": "256GBと返却だけの場合の表示",
+          "url": "https://ahamo.com/products/iphone/iphone-18-pro/"
+        },
+        {
+          "name": "5G WELCOME割",
+          "url": "https://ahamo.com/special/lp/5g-welcome_wari.html"
+        },
+        {
+          "name": "契約手数料",
+          "url": "https://faq.ahamo.com/faq/show/36?site_domain=default"
+        }
+      ],
+      "note": "公式製品画面で256GB・MNP、一括241,230円、返却のみ66,814円、指定買い替え44,814円を確認。公式の割引条件・事務手数料なしを照合。"
+    },
+    {
+      "device": "iPhone 18 Pro",
+      "capacityGb": 256,
+      "offerId": "au-online",
+      "carrier": "au",
+      "seller": "au Online Shop",
+      "channel": "online",
+      "observedAt": "2026-11-29T05:59:46.824Z",
+      "status": "verified",
+      "stock": "available",
+      "deadline": null,
+      "prices": {
+        "listYen": 268800,
+        "mnpDiscountYen": 44000,
+        "retainedInstallmentsYen": 22900,
+        "returnFeeYen": 22000,
+        "adminYen": 3850,
+        "optionsYen": 0,
+        "insuranceYen": 0,
+        "cashbackYen": 0,
+        "points": 0,
+        "sameCarrierWaiverYen": 22000,
+        "advertisedYen": 22900
+      },
+      "plan": "スマホミニプラン＋は割引対象外。19歳以上向けの公式オンライン割引。プラン月額は別途。",
+      "returnTiming": "24回払い。13カ月以上利用して25カ月目までに回収。",
+      "installmentNote": "乗り換え一括224,800円から、返却で免除される残価201,900円を引いた額。",
+      "sameCarrierCondition": "特典申込と同時にauで対象機種に買い替えると22,000円免除。",
+      "povo": "povo2.0は他社乗り換えと同じ申込区分。povo1.0は割引対象外。",
+      "conditions": "plan",
+      "sources": [
+        {
+          "name": "256GBの端末価格と在庫",
+          "url": "https://www.au.com/iphone/product/iphone-18-pro/"
+        },
+        {
+          "name": "オンライン割引規約",
+          "url": "https://www.au.com/mobile/campaign/ols-otokuwari-2004/"
+        },
+        {
+          "name": "返却と査定",
+          "url": "https://www.au.com/mobile/tokusuru-program-plus/"
+        },
+        {
+          "name": "オンライン契約手数料",
+          "url": "https://www.au.com/support/faq/details/00/0000/000028/pg00002818/",
+          "asOf": "2026-10-16"
+        }
+      ],
+      "note": "au公式製品画面で256GB・他社またはpovo2.0からMNP、在庫あり、一括224,800円、残価201,900円を確認。端末負担22,900円、返却料上限22,000円、契約事務手数料3,850円を照合。"
     }
   ]
 }

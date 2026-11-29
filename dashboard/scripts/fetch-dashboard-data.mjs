@@ -30,7 +30,8 @@
  */
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { homedir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { updateIndexCoverage } from './search-index-coverage.mjs';
 
@@ -1132,6 +1133,20 @@ async function main() {
   const start = siteStatsBlocks[0]?.dailySiteStats[0]?.date || '';
   const days = start && end ? (Date.parse(end) - Date.parse(start)) / 86400000 + 1 : 0;
 
+  const priceRoot = process.env.SUMALABO_PRICE_RUNS_DIR || join(homedir(), '.sumalabo', 'state', 'price-maintenance');
+  let priceMaintenance = null;
+  try {
+    const receipt = JSON.parse(await readFile(join(priceRoot, 'latest.json'), 'utf8'));
+    const stats = Object.fromEntries(['mnp', 'iphone'].map(site => [site,
+      Object.fromEntries(['updated', 'failed', 'held', 'ended'].map(field => [field, receipt.stats?.[site]?.[field]]))]));
+    const validCounts = Object.values(stats).every(row => Object.values(row).every(count => Number.isSafeInteger(count) && count >= 0));
+    if (validCounts && Number.isFinite(Date.parse(receipt.reviewedAt)) && ['published', 'no-change', 'blocked'].includes(receipt.status)) {
+      priceMaintenance = { scope: receipt.scope === 'partial' ? 'partial' : 'full', reviewedAt: receipt.reviewedAt, status: receipt.status, stats };
+    }
+  } catch (err) {
+    if (err.code !== 'ENOENT') console.warn('[fetch-dashboard-data] Price maintenance receipt is unavailable.');
+  }
+
   const snapshot = {
     generatedAt: jstIso(),
     sites: newSites,
@@ -1144,6 +1159,7 @@ async function main() {
     // 追加のみ (既存キーには触れない)。取得できなかったときは null
     simulator,
     indexCoverage,
+    priceMaintenance,
   };
 
   await write(snapshot);

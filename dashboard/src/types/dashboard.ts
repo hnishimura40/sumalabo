@@ -287,7 +287,20 @@ export interface IndexCoverage {
   previousDelta: number | null;
 }
 
+interface PriceMaintenanceCounts {
+  updated: number;
+  failed: number;
+  held: number;
+  ended: number;
+}
+
 export interface DashboardSnapshot {
+  priceMaintenance?: {
+    scope: 'partial' | 'full';
+    reviewedAt: string;
+    status: 'published' | 'no-change' | 'blocked';
+    stats: { mnp: PriceMaintenanceCounts; iphone: PriceMaintenanceCounts };
+  } | null;
   indexCoverage?: IndexCoverage | null;
   generatedAt: string;
   /** 既存 UI 互換のサイト別表示データ */

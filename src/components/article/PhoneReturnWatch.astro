@@ -46,7 +46,7 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
   <div class="watch-overview">
     <div class="watch-lead">
       <h2 id="return-watch-title">次は他社へ</h2>
-      {best && <div class="watch-snapshot" data-watch-current>
+      {best && <div class="watch-snapshot" data-watch-best={best.offerId}>
         <div class="watch-result-source"><strong>{best.carrier}</strong><span>確認できたオンラインの範囲</span></div>
         <p class="watch-result"><strong>{best.total!.switchYen.toLocaleString("ja-JP")}<small>円</small></strong></p>
         <p class="watch-rating">すまラボの買い時判定<strong>{priceRating(best.total!.switchYen, best.conditions)}</strong></p>
@@ -70,8 +70,11 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
       <th scope="col" role="columnheader">返却料／契約料</th>
     </tr></thead>
     <tbody role="rowgroup">
-      {current.map(row => <tr role="row" data-watch-date={row.observedAt} data-watch-deadline={row.deadline}>
-        <th scope="row" role="rowheader"><a href={row.sources[0].url}>{row.carrier}</a></th>
+      {current.map(row => <tr role="row" data-watch-offer={row.offerId} data-watch-date={row.priceCheckedAt} data-watch-deadline={row.deadline}>
+        <th scope="row" role="rowheader"><a href={row.sources[0].url}>{row.carrier}</a>
+          <small>価格確認 <time datetime={row.priceCheckedAt}>{date(row.priceCheckedAt ?? row.observedAt, true)}</time></small>
+          <small data-watch-stale hidden>確認から2日以上経過（前回価格）</small>
+        </th>
         <td role="cell"><span class="watch-mobile" aria-hidden="true">返却までの端末代</span>{yen(row.total!.retainedInstallmentsYen)}</td>
         <td role="cell"><span class="watch-mobile" aria-hidden="true">指定の買い替えあり</span>{yen(row.total!.sameYen)}</td>
         <td class="watch-total" role="cell"><span class="watch-mobile" aria-hidden="true">次は他社へ</span><strong>{yen(row.total!.switchYen)}</strong></td>
@@ -80,11 +83,16 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
     </tbody>
   </table>}
   {pending.length > 0 && <ul class="watch-pending">
-    {pending.map(row => <li><strong>{row.carrier}</strong> {row.expired ? "掲載期間終了。" : row.stale ? "確認から2日以上経過。" : row.stock === "sold-out" ? "在庫なし。" : "確認中。"} {row.note} <a href={row.sources[0].url}>公式情報</a></li>)}
+    {pending.map(row => <li data-watch-pending={row.offerId}><strong>{row.carrier}</strong> {row.expired ? "掲載期間終了。" : row.stock === "sold-out" ? "在庫なし。" : "確認中。"}
+      {!row.expired && row.previousTotal && <> 前回の総額 {yen(row.previousTotal.switchYen)}。</>}
+      {row.priceCheckedAt ? <> 価格確認 <time datetime={row.priceCheckedAt}>{date(row.priceCheckedAt)}</time>。</> : <> 価格確認日は未確定です。</>}
+      {row.stale && <> 確認から2日以上経過。</>}
+      {row.note} <a href={row.sources[0].url}>公式情報</a>
+    </li>)}
   </ul>}
 
   <h2 id="return-breakdown">返却までの端末代から総額まで</h2>
-  {best && <div class="watch-formula" data-watch-current aria-label="確認できた最小の総額の内訳">
+  {best && <div class="watch-formula" data-watch-best={best.offerId} aria-label="確認できた最小の総額の内訳">
     <div><small>返却までの端末代</small><strong>{yen(best.prices!.retainedInstallmentsYen)}</strong></div>
     <span aria-hidden="true">＋</span>
     <div><small>返却時費用</small><strong>{yen(best.prices!.returnFeeYen)}</strong></div>
@@ -99,7 +107,7 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
 
   <h2 id="return-carrier-terms">キャリア別の条件</h2>
   <div class="watch-carriers" data-watch-current>
-    {current.map(row => <article>
+    {current.map(row => <article data-watch-ranked={row.offerId}>
       <header class="watch-carrier-heading">
         <h3>{row.carrier}</h3>
         <p><small>次は他社へ</small> <strong>{yen(row.total!.switchYen)}</strong></p>
@@ -153,7 +161,12 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
 
   <h2 id="return-store-status">量販店・地域限定の確認状況</h2>
   <p>店舗と受付期限、容量、返却前後の支払いを確認できる案件を、この欄で扱います。オンラインの順位とは別です。</p>
-  <ul class="watch-stores">{stores.map(row => <li><a href={row.sources[0].url}>{row.seller}</a> {admission(row) ? yen(row.total!.switchYen) : "確認中。"} {row.note}</li>)}</ul>
+  <ul class="watch-stores">{stores.map(row => <li data-watch-store={row.offerId}>
+    <a href={row.sources[0].url}>{row.seller}</a> {admission(row) ? yen(row.total!.switchYen) : row.expired ? "掲載期間終了。" : "確認中。"}
+    {!admission(row) && !row.expired && row.previousTotal && <> 前回の総額 {yen(row.previousTotal.switchYen)}。</>}
+    {row.priceCheckedAt && <> 価格確認 <time datetime={row.priceCheckedAt}>{date(row.priceCheckedAt)}</time>。</>}
+    {row.stale && <> 確認から2日以上経過。</>} {row.note}
+  </li>)}</ul>
 
   <aside class="watch-device-notes" aria-labelledby="return-device-scope">
     <h2 id="return-device-scope">この比較の対象と機種</h2>
@@ -164,19 +177,31 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
 
 <script>
   for (const section of document.querySelectorAll("[data-return-watch]")) {
-    const dates = [...section.querySelectorAll<HTMLElement>("[data-watch-date]")];
+    const rows = [...section.querySelectorAll<HTMLElement>("[data-watch-offer]")];
+    const ranked = section.querySelectorAll<HTMLElement>("[data-watch-best], [data-watch-ranked]");
     const current = section.querySelectorAll<HTMLElement>("[data-watch-current]");
     const hold = section.querySelector<HTMLElement>("[data-watch-hold]")!;
     function checkFreshness() {
       const now = Date.now();
-      const needCheck = dates.length === 0 || dates.some(row =>
-        now - Date.parse(row.dataset.watchDate!) >= 48 * 60 * 60 * 1000
-        || Boolean(row.dataset.watchDeadline && now >= Date.parse(row.dataset.watchDeadline)));
-      for (const area of current) area.hidden = needCheck;
-      hold.hidden = !needCheck;
+      const fresh = new Set<string>();
+      for (const row of rows) {
+        const expired = Boolean(row.dataset.watchDeadline && now >= Date.parse(row.dataset.watchDeadline));
+        const stale = now - Date.parse(row.dataset.watchDate!) >= 48 * 60 * 60 * 1000;
+        row.hidden = expired;
+        row.querySelector<HTMLElement>("[data-watch-stale]")!.hidden = !stale;
+        if (!expired && !stale) fresh.add(row.dataset.watchOffer!);
+      }
+      for (const area of ranked) area.hidden = !fresh.has(area.dataset.watchBest ?? area.dataset.watchRanked ?? "");
+      for (const area of current) area.hidden = rows.every(row => row.hidden);
+      hold.hidden = fresh.size > 0;
     }
     checkFreshness();
     window.addEventListener("pageshow", checkFreshness);
     window.setInterval(checkFreshness, 60_000);
   }
 </script>
+
+<style>
+  .return-watch [hidden] { display: none !important; }
+  .watch-table th small { display: block; font-weight: 400; }
+</style>

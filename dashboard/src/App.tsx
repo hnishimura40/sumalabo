@@ -110,6 +110,26 @@ export default function App() {
           )}
         </section>
 
+        <section className="rounded-xl border border-white/10 p-4" aria-labelledby="sumalabo-price-maintenance">
+          <h2 id="sumalabo-price-maintenance" className="text-base font-bold">すまラボの価格更新</h2>
+          {snapshot.priceMaintenance ? (
+            <>
+              <p className="mt-1 text-sm text-slate-400">
+                {formatDateTime(snapshot.priceMaintenance.reviewedAt)} · {{
+                  published: '公開確認済み', 'no-change': '公開差分なし', blocked: '公開保留',
+                }[snapshot.priceMaintenance.status]}
+                {snapshot.priceMaintenance.scope === 'partial' && ' · 一部の行を確認'}
+              </p>
+              <ul className="mt-2 space-y-1 text-sm">
+                {([['mnp', '端末まとめ'], ['iphone', 'iPhone 18 Pro']] as const).map(([id, label]) => {
+                  const count = snapshot.priceMaintenance!.stats[id];
+                  return <li key={id}>{label} · 更新 {count.updated}件 · 確認不能 {count.failed}件 · 保留 {count.held}件 · 終了 {count.ended}件</li>;
+                })}
+              </ul>
+            </>
+          ) : <p className="mt-2 text-sm text-slate-400">価格更新の実行記録はまだありません。</p>}
+        </section>
+
         <Simulator simulator={snapshot.simulator} />
 
         <footer className="pb-4 pt-2 text-center text-[0.7rem] text-slate-500">
