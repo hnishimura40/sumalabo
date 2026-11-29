@@ -1,0 +1,700 @@
+---
+title: "GitHubとは？ AIでサイト・アプリを作る初心者向けの基本と使い方"
+slug: "github-ai-guide"
+type: "foundation"
+category: "やってみた・検証"
+description: "AIにGitHubとの接続を求められたら。架空のカフェサイトを例に、変更の記録、PR、取り込み、完成画面の確認までを図解します。"
+thumbnail: "/images/thumbnails/github-ai-guide.webp"
+thumbnailAlt: "カフェで、ひまりとらぼまるがパソコンと変更手順の用紙を見ているイラスト"
+status: "ready"
+priority: 1
+characterUse:
+  recommended: true
+  count: 3
+  primary: "ひまり"
+  secondary: "らぼまる"
+related:
+  - "ai-agent-guide"
+  - "202609-chatgpt-work-codex-tuesday-reset"
+tags: ["AI", "GitHub", "Codex", "Web制作"]
+publishAt: "2026-11-29T13:47:00+09:00"
+updated: "2026-11-29"
+hasAffiliate: false
+---
+
+import "../../src/styles/ai-agent-guide.css";
+import "../../src/styles/github-ai-guide.css";
+import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
+import CopyablePrompt from "../../src/components/article/CopyablePrompt.astro";
+import GithubFlow from "../../src/components/article/GithubFlow.astro";
+
+<section id="github-basics" className="agent-chapter github-chapter github-chapter--basics">
+
+## まず30秒で分かるGitHub
+
+<p className="github-definition-label">ファイルと、直した記録を管理する場所</p>
+
+**GitHubは、AIが作ったサイトやアプリのファイルを、自分で管理し、何度でも手直しして育てていくための場所です。**
+
+<ol className="github-lead-dialogue" aria-label="ひまりとらぼまるの会話">
+<li className="himari">
+  <figure><img src="/images/characters/faces/himari-curious-agent-guide.webp" alt="" width="72" height="72" decoding="async" /><figcaption>ひまり</figcaption></figure>
+  <p>AIにホームページを作ってって頼んだら「GitHubに接続してください」って出てきたよ。これも有料契約が必要なの？</p>
+</li>
+<li className="labo">
+  <figure><img src="/images/characters/faces/labo-point-agent-guide.webp" alt="" width="72" height="72" decoding="async" /><figcaption>らぼまる</figcaption></figure>
+  <p>基本の使い方なら無料だよ。GitHub（ギットハブ）は、作ったサイトのファイルと、直した記録を管理するサービスなんだ。</p>
+</li>
+<li className="himari">
+  <figure><img src="/images/characters/faces/himari-curious-agent-guide.webp" alt="" width="72" height="72" decoding="async" /><figcaption>ひまり</figcaption></figure>
+  <p>普通にパソコンに保存するのとは違うの？</p>
+</li>
+<li className="labo">
+  <figure><img src="/images/characters/faces/labo-point-agent-guide.webp" alt="" width="72" height="72" decoding="async" /><figcaption>らぼまる</figcaption></figure>
+  <p>前の状態を残しながら修正を試したり、対応する別のAIに続きを頼んだりしやすくなるんだよ。</p>
+</li>
+</ol>
+
+- 基本のファイル・履歴管理は無料から始められる。非公開にもできる。
+
+- AIの修正を見比べ、取り込むかどうかを決められる。
+
+- GitHubに対応する別のAIにも、ファイルを引き継いで作業を頼みやすい。
+
+旅行の調査や文章作成にGitHubは通常必要ありません。この記事は、サイト・アプリを作るAIを使う人向けです。
+
+<details className="github-reading-paths">
+<summary>知りたいことから読もう</summary>
+
+- [GitHubが何か知りたい](#github-why)
+- [AIに接続を求められた](#github-practice)
+- [AIの作業報告を読み分けたい](#github-status)
+- [作ったサイトを確認したい](#github-preview)
+- [修正で失敗した](#github-recovery)
+
+</details>
+
+実践編は必要になったときに開けば大丈夫です。
+
+</section>
+
+<section id="github-roles" className="agent-chapter github-chapter github-chapter--roles">
+
+## AI・GitHub・公開サイトの役割は別
+
+AIが作業する場所、ファイルや変更履歴を管理する場所、訪問者にサイトを届ける場所を分けると、全体像が分かります。
+
+<GithubFlow label="AI、GitHub、公開サイトの役割" steps={[
+  { title: "AI", text: "作りたいものをもとに、サイトのファイルを作る・直す", icon: "device" },
+  { title: "GitHub", text: "ファイルと変更履歴を保管し、修正案を確認する", icon: "branch" },
+  { title: "公開サイト", text: "連携設定した公開先から訪問者に届ける", icon: "window" },
+]} />
+
+<details className="github-diagram-detail">
+<summary>詳しい図を見る</summary>
+<figure className="github-diagram" tabIndex={0} aria-label="AI、GitHub、公開サイトの役割（横にスクロールできます）">
+  <img src="/images/articles/github-ai-guide/01-roles.svg" alt={"図1 AI、GitHub、公開サイトの役割"} loading="lazy" decoding="async" />
+</figure>
+</details>
+
+GitHubを利用したサイト制作の一例です。GitHubにファイルを置くだけでは、サイトが一般公開されるわけではありません。一つのサービスが複数の役割を持つ場合もあります。
+
+### 自分にもGitHubは必要？
+
+| AIの使い方 | GitHubとの関係 |
+| --- | --- |
+| 相談・旅行・文章・資料作成 | 通常は不要 |
+| PC内でサイトやアプリを作る | 必須ではない。履歴管理や共有に便利 |
+| GitHub連携型のクラウドAIで制作 | 作業方法によって必要、または便利 |
+
+まず使いたいAIの画面や案内を確認しましょう。GitHub以外の方法で始められるサービスもあります。 [Codex Cloud公式ガイド](https://learn.chatgpt.com/docs/environments/cloud-environments)
+
+</section>
+
+<section id="github-privacy" className="agent-chapter github-chapter github-chapter--privacy">
+
+## 無料なの？ 勝手に公開されない？
+
+GitHub Freeでも、制作ファイルと変更履歴を管理するための公開・非公開リポジトリを作れます。リポジトリとは、作品ごとにファイルと履歴をまとめた保管場所のことです。
+
+| 設定 | ファイルが見られる範囲 |
+| --- | --- |
+| Public（公開） | インターネット上の誰でも見られる |
+| Private（非公開） | 自分やアクセスを許可した人・アプリなど |
+
+最初は **Private** を選んで練習するのがおすすめです。ただしPrivateでも、許可した連携先がファイルを読める場合があります。AIの料金や実行環境・公開先の料金は別に確認します。 [GitHubのプラン](https://docs.github.com/ja/get-started/learning-about-github/githubs-plans)
+
+**制作ファイルと完成サイトの公開範囲は別です。** GitHubに保存しただけでWebサイトとして公開されるわけではありません。公開先の設定を確認しましょう。GitHub Pagesの料金条件は後半のFAQで説明します。
+
+</section>
+
+<section id="github-why" className="agent-chapter github-chapter github-chapter--why">
+
+## なぜAIでサイトを作るとGitHubが出てくるの？
+
+AIにサイトを作ってもらったあとも、「見出しを変えたい」「昨日のデザインがよかった」と、手直しは続きます。変更を重ねるほど、どれが今の版で、どこを直したのかを確認したくなります。
+
+GitHubでは、作品のファイルに変更履歴を残し、修正前後を見比べられます。基準にする版へすぐ反映せず、修正案を別に進めることもできます。[GitHubの基本的な作業の流れ](https://docs.github.com/en/get-started/using-github/github-flow)
+
+| 何をしたい？ | 普通のフォルダだけ | GitHubとGit |
+| --- | --- | --- |
+| 保存する | できる | できる |
+| 変更履歴をまとめる | 工夫が必要 | 得意 |
+| 別の修正案を試す | コピー等で工夫 | ブランチで管理 |
+| クラウドAIに渡す | 受け渡しが必要な場合も | 対応AIと連携できる |
+
+Googleドライブなどにも履歴機能はあります。GitHubは複数のファイルの変更をまとめて記録し、修正案を比べて取り込むのに向いています。
+
+変更履歴を記録するソフトウェアが **Git（ギット）**。GitHubはGitを使って作品や履歴をオンラインで管理し、共同作業などができるサービスです。GitはPC内でも使えます。 [GitHub公式の説明](https://docs.github.com/ja/get-started/start-your-journey/what-is-github)
+
+</section>
+
+<section id="github-terms" className="agent-chapter github-chapter github-chapter--terms">
+
+## 基本用語 一つのサイトを直しながら覚える
+
+### 見出しを直して取り込むまで
+
+<GithubFlow label="変更の提案を基準の版に取り込む流れ" steps={[
+  { title: "main", text: "基準の版", tone: "navy" },
+  { title: "change-heading", text: "修正を記録し、GitHubへ送る", tone: "mint" },
+  { title: "PR", text: "差分を見比べる", tone: "gold" },
+  { title: "main", text: "確認した変更を取り込む", tone: "navy" },
+]} />
+
+架空のカフェのサイトをAIが作り、cafe-site に記録したとします。次は見出しだけ直してもらいましょう。
+
+| 変更前 | 変更後 |
+| --- | --- |
+| ようこそ | 駅から3分のカフェ |
+
+### 第1段階 作品を保管する
+
+**リポジトリ（Repository、repo）** は、作品のファイルと変更履歴をまとめた保管場所。今回は cafe-site です。[公式説明](https://docs.github.com/ja/repositories/creating-and-managing-repositories/about-repositories)
+
+### 第2段階 今の版を残してAIに直してもらう
+
+今の版へすぐ取り込まず、修正案を進めるために作業の流れを分けます。この流れを**ブランチ**と呼びます。
+
+今回は基準にするブランチを `main`、修正用を `change-heading` とします。AIには修正用のブランチで見出しを変えてもらいます。
+
+| ファイルを見る場所 | 見出しの状態 |
+| --- | --- |
+| 基準にする main | ようこそ |
+| 修正用の change-heading | 駅から3分のカフェ |
+
+今回の修正を取り込むまで main は元のままです。main は基準にすることが多いブランチ名で、本番サイトそのものではありません。[GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)
+
+<div className="agent-dialogue github-dialogue" aria-label="ひまりとらぼまるの会話">
+<CharacterBubble speaker="himari" avatarSrc="/images/characters/faces/himari-curious-agent-guide.webp">直したものを見てから、採用するか決められるんだね。</CharacterBubble>
+<CharacterBubble speaker="labo" avatarSrc="/images/characters/faces/labo-point-agent-guide.webp">そう。どこを変えたか確かめてから、基準の版に取り込めるよ。</CharacterBubble>
+</div>
+
+ブランチを作るだけで、閲覧用のサイトがもう一つできるわけではありません。修正後の見た目は、使っている制作サービスのプレビューなどで確認します。
+
+### 直した内容を記録してGitHubへ届ける
+
+**コミット（Commit）** は「ここまで直した」と記録すること。記録対象のファイルの状態を、変更理由とともに履歴に残します。編集しただけで自動的にすべてが記録されるわけではありません。
+
+**プッシュ（Push）** は、その記録をPCやAIの作業環境からGitHubへ送る操作です。
+
+**コミットは変更の記録、プッシュはその記録をGitHubへ送る操作。** ファイルを保存しただけ、コミットしただけでは、GitHubへ届いているとは限りません。[GitHub公式のコミットとプッシュの説明](https://docs.github.com/en/get-started/start-your-journey/writing-and-storing-your-code)
+
+### 第3段階 修正案を確認して取り込む
+
+修正をGitHubへ送ったら、「この変更を取り込みませんか」という提案を作れます。これが **プルリクエスト（Pull Request、PR）** です。すべての変更に必須ではありませんが、AIの修正案を確認してから取り込む方法として便利です。
+
+PRでは変更前後の差分や説明を読み、追加修正を頼めます。[PRの公式入門](https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart)
+
+<div className="agent-dialogue github-dialogue" aria-label="ひまりとらぼまるの会話">
+<CharacterBubble speaker="himari" avatarSrc="/images/characters/faces/himari-curious-agent-guide.webp">「リクエスト」って、GitHubの運営に許可をもらうの？</CharacterBubble>
+<CharacterBubble speaker="labo" avatarSrc="/images/characters/faces/labo-point-agent-guide.webp">自分の作品なら、自分で変更を確認して取り込む使い方もできるよ。修正案を見比べるページだと思うと分かりやすいね。</CharacterBubble>
+</div>
+
+内容を確認し、修正用ブランチの変更を `main` に取り込む操作が**マージ**です。今回なら、基準の版の見出しも「駅から3分のカフェ」になります。
+
+マージ前に取り込み先と公開設定を確認しましょう。プッシュやPRの作成をきっかけに自動処理が動く場合もあります。
+
+### 修正案がサイトに反映されるまで
+
+<details className="github-diagram-detail">
+<summary>詳しい図を見る</summary>
+<figure className="github-diagram" tabIndex={0} aria-label="修正から公開までの流れ（横にスクロールできます）">
+  <img src="/images/articles/github-ai-guide/02-workflow.svg" alt={"図2 修正用ブランチから確認、取り込み、公開までの流れ"} loading="lazy" decoding="async" />
+</figure>
+</details>
+
+GitHubを使う修正の一例です。デプロイは必要な設定がある場合に行われ、失敗することもあります。プッシュやPRだけでも設定された自動処理が動くため、本番と接続していない練習用作品から始めましょう。[自動処理の開始条件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+
+</section>
+
+<section id="github-status" className="agent-chapter github-chapter github-chapter--status">
+
+## できましたと言われたらどこまで終わったかを確かめる
+
+<div className="agent-dialogue github-dialogue" aria-label="ひまりとらぼまるの会話">
+<CharacterBubble speaker="himari" avatarSrc="/images/characters/faces/himari-curious-agent-guide.webp">AIは「コミットしました」と言っているのに、サイトの見出しが前のままだよ。</CharacterBubble>
+<CharacterBubble speaker="labo" avatarSrc="/images/characters/faces/labo-point-agent-guide.webp">変更を記録した段階かもしれないね。GitHubへ送ったのか、基準の版へ取り込んだのか、公開先へ反映したのかを聞いてみよう。</CharacterBubble>
+</div>
+
+AIの報告は、次のように読み分けられます。
+
+| 報告された言葉 | 終わったこと |
+| --- | --- |
+| ファイルを保存した | 作業場所のファイルを変更した |
+| コミットした | 変更をGitの履歴に記録した |
+| プッシュした | GitHub側の対象ブランチへ変更を送った |
+| PRを作った | 修正案を比較して確認できる状態にした |
+| マージした | 取り込み先のブランチに変更を入れた |
+| デプロイした | 指定した実行環境へ反映した |
+
+**デプロイ（Deploy）** は、作ったものを実行する環境へ反映することです。確認用の環境なのか、本番サイトなのか、公開処理が成功したかも確かめます。GitHub Actionsは、設定に従ってテストや公開などを自動化する仕組みです。 [GitHub Actionsとは](https://docs.github.com/en/actions/get-started/understand-github-actions)
+
+「どこまで終わったか」「どのブランチか」「どの画面で確認できるか」をAIに聞きましょう。**マージする前に、実際の画面、頼んだ変更、ほかの機能への影響を確認することが大切です。** GitHubのコード表示と完成サイトは別です。実際に見る方法は実践3で紹介します。
+
+</section>
+
+<section id="github-recovery" className="agent-chapter github-chapter github-chapter--recovery">
+
+## AIの修正でおかしくなったら？
+
+<div className="agent-dialogue github-dialogue" aria-label="ひまりとらぼまるの会話">
+<CharacterBubble speaker="himari" avatarSrc="/images/characters/faces/himari-curious-agent-guide.webp">AIにスマホ対応を頼んだら、前はちゃんと見えていた部分まで崩れちゃった。</CharacterBubble>
+<CharacterBubble speaker="labo" avatarSrc="/images/characters/faces/labo-point-agent-guide.webp">変更を記録していれば、どの修正が原因かを調べやすいよ。問題のある変更を取り消す方法もあるんだ。</CharacterBubble>
+</div>
+
+<div className="github-recovery-layout">
+<div>
+
+まだマージしていない修正なら、そのPRを取り込まず、AIに修正を頼むか閉じるという選択肢があります。すでにマージした場合は、変更を取り消す新しい変更を作る Revert（リバート）を検討できます。
+
+</div>
+
+<GithubFlow label="問題のある変更を取り消す流れ" steps={[
+  { title: "不具合を発見", text: "変更を特定", tone: "navy" },
+  { title: "Revert", text: "取り消し案を確認", tone: "gold" },
+  { title: "復旧を確認", text: "必要なら再デプロイ", tone: "navy" },
+]} />
+</div>
+
+<details className="github-diagram-detail">
+<summary>詳しい図を見る</summary>
+<figure className="github-diagram" tabIndex={0} aria-label="変更を取り消す流れ（横にスクロールできます）">
+  <img src="/images/articles/github-ai-guide/03-revert.svg" alt={"図3 変更を取り消して復旧を確認する流れ"} loading="lazy" decoding="async" />
+</figure>
+</details>
+
+GitHubでマージ済みのPRを開き、Revert ボタンが利用できる場合は、取り消し用の新しいPRを作ります。変更内容を確認してマージし、必要なら公開処理を行います。書き込み権限が必要で、他の変更と競合する場合などは個別の対応が必要です。 [Revertの公式手順](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/reverting-a-pull-request)
+
+AIに「問題が出た変更を特定し、他の必要な変更を消さずに取り消す案を作って。まだ取り込まないで」と頼むのも一つの方法です。GitHubの履歴で戻せるのは記録された変更が中心で、データベースの変更や外部サービスへの操作まで自動で戻るわけではありません。
+
+</section>
+
+<section id="github-handoff" className="agent-chapter github-chapter github-chapter--handoff">
+
+## 一つの作品を別のAIへ引き継ぐ
+
+GitHubの魅力は、対応している別のAIにも、保存した作品のファイルを使って続きを頼めることです。例えばCodexでサイトを作り、その後Claude Codeで別の修正を依頼することも考えられます。
+
+<GithubFlow label="別のAIに作業を引き継ぐ流れ" steps={[
+  { title: "Codexで制作", text: "変更を記録して送る", tone: "mint" },
+  { title: "GitHub", text: "作品と履歴を共有", tone: "navy" },
+  { title: "Claude Code", text: "権限を与え、続きを修正", tone: "mint" },
+]} />
+
+<details className="github-diagram-detail">
+<summary>詳しい図を見る</summary>
+<figure className="github-diagram" tabIndex={0} aria-label="別のAIへ作品を引き継ぐ流れ（横にスクロールできます）">
+  <img src="/images/articles/github-ai-guide/04-handoff.svg" alt={"図4 GitHubを介して別のAIへ作品を引き継ぐ流れ"} loading="lazy" decoding="async" />
+</figure>
+</details>
+
+各AIが対象リポジトリにアクセスできる必要があります。別のAIに移る前に、必要な変更をGitHubに記録・送信しておきましょう。READMEには作品の目的、動かし方、変更したくない部分、次にやることを残すと役立ちます。
+
+会話履歴、秘密情報、データベース、外部サービスの設定まで自動で移るわけではありません。引き継ぎ先の実行環境や権限も確認します。
+
+</section>
+
+<section id="github-checks" className="agent-chapter github-chapter github-chapter--checks">
+
+## 安全に使うための5つの確認
+
+- [ ] 最初は本番とは別の練習用リポジトリを使う。
+
+- [ ] AIの接続先を必要な作品に限定し、読み取り・書き込み権限を確認する。
+
+- [ ] APIキー、パスワード、顧客情報や勤務先の機密情報を安易に入れない。
+
+- [ ] AIが作業する前に基準の状態と自動公開の設定を確認する。
+
+- [ ] マージ前に変更範囲と動作を確認し、公開後にも実際の画面を確認する。
+
+Privateは一般公開を制限する設定で、AIの保存・学習利用条件とは別です。秘密情報はサービスの専用設定で扱い、ブラウザーに配信するコードにも入れません。
+
+「マージしないで」という指示は権限制御ではありません。ブランチ保護にはプラン条件があり、個人のFreeでは公開リポジトリが対象です。練習のために非公開の作品を公開に変える必要はありません。[ブランチ保護](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches)
+
+</section>
+
+<section id="github-disconnect" className="agent-chapter github-chapter github-chapter--disconnect">
+
+## 補足 使わなくなったAIとの連携を解除する
+
+個人アカウントでは [インストール済みGitHub Apps](https://github.com/settings/installations) を開き、対象アプリの Configure から権限や対象リポジトリを確認します。必要に応じて対象を変更したり、アプリを停止・アンインストールしたりします。本人名義の認可やOAuthアプリも別途確認し、AI側の接続設定も解除します。すでに連携先へ渡ったデータが接続解除だけで消えるとは限りません。 [インストール済みアプリの管理](https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps)・[認可の取り消し](https://docs.github.com/en/apps/using-github-apps/reviewing-and-revoking-authorization-of-github-apps)
+
+</section>
+
+<section id="github-summary" className="agent-chapter github-chapter github-chapter--summary">
+
+## まとめ AIで作った作品を自分で育てていこう
+
+次に「直しました」と報告されたら、まずは**何を変えたか、どこまで反映したか、どこで確認できるか**を聞いてみてください。
+
+<div className="agent-dialogue github-dialogue" aria-label="ひまりとらぼまるの会話">
+<CharacterBubble speaker="himari" avatarSrc="/images/characters/faces/himari-curious-agent-guide.webp">GitHubはプログラマーだけの難しい場所だと思っていたけど、AIが作った作品を自分で管理するためにも使えるんだね。</CharacterBubble>
+<CharacterBubble speaker="labo" avatarSrc="/images/characters/faces/labo-point-agent-guide.webp">そう。用語は一度に覚えなくても大丈夫。まずは非公開の練習用リポジトリを一つ作って、小さな変更を確認するところから始めよう。</CharacterBubble>
+</div>
+
+</section>
+
+<section id="github-practice" className="agent-chapter github-chapter github-chapter--practice">
+
+<div className="github-practice-kicker"><strong>実践編</strong><span>AIとGitHubを使って、カフェサイトを作り、完成画面を確かめます。</span></div>
+
+<details className="github-disclosure github-practice-item">
+<summary>
+
+## **実践1** 無料アカウントと保管場所を作る
+
+</summary>
+
+### 1. 無料アカウントを作る
+
+[GitHubの登録ページ](https://github.com/signup) を開き、無料の個人アカウントを作ります。Email（メールアドレス）、Password（パスワード）、Username（ユーザー名）、Country/Region（国・地域、日本ならJapan）を入力し、画面の案内に沿って本人確認・メール確認を済ませます。Google・Appleでの登録が表示される場合もあります。
+
+ユーザー名は公開プロフィールなどに表示されるので、必要以上の個人情報を含めないようにしましょう。2要素認証と復旧コードも準備します。さらに [Settings → Emails](https://github.com/settings/emails) で Keep my email addresses private を選ぶと、GitHub上のコミットでは非公開用の noreply アドレスが使われます。PC上のGitの設定は別で、過去の記録は自動では変わりません。[メールアドレスの設定](https://docs.github.com/ja/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)・[2要素認証](https://docs.github.com/ja/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication)
+
+### 2. 作品の保管場所を作る
+
+PCのブラウザーを例にします。ログインして [新しいリポジトリを作成する画面](https://github.com/new) を開きます。今回は新規の練習用作品を作るので、次の設定にします。
+
+| 画面の項目 | 選ぶ内容 |
+| --- | --- |
+| Owner | 自分のアカウント |
+| Repository name | cafe-site |
+| Visibility | Private |
+| Add README | 有効にする |
+
+最後に Create repository を選びます。READMEは作品の説明書です。すでにPCにあるGitリポジトリを移す場合は手順が異なるので、この設定をそのまま使わないようにしましょう。 [画面付きの公式手順](https://docs.github.com/ja/repositories/creating-and-managing-repositories/creating-a-new-repository)
+
+初めての場合は [画面付きのHello World公式入門（日本語）](https://docs.github.com/ja/get-started/using-github/hello-world) を並べて開くと、ブランチの選択やPRの確認などの画面も参照できます。
+
+### 3. GitHubの作品ページを見る
+
+作成した作品ページの Code タブには、ブランチ選択欄とファイル一覧が並びます。Pull requests は修正案、Actions は自動処理、Settings は設定を見る場所です。まずは Code と Pull requests を覚えれば十分です。
+
+</details>
+
+</section>
+
+<section id="github-connect" className="agent-chapter github-chapter github-chapter--connect">
+
+<details className="github-disclosure github-practice-item">
+<summary>
+
+## **実践2** AIとGitHubをつなげる
+
+</summary>
+
+### ChatGPTのGitHub連携とCodexは別
+
+<div className="agent-dialogue github-dialogue" aria-label="ひまりとらぼまるの会話">
+<CharacterBubble speaker="himari" avatarSrc="/images/characters/faces/himari-curious-agent-guide.webp">ChatGPTでGitHubを接続したら、すぐにサイトを直してくれるの？</CharacterBubble>
+<CharacterBubble speaker="labo" avatarSrc="/images/characters/faces/labo-point-agent-guide.webp">使う機能によるよ。GitHubの内容を読むための連携と、実際にファイルを編集するAIは分けて考えよう。</CharacterBubble>
+</div>
+
+| 利用方法 | できること |
+| --- | --- |
+| ChatGPTのGitHubアプリ（連携機能） | 許可されたファイルを参照・分析する。連携自体は読み取り専用 |
+| Codex Cloud | 対応する環境でファイルを編集・テストし、変更をGitHubに送る |
+| PC上のCodex・Claude Code | PCのファイルも扱える。GitHubは必須ではない |
+| Claude Codeのクラウド版 | GitHubとの連携などでコードを編集できる |
+
+機能はプラン・環境・権限によって異なります。Codex Cloudでも Default environment が利用できるなら、リポジトリを選ばず始められます。 [ChatGPTのGitHub連携](https://help.openai.com/ja-jp/articles/11145903-connecting-github-to-chatgpt)・[Codexの作業環境](https://learn.chatgpt.com/docs/environments/cloud-environments)・[Claude Codeのクラウド利用](https://code.claude.com/docs/en/claude-code-on-the-web)
+
+### Codex Cloudで連携する場合の流れ
+
+**接続前に確認：** 練習用リポジトリには秘密情報・個人情報を入れず、本番の公開先や外部サービス、自動実行設定とつながっていないことを確認しましょう。プッシュやPR作成だけで自動処理が始まる設定もあります。
+
+1. ChatGPTのWeb版やデスクトップ版でCodexを開き、新しいタスクの Work in → Cloud を選びます。Select environment から Create environment を選択します。
+
+2. 対象のリポジトリを選び、GitHubとの接続を求められたらログインします。公式の連携アプリか、どの権限を渡すかを確認してください。
+
+3. Only select repositories（対象のリポジトリを選ぶ）が表示されたら、練習用の cafe-site を選びます。All repositories は全リポジトリが対象です。
+
+4. Get started を選び、Codexが準備した環境や確認結果を見ます。問題が解消したら Publish を選び、Environment published が表示されたら Start a new task で始めます。**ここでのPublishは作業環境を利用できるようにする操作で、サイトの一般公開ではありません。** 環境共有の範囲も確認します。
+
+新しいCodex Cloudの公式手順に基づく例です。旧画面では [Codex](https://chatgpt.com/codex) のGitHub接続・環境設定から始める場合があります。作品が一覧にないときは、アカウントやアプリの対象リポジトリの設定を確認しましょう。PrivateをPublicに変える必要はありません。[新しいクラウド環境の公式ガイド](https://learn.chatgpt.com/docs/environments/cloud-environments)・[GitHub Appの権限](https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party)
+
+</details>
+
+</section>
+
+<section id="github-preview" className="agent-chapter github-chapter github-chapter--preview">
+
+<details className="github-disclosure github-practice-item" open>
+<summary>
+
+## **実践3** AIでカフェサイトを作り画面を確認する
+
+</summary>
+
+新規の練習用リポジトリにサイトを作り、その後、小さな変更を依頼する流れです。本番サイトとつながっていないこと、AIに渡した権限、公開設定を先に確認します。
+
+### まずは見本で確認しよう
+
+架空の木漏れ日カフェを例に、見出しだけを直した二つのサンプルを用意しました。AIの利用枠やGitHubのアカウントがなくても、ダウンロードしたZIPをそれぞれ展開して、index.html をブラウザーで開く構成です。二つのフォルダを混ぜずに展開してください。
+
+<div className="github-example-comparison">
+<figure>
+  <figcaption><span>変更前</span></figcaption>
+  <picture>
+    <source media="(min-width: 700px)" srcSet="/images/articles/github-ai-guide/before-pc.png" width="1024" height="804" />
+    <img src="/images/articles/github-ai-guide/before-mobile.png" alt="カフェサイトの変更前。見出しは「ようこそ」" width="390" height="943" loading="lazy" decoding="async" />
+  </picture>
+  <a href="/examples/github-ai-guide/before/" target="_blank" rel="noopener noreferrer">変更前の見本を開く</a>
+</figure>
+<figure>
+  <figcaption><span>変更後</span></figcaption>
+  <picture>
+    <source media="(min-width: 700px)" srcSet="/images/articles/github-ai-guide/after-pc.png" width="1024" height="804" />
+    <img src="/images/articles/github-ai-guide/after-mobile.png" alt="カフェサイトの変更後。見出しは「駅から3分のカフェ」" width="390" height="943" loading="lazy" decoding="async" />
+  </picture>
+  <a href="/examples/github-ai-guide/after/" target="_blank" rel="noopener noreferrer">変更後の見本を開く</a>
+</figure>
+</div>
+
+### サンプルファイルをダウンロードして確認する
+
+<div className="github-sample-actions">
+  <a href="/examples/github-ai-guide/cafe-site-before.zip" download><small>変更前のサンプル</small><strong>ZIPを開く</strong></a>
+  <a href="/examples/github-ai-guide/cafe-site-after.zip" download><small>変更後のサンプル</small><strong>ZIPを開く</strong></a>
+</div>
+
+画像はサンプルのHTMLとCSSをPC幅とスマホ幅のブラウザープレビューで確認したときのものです。実際のGitHub・Codexの操作画面ではありません。サンプルZIPにはその時点のファイルだけが入っていて、Gitの履歴は含みません。
+
+すまラボの検証では、ローカルのGitでブランチ、コミット、ローカルの共有先へのプッシュ、マージ、変更の取り消し、各時点のZIPを確認しました。また、展開したHTMLとCSSを同じ内容のブラウザープレビューで表示し、PC幅1024pxとスマホ幅390pxで見出しと横はみ出しを確認しました。検証環境の制限によりZIP展開後のファイルの直接起動は未検証です。GitHubの新規登録・PR画面・Codex接続の実操作も未検証で、手順は公式資料に基づいています。
+
+<CopyablePrompt label="カフェサイトを作る依頼文" prompt={"私はプログラミングとGitHubの初心者です。\n練習用の cafe-site に架空のカフェの紹介サイトを作ってください。\n・最初はindex.htmlを入口にしたHTMLとCSSだけの簡単なサイトにする\n・見出しは「ようこそ」。PCとスマホで見やすくする\n・ファイルをブラウザーで直接開いて確認できる構成にする\n・外部API、ログイン、外部素材、本番接続、自動公開は使わない\n・作業用ブランチで変更し、可能ならGitHubへプッシュしてPRを作る\n・変更内容と確認したことを日本語で説明し、ブランチ名とPRのURLを教える\n・私が自分の目で完成画面を確認する方法を教える\n・可能なら確認した画面のスクリーンショットも添える\n・実行していない操作や未確認の点は明記する\n私が確認するまでマージ・本番公開は行わないでください。"} />
+
+### 一般公開せずに完成画面を見る
+
+GitHubのCode画面でHTMLを開くと、通常は制作ファイルの内容が表示されます。完成画面を見るには、AIの確認用プレビューか、自分のPCでファイルを開く方法を使います。
+
+今回のような、外部サービスもサーバーも使わない単純なHTML・CSSサイトなら、次の手順で見られます。
+
+1. AIから作業用ブランチ名とPRのURLを聞き、変更がGitHubへ送られていることを確認する。
+
+2. GitHubの cafe-site の Code タブで、main ではなく該当する作業用ブランチを選ぶ。
+
+3. 緑の Code ボタン → Download ZIP で取得し、PC上でZIPをすべて展開する。
+
+4. 展開したフォルダの index.html をブラウザーで開き、完成画面を確認する。
+
+[ZIPの取得方法（画面付き公式ガイド）](https://docs.github.com/ja/repositories/working-with-files/using-files/downloading-source-code-archives)
+
+ブランチが一覧にない場合、まだAIの作業環境内にしかないことがあります。AIに実際のプッシュ・PR作成状況を聞き、できない場合は対応する確認用プレビューやファイルの受け渡し方法を案内してもらいましょう。
+
+サーバーやデータベースが必要なアプリ、ビルドが必要なサイトは、そのまま index.html を開いても動かない場合があります。利用するAIの確認用プレビュー機能が使える場合は、そのアクセス範囲を確認して利用します。 [Codexのクラウド環境](https://learn.chatgpt.com/docs/environments/cloud-environments)
+
+### 修正案を確認して取り込む
+
+AIが作った修正にも確認は必要です。GitHub公式も、AIのPRを取り込む前に十分確認するよう案内しています。[Copilotの出力の確認](https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output)
+
+まずは、自分が判断できる部分から見ていきましょう。
+
+1. **頼んだ変更になっているか。** 今回なら、見出しが「駅から3分のカフェ」になったかを確認します。
+
+2. **見た目が崩れていないか。** PCとスマホの幅で開き、文字のはみ出しや不自然な改行がないかを見ます。
+
+3. **ほかに何を変えたか。** AIに、変更したファイルと理由を日本語で説明してもらいます。
+
+4. **何を試して何が未確認か。** テスト結果だけでなく、実際の画面を見たか、まだ試せていない操作があるかを聞きます。
+
+PRの Files changed タブには、変更したファイルと差分（変更前後の違い）が表示されます。通常、削除した行には「−」、追加した行には「＋」が付き、色でも区別されます。
+
+```diff
+--- a/index.html
++++ b/index.html
+@@ -1 +1 @@
+-<h1>ようこそ</h1>
++<h1>駅から3分のカフェ</h1>
+```
+
+上は説明用の差分例です。見出しの変更だけを頼んだのに、ログインや公開処理の設定まで変更されていたら理由を確認しましょう。 [PRの変更内容を確認する方法](https://docs.github.com/ja/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request)
+
+テストの緑のチェックは設定された検査の結果で、安全性の保証ではありません。PRの取り込み先（base）と修正元（compare）を確かめます。練習用の main に取り込んでよいと判断したら Merge pull request → Confirm merge を選択し、main のファイルが更新されたことを確認しましょう。そのあと、見出しを「駅から3分のカフェ」に変える依頼をして、同じ流れを試せます。
+
+ログイン・決済・個人情報を扱う機能は、画面がきれいに見えるだけでは安全か判断できません。詳しい人のレビューも必要です。公開する場合は別途公開先の設定と実際の動作を確かめましょう。
+
+</details>
+
+</section>
+
+<section id="github-prompts" className="agent-chapter github-chapter github-chapter--prompts">
+
+## AIにそのまま聞ける三つの文例
+
+<CopyablePrompt heading label="作業を始める前に確認する" prompt={"私はGitHubの初心者です。まず、ファイルを変更せずに確認してください。\n\n・今回扱うリポジトリと、作業予定のブランチ\n・現在公開されているサイトの場所\n・変更を取り込むと、自動で公開される設定があるか\n\n専門用語には短い説明を添えてください。\n確認できない項目は、推測せず「未確認」と教えてください。"} />
+
+<CopyablePrompt heading label="小さな修正を頼む" prompt={"カフェの紹介サイトの見出しを「ようこそ」から\n「駅から3分のカフェ」に変更してください。\n\n作業用のブランチで修正し、変更内容を確認できる形にしてください。\n変更したファイルと理由、確認できたことを日本語で説明してください。\n私が確認するまでは、マージと本番への公開を進めないでください。"} />
+
+<CopyablePrompt heading label="作業がどこまで終わったか聞く" prompt={"今回の修正は、どこまで終わっていますか。\n\n保存、コミット、GitHubへのプッシュ、PR作成、マージ、\n公開先への反映について、それぞれの状態を教えてください。\n\nGitHubへ反映した場合は、リポジトリ名とブランチ名、\nPRがあればそのURLを教えてください。\n公開済みなら、反映先と、実際に確認したページも教えてください。\n未実施・失敗・対象外は、そのまま区別してください。"} />
+
+これらはAIへ作業の進め方を伝える文例です。接続権限や自動公開の設定そのものを変えるものではありません。
+
+</section>
+
+<section id="github-readme" className="agent-chapter github-chapter github-chapter--readme">
+
+## 実践編 プログラムを書かずにGitHubを練習する
+
+<details className="github-disclosure">
+<summary>READMEを編集する練習手順</summary>
+
+GitHubの基本操作は、プログラムを書かずに練習できます。公式の入門も、コードの知識、コマンドライン操作、Gitのインストールは不要としています。[Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
+
+今回はGitHubの画面で説明書を直接編集するため、別途プッシュする操作はありません。基準のブランチが `main` の場合を例に進めます。
+
+1. **練習用の保管場所を選ぶ。** 先ほど作った cafe-site を使っても、別の Private リポジトリを README 付きで作っても構いません。本番とつながっていないことを確認します。
+
+2. **修正用のブランチを作る。** ファイル一覧の上にあるブランチ選択から、`readme-practice` を作成します。
+
+3. **説明書を一行編集する。** 修正用ブランチで `README.md` を開き、鉛筆の形の編集ボタンを選びます。「GitHubで変更を確認する練習です。」と一行追加します。
+
+4. **変更を記録する。** Commit changes を選び、「練習の説明を追加」と書きます。修正用の readme-practice ブランチに記録する設定であることを確かめて確定します。
+
+5. **修正案を比べる。** Pull requests の New pull request を選び、base（取り込み先）を main、compare（修正元）を readme-practice にします。追加した一行を確認し、Create pull request でPRを作ります。
+
+6. **修正を取り込む。** `Merge pull request`、`Confirm merge` の順に選び、`main` のREADMEに一行が追加されたことを確かめます。
+
+READMEは、その作品の概要や使い方を書く説明書です。まずは文章一行の変更を「別に進める」「比べる」「取り込む」と体験できれば十分です。[READMEの役割](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
+
+</details>
+
+</section>
+
+<section id="github-dictionary" className="agent-chapter github-chapter github-chapter--dictionary">
+
+## 補足 分からない言葉が出たときの小さな辞典
+
+<details className="github-disclosure github-dictionary" open>
+<summary>用語一覧</summary>
+
+| 言葉 | 意味 |
+| --- | --- |
+| Git | ファイルの変更履歴を記録するソフトウェア。GitHubの土台に使われる |
+| GitHub Copilot | コードの理解や作成、修正などを支援するAI |
+| README | 作品の概要や使い方を書く説明書 |
+| Issue | 不具合や、やってほしいことを残す作業メモ |
+| Diff | 変更前後の違い。日本語では差分 |
+| Clone | リポジトリを作業環境へコピーすること |
+| Pull | 共有先の更新を、作業中の状態へ取り込むこと |
+| Fork | 既存のリポジトリを出発点に、別のリポジトリを作ること |
+| Conflict | 変更がぶつかり、そのままでは自動で合流できない状態 |
+
+GitHub CopilotはGitHubが提供するAI機能です。GitHub Pro（ファイルや開発管理のプラン）とGitHub Copilot Pro（AI機能のプラン）は別物です。 [Gitの説明](https://docs.github.com/ja/get-started/using-git/about-git)・[GitHubのプラン](https://docs.github.com/ja/get-started/learning-about-github/githubs-plans)・[Copilotのプラン](https://docs.github.com/en/copilot/get-started/plans)
+
+</details>
+
+</section>
+
+<section id="github-faq" className="agent-chapter github-chapter github-chapter--faq">
+
+## FAQ つまずいたときに確認すること
+
+<div className="github-faq-list">
+
+<details className="github-disclosure">
+<summary>GitHub Pagesとは？ 無料でサイトを公開できる？</summary>
+
+GitHub Pagesは、HTML・CSS・JavaScriptなどで作る静的サイトの公開機能です。GitHubの保管機能とは別です。
+
+| 個人向けプラン | 公開リポジトリからPages | 非公開リポジトリからPages |
+| --- | --- | --- |
+| GitHub Free | 利用可能 | 対象外 |
+| GitHub Pro | 利用可能 | 利用可能 |
+
+Privateのリポジトリから公開しても、個人向けPagesのサイトは原則としてインターネットに公開されます。ECや商用SaaSなど、商取引を主目的とする用途には利用制限もあります。学習用のサイトをPCで確認するだけならPagesの設定や有料契約は不要です。[GitHub Pagesの説明](https://docs.github.com/ja/pages/getting-started-with-github-pages/what-is-github-pages)・[利用制限](https://docs.github.com/ja/pages/getting-started-with-github-pages/github-pages-limits)
+
+</details>
+
+<details className="github-disclosure">
+<summary>GitHubに接続したのに作品が一覧に出ない</summary>
+
+まず、ログインしているGitHubアカウントが合っているか、そのリポジトリをAIに扱わせる設定になっているかを確認します。組織の作品では管理者の承認が必要な場合もあります。公開設定を変える前に、接続先と権限を確かめましょう。[アプリの接続権限](https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party)
+
+</details>
+
+<details className="github-disclosure">
+<summary>AIがPRを作ったのにサイトが変わらない</summary>
+
+PRは、変更案を確認する段階です。取り込み済みか、公開処理が必要か、反映先が本番かを確認します。上の「作業がどこまで終わったか聞く」文例が使えます。
+
+</details>
+
+<details className="github-disclosure">
+<summary>競合があると言われた</summary>
+
+複数の変更がぶつかり、自動で取り込めない状態です。どの変更を残すか、AIに両方の意図を説明してもらってから整理します。「競合を消すために片方を全部捨てる」と決めつけず、必要な変更を確認します。[GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)
+
+</details>
+
+<details className="github-disclosure">
+<summary>APIキーを誤って保存してしまった</summary>
+
+発行元でそのキーを無効化し、必要なら新しいキーに替えます。ファイルを削除するだけでは、以前の履歴などに残ることがあります。記録対象から除外する `.gitignore` も、過去の履歴を消す機能ではありません。[秘密情報を保存したときの対応](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)・[記録から除外するファイルの設定](https://docs.github.com/en/get-started/git-basics/ignoring-files)
+
+</details>
+
+<details className="github-disclosure">
+<summary>ZIPに含まれるファイルと履歴</summary>
+
+通常の `Download ZIP` は、その時点のファイルをまとめたものです。全履歴は含まれません。履歴も必要な場合は、クローンなどの方法を使います。[ソースコードのダウンロード](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
+
+</details>
+
+<details className="github-disclosure">
+<summary>動画や大きなファイルも保存できる？</summary>
+
+通常のGitHubリポジトリは大容量の動画素材の保管庫には向きません。一般のGit管理では100 MiBを超える単一ファイルはブロックされるため、大容量素材は別の保管先やGit LFSなどを検討します。 [大きなファイルについて](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+</details>
+
+<details className="github-disclosure">
+<summary>公開コードの利用条件</summary>
+
+公開されていることと、自由に再利用できることは別です。利用・改変・配布の条件は、そのプロジェクトのライセンスを確認します。[リポジトリのライセンス](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+
+</details>
+
+</div>
+
+</section>
+
+<section id="github-resources" className="agent-chapter github-chapter github-chapter--resources">
+
+## もっと知りたい人へ
+
+- [GitHub公式の入門 Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
+
+- [GitHubの基本的な作業の流れ](https://docs.github.com/en/get-started/using-github/github-flow)
+
+- [GitHubの無料プランと有料プラン](https://docs.github.com/en/get-started/learning-about-github/githubs-plans)
+
+- [AIを選ぶためのすまラボ比較ガイド](/ai/)
+
+- [すまラボのAI利用ポリシー](/ai-policy/)
+
+- [AIエージェント入門](/articles/ai-agent-guide/)
+
+</section>
