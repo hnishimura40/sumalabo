@@ -5,8 +5,8 @@
   "source": "https://arena.ai/leaderboard/chat/text",
   "rankingUpdatedAt": "2026-11-22T17:00:00.000Z",
   "rankingUpdatedDisplayJst": "2026-11-23",
-  "previousSnapshot": "/data/ai-benchmarks/archive/2026-11-11-a319c972a878.json",
-  "previousSnapshotSha256": "a319c972a878728dac71b64d90e6cf01fe8b48b5709024363db09e43040b7441",
+  "previousSnapshot": "/data/ai-benchmarks/archive/2026-11-30-ba949bf20b35.json",
+  "previousSnapshotSha256": "ba949bf20b35da17b0e5b4e64af6c4d53b3db6ecac4f41d09108b8083454aa89",
   "rows": [
     {
       "model": "Gemini 4 Carbon (High)",
