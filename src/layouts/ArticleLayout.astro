@@ -344,7 +344,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       <slot />
     </div>
     {isCampaignGuide && <MobileCampaignPresentation />}
-    {isGuideEditorial && <AiIntroSeries currentSlug={article.slug} />}
+    <AiIntroSeries currentSlug={article.slug} />
 
     {!renewal && <RelatedGuides
       slug={article.slug}

@@ -190,6 +190,9 @@ const structuredData = {
         ))}
       </nav>
       <a href="/ai/#major-compare">6サービスの無料・有料を比較する</a>
+      {(profile.id === 'chatgpt' || profile.id === 'claude') && (
+        <p><a href="/articles/202611-automattic-spacefast-chatgpt-claude/">作ったページやアプリを公開する</a></p>
+      )}
     </footer>
   </article>
 </BaseLayout>
