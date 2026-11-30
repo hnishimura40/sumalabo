@@ -42,6 +42,13 @@ for(const name of readdirSync('public/data/ai-benchmarks/archive')){
  const raw=readFileSync('public/data/ai-benchmarks/archive/'+name);assert.equal(createHash('sha256').update(raw).digest('hex').slice(0,12),match[2],'Archived benchmark bytes must retain their recorded hash');assert.equal(JSON.parse(raw).checkedAt,match[1]);
 }
 
+const arena=JSON.parse(readFileSync('public/data/ai-benchmarks/arena-text-current.json','utf8'));
+assert.ok(arena.rows.length>0&&arena.source==='https://arena.ai/leaderboard/chat/text');
+assert.ok(Number.isFinite(Date.parse(arena.rankingUpdatedAt)));
+const previousArena=JSON.parse(readFileSync('public'+arena.previousSnapshot,'utf8'));
+assert.equal(arena.previousSnapshot,'/data/ai-benchmarks/archive/'+previousArena.checkedAt+'-'+arena.previousSnapshotSha256.slice(0,12)+'.json');
+assert.equal(createHash('sha256').update(readFileSync('public'+arena.previousSnapshot)).digest('hex'),arena.previousSnapshotSha256);
+for(const row of arena.rows){assert.ok(Number.isInteger(row.votes)&&row.votes>0);assert.ok(row.confidenceInterval95.low<=row.score&&row.score<=row.confidenceInterval95.high);assert.ok(row.rankSpread.length===2&&row.rankSpread[0]<=row.rank&&row.rank<=row.rankSpread[1]);assert.equal(new URL(row.source).hostname,'arena.ai');}
 const common=JSON.parse(readFileSync('public/data/ai-benchmarks/current.json'));assert.match(common.version,/^\d+(?:\.\d+)+$/);assert.match(common.checkedAt,/^\d{4}-\d{2}-\d{2}$/);assert.ok(common.rows.length>0);assert.ok(common.rows.every(r=>Number.isFinite(r.score)&&r.score>=0&&r.effort&&r.context&&r.model&&payload.featured.includes(r.serviceId)&&new URL(r.source).hostname==='artificialanalysis.ai'));assert.equal(new Set(common.rows.map(r=>[r.model,r.effort].join('/'))).size,common.rows.length);
 assert.ok(common.rows.filter(r=>r.serviceId==='muse').every(r=>r.access.includes('無料')));
 

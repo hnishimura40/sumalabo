@@ -33,6 +33,14 @@ checks.typeConversations=['chat','agent','companion'].every(type=>{const card=hu
 const benchmark=await get('/data/ai-benchmarks/current.json');
 const expectedBenchmark=readFileSync('public/data/ai-benchmarks/current.json','utf8');
 checks.currentBenchmark=benchmark.status===200&&benchmark.text===expectedBenchmark&&(hub.text.match(/data-frontier-benchmark=/g)||[]).length===JSON.parse(expectedBenchmark).rows.length;
+const expectedArena=JSON.parse(readFileSync('public/data/ai-benchmarks/arena-text-current.json','utf8'));
+const arena=await get('/data/ai-benchmarks/arena-text-current.json');
+checks.currentArena=arena.status===200&&arena.text===readFileSync('public/data/ai-benchmarks/arena-text-current.json','utf8');
+const arenaArchive=await get(expectedArena.previousSnapshot);
+checks.arenaArchive=arenaArchive.status===200&&createHash('sha256').update(arenaArchive.text).digest('hex')===expectedArena.previousSnapshotSha256;
+const arenaPage=await get('/ai/benchmarks/');
+checks.arenaValues=arenaPage.status===200&&expectedArena.rows.every(row=>arenaPage.text.includes(`${row.score}（95%信頼区間 ${row.confidenceInterval95.low}〜${row.confidenceInterval95.high}）`)&&arenaPage.text.includes(row.votes.toLocaleString('ja-JP')+'票')&&arenaPage.text.includes(row.source));
+
 await Promise.all(routes.map(async route=>{
  const page=route==='/ai/'?hub:await get(route);
  const headerRobots=page.headers.get('x-robots-tag')||'';

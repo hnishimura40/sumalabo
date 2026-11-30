@@ -36,6 +36,8 @@ canonical workspaceは `D:\documents\動画作成関連\すまラボ`。開始�
 
 最新の共通ベンチマークは `public/data/ai-benchmarks/current.json`。測定元の実表で正式モデル、推論設定、指数の版、点数、文脈長、確認日、利用面、出典を照合する。新しいモデルも一次資料を確認し、必要なら掲載行を入れ替える。同じ版だけを同じ表で比較し、版移行時は全行を新しい同一版へ更新する。未発表の値を推定せず、使える行だけにする。ランキングをアプリ全体の順位と呼ばない。
 
+Arena Textの2モデルは `public/data/ai-benchmarks/arena-text-current.json` が正本。点数・推論設定・95%信頼区間・投票数・順位幅、公式の更新時刻と確認日を分けて保存し、`ai-model-facts.ts` はそこから表示する。更新前の行は `public/data/ai-benchmarks/archive/` に確認日と内容SHA-256先頭12桁の名前で保存し、JSONに `checkedAt` を持たせる。過去の暫定表示を現在の確定値として再利用しない。
+
 更新前に `npm run ai:watch -- archive-benchmark` を実行し、`public/data/ai-benchmarks/archive/<確認日>-<sha先頭12桁>.json` に保存してから current を変更する。同じ内容は重複保存せず、既存の別内容を上書きしない。`public/data/ai-benchmarks-20261115/featured.json` は初回の過去記録なので上書きしない。他の指標も評価版・harness・誤差・測定日を保持して更新し、過去値と混ぜない。既存の独自実測72判定・生回答は過去の記録として保持する。
 
 確認日は本当に確認した範囲のみ進める。主要6サービスの料金確認日は6つの確認が済んだとき、モデル対応表の全体基準日は6つの確認が済んだときに更新する。部分的なモデル確認はserviceModelRowsの各行のcheckedAtを更新し、その行だけに確認日を表示する。35件の全体確認日を、部分確認だけで進めない。取得しただけで「確認済み」としない。意味のある本文変更があれば `ai-guide-publication.json` の dateModified とページ上の更新履歴・必要な検索タイトルを更新し、sitemap lastmodを反映。変更なしの日に公開更新日だけ進めない。

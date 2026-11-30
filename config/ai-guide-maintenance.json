@@ -33,6 +33,10 @@
     {
       "path": "public/data/ai-benchmarks/current.json",
       "group": "benchmarks"
+    },
+    {
+      "path": "public/data/ai-benchmarks/arena-text-current.json",
+      "group": "benchmarks"
     }
   ],
   "discoverySources": [
