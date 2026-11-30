@@ -24,6 +24,11 @@ export const categories = [
     slug: "gadgets",
     description: "USB-C充電器、モバイルバッテリー、周辺機器の選び方を整理します。",
   },
+  {
+    name: "定番ガイド",
+    slug: "guides",
+    description: "AIやスマホ、ガジェットの選び方や使い方を整理します。",
+  },
 ] as const;
 
 export type CategoryName = (typeof categories)[number]["name"];

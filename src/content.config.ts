@@ -8,6 +8,7 @@ const articleCategory = z.enum([
   "スマホの選び方",
   "通信費を下げる",
   "周辺機器・ガジェット",
+  "定番ガイド",
 ]);
 const articleStatus = z.enum([
   "idea",
