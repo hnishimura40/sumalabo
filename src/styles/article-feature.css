@@ -847,3 +847,21 @@ body:has(:is(.article-shell--feature, .article-shell--news-feature)) .site-foote
 .article-shell.article-shell--news-feature .article-content :is(figure, iframe, video) {
   max-inline-size: 100%;
 }
+
+@media (min-width: 900px) {
+  .article-shell.article-shell--news-feature .article-header {
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  }
+
+  .article-shell.article-shell--news-feature .article-header h1 {
+    text-wrap: wrap;
+  }
+
+  .article-shell.article-shell--news-feature .article-header > .article-hero-media {
+    align-self: center;
+  }
+
+  .article-shell.article-shell--news-feature .article-content > :is(p, ul, ol, blockquote) {
+    max-width: none;
+  }
+}
