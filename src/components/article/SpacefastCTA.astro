@@ -1,5 +1,5 @@
 <aside class="spacefast-cta" aria-label="Spacefastの公式申込先">
-  <a href="https://my.spacefast.com/start" target="_blank" rel="noopener">
+  <a class="feature-button" href="https://my.spacefast.com/start" target="_blank" rel="noopener">
     Spacefast公式サイトで始める
   </a>
   <p>無料のPersonalはカード登録不要です。</p>
@@ -9,27 +9,13 @@
   .spacefast-cta {
     margin-block: 1.5rem;
     padding: 1rem;
-    border: 1px solid var(--line);
+    border: 1px solid var(--feature-line);
     border-radius: var(--radius-lg);
     text-align: center;
   }
 
   .spacefast-cta a {
-    display: inline-flex;
     min-height: 44px;
-    align-items: center;
-    justify-content: center;
-    padding: .55rem 1.2rem;
-    border-radius: 999px;
-    background: #0f766e;
-    color: #fff;
-    font-weight: 750;
-    text-decoration: none;
-  }
-
-  .spacefast-cta a:hover {
-    background: #115e59;
-    color: #fff;
   }
 
   .spacefast-cta a:focus-visible {
@@ -39,7 +25,7 @@
 
   .spacefast-cta p {
     margin: .55rem 0 0;
-    color: var(--fg-mid);
+    color: var(--feature-muted);
     font-size: .875rem;
   }
 </style>

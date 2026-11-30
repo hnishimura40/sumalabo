@@ -1,3 +1,7 @@
+.article-shell .article-content .spacefast-guide :is(h2, h3) {
+  scroll-margin-top: 7rem;
+}
+
 .article-shell .article-content .spacefast-guide :is(table, thead, tbody, tr, th, td, caption) {
   background: transparent;
   color: var(--article-table-ink);
@@ -10,7 +14,6 @@
 .article-shell .article-content .spacefast-guide :is(th, td, caption) :is(a, strong) {
   color: inherit;
 }
-
 
 @media (max-width: 600px) {
   .article-shell .article-content .spacefast-guide .wide-comparison :is(th, td) {

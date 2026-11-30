@@ -20,7 +20,7 @@ test("guide model article (personal data leak protection) passes", () => {
 });
 
 test("articles without a template are skipped", () => {
-  const r = checkArticle(sample.replace('articleTemplate: "news"\n', ""));
+  const r = checkArticle(sample.replace(/^articleTemplate: "news"\r?\n/m, ""));
   assert.equal(r.skipped, "no_template");
 });
 

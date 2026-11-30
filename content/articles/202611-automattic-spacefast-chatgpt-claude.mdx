@@ -2,12 +2,17 @@
 title: "Spacefastとは？ 料金と使い方｜ChatGPT・Claudeで作ったアプリを公開"
 slug: "202611-automattic-spacefast-chatgpt-claude"
 type: "foundation"
+articleTemplate: "guide"
 category: "定番ガイド"
 allowGoogleIndex: true
 hasAffiliate: false
 description: "SpacefastでAIが作ったページを公開する方法を解説。無料・Go・Proの料金と配信停止の条件、日本語表示や国内決済の確認状況、ChatGPT・Claude・Codexの接続手順をまとめました。"
 thumbnail: "/images/thumbnails/202611-automattic-spacefast-chatgpt-claude.webp"
-thumbnailAlt: "共同制作室で、ひまりが制作用PCから体をひねり、閲覧用タブレットをらぼまると確かめる、Spacefastの公開・管理を表す概念イラスト。"
+thumbnailAlt: "公開ガイド。Spacefastの公開・管理。ひまりとらぼまるが閲覧用タブレットを見る。"
+thumbnailFit: "contain"
+featureArticle:
+  label: "公開の手順"
+  takeaway: "HTMLが1枚あれば、登録せずにDrop.fastで短期間の公開を試せます。長く使うなら、料金と閲覧範囲を確認してからSpacefastで管理しましょう。"
 status: "ready"
 priority: 1
 updated: "2026-11-30"
@@ -27,9 +32,19 @@ import Note from "../../src/components/article/Note.astro";
 import SpacefastCTA from "../../src/components/article/SpacefastCTA.astro";
 import "../../src/styles/spacefast-guide.css";
 
+import ActionButton from "../../src/components/article/kit/ActionButton.astro";
+import Bridge from "../../src/components/article/kit/Bridge.astro";
+import Conversation from "../../src/components/article/kit/Conversation.astro";
+import ExplainedFigure from "../../src/components/article/kit/ExplainedFigure.astro";
+import FirstAction from "../../src/components/article/kit/FirstAction.astro";
+import Pair from "../../src/components/article/kit/Pair.astro";
+import Section from "../../src/components/article/kit/Section.astro";
+
 <div class="spacefast-guide">
 
-**Spacefast（スペースファスト）は、ChatGPTやClaudeなどのAI（文章や指示から回答や作成物を作る仕組み）で作ったWebサイトやアプリを公開し、共有範囲や更新を管理できるサービスです。** WordPress.comを手がけるAutomatticが提供しています。たとえばAIに作ってもらった旅行のしおりを、家族だけが開けるURLで渡せます。
+<Bridge>
+
+**Spacefast（スペースファスト）は、AI（文章や指示から作成物を作る仕組み）で作ったサイトやアプリの公開先です。** 共有範囲や更新も管理できます。 Automattic（WordPress.comを運営する会社）が提供しています。たとえばAIに作ってもらった旅行のしおりを、家族だけが開けるURLで渡せます。
 
 <Summary30>
   <ol>
@@ -45,14 +60,41 @@ import "../../src/styles/spacefast-guide.css";
 <p data-reader-scope="relevant"><strong>関係がある人。</strong> AIで作ったページを誰かに使ってもらいたい人や、共有する相手を選びたい人に向いています。</p>
 <p data-reader-scope="unaffected"><strong>あまり関係がない人。</strong> AIを文章作成や調べものに使っている場合は、今の使い方で十分です。</p>
 
-## Spacefastとは？ AIで作ることと、公開することの違い
+<FirstAction>
+
+**今日の一手は、HTMLファイルを1枚用意してDrop.fastで試すことです。** すでにファイルがあれば、登録せずに公開画面まで進めます。 [Drop.fastの手順へ](#登録なしで試すdropfastの使い方)
+
+</FirstAction>
+
+</Bridge>
+
+<Section variants={["stage"]} wide>
+
+## 第1段階　HTMLファイルを公開してみる
+
+<Pair practice>
+
+<Conversation>
 
 <CharacterBubble speaker="himari" mood="curious">AIでアプリが作れたら、そのまま友だちにURLを送れば使ってもらえるんじゃないの？</CharacterBubble>
 <CharacterBubble speaker="labo" mood="point">AIの画面で動くことと、ほかの人が開ける場所に置くことは別なんだ。Spacefastは後者を支えるサービスだよ。</CharacterBubble>
 
+</Conversation>
+
 たとえば、AIに家族旅行のしおりや、割り勘の計算ツールを作ってもらうとします。AIの画面内で完成しても、ほかの人が同じものをいつでも開けるとは限りません。公開用の場所に置き、誰が見られるのかを決め、修正したら新しい内容を公開する必要があります。
 
 Spacefastでは、一つのサイトやアプリを管理する単位を「Space」と呼びます。対応する形式で作ったアプリをSpaceに公開し、URLで共有することができます。
+
+Spacefastには、公開範囲の設定、更新履歴、データベースなど、公開後に必要になる仕組みもあります。対応する構成であれば、入力内容を保存するアプリなどにも利用できます。ただし、どんなアプリでもそのまま動くわけではありません。
+
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-automattic-spacefast-chatgpt-claude/slide02.webp"
+  alt="ChatGPTやClaudeで作り、Spacefastで公開と更新を管理する流れ。"
+  caption="作るAIと公開先の役割。概念図。"
+  width={1280}
+  height={1600}
+/>
+</Pair>
 
 | 役割 | ChatGPT・Claudeなど | Spacefast |
 | --- | --- | --- |
@@ -60,18 +102,25 @@ Spacefastでは、一つのサイトやアプリを管理する単位を「Space
 | 他の人と共有する | AI側にも独自の共有機能がある | Spaceの公開範囲を設定して共有 |
 | 公開後の変更 | AIに修正を依頼する | 新しい版の公開や以前の版への復元を管理 |
 
-Spacefastには、公開範囲の設定、更新履歴、データベースなど、公開後に必要になる仕組みもあります。対応する構成であれば、入力内容を保存するアプリなどにも利用できます。ただし、どんなアプリでもそのまま動くわけではありません。
-
-<section class="article-slide-section article-wide-block">
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202611-automattic-spacefast-chatgpt-claude/slide02.webp" alt="AIでアプリを作る役割とSpacefastで公開する役割を分けた概念図。" width="1280" height="1600" loading="lazy" decoding="async" />
-    <figcaption>作るAIと、公開・管理する場所の役割は異なります。</figcaption>
-  </figure>
-</section>
-
 Automatticは2026年9月の先行公開を経て、11月9日にSpacefastを一般に開放したと発表しました。サービスの仕組みは[Spacefast公式サイト](https://spacefast.com/)と[Automatticの発表](https://automattic.com/2026/11/09/meet-spacefast/)、[Spacefast公式ブログ](https://spacefast.com/blog/spacefast-and-beyond/)で確認できます。
 
-## Spacefastの料金｜無料・Go・Proの違い
+### 登録なしで試す｜Drop.fastの使い方
+
+AIとの接続が難しくても、完成したファイルを直接アップロードできます。
+
+1. ChatGPTやClaudeに、HTML（ブラウザーで開けるページのファイル）を1つ作ってもらい、`index.html` として保存します。
+2. ファイルを自分のブラウザーで開き、表示や計算に問題がないことを確認します。
+3. [Drop.fast](https://drop.fast/)を開き、HTMLファイルを選択するかドラッグします。複数ファイルを使う場合は、必要なファイルをまとめたフォルダまたはZIPを使えます。
+4. 公開結果とプレビューを確認します。新規Spaceは通常非公開なので、他人に見せる場合は閲覧用の共有リンクを作成します。
+5. 長期利用するなら管理権限を自分のアカウントに移します。管理用のClaimリンクは人に渡しません。
+
+[公式の公開手順](https://spacefast.com/docs/publish/)をもとに整理した流れです。匿名公開には期限とファイルサイズ等の制限があり、登録後の公開と同じ条件ではありません。匿名公開の制限は1ファイル50 MiB、1バージョン合計100 MiB、1,000ファイルまでです（MiBは容量の単位）。ZIPはページ一式をアップロードするために使えますが、未登録のSpaceからZIPそのものを閲覧者にダウンロードさせることには制限があります。
+
+</Section>
+
+<Section variants={["stage"]} wide>
+
+## 第2段階　無料・有料プランと追加料金を比べる
 
 2026年11月30日に確認した現行の[公式料金ページ](https://spacefast.com/pricing/)と[料金ドキュメント](https://spacefast.com/docs/pricing/)では、個人・小規模チーム向けのプランがPersonal、Go、Proの3段階に分かれています。詳細ドキュメントは更新されるため、以前のFree・Go・Plusというプラン名の資料とは区別して確認してください。
 
@@ -167,6 +216,10 @@ Space数だけで有料プランを選ぶ必要はありません。最初は無
 
 <SpacefastCTA />
 
+</Section>
+
+<Section variants={["extra"]} wide>
+
 ## Spacefastは日本から使える？ 日本語対応・支払い方法
 
 公式の一般開放の発表では、利用者の範囲が広がったことが説明されています。ただし、日本向けの提供条件や日本発行のカードの対応状況について、日本個別の明示的な公式案内は確認できていません。
@@ -186,25 +239,17 @@ Go以上ではアムステルダム、バーバンク、ワシントンDC、ダ�
 
 日本から試す場合は、まず無料のPersonalで登録画面と利用規約を確認し、機密情報を含まない短い日本語ページを公開できるか確かめてから、有料プランを検討してください。英語の管理画面では、ブラウザーの翻訳を補助に使えます。
 
-## Spacefastの始め方・使い方｜最初のアプリを公開する
+</Section>
+
+<Section variants={["stage"]} wide>
+
+## 第3段階　使っているAIをSpacefastにつなぐ
 
 最初は、個人情報やログイン情報を含まない、小さなアプリを選びましょう。たとえば「旅行の持ち物をチェックできるページ」「複数人の割り勘を計算するページ」なら、公開後の動作を自分で確かめやすくなります。
 
 すでにHTMLがあればDrop.fastにファイルを渡して試せます。AIとの会話から継続して更新したい場合は、使っているAIをSpacefastにつなぎます。どちらの方法でも、最初は自分だけが見られる状態で動作を確かめます。
 
 以下は、公式ドキュメントに記載されている手順を整理したものです。実際の表示名や接続可否はAI側の契約、アカウント、組織設定、提供状況により異なる場合があります。
-
-### まず登録なしで試す｜Drop.fastの使い方
-
-AIとの接続が難しくても、完成したファイルを直接アップロードできます。
-
-1. ChatGPTやClaudeに、HTML（ブラウザーで開けるページのファイル）を1つ作ってもらい、`index.html` として保存します。
-2. ファイルを自分のブラウザーで開き、表示や計算に問題がないことを確認します。
-3. [Drop.fast](https://drop.fast/)を開き、HTMLファイルを選択するかドラッグします。複数ファイルを使う場合は、必要なファイルをまとめたフォルダまたはZIPを使えます。
-4. 公開結果とプレビューを確認します。新規Spaceは通常非公開なので、他人に見せる場合は閲覧用の共有リンクを作成します。
-5. 長期利用するなら管理権限を自分のアカウントに移します。管理用のClaimリンクは人に渡しません。
-
-[公式の公開手順](https://spacefast.com/docs/publish/)をもとに整理した流れです。匿名公開には期限とファイルサイズ等の制限があり、登録後の公開と同じ条件ではありません。匿名公開の制限は1ファイル50 MiB、1バージョン合計100 MiB、1,000ファイルまでです（MiBは容量の単位）。ZIPはページ一式をアップロードするために使えますが、未登録のSpaceからZIPそのものを閲覧者にダウンロードさせることには制限があります。
 
 ### ChatGPTからSpacefastを使う方法
 
@@ -276,16 +321,24 @@ Cursor、VS Code、Gemini CLI、GitHub Copilot CLI、OpenClawなどにも[公式
 
 公開後は、スマホからページを開いて操作し、必要な内容が表示されるかを確認します。共有する場合は、見せる相手と権限を設定し、必要がなければ一般公開しないようにしましょう。
 
-## Spacefastの共有設定と更新・復元
+</Section>
+
+<Section variants={["stage"]} wide>
+
+## 第4段階　見せる相手を決め、更新する
+
+<Pair practice>
 
 Spacefastでは、作ったSpaceの公開範囲を設定できます。公式の案内では新規Spaceは原則非公開ですが、チームの初期設定を変更できます。共有リンク、招待、パスワードなど、共有方法を選択できます。設定によって見られる人が異なるため、公開前に必ず確認してください。
 
-<section class="article-slide-section article-wide-block">
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202611-automattic-spacefast-chatgpt-claude/slide03.webp" alt="アプリの共有範囲を選んで管理する概念図。" width="1280" height="1600" loading="lazy" decoding="async" />
-    <figcaption>公開範囲は、アプリを作成した後にも確認します。</figcaption>
-  </figure>
-</section>
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-automattic-spacefast-chatgpt-claude/slide03.webp"
+  alt="非公開、招待、共有リンク、一般公開などから見せる相手を決める。"
+  caption="Spaceの閲覧範囲を設定する場面。概念図。"
+  width={1280}
+  height={1600}
+/>
+</Pair>
 
 | 共有設定 | 見られる人の範囲 |
 | --- | --- |
@@ -305,6 +358,22 @@ AIへの連携許可では対象チームと権限を指定でき、すべての
 
 修正後に不具合が見つかった場合に備え、以前の版に戻す機能もあります。ただし、公開したアプリの版を戻すことと、保存されたデータベースの内容を元に戻すことは区別して考える必要があります。重要なデータのバックアップは別途確認しましょう。
 
+</Section>
+
+<Section variants={["checklist"]} wide>
+
+## 公開から運用までのチェックリスト
+
+- **今日**　HTMLを手元のブラウザーで開く。個人情報や秘密のキーが含まれていないことを確かめる。
+- **今週**　公開先のURLと閲覧できる人を確認する。スマホから表示・操作し、保存があるアプリなら入力内容も確かめる。
+- **継続運用するとき**　有料プランの支出上限・配信停止基準・利用量通知を確認する。更新前に必要なデータを保管する。
+
+<ActionButton href="#登録なしで試すdropfastの使い方" label="Drop.fastの手順に戻る" />
+
+</Section>
+
+<Section variants={["extra"]} wide>
+
 ## Spacefastでできること｜Webサイトからデータを使うアプリまで
 
 旅行のしおり、ポートフォリオ、計算機、ゲームのようにブラウザーだけで動くものから始めると、利用者の情報を保存しなくて済みます。HTMLのほか、対応するNext.js、Astroなどの構成も[公式FAQ](https://spacefast.com/faq/)で案内されています。
@@ -314,6 +383,10 @@ AIへの連携許可では対象チームと権限を指定でき、すべての
 公式ギャラリーではゲームやツールなどの作例を探せます。[Spacefastの作品紹介](https://spacefast.com/discover/)（作品は変更・非公開になる場合があります）。すまラボの制作物ではありません。
 
 出典：[WordPressとSpacefastの関係](https://spacefast.com/docs/wordpress/)／[対応形式](https://spacefast.com/docs/frameworks/)。
+
+</Section>
+
+<Section variants={["extra"]} wide>
 
 ## Spacefastと似たサービスの違い｜AI制作と公開を分けて考える
 
@@ -344,6 +417,10 @@ SpacefastとAIによるアプリ制作サービスは、同じ機能を競うと
 
 SpacefastでもGit連携が案内されており、他サービスでもAIは利用できます。速度、安定性、セキュリティ、使いやすさの優劣を実測した比較ではありません。
 
+</Section>
+
+<Section variants={["extra"]} wide>
+
 ## Spacefastの口コミ・評判｜使った人はどう評価している？
 
 一般開放から間もないサービスなので、利用者全体の評価を判断できるほどのレビューは確認できませんでした。以下は公開された個別の利用報告で、すまラボの体験談ではありません。各筆者と運営会社の利害関係や報酬の有無を独立に確認したものではありません。
@@ -356,6 +433,10 @@ SpacefastでもGit連携が案内されており、他サービスでもAIは利
 かかった時間は、それぞれの制作物と利用環境での記録です。接続時に現在も同じ問題が起きるかは確認できていません。
 
 運営側が紹介する作例と、第三者の個別レビューは区別しています。日本の利用者の実地報告も十分な数を確認できていません。障害が疑われる場合は[Automattic公式ステータス](https://automatticstatus.com/)で状況を確認できます。
+
+</Section>
+
+<Section variants={["extra"]} wide>
 
 ## Spacefastが向いている人・向いていない人
 
@@ -375,13 +456,6 @@ SpacefastでもGit連携が案内されており、他サービスでもAIは利
 
 出典：[匿名公開とアカウントへの引き取り](https://spacefast.com/docs/anonymous-and-claim/)。
 
-### 公開前に最低限確認すること
-
-- 公開するファイルに個人情報、秘密のキー、パスワードなどが含まれていないか。
-- 誰がアクセスできる設定なのか、公開先URLが意図したものか。
-- スマホで表示・操作ができるか、入力内容の保存が意図どおりか。
-- 有料プランであれば支出上限、配信停止基準、利用量通知を確認したか。
-
 ### よくあるトラブルと確認する場所
 
 | 症状 | 確認すること |
@@ -398,6 +472,10 @@ SpacefastでもGit連携が案内されており、他サービスでもAIは利
 公式FAQによれば、保有しているバージョンのファイルをダウンロードできます。静的サイトは一般に別の公開先へ移行しやすい一方、Spacefast独自の動作環境を使うアプリはコード修正が必要になる場合があります。アプリの保存データはファイルとは別にエクスポートします。匿名のままでは利用できない取得機能もあるため、必要なものは先に自分のアカウントへ移してください。
 
 有料プランから下位プランへ変更する場合は更新時に適用され、下位プランの上限を超えるものは配信が続いても編集できなくなる場合があります。具体的な解約後の処理と返金条件は、利用時の[請求案内](https://spacefast.com/docs/billing/)と管理画面を確認してください。同文書では、支払いに失敗した場合に7日間の猶予があり、その間は公開済みSpaceの配信は続いても変更操作が制限され、猶予終了後は配信も停止すると説明されています。契約の変更・解約は管理画面で行います。
+
+</Section>
+
+<Section variants={["extra"]} wide>
 
 ## Spacefastのよくある質問
 
@@ -421,6 +499,10 @@ Personalは月額無料で、毎月1ドル分の利用枠が含まれます。�
 
 Spacefastでは新規Spaceを原則非公開にし、必要に応じて共有範囲を設定する方法が案内されています。チームの初期設定を変更している場合は異なります。AIに公開を依頼した後は、意図したアクセス範囲になっているかを管理画面で確認してください。
 
+</Section>
+
+<Section variants={["extra"]} wide>
+
 ## まとめ｜まず無料で小さなページを公開してみる
 
 SpacefastはAIそのものではなく、AIで作ったサイトやアプリをネット上に置き、共有・更新を管理するサービスです。最初はPersonalで小さなページを作り、接続方法、公開範囲、使用量を確認するところから始めるのがよいでしょう。有料契約は日本からの利用や決済条件も確かめたうえで検討してください。
@@ -428,6 +510,10 @@ SpacefastはAIそのものではなく、AIで作ったサイトやアプリを�
 <SpacefastCTA />
 
 どのAIを使うか迷っている場合は、[すまラボのAI比較ガイド](/ai/)も参考にしてください。
+
+</Section>
+
+<Section variants={["extra"]} wide>
 
 ## 公式情報・出典
 
@@ -454,5 +540,7 @@ SpacefastはAIそのものではなく、AIで作ったサイトやアプリを�
 - [利用量](https://spacefast.com/docs/usage/)
 - [請求と契約](https://spacefast.com/docs/billing/)
 - [エージェント接続一覧](https://spacefast.com/docs/setup/)
+
+</Section>
 
 </div>
