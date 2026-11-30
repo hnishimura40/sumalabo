@@ -148,7 +148,7 @@ AIを主軸にする選定は [記事選定ルール](scout-selection-policy.md)
 
 ## 記事の型と検品
 
-2026-11-30制定。11月29日に手で整えた見本記事（[情報漏えいの前提編](../content/articles/202611-data-breach-ai-security.mdx)・[実践編](../content/articles/202611-personal-data-leak-protection.mdx)、GitHub・AIエージェント・AI秘書の各ガイド）と、自動記事の差から決めた。記事は「速報の型」と「ガイドの型」のどちらかで組み、frontmatter の `articleTemplate` に `news` か `guide` を書く。夜間の本番生成はまだこの型を使わない。新しい型は[並走](#並走公開しない比較用の記事)で比べてから切り替える。
+2026-11-30制定。11月29日に手で整えた見本記事（[情報漏えいの前提編](../content/articles/202611-data-breach-ai-security.mdx)・[実践編](../content/articles/202611-personal-data-leak-protection.mdx)、GitHub・AIエージェント・AI秘書の各ガイド）と、自動記事の差から決めた。記事は「速報の型」と「ガイドの型」のどちらかで組み、frontmatter の `articleTemplate` に `news` か `guide` を書く。夜間の自動記事の型は変えない方針（2026-11-30）のため、夜間の本番生成はこの型を使わない。型と検品は、手で整える記事と立ち会いの制作で使う。
 
 <!-- article-templates:start -->
 ### 型の選び方
@@ -257,7 +257,10 @@ AIを主軸にする選定は [記事選定ルール](scout-selection-policy.md)
 
 夜間に公開された記事と同じ題材で、新しい型の記事を作って保存し、現行版と見比べる。夜間の本番（題材選び・生成・公開）のスクリプトと設定は変えない。
 
-- 入口：`npm run shadow:run`（`scripts/shadow/shadow-run.mjs`）。Windowsタスク「SumaLabo Shadow Templates」が毎日9:30に実行する（登録は `scripts/shadow/register-shadow-task.ps1`）。
+**現在は停止中（2026-11-30 編集長決定）。** 夜間の自動記事の型は変えない方針のため、`enabled` は `false`、タスクは登録していない。2026-11-30に1回だけ試験実行した（`D:\work\sumalabo-shadow
+uns61130-202611-claude-ai-anthropic-biggo\`）。
+
+- 入口：`npm run shadow:run`（`scripts/shadow/shadow-run.mjs`）。再開する場合は `enabled` を `true` にし、`scripts/shadow/register-shadow-task.ps1` でWindowsタスク「SumaLabo Shadow Templates」（毎日9:30）を登録する。
 - 入力：`origin/main` に入った最新の記事（`preview/<slug>` のマージ）の本文と `drafts/refinement/<slug>/` の調査メモを `git show` で読むだけで、作業ツリーには書き込まない。
 - 出力：`D:\work\sumalabo-shadow\runs\<日付>-<slug>\` に新版のMDX、型の判断理由、検品結果を保存する。公開・コミット・pushはしない。画像は新しく作らず、現行版の図とサムネイルを使う。
 - 本番を妨げない作り：4:00〜8:59は起動しない。夜間runnerのロックがあれば起動しない。優先度を下げて動き、1回あたりの時間に上限がある。失敗しても終了コード0で記録だけ残す。

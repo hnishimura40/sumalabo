@@ -1,6 +1,6 @@
 {
   "description": "並走（新しい型の記事を公開せずに作って保存する）の設定。scripts/shadow/shadow-run.mjs が読む。夜間本番（night-run.ps1 以下）はこのファイルを読まない。",
-  "enabled": true,
+  "enabled": false,
   "targetNights": 3,
   "sourceRepoPath": "D:\\media-dashboard-runner",
   "nightRunnerLocksPath": "D:\\work\\sumalabo-night-runner\\data\\automation\\locks",
