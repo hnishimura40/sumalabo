@@ -62,7 +62,7 @@ import Section from "../../src/components/article/kit/Section.astro";
   </ol>
 </Summary30>
 
-<Note>2026年11月30日に公式資料を確認しました。すまラボは、日本からの登録・AI接続、日本語の管理画面と公開ページの表示、日本発行カードでの決済を実地検証していません。</Note>
+<Note>2026年11月30日に公式資料を確認しました。すまラボでは、日本からの登録・AI接続、管理画面と公開ページの日本語表示、<span class="spacefast-phrase">日本発行カードでの決済</span>は実地検証していません。</Note>
 
 </Bridge>
 
@@ -70,13 +70,13 @@ import Section from "../../src/components/article/kit/Section.astro";
 
 ## 第1段階　Drop.fastで試す
 
-1. ChatGPTやClaudeに、HTML（ブラウザーで開けるページのファイル）を1つ作ってもらい、`index.html` として保存します。
-2. ファイルを自分のブラウザーで開き、スマホでも表示や操作に問題がないことを確かめます。
-3. [Drop.fast](https://drop.fast/)を開き、HTMLファイルを選ぶか、画面にドラッグします。複数ファイルは、必要なものをまとめたフォルダまたはZIPを選べます。
-4. 公開結果を開き、表示を確かめます。他の人に見せるときは、閲覧用の共有リンクを作ります。
-5. 長く使うなら、公開結果の「Claim this space」からサインインし、自分のアカウント（利用者登録）にSpaceを引き取ります。引き取り用のリンクは、閲覧用の共有リンクと別に管理します。 [公式のアップロード手順](https://spacefast.com/docs/publish/)
+1. ChatGPTやClaudeに、ブラウザーで開ける<span class="spacefast-phrase">HTMLファイルを</span>1つ作ってもらいます。名前を `index.html` にして保存します。
+2. ファイルをブラウザーで開きます。<span class="spacefast-phrase">スマホでも</span>表示や操作に問題がないか確かめます。
+3. [Drop.fast](https://drop.fast/)を開き、<span class="spacefast-phrase">HTMLファイルを</span>選ぶか、<span class="spacefast-phrase">画面に</span>ドラッグします。複数あるときは、まとめたフォルダかZIPを選べます。
+4. 公開結果を開き、表示を確かめます。他の人に見せるときは、<span class="spacefast-phrase">共有リンク</span>（閲覧用のリンク）を作ります。
+5. 長く使うなら、公開結果の<span class="spacefast-phrase">「Claim this space」から</span><span class="spacefast-phrase">サインインし、</span>自分のアカウント（利用者登録）にSpaceを引き取ります。引き取り用のリンクは、閲覧用の<span class="spacefast-phrase">共有リンクと</span>別に管理します。 [公式のアップロード手順](https://spacefast.com/docs/publish/)
 
-<Note>登録なしで公開すると、作成時またはファイルを変更して最後に公開した時点から原則33時間20分で配信が止まります。停止から7日以内なら、管理用リンクで引き取って復旧できます。その期間を過ぎるとスペースは削除されます。 [公式の期限と引き取り手順](https://spacefast.com/docs/anonymous-and-claim/#the-clock)</Note>
+<Note>登録なしで公開すると、作成時またはファイルを変更して最後に公開した時点から原則<span class="spacefast-phrase">33時間20分で</span>配信が止まります。停止から<span class="spacefast-phrase">7日以内なら、</span><span class="spacefast-phrase">管理用リンクで</span>引き取って復旧できます。その期間を過ぎるとスペースは削除されます。 [公式の期限と引き取り手順](https://spacefast.com/docs/anonymous-and-claim/#the-clock)</Note>
 
 ファイルを変えずに再公開しても期限は延びず、匿名のまま配信できる期間は作成から最長30日です。アカウントへ引き取ると匿名公開の期限が解除され、契約プランの上限が適用されます。
 
@@ -93,7 +93,7 @@ AIとの会話から公開・更新を続けるなら、使っているAIをSpac
 ### ChatGPTからSpacefastを使う方法
 
 1. ChatGPTのWeb版を開き、プラグイン（外部サービスをつなぐ機能）の一覧でSpacefastを探します。
-2. Spacefastの掲載ページから接続操作を行い、Spacefastへのサインインと連携の許可を進めます。
+2. Spacefastの掲載ページから接続操作を行い、Spacefastへの<span class="spacefast-phrase">サインインと</span>連携の許可を進めます。
 3. 新しいチャットで `@` を入力し、利用できる候補からSpacefastを選びます。 [ChatGPTでの呼び出し方](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt#use-an-app-in-a-conversation)
 4. 小さなWebページを作成し、Spacefastに公開するよう依頼します。
 5. 公開先のURLが返ったら、管理画面で共有範囲と内容を確認します。
@@ -106,7 +106,7 @@ AIとの会話から公開・更新を続けるなら、使っているAIをSpac
 
 1. [AnthropicのSpacefastコネクターページ](https://claude.com/marketplace/connectors/spacefast)を開きます。
 2. 「Add to Claude」を選びます。
-3. Spacefastにサインインし、接続するチームと権限を確認して許可します。
+3. Spacefastに<span class="spacefast-phrase">サインインし、</span>接続するチームと権限を確認して許可します。
 4. Claudeの会話でSpacefastコネクター（外部サービスとの接続機能）を有効にします。
 5. Claudeにアプリの作成と公開を依頼し、返されたURLと公開範囲を確認します。
 
@@ -136,7 +136,7 @@ codex plugin marketplace add spacefast/plugins
 codex plugin add spacefast@spacefast
 ```
 
-Spacefastのホスト型MCPにはサインインが必要です。匿名で公開する場合は、Spacefastのコマンドラインから使う `sf publish` が公式の案内です。 [Codex向けMCPの説明](https://spacefast.com/docs/agents/codex/#mcp-server)
+Spacefastのホスト型MCPには<span class="spacefast-phrase">サインインが</span>必要です。匿名で公開する場合は、Spacefastのコマンドラインから使う `sf publish` が公式の案内です。 [Codex向けMCPの説明](https://spacefast.com/docs/agents/codex/#mcp-server)
 
 導入時にプラグインのフック（決まったタイミングで動く処理）を確認するには、Codexの `/hooks` を開きます。接続後は公開先のフォルダと権限を確認してから公開を依頼します。 [Codex向けフックの説明](https://spacefast.com/docs/agents/codex/#hooks)
 
