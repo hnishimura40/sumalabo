@@ -1,5 +1,6 @@
 export const siteConfig = {
   renewalClickTracking: true, // false disables renewal-specific click events
+  newsFeatureAppearance: true, // false で news の外装のみ従来に戻す
   renewalArticleLayout: true, // false restores the classic outer article layout
   scrollNavigation: true, // false restores the previous navigation layout
   // サイト内検索（Pagefind・2026-11-28）。false にすると、ヘッダーの検索入口・

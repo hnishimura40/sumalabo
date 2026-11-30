@@ -92,6 +92,7 @@ const assistantQuickLinks = [
   { href: "#assistant-conclusion", text: "まとめ" },
 ];
 const isEditorialGuide = isMnpGuide || isReturnPriceWatch || isCampaignGuide;
+const usesNewsFeature = siteConfig.newsFeatureAppearance && article.type === "news" && !article.featureArticle && !isEditorialGuide && !isGuideEditorial;
 const usesSharedEditorial = isMnpGuide || isCampaignGuide;
 const assistantDesktopCover = isAssistantEditorial ? article.heroIllustration : undefined;
 const heroImage = isAssistantEditorial ? article.thumbnail : article.heroIllustration || article.thumbnail;
@@ -177,13 +178,13 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
   image={article.thumbnail}
   ogType="article"
   canonicalPath={`/articles/${article.slug}/`}
-  featureTheme={Boolean(article.featureArticle)}
-  paper={renewal}
+  featureTheme={Boolean(article.featureArticle) || usesNewsFeature}
+  paper={renewal && !usesNewsFeature}
   googlebotNoindex={isGooglebotNoindexArticle(article)}
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema).replace(/</g, "\\u003c")} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")} />
-  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle}]}>
+  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
     {!isGithubEditorial && !isAssistantEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">{siteConfig.siteName}</a>
       <span aria-hidden="true">›</span>
@@ -203,7 +204,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       <div class="article-heading">
         {isGithubEditorial ? <p class="github-cover-label" data-pagefind-ignore="all">AIでつくる開発のはじめの一歩</p> : isAssistantEditorial ? <p class="assistant-cover-label" data-pagefind-ignore="all">すまラボ｜AI入門シリーズ</p> : <div class="meta-row" data-pagefind-ignore="all">
           {article.featureArticle && <span class="feature-part">{article.featureArticle.label}</span>}
-          <span>{watchTitle ? "定点観測 ／ 256GB" : renewal && article.type!=="news" ? `毎月更新 ／ ${article.updated.slice(0,4)}年${Number(article.updated.slice(5,7))}月号` : article.category}</span>
+          <span class={usesNewsFeature ? "feature-part" : undefined}>{watchTitle ? "定点観測 ／ 256GB" : renewal && article.type!=="news" ? `毎月更新 ／ ${article.updated.slice(0,4)}年${Number(article.updated.slice(5,7))}月号` : article.category}</span>
           {!isMnpGuide && <time class="article-published" datetime={datePublished}>公開日 {publishedDate}</time>}
           {!isMnpGuide && <time class="article-updated" datetime={dateModified}>更新日 {article.updated}</time>}
         </div>}
@@ -1443,16 +1444,16 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
    * ========================================================================= */
 
   /* news 記事の shell を拡張: 通常 852px → wide 1080px */
-  .article-shell--news {
+  .article-shell--news:where(:not(.article-shell--news-feature)) {
     width: min(1080px, calc(100% - 32px));
   }
 
   /* news 記事の本文段落・リストは 940px (1 行 50〜55 文字) を上限に。
    * 旧設定の 760px だと画像 (shell 全幅 ~988px) との右端の差が大きく、
    * 「画像だけ広く本文だけ細い」印象になっていたため広げた。 */
-  .article-shell--news .article-content :global(p),
-  .article-shell--news .article-content :global(ul),
-  .article-shell--news .article-content :global(ol) {
+  .article-shell--news:where(:not(.article-shell--news-feature)) .article-content :global(p),
+  .article-shell--news:where(:not(.article-shell--news-feature)) .article-content :global(ul),
+  .article-shell--news:where(:not(.article-shell--news-feature)) .article-content :global(ol) {
     max-width: 940px;
     margin-left: 0;
     margin-right: 0;
@@ -1469,7 +1470,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     line-height: 1.75;
   }
 
-  .article-shell--news .article-content :global(.lead) {
+  .article-shell--news:where(:not(.article-shell--news-feature)) .article-content :global(.lead) {
     max-width: 940px;
   }
 
@@ -2076,13 +2077,13 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       min-width: 0;
     }
 
-    .article-shell--news {
+    .article-shell--news:where(:not(.article-shell--news-feature)) {
       width: min(1080px, calc(100% - 24px));
     }
 
-    .article-shell--news .article-content :global(p),
-    .article-shell--news .article-content :global(ul),
-    .article-shell--news .article-content :global(ol) {
+    .article-shell--news:where(:not(.article-shell--news-feature)) .article-content :global(p),
+    .article-shell--news:where(:not(.article-shell--news-feature)) .article-content :global(ul),
+    .article-shell--news:where(:not(.article-shell--news-feature)) .article-content :global(ol) {
       max-width: 100%;
     }
   }
