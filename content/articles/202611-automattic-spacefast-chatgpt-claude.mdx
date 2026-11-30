@@ -13,7 +13,6 @@ thumbnailFit: "contain"
 featureArticle:
   label: "公開の手順"
   takeaway: "HTMLが1枚あれば、Drop.fastで登録せずに公開を試せます。公開は原則33時間20分。長く使うなら、見せる相手と料金を確認しましょう。"
-  firstSectionJump: true
 status: "published"
 priority: 1
 updated: "2026-11-30"
@@ -45,30 +44,71 @@ import Section from "../../src/components/article/kit/Section.astro";
 
 <Bridge>
 
-**Spacefast（スペースファスト）は、AIで作ったサイトやアプリを公開できるサービスです。** Automattic（WordPress.comを運営する会社）が提供しています。公開後の共有範囲や更新も管理できます。
-
-<FirstAction>
-
-[Drop.fastの手順へ](#drop-fast-start)　**用意するものはHTMLファイル1枚です。**
-
-</FirstAction>
+**Spacefast（スペースファスト）は、AI（文章や指示から作成物を作る仕組み）で作ったサイトやアプリの公開先です。** 共有範囲や更新も管理できます。 Automattic（WordPress.comを運営する会社）が提供しています。たとえばAIに作ってもらった旅行のしおりを、家族だけが開けるURLで渡せます。
 
 <Summary30>
   <ol>
-    <li data-summary-point="subject"><strong>できること：</strong> AIで作ったページを家族だけに見せたり、修正した版に差し替えたりできます。</li>
-    <li data-summary-point="context"><strong>料金：</strong> Personalは無料。Goは月額5ドル（約800円）、Proは15ドル（約2,390円）。税別の参考換算です。</li>
-    <li data-summary-point="audience"><strong>AIとの接続：</strong> ChatGPTやClaudeは、指示に沿って文章やコードを作るAIサービスです。Spacefastにつなぐと公開や更新を頼めます。</li>
-    <li data-summary-point="answer"><strong>日本での利用：</strong> 日本からの登録や国内カード決済の確認状況もまとめています。</li>
+    <li data-summary-point="subject"><strong>できること：</strong> 作ったページをネットに置き、家族だけに見せる、修正した版を公開する、といった管理ができます。</li>
+    <li data-summary-point="context"><strong>料金：</strong> Personalは無料でカード登録不要。Goは月額5ドル（約800円）、Proは15ドル（約2,390円）。税別の参考換算です。</li>
+    <li data-summary-point="audience"><strong>始め方：</strong> HTMLがあればDrop.fastで短期間試せます。ChatGPTやClaude（指示に沿って文章やコードを作るAIサービス）から公開するには、Spacefastとの接続が必要です。</li>
+    <li data-summary-point="answer"><strong>日本での利用：</strong> 日本からの登録・AI接続、日本語表示、日本発行カードでの決済の確認状況をまとめています。</li>
   </ol>
 </Summary30>
 
 <Note>2026年11月30日に公式資料を確認しました。すまラボでは、日本からの登録・AI接続、管理画面と公開ページの日本語表示、<span class="spacefast-phrase">日本発行カードでの決済</span>は実地検証していません。</Note>
 
+<p data-reader-scope="relevant"><strong>関係がある人。</strong> AIで作ったページを誰かに使ってもらいたい人や、共有する相手を選びたい人に向いています。</p>
+<p data-reader-scope="unaffected"><strong>あまり関係がない人。</strong> AIを文章作成や調べものに使っている場合は、今の使い方で十分です。</p>
+
+<FirstAction>
+
+**今日の一手は、HTMLファイルを1枚用意してDrop.fastで試すことです。** すでにファイルがあれば、登録せずに公開画面まで進めます。 [Drop.fastの手順へ](#drop-fast-start)
+
+</FirstAction>
+
 </Bridge>
 
-<Section variants={["stage"]} wide id="drop-fast-start">
+<Section variants={["stage"]} wide>
 
-## 第1段階　Drop.fastで試す
+## 第1段階　HTMLファイルを公開してみる
+
+<Pair practice>
+
+<Conversation>
+
+<CharacterBubble speaker="himari" mood="curious">AIでアプリが作れたら、そのまま友だちにURLを送れば使ってもらえるんじゃないの？</CharacterBubble>
+<CharacterBubble speaker="labo" mood="point">AIの画面で動くことと、ほかの人が開ける場所に置くことは別なんだ。Spacefastは後者を支えるサービスだよ。</CharacterBubble>
+
+</Conversation>
+
+たとえば、AIに家族旅行のしおりや、割り勘の計算ツールを作ってもらうとします。AIの画面内で完成しても、ほかの人が同じものをいつでも開けるとは限りません。公開用の場所に置き、誰が見られるのかを決め、修正したら新しい内容を公開する必要があります。
+
+Spacefastでは、一つのサイトやアプリを管理する単位を「Space」と呼びます。対応する形式で作ったアプリをSpaceに公開し、URLで共有することができます。
+
+Spacefastには、公開範囲の設定、更新履歴、データベースなど、公開後に必要になる仕組みもあります。対応する構成であれば、入力内容を保存するアプリなどにも利用できます。ただし、どんなアプリでもそのまま動くわけではありません。
+
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-automattic-spacefast-chatgpt-claude/slide02.webp"
+  alt="ChatGPTやClaudeで作り、Spacefastで公開と更新を管理する流れ。"
+  caption="作るAIと公開先の役割。概念図。"
+  width={1280}
+  height={1600}
+/>
+</Pair>
+
+| 役割 | ChatGPT・Claudeなど | Spacefast |
+| --- | --- | --- |
+| アプリを作る | 指示をもとにコードや画面を作成 | 作成物を受け取る公開先 |
+| 他の人と共有する | AI側にも独自の共有機能がある | Spaceの公開範囲を設定して共有 |
+| 公開後の変更 | AIに修正を依頼する | 新しい版の公開や以前の版への復元を管理 |
+
+Automatticは2026年9月の先行公開を経て、11月9日にSpacefastを一般に開放したと発表しました。サービスの仕組みは[Spacefast公式サイト](https://spacefast.com/)と[Automatticの発表](https://automattic.com/2026/11/09/meet-spacefast/)、[Spacefast公式ブログ](https://spacefast.com/blog/spacefast-and-beyond/)で確認できます。
+
+<div id="drop-fast-start">
+
+### 登録なしで試す｜Drop.fastの使い方
+
+AIとの接続が難しくても、完成したファイルを直接アップロードできます。
 
 1. ChatGPTやClaudeに、<span class="spacefast-phrase">ブラウザーで開ける</span><span class="spacefast-phrase">HTMLファイルを</span>1つ作ってもらいます。名前を `index.html` にして保存します。
 2. ファイルをブラウザーで開きます。<span class="spacefast-phrase">スマホでも</span>表示や操作に問題がないか確かめます。
@@ -78,15 +118,136 @@ import Section from "../../src/components/article/kit/Section.astro";
 
 <Note>登録なしで公開すると、作成時または<span class="spacefast-phrase">ファイルを変更して</span>最後に公開した時点から原則<span class="spacefast-phrase">33時間20分で</span>配信が止まります。停止から<span class="spacefast-phrase">7日以内なら、</span><span class="spacefast-phrase">管理用リンクで</span>引き取って復旧できます。その期間を過ぎるとスペースは削除されます。 [公式の期限と引き取り手順](https://spacefast.com/docs/anonymous-and-claim/#the-clock)</Note>
 
-ファイルを変えずに再公開しても期限は延びず、匿名のまま配信できる期間は作成から最長30日です。アカウントへ引き取ると匿名公開の期限が解除され、契約プランの上限が適用されます。
-
 匿名の上限は1ファイル50 MiB、1回の公開につき合計100 MiB・1,000ファイルです。ZIPをアップロードに使うことはできますが、ZIPファイル自体を配る場合はアカウントへの引き取りが必要です。 [匿名公開の上限](https://spacefast.com/docs/anonymous-and-claim/#caps)
+
+</div>
 
 </Section>
 
 <Section variants={["stage"]} wide>
 
-## 第2段階　使っているAIをSpacefastにつなぐ
+## 第2段階　無料・有料プランと追加料金を比べる
+
+### 月額料金と利用枠の比較
+
+月額はいずれも米ドル建て・税別です。利用枠はチームで共有し、従量料金（使った量に応じて増える料金）に充てます。 [公式料金表](https://spacefast.com/pricing/)
+
+<div class="wide-comparison is-scrollable" role="region" aria-label="Spacefastの基本料金比較" tabIndex={0}>
+
+| 項目 | Personal | Go | Pro |
+| --- | --- | --- | --- |
+| 月額（税別） | $0 | $5（約800円） | $15（約2,390円） |
+| 毎月の利用枠 | $1分（約160円相当） | $5分（約800円相当） | $15分（約2,390円相当） |
+| Space数の基本枠 | 20 | 100 | 500 |
+| 独自ドメイン数の基本枠 | 20 | 100 | 500 |
+| 管理メンバー | 1人 | 1人 | 5人まで込み |
+| 商用利用 | 可 | 可 | 可 |
+
+</div>
+
+<Note>円換算は日本銀行が公表した2026年11月27日の中心相場（1ドル＝159.34円）を使い、原則10円単位に丸めた目安です。請求には適用時の為替や税などが反映されます。 [日本銀行の外国為替市況](https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261127.pdf)</Note>
+
+### 容量・バックアップ・処理上限
+
+複数のサイトや保存・集計をするアプリを作る人は、次の項目も確認してください。容量・同時処理数は1 Spaceごと、ビルド時間・通信量の基本枠はチーム全体の値です。DBはデータベースの略です。キャッシュとは、すでに作られたデータを一時的に保存し、同じ内容を何度も作り直さずに配信する仕組みです。
+
+<div class="wide-comparison is-scrollable" role="region" aria-label="Spacefastの容量と処理性能の比較" tabIndex={0}>
+
+| 項目 | Personal | Go | Pro |
+| --- | --- | --- | --- |
+| ディスク容量 | 1GB | 10GB | 25GB |
+| DBバックアップ | 毎日・7日まで復元 | 毎時・7日まで復元 | 毎時・30日まで復元 |
+| 同時処理数（基本値） | 2 | 2 | 4 |
+| 処理ごとのメモリ | 512MB | 512MB | 1GB |
+| 月間ビルド時間 | 100分 | 500分 | 2,000分 |
+| 月間通信量（キャッシュ外） | 10GB | 100GB | 500GB |
+| データセンターの選択 | 不可 | 可 | 可 |
+| サポート | コミュニティ | メール | 優先メール |
+
+</div>
+
+Personalはキャッシュ（一時保存したページやファイル）からの配信にも月1 TBの基本枠があり、超過分は1 GBあたり0.02ドルとして利用枠から差し引かれます。 [通信量の公式料金](https://spacefast.com/docs/pricing/#team-pricing--limits)
+
+Enterpriseは個別見積もりです。Businessは提供予定です。Proの管理メンバーは、6人目から1人あたり月15ドルが加わります。
+
+バックアップの日数は管理画面から復元できる期間です。独自ドメインの接続枠にはSpacefastやWordPress.comで登録した場合などに例外があり、ドメインの取得・更新費用は別です。Go以上では、1 Spaceの処理能力を増やすBoostを月9ドルで付けられます。 [公式の料金と上限](https://spacefast.com/docs/pricing/)
+
+### 無料でも試せる？
+
+Personalは小さなサイトや計算機を試しやすいプランです。月の利用枠は1ドル分で、使い切ったあとの動作は[料金の詳細](#spacefast-pricing-detail)で確認できます。
+
+<div id="spacefast-pricing-detail">
+
+### 有料プランで気をつけたい追加料金
+
+GoとProでは月額料金に利用枠が含まれています。含まれる枠や各種上限を超えた場合、利用枠でまかなえなかった分が月末に請求されます。
+
+たとえばGoで、従量課金の対象となる利用量が月8ドル分になったとすると、月額5ドルに追加3ドルが加わり、合計8ドル（参考換算約1,270円、税別）になる計算です。これは、ほかの追加料金が発生せず、料金上限設定にも達していない場合の説明用の例です。
+
+### 通信量が基本枠を超えた場合
+
+Goでキャッシュされない通信量が月150GBだったとします。100GBの基本枠を超えた50GBは1GBあたり$0.04（約6.4円）で、計$2分（約320円相当）を消費します。ほかに課金対象の処理がなければ、その$2は月額に含まれる$5分の利用枠でまかなえるため、請求は基本月額の$5です。基本枠を超えた時点ですぐ追加の請求が発生するわけではありません。
+
+### 支出上限と配信停止の条件
+
+Go・Proの支出上限は初期設定で基本月額の2倍（Go $10、約1,590円／Pro $30、約4,780円）です。上限に近づくと通知があり、上限を超える利用分は請求しないと公式に説明されています。
+
+**請求額が上限に達した時点では、新規ビルドなどが止まり、公開済みサイトの配信は続きます。** そこから利用量が配信停止基準まで増えると、公開済みサイトも止まります。 [公式の停止条件](https://spacefast.com/docs/pricing/#at-the-limit)
+
+| 状況 | 止まるもの | 公開済みサイト |
+| --- | --- | --- |
+| Personalの$1利用枠に到達 | 新規ビルド（公開用ファイルの生成）、Workers（サーバー側の処理の一種） | 原則として配信継続 |
+| Go・Proの支出上限に到達 | 新規ビルド、Workers | 配信停止基準に達するまで継続 |
+| Go・Proの配信停止基準に到達 | 公開済みサイトの配信 | 上限の引き上げまたは月次リセットまで停止 |
+
+配信停止基準は、既定では支出上限の2倍です。初期設定の上限から計算すると、Goは20ドル相当、Proは60ドル相当の利用量が目安です。請求には支出上限が適用されます。
+
+また、個々のSpaceの処理上限に達した場合には、その処理や公開だけが失敗することがあります。仕事で継続運用するサイトは、支出上限だけでなく、配信停止基準・使用量の通知も管理画面で確認してください。
+
+保存容量など、一部の項目には期間限定の無料条件があります。サイトごとに通信量、処理時間、ビルドの回数が違うので、公開後は実際の利用量を確認してください。 [公式の料金例](https://spacefast.com/docs/pricing/#example-bills)
+
+なお、**Spacefastの料金にChatGPTやClaudeの有料プラン料金は含まれません。** AI側で有料契約が必要な機能を使う場合は、別途その費用も考える必要があります。
+
+利用枠は毎月リセットされます。公開後は管理画面の「Usage」で使用量を確かめられます。 [公式の利用量ガイド](https://spacefast.com/docs/usage/)
+
+</div>
+
+### どのプランを選べばいい？
+
+- Personal：まず小さなアプリを一つ公開してみたい人。
+- Go：個人で継続して使い、無料の利用枠では足りなくなった人。容量やバックアップの違いも確認しましょう。
+- Pro：複数人でSpaceを管理したい人、より大きな容量や長いバックアップの自己復元期間が必要な人。
+
+Space数だけで有料プランを選ぶ必要はありません。最初は無料枠で試し、実際の使用量や必要な機能を見てから判断するのが、余計な費用をかけにくい始め方です。
+
+<SpacefastCTA />
+
+</Section>
+
+<Section variants={["extra"]} wide id="spacefast-japan">
+
+## Spacefastは日本から使える？ 日本語対応・支払い方法
+
+| 確認したいこと | 2026年11月30日時点の確認状況 |
+| --- | --- |
+| 日本からのアカウント登録・接続 | 未確認。日本個別の提供条件を公式資料で確認できず、実登録も未実施 |
+| 日本語の管理画面 | 未確認。確認した主要な公式ページ・手順は英語 |
+| 公開したページの日本語表示・入力 | Spacefast上での実動作は未検証 |
+| 無料プランのカード登録 | 不要と公式FAQに記載 |
+| 有料プランの請求通貨 | 米ドル建て・税別と公式料金資料に記載 |
+| 日本発行カードの利用、対応カードブランド、デビットカード、PayPal等 | 未確認 |
+
+登録にはWordPress.comアカウントを使います。無料のPersonalから始められ、有料プランは米ドル建て・税別です。確認した管理画面の手順は英語です。[公式FAQ](https://spacefast.com/faq/)
+
+Go以上で選べるデータセンターは、アムステルダム、バーバンク、ワシントンDC、ダラスです。国内保存が必要な用途では、契約前に保管場所の条件を確認してください。 [公式の拠点一覧](https://spacefast.com/docs/pricing/)
+
+</Section>
+
+<Section variants={["stage"]} wide>
+
+## 第3段階　使っているAIをSpacefastにつなぐ
+
+最初は、個人情報やログイン情報を含まない、小さなアプリを選びましょう。たとえば「旅行の持ち物をチェックできるページ」「複数人の割り勘を計算するページ」なら、公開後の動作を自分で確かめやすくなります。
 
 AIとの会話から公開・更新を続けるなら、使っているAIをSpacefastにつなぎます。接続できるかは契約や組織設定によります。最初は公開範囲を絞り、小さなページで試しましょう。
 
@@ -142,9 +303,9 @@ Spacefastのホスト型MCPには<span class="spacefast-phrase">サインイン�
 
 Cursor、VS Code、Gemini CLI、GitHub Copilot CLI、OpenClawなどにも[公式接続案内](https://spacefast.com/docs/setup/)があります。Automatticの発表にはMuseやGrok Botも挙げられています。各ツールで同じ手順や機能が使えるとは限りません。クラウド上の開発環境ではネットワーク制約によって接続できない場合もあります。
 
-### Gitやコマンドラインから公開する
+### GitHubやファイルからも公開できる
 
-既存のプロジェクトは、管理画面の「Publish from Git」やSpacefastのコマンドラインからも公開できます。使っている構成が対応しているか、先に確かめてください。 [公式の公開手順](https://spacefast.com/docs/publish/)／[対応形式](https://spacefast.com/docs/frameworks/)
+手元のファイルは[第1段階のDrop.fastの手順](#drop-fast-start)で公開できます。既存のプロジェクトは、管理画面の「Publish from Git」やSpacefastのコマンドラインからも公開できます。使っている構成が対応しているか、先に確かめてください。 [公式の公開手順](https://spacefast.com/docs/publish/)／[対応形式](https://spacefast.com/docs/frameworks/)
 
 ### 最初に試すときの指示例｜割り勘計算機
 
@@ -162,7 +323,7 @@ Cursor、VS Code、Gemini CLI、GitHub Copilot CLI、OpenClawなどにも[公式
 
 <Section variants={["stage"]} wide>
 
-## 第3段階　見せる相手を決め、更新する
+## 第4段階　見せる相手を決め、更新する
 
 <Pair practice>
 
@@ -197,108 +358,6 @@ AIへの連携許可では対象チームと権限を指定でき、すべての
 
 </Section>
 
-<Section variants={["stage"]} wide>
-
-## 第4段階　続けるなら月額と無料枠を確認する
-
-月額はいずれも米ドル建て・税別です。利用枠はチームで共有し、従量料金（使った量に応じて増える料金）に充てます。 [公式料金表](https://spacefast.com/pricing/)
-
-<div class="wide-comparison is-scrollable" role="region" aria-label="Spacefastの基本料金比較" tabIndex={0}>
-
-| 項目 | Personal | Go | Pro |
-| --- | --- | --- | --- |
-| 月額（税別） | $0 | $5（約800円） | $15（約2,390円） |
-| 毎月の利用枠 | $1分（約160円相当） | $5分（約800円相当） | $15分（約2,390円相当） |
-| Space数の基本枠 | 20 | 100 | 500 |
-| 独自ドメイン数の基本枠 | 20 | 100 | 500 |
-| 管理メンバー | 1人 | 1人 | 5人まで込み |
-| 商用利用 | 可 | 可 | 可 |
-
-</div>
-
-<Note>円換算は日本銀行が公表した2026年11月27日の中心相場（1ドル＝159.34円）を使い、原則10円単位に丸めた目安です。請求には適用時の為替や税などが反映されます。 [日本銀行の外国為替市況](https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261127.pdf)</Note>
-
-### 無料でも試せる？
-
-Personalは小さなサイトや計算機を試しやすいプランです。月の利用枠は1ドル分で、使い切ったあとの動作は[料金の詳細](#spacefast-pricing-detail)で確認できます。個人で容量やバックアップを増やしたい場合はGo、複数人で管理する場合はProを比較してください。
-
-<SpacefastCTA />
-
-</Section>
-
-<Section variants={["extra"]} wide id="spacefast-japan">
-
-## Spacefastは日本から使える？ 日本語対応・支払い方法
-
-登録にはWordPress.comアカウントを使います。無料のPersonalから始められ、有料プランは米ドル建て・税別です。確認した管理画面の手順は英語です。日本での登録・表示・決済の確認状況は、冒頭の注記にまとめました。 [公式FAQ](https://spacefast.com/faq/)
-
-Go以上で選べるデータセンターは、アムステルダム、バーバンク、ワシントンDC、ダラスです。国内保存が必要な用途では、契約前に保管場所の条件を確認してください。 [公式の拠点一覧](https://spacefast.com/docs/pricing/)
-
-</Section>
-
-<Section variants={["extra"]} wide id="spacefast-pricing-detail">
-
-## 料金の詳細｜追加請求・配信停止・性能
-
-### 有料プランで気をつけたい追加料金
-
-GoとProでは月額料金に利用枠が含まれています。含まれる枠や各種上限を超えた場合、利用枠でまかなえなかった分が月末に請求されます。
-
-たとえばGoで、従量課金の対象となる利用量が月8ドル分になったとすると、月額5ドルに追加3ドルが加わり、合計8ドル（参考換算約1,270円、税別）になる計算です。これは、ほかの追加料金が発生せず、料金上限設定にも達していない場合の説明用の例です。
-
-### 通信量が基本枠を超えた場合
-
-Goでキャッシュされない通信量が月150GBだったとします。100GBの基本枠を超えた50GBは1GBあたり$0.04（約6.4円）で、計$2分（約320円相当）を消費します。ほかに課金対象の処理がなければ、その$2は月額に含まれる$5分の利用枠でまかなえるため、請求は基本月額の$5です。基本枠を超えた時点ですぐ追加の請求が発生するわけではありません。
-
-### 支出上限と配信停止の条件
-
-Go・Proの支出上限は初期設定で基本月額の2倍（Go $10、約1,590円／Pro $30、約4,780円）です。上限に近づくと通知があり、上限を超える利用分は請求しないと公式に説明されています。
-
-**請求額が上限に達した時点では、新規ビルドなどが止まり、公開済みサイトの配信は続きます。** そこから利用量が配信停止基準まで増えると、公開済みサイトも止まります。 [公式の停止条件](https://spacefast.com/docs/pricing/#at-the-limit)
-
-| 状況 | 止まるもの | 公開済みサイト |
-| --- | --- | --- |
-| Personalの$1利用枠に到達 | 新規ビルド（公開用ファイルの生成）、Workers（サーバー側の処理の一種） | 原則として配信継続 |
-| Go・Proの支出上限に到達 | 新規ビルド、Workers | 配信停止基準に達するまで継続 |
-| Go・Proの配信停止基準に到達 | 公開済みサイトの配信 | 上限の引き上げまたは月次リセットまで停止 |
-
-配信停止基準は、既定では支出上限の2倍です。初期設定の上限から計算すると、Goは20ドル相当、Proは60ドル相当の利用量が目安です。請求には支出上限が適用されます。
-
-また、個々のSpaceの処理上限に達した場合には、その処理や公開だけが失敗することがあります。仕事で継続運用するサイトは、支出上限だけでなく、配信停止基準・使用量の通知も管理画面で確認してください。
-
-保存容量など、一部の項目には期間限定の無料条件があります。サイトごとに通信量、処理時間、ビルドの回数が違うので、公開後は実際の利用量を確認してください。 [公式の料金例](https://spacefast.com/docs/pricing/#example-bills)
-
-なお、**Spacefastの料金にChatGPTやClaudeの有料プラン料金は含まれません。** AI側で有料契約が必要な機能を使う場合は、別途その費用も考える必要があります。
-
-利用枠は毎月リセットされます。公開後は管理画面の「Usage」で使用量を確かめられます。 [公式の利用量ガイド](https://spacefast.com/docs/usage/)
-
-### 容量・バックアップ・処理上限
-
-複数のサイトや保存・集計をするアプリを作る人は、次の項目も確認してください。容量・同時処理数は1 Spaceごと、ビルド時間・通信量の基本枠はチーム全体の値です。DBはデータベースの略です。キャッシュとは、すでに作られたデータを一時的に保存し、同じ内容を何度も作り直さずに配信する仕組みです。
-
-<div class="wide-comparison is-scrollable" role="region" aria-label="Spacefastの容量と処理性能の比較" tabIndex={0}>
-
-| 項目 | Personal | Go | Pro |
-| --- | --- | --- | --- |
-| ディスク容量 | 1GB | 10GB | 25GB |
-| DBバックアップ | 毎日・7日まで復元 | 毎時・7日まで復元 | 毎時・30日まで復元 |
-| 同時処理数（基本値） | 2 | 2 | 4 |
-| 処理ごとのメモリ | 512MB | 512MB | 1GB |
-| 月間ビルド時間 | 100分 | 500分 | 2,000分 |
-| 月間通信量（キャッシュ外） | 10GB | 100GB | 500GB |
-| データセンターの選択 | 不可 | 可 | 可 |
-| サポート | コミュニティ | メール | 優先メール |
-
-</div>
-
-Personalはキャッシュ（一時保存したページやファイル）からの配信にも月1 TBの基本枠があり、超過分は1 GBあたり0.02ドルとして利用枠から差し引かれます。 [通信量の公式料金](https://spacefast.com/docs/pricing/#team-pricing--limits)
-
-Enterpriseは個別見積もりです。Businessは提供予定です。Proの管理メンバーは、6人目から1人あたり月15ドルが加わります。
-
-バックアップの日数は管理画面から復元できる期間です。独自ドメインの接続枠にはSpacefastやWordPress.comで登録した場合などに例外があり、ドメインの取得・更新費用は別です。Go以上では、1 Spaceの処理能力を増やすBoostを月9ドルで付けられます。 [公式の料金と上限](https://spacefast.com/docs/pricing/)
-
-</Section>
-
 <Section variants={["checklist"]} wide>
 
 ## 公開から運用までのチェックリスト
@@ -314,34 +373,6 @@ Enterpriseは個別見積もりです。Businessは提供予定です。Proの�
 <Section variants={["extra"]} wide>
 
 ## Spacefastでできること｜Webサイトからデータを使うアプリまで
-
-<Pair practice>
-
-<Conversation>
-
-<CharacterBubble speaker="himari" mood="curious">AIでアプリが作れたら、そのまま友だちにURLを送れば使ってもらえるんじゃないの？</CharacterBubble>
-<CharacterBubble speaker="labo" mood="point">AIの画面で動くことと、ほかの人が開ける場所に置くことは別なんだ。Spacefastは後者を支えるサービスだよ。</CharacterBubble>
-
-</Conversation>
-
-Spacefastでは、一つのサイトやアプリを管理する単位を「Space」と呼びます。対応する形式で作ったアプリをSpaceに公開し、URLで共有することができます。
-
-<ExplainedFigure slot="figure"
-  src="/images/articles/202611-automattic-spacefast-chatgpt-claude/slide02.webp"
-  alt="ChatGPTやClaudeで作り、Spacefastで公開と更新を管理する流れ。"
-  caption="作るAIと公開先の役割。概念図。"
-  width={1280}
-  height={1600}
-/>
-</Pair>
-
-| 役割 | ChatGPT・Claudeなど | Spacefast |
-| --- | --- | --- |
-| アプリを作る | 指示をもとにコードや画面を作成 | 作成物を受け取る公開先 |
-| 他の人と共有する | AI側にも独自の共有機能がある | Spaceの公開範囲を設定して共有 |
-| 公開後の変更 | AIに修正を依頼する | 新しい版の公開や以前の版への復元を管理 |
-
-Automatticは2026年9月の先行公開を経て、11月9日にSpacefastを一般に開放したと発表しました。サービスの仕組みは[Spacefast公式サイト](https://spacefast.com/)と[Automatticの発表](https://automattic.com/2026/11/09/meet-spacefast/)、[Spacefast公式ブログ](https://spacefast.com/blog/spacefast-and-beyond/)で確認できます。
 
 旅行のしおり、ポートフォリオ、計算機、ゲームのようにブラウザーだけで動くものから始めると、利用者の情報を保存しなくて済みます。HTMLのほか、対応するNext.js、Astroなどの構成も[公式FAQ](https://spacefast.com/faq/)で案内されています。
 
@@ -384,6 +415,12 @@ GitHubに置いた静的ページの公開には[GitHub Pages](https://docs.gith
 ### 試験提供中の機能
 
 公式料金表には、決済機能などベータ（正式提供に向けた試験段階）の項目もあります。業務で使う場合は、必要な機能の提供状況と契約条件を確認してください。 [公式の機能一覧](https://spacefast.com/docs/pricing/)
+
+### アカウントなしで公開した場合の期限
+
+ファイルを変えずに再公開しても期限は延びず、匿名のまま配信できる期間は作成から最長30日です。アカウントへ引き取ると匿名公開の期限が解除され、契約プランの上限が適用されます。
+
+配信が止まるまでの時間と引き取りの流れは、[Drop.fastの手順の下にある期限の注意](#drop-fast-start)で確認できます。
 
 ### よくあるトラブルと確認する場所
 

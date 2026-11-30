@@ -1,4 +1,4 @@
-.article-shell .article-content .spacefast-guide :is(h2, h3, .feature-section[id]) {
+.article-shell .article-content .spacefast-guide :is(h2, h3, .feature-section[id], #drop-fast-start, #spacefast-pricing-detail) {
   scroll-margin-top: 7rem;
 }
 
