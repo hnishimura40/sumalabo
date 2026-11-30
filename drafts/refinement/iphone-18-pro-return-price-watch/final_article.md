@@ -38,7 +38,7 @@ import CharacterDialogue from "../../src/components/characters/CharacterDialogue
 
 たとえば、povo2.0の月額30GBは2,780円。auバリューリンクプランは割引前で月8,008円です。通信量や通話、割引条件の違うプランですが、仮にそれぞれ24カ月使うと、回線料の差だけで125,472円になります（月5,228円差）。auにはほかの対象プランもあります。同じ回線を24カ月維持する必要があるかは、割引と返却それぞれの条件を見てください。 [povo2.0公式](https://povo.jp/topping-list/detail/30G_subscription/) · [au公式](https://www.au.com/mobile/charge/smartphone/plan/auvaluelink/)
 
-ahamoは11月時点で月2,970円（30GB）。12月1日からは40GBで月3,135円の段階制に変わります。11月中に申し込む場合も、比較には12月以降の料金を入れておくと安心です。 [ahamo公式](https://ahamo.com/plan/)
+ahamoは2026年12月1日から段階制です。基本料金は40GBまで月3,135円、60GBまで月4,125円、120GBまで月5,115円です。回線料も含めて予算を立てるときは、普段使うデータ量に近い段階で比べてください。 [ahamo公式](https://ahamo.com/plan/)
 
 <h2 id="return-scratches" style={{ scrollMarginTop: "116px" }}>返すときの傷はどこまで大丈夫？</h2>
 
