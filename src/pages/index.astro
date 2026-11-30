@@ -53,6 +53,35 @@ const stapleCards = [
   ...buildStapleCards(all, getListStapleTargets().filter(({ slug }) => !excludedHomeStaples.has(slug))),
 ];
 
+// スマホのカードで、製品名や見出しの意味のまとまりを途中で分けない。
+const homeTitleBreaks: Record<string, string[]> = {
+  "mnp-smartphone-price-comparison": ["スマホ端末価格を比較"],
+  "iphone-18-pro-return-price-watch": ["2年返却費用", "【定点観測】"],
+  "202611-automattic-spacefast-chatgpt-claude": ["料金・使い方ガイド"],
+  "202611-data-breach-ai-security": ["AI時代の脅威"],
+  "202611-personal-data-leak-protection": ["今日からできる対策"],
+  "mobile-plan-cost-comparison": ["料金比較"],
+  "ai-work-productivity-experience-2026": ["一段階", "実務体験"],
+  "202607-google-july-30-terms-media-settings": ["「7月30日問題」"],
+  "ai-youtube-video-creation-guide-2026": ["解説動画を作る方法"],
+  "power-bank-comparison": ["おすすめ比較"],
+  "usb-c-charger-comparison": ["おすすめ比較"],
+  "power-bank-recall-check": ["リコール確認方法"],
+  "202607-chatgpt-outage-july-recurring": ["PCが壊れた？", "と思ったら"],
+  "github-ai-guide": ["AIでサイト", "初心者向け"],
+  "ai-agent-guide": ["チャットAIとの違い", "できること", "無料での始め方"],
+  "always-on-ai-assistant-guide": ["アプリを閉じても働く", "AIの仕組み", "定期チェック"],
+};
+
+function homeTitleParts(slug: string, title: string) {
+  const breaks = (homeTitleBreaks[slug] ?? [])
+    .map((part) => title.indexOf(part))
+    .filter((offset) => offset > 0)
+    .sort((first, second) => first - second);
+  if (breaks.length === 0) return undefined;
+  return [0, ...breaks].map((start, index) => title.slice(start, breaks[index]));
+}
+
 // ヒーローの「30秒サマリー先頭1行」は description の1文目を使う
 // （既存記事は Summary30 未搭載のため description を代用。先頭の句点まで）
 function firstLine(text) {
@@ -159,7 +188,9 @@ const homeCategories = [
         <a class="section-action" href="/articles/">記事一覧を見る</a>
       </div>
       <div class="article-list">
-        {rest.map((article) => <ArticleCard article={article.data} />)}
+        {rest.map(({ data }) => (
+          <ArticleCard article={data} titleParts={homeTitleParts(data.slug, data.title)} />
+        ))}
       </div>
     </section>
 
@@ -175,7 +206,7 @@ const homeCategories = [
           </div>
           <div class="article-list">
             {stapleCards.map((card) => (
-              <StapleGuideCard card={card} />
+              <StapleGuideCard card={card} titleParts={homeTitleParts(card.slug, card.label)} />
             ))}
           </div>
         </section>
