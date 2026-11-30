@@ -16,34 +16,42 @@ const guides = [
     description: "AIで作ったサイトを保存し、変更を確認して公開する。",
   },
   {
+    slug: "202611-automattic-spacefast-chatgpt-claude",
+    title: "Spacefast入門",
+    description: "AIで作ったページやアプリを、登録なしの試し公開から始める手順と料金",
+  },
+  {
     slug: "always-on-ai-assistant-guide",
     title: "AI秘書入門",
     description: "定期チェックを設定し、変化があったときに通知を受け取る。",
   },
 ];
+const showSeries = !currentSlug || guides.some(guide => guide.slug === currentSlug);
 ---
 
-<section class="ai-intro-series" id="ai-intro-series" aria-labelledby="ai-intro-series-title"
-         data-pagefind-ignore={currentSlug ? "all" : undefined}>
-  <header class="series-heading">
-    <h2 id="ai-intro-series-title">AI入門シリーズ</h2>
-    {currentSlug && <a href="/ai/#ai-intro-series">シリーズ一覧へ</a>}
-  </header>
-  <ul class="series-guides" role="list">
-    {guides.filter(guide => guide.slug !== currentSlug).map(guide => (
-      <li>
-        <a class="series-guide" href={`/articles/${guide.slug}/`}>
-          <img src={`/images/thumbnails/${guide.slug}.webp`} alt="" width="1280" height="720"
-               loading="lazy" decoding="async" />
-          <div class="series-guide-copy">
-            <h3>{guide.title}</h3>
-            <p>{guide.description}</p>
-          </div>
-        </a>
-      </li>
-    ))}
-  </ul>
-</section>
+{showSeries && (
+  <section class="ai-intro-series" id="ai-intro-series" aria-labelledby="ai-intro-series-title"
+           data-pagefind-ignore={currentSlug ? "all" : undefined}>
+    <header class="series-heading">
+      <h2 id="ai-intro-series-title">AI入門シリーズ</h2>
+      {currentSlug && <a href="/ai/#ai-intro-series">シリーズ一覧へ</a>}
+    </header>
+    <ul class="series-guides" role="list">
+      {guides.filter(guide => guide.slug !== currentSlug).map(guide => (
+        <li>
+          <a class="series-guide" href={`/articles/${guide.slug}/`}>
+            <img src={`/images/thumbnails/${guide.slug}.webp`} alt="" width="1280" height="720"
+                 loading="lazy" decoding="async" />
+            <div class="series-guide-copy">
+              <h3>{guide.title}</h3>
+              <p>{guide.description}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
 
 <style>
   .ai-intro-series {
