@@ -16,6 +16,19 @@
 }
 
 @media (max-width: 600px) {
+  .article-shell .article-content .spacefast-guide :is(p, li, h2, h3, .note) {
+    line-break: strict;
+    text-wrap: pretty;
+    word-break: auto-phrase;
+  }
+
+  .article-shell .article-content .spacefast-guide .spacefast-phrase {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+
   .article-shell .article-content .spacefast-guide .wide-comparison :is(th, td) {
     padding: .55rem .375rem;
     font-size: .875rem;
