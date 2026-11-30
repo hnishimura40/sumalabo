@@ -16,9 +16,10 @@ interface ArticleData {
 
 interface Props {
   article: ArticleData;
+  titleParts?: string[];
 }
 
-const { article } = Astro.props;
+const { article, titleParts } = Astro.props;
 const category = getCategoryByName(article.category);
 ---
 
@@ -39,7 +40,7 @@ const category = getCategoryByName(article.category);
       {/* 内部レーン名（流入/土台/収益）はUI非表示。カテゴリのみ出す */}
       {category ? <span>{category.name}</span> : <span>{article.category}</span>}
     </div>
-    <h3>{article.title}</h3>
+    <h3>{titleParts ? titleParts.map((part) => <span class="title-phrase">{part}</span>) : article.title}</h3>
     <p>{article.description}</p>
     <time datetime={article.updated}>更新日: {article.updated}</time>
   </div>

@@ -7,9 +7,10 @@ import { listLabel } from "../lib/staple-cards";
 
 interface Props {
   card: StapleCard;
+  titleParts?: string[];
 }
 
-const { card } = Astro.props;
+const { card, titleParts } = Astro.props;
 ---
 
 <a
@@ -31,7 +32,7 @@ const { card } = Astro.props;
     <span class="staple-badge">{listLabel}</span>
   </div>
   <div class="staple-body">
-    <h3>{card.label}</h3>
+    <h3>{titleParts ? titleParts.map((part) => <span class="title-phrase">{part}</span>) : card.label}</h3>
     <p>{card.blurb}</p>
     <time datetime={card.updated}>更新日: {card.updated}</time>
   </div>

@@ -814,6 +814,15 @@ html.dark .home-editorial .ai-entry-services [data-ai-logo="chatgpt"] {
 
   .home-editorial .article-list h3 {
     font-size: .875rem;
+    line-break: strict;
+    text-wrap: balance;
+  }
+
+  .home-editorial .article-list .title-phrase {
+    display: inline-block;
+    max-inline-size: 100%;
+    white-space: break-spaces;
+    word-break: keep-all;
   }
 
   .home-editorial .home-staples .article-list {
@@ -849,7 +858,7 @@ html.dark .home-editorial .ai-entry-services [data-ai-logo="chatgpt"] {
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 540px) {
   .home-editorial .home-staples .article-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
