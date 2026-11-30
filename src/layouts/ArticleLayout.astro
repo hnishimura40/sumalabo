@@ -189,8 +189,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       <a href="/">{siteConfig.siteName}</a>
       <span aria-hidden="true">›</span>
       <a href={articleCollection.path}>{articleCollection.name}</a>
-      <span aria-hidden="true">›</span>
-      <span aria-current="page">{article.title}</span>
+      {!article.featureArticle && article.type !== "news" && <>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{article.title}</span>
+      </>}
     </nav>}
     {
       article.hasAffiliate && !usesSharedEditorial && (
