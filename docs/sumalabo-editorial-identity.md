@@ -145,3 +145,121 @@ AIを主軸にする選定は [記事選定ルール](scout-selection-policy.md)
 - 商品の外観・仕様を確認する箇所には、型番を照合した写真を出典付きで掲載する。図表の出典・単位・比較条件、色違いの写真など、判断に必要な情報は画像や図表の近くに残す。図解や作例に意味の補足が要る場合は「模式図」「操作例」のように、何を示す画像か短く添える。
 - ひまりとらぼまるの新しい挿絵を作るときは、[キャラクターの正本](../assets/characters/character-sheet.md)に従って元画像をImageGenに渡す。ページの題材に合う行動や場面を作り、顔・体型・認識に必要な特徴を元画像と見比べる。
 - 検品では画像ファイルとページ上の実表示を確認する。PC・スマホのライト／ダークで、定型ラベルが表示されず、顔や重要な部分、必要な出典・注記が読めることを確かめる。
+
+## 記事の型と検品
+
+2026-11-30制定。11月29日に手で整えた見本記事（[情報漏えいの前提編](../content/articles/202611-data-breach-ai-security.mdx)・[実践編](../content/articles/202611-personal-data-leak-protection.mdx)、GitHub・AIエージェント・AI秘書の各ガイド）と、自動記事の差から決めた。記事は「速報の型」と「ガイドの型」のどちらかで組み、frontmatter の `articleTemplate` に `news` か `guide` を書く。夜間の本番生成はまだこの型を使わない。新しい型は[並走](#並走公開しない比較用の記事)で比べてから切り替える。
+
+<!-- article-templates:start -->
+### 型の選び方
+
+| 判断の軸 | 速報の型（news） | ガイドの型（guide） |
+|---|---|---|
+| 主題 | 日付のある出来事（発表、料金改定、障害、事件、新機能の提供開始） | 読者が自分で行う手順・設定・選び方 |
+| 読者がすること | 自分が対象かを確かめる程度 | 段階を追って行動する |
+| 読まれる期間 | 数日〜数週間。数字や条件が今後変わる | 3か月以上。公式の手順で確かめ直せる |
+| 長さの目安 | 3,200字以内（上限4,500字） | 必要な段階を説明できる長さ |
+| Google | Google限定 noindex の対象 | 対象外（`articleTemplate: "guide"` で自動的に外れる） |
+
+- 迷ったら、出来事は速報の型で短く書き、行動の部分はガイドの型の記事へリンクする。行動の部分に当たるガイドがなければ、ガイドを別の記事として作る。
+- 出来事と備えの両方が大きい話題はシリーズにする。前提編で事例と仕組みを、実践編（ガイドの型）で手順を書く（例：情報漏えいの前提編・実践編）。
+- 噂・リーク・海外だけの提供など、日本の読者が今できる行動がない話題は速報の型にする。
+- 「〇〇とは」「〇〇の使い方」「〇〇を安全に使う」のように、時期に左右されない疑問に答える題材はガイドの型にする。
+
+### 速報の型
+
+上から次の順に組む。
+
+1. **30秒サマリー**：`Section variants={["summary"]}` に `SummaryIntro`（見出しと2〜3文の導入）と `SummaryBody`。`SummaryBody` には `SummaryPoints`（これは何？／何があった？／誰に関係ある？／結局どうなの？）と、「関係がある人」「急いで気にしなくてよい人」の2行を置く。
+2. **何が起きた？**：日付・主体・数字を事実の順に書き、各事実の直後に公式発表へリンクする。見出しは題材の言葉で書く（例「Peachで昔の利用者情報が漏れた」）。章の見出しには「何が起きた」「何があった」「何が変わった」などを含める。
+3. **自分にどう影響する？**：対象になる人・ならない人、今日確かめることを書く。手順が長くなるならガイドの記事へ送る。
+4. **確定していないこと**（必要な場合のみ）：調査中・報道のみの情報を分けて書く。
+5. **確認日**：「2026年11月30日に確認した公表資料を基に作成」のように末尾に書く。
+
+図は任意。使うときは `ExplainedFigure` で説明文を付ける。
+
+### ガイドの型
+
+上から次の順に組む。
+
+1. **この記事の要点**：frontmatter の `featureArticle.takeaway`（見出しの直下に出る）か、`SummaryPoints`。
+2. **いま困っている人の初動**（被害・トラブルを扱う場合）：`Section variants={["urgent", "extra"]} wide` と `UrgentPanel`。状況ごとに公的機関・公式窓口へのリンクを付ける。
+3. **導入と最初の一手**：`Bridge` の中で、なぜこの順に備えるかを説明し、`FirstAction` に「今日の一手」を1つだけ太字で書いて手順へリンクする。
+4. **段階ごとの説明**：`Section variants={["stage"]}` を2つ以上。各段階は「第1段階　〇〇する」のように行動で見出しを立て、`Pair` の本文に手順、`ExplainedFigure`（`slot="figure"`）に図を置く。
+5. **チェックリスト**：`Section variants={["extra", "checklist"]}` に「今日」「今週」「余裕があるとき」の3段で書き、`ActionButton` で最初の一手の手順へ戻す。シリーズなら `SeriesLink` で前後の記事へ。
+6. **確認日**：設定手順と公表資料を確認した日と、サービス・端末によって違う点を書く。
+
+公的機関・公式の出典を3つ以上、事実や手順の直後に置く。
+
+### 部品
+
+`src/components/article/kit/` に置く。どれも見本記事と同じマークアップを出し、見た目は `src/styles/article-feature.css` が決める（部品側に新しい見た目は足さない）。
+
+| 部品 | 使い方 |
+|---|---|
+| `Section` | 章。`variants`（summary / urgent / extra / stage / checklist / responses）と `wide` |
+| `SummaryIntro` / `SummaryBody` | 30秒サマリーの見出し側と本文側 |
+| `SummaryPoints` | 4つの問い（`what` / `happened` / `who` / `verdict`） |
+| `Pair` | 説明文と図の横並び。`practice` で手順向け。図は `slot="figure"` |
+| `ExplainedFigure` | 説明文（`caption`）必須の図。概念図なら説明文の末尾に「概念図。」 |
+| `CaseGrid` / `Case` | 事例カード |
+| `Conversation` | ひまりとらぼまるの会話（中に `CharacterBubble`） |
+| `UrgentPanel` | いま困っている人の初動 |
+| `Bridge` / `FirstAction` | 導入と最初の一手 |
+| `ActionButton` | 行動を促すボタン |
+| `SeriesLink` | シリーズの前後の記事へのボタン |
+| `ProductOptions` / `ProductOption` | 選択肢の並び |
+
+前提編・実践編はこの部品で組み直し、組み直す前と同じHTMLになることを確認した（2026-11-30）。GitHub・AIエージェント・AI秘書の各ガイドは記事ごとの専用の見た目（`github-*`・`agent-*`・`assistant-*`）で作られているため、まだ部品に置き換えていない。
+
+### 書き方の約束
+
+見本記事と自動記事の差から決めた。
+
+- **冒頭**：用語の説明を何重にも挟んだ長いリード文から始めない。最初に要点の箱を置く。
+- **文の長さ**：1文の平均は48字以下、70字を超える文は全体の15%未満。用語の言い換えのカッコは1段落に1つまで。
+- **見出し**：題材が分かる言葉で書く。「あなたに関係ある？」「注意点」「もう少し詳しく」「すまラボまとめ」「参考情報」のような、どの記事にも付けられる見出しは使わない。
+- **出典**：事実の直後に公式発表へリンクする。末尾の参考情報一覧だけにまとめない。報道記事は、公式で確かめられない点を報道として区別して書くときだけ使う。
+- **図**：1章に1枚までにし、本文と横に並べる。説明文に「概念図。」や、比較・数値の限界を書く。図の直後に、図と同じ内容の箇条書きを並べない。
+- **行動**：ガイドの型では「今日の一手」を1つに絞り、ボタンで手順へ送る。
+- **体験**：試していないことを体験として書かない。試した記事は frontmatter の `handsOnEvidence` に、試した日と方法の記録先を書く。
+- **サムネイル**：代替テキストは「型の名前（前提編・実践編など）。題材。キャラクターの動き」を70字以内で書く。
+- **表**：固定のインライン配色を書かない（[表の読みやすさ](#8-表の読みやすさ)）。
+
+### 検品
+
+`npm run article:template-check -- --slug <slug>`（条件は `data/qa/article-template-rules.json`）。`articleTemplate` のない記事は対象外。blocking が1つでもあれば exit 1。
+
+| 区分 | 型 | 検品ID | 条件 |
+|---|---|---|---|
+| blocking | 両方 | summary_points / summary_not_first | 冒頭（最初の本題の章より前）に4つの問いの要点がある。ガイドは `featureArticle.takeaway` でもよい |
+| blocking | 両方 | figure_caption / figure_alt | すべての図に説明文と代替テキストがある |
+| blocking | 両方 | official_sources | 報道・SNS以外の出典が、速報1件以上・ガイド3件以上 |
+| blocking | 両方 | checked_date | 公表資料の確認日がある |
+| blocking | 両方 | untested_experience | 「使ってみた」「試してみた」などの体験の表現は、`handsOnEvidence` がある記事だけ |
+| blocking | 両方 | thumbnail / thumbnail_alt | サムネイルと15字以上の代替テキストがある |
+| blocking | 速報 | section_what_happened / section_impact | 「何が起きた」と「自分への影響」の章がある |
+| blocking | 速報 | too_long | 本文4,500字以内 |
+| blocking | ガイド | first_action / first_action_late | 最初の一手が、段階の説明より前にある |
+| blocking | ガイド | stages | 段階ごとの章が2つ以上 |
+| blocking | ガイド | figures_missing | 説明文つきの図が1枚以上 |
+| blocking | ガイド | checklist | チェックリストの章がある |
+| warning | 両方 | media_sources / sources_only_at_end | 報道・SNSの出典がある／出典が末尾の一覧だけ |
+| warning | 両方 | sentence_avg / sentence_long | 文の平均48字超／70字超の文が15%以上 |
+| warning | 両方 | generic_headings / inline_styles / thumbnail_alt_long | 汎用の見出し／固定配色／代替テキスト70字超 |
+| warning | 速報 | long | 本文3,200字超 |
+| warning | ガイド | figures_few / action_button | 図が2枚未満／行動を促すボタンがない |
+
+機械で見られるのは部品と条件の有無まで。事実が公式の原文と一致するか、「今日の一手」が読者にとって妥当かは、従来どおり公式原文と照合して確かめる。
+<!-- article-templates:end -->
+
+### 並走（公開しない比較用の記事）
+
+夜間に公開された記事と同じ題材で、新しい型の記事を作って保存し、現行版と見比べる。夜間の本番（題材選び・生成・公開）のスクリプトと設定は変えない。
+
+- 入口：`npm run shadow:run`（`scripts/shadow/shadow-run.mjs`）。Windowsタスク「SumaLabo Shadow Templates」が毎日9:30に実行する（登録は `scripts/shadow/register-shadow-task.ps1`）。
+- 入力：`origin/main` に入った最新の記事（`preview/<slug>` のマージ）の本文と `drafts/refinement/<slug>/` の調査メモを `git show` で読むだけで、作業ツリーには書き込まない。
+- 出力：`D:\work\sumalabo-shadow\runs\<日付>-<slug>\` に新版のMDX、型の判断理由、検品結果を保存する。公開・コミット・pushはしない。画像は新しく作らず、現行版の図とサムネイルを使う。
+- 本番を妨げない作り：4:00〜8:59は起動しない。夜間runnerのロックがあれば起動しない。優先度を下げて動き、1回あたりの時間に上限がある。失敗しても終了コード0で記録だけ残す。
+- 3晩分たまると `D:\work\sumalabo-shadow\report\index.html` に現行版と新版の比較ページを作り、以後は新しい記事を作らない（`npm run shadow:report` でいつでも作り直せる）。
+- 止め方：`config/shadow-templates.json` の `enabled` を `false` にする。タスクごと外すなら `scripts/shadow/register-shadow-task.ps1 -Unregister`。

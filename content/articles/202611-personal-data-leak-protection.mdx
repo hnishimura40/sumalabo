@@ -4,6 +4,7 @@ slug: "202611-personal-data-leak-protection"
 type: "foundation"
 category: "ニュースをかみくだく"
 allowGoogleIndex: true
+articleTemplate: "guide"
 description: "詐欺との接点を減らす、乗っ取られにくくする、異変に気づき被害を抑える。情報漏えい時代の備えを3段階で解説します。今日の一手はクレジットカードの利用通知です。"
 thumbnail: "/images/thumbnails/202611-personal-data-leak-protection.webp"
 thumbnailAlt: "実践編。守る力、今日から始める3段階。ひまりがスマホと書類を抱きしめ、らぼまるが封筒を守っている。"
@@ -36,12 +37,22 @@ pubDate: "2026-11-29"
 publishAt: "2026-11-29T19:56:26+09:00"
 hasAffiliate: false
 ---
+import ActionButton from "../../src/components/article/kit/ActionButton.astro";
+import Bridge from "../../src/components/article/kit/Bridge.astro";
+import ExplainedFigure from "../../src/components/article/kit/ExplainedFigure.astro";
+import FirstAction from "../../src/components/article/kit/FirstAction.astro";
+import Pair from "../../src/components/article/kit/Pair.astro";
+import ProductOption from "../../src/components/article/kit/ProductOption.astro";
+import ProductOptions from "../../src/components/article/kit/ProductOptions.astro";
+import Section from "../../src/components/article/kit/Section.astro";
+import SeriesLink from "../../src/components/article/kit/SeriesLink.astro";
+import UrgentPanel from "../../src/components/article/kit/UrgentPanel.astro";
 
-<section className="feature-section feature-section--urgent feature-section--extra feature-wide-copy">
+<Section variants={["urgent", "extra"]} wide>
 
 ## いま被害が疑われるときは、ここから
 
-<div className="feature-urgent-panel">
+<UrgentPanel>
 
 - **身に覚えのない決済・振込・出金がある、カード情報を偽サイトに入力した、金融サービスの認証コードを渡した。** カード会社や金融機関の公式窓口へ直ちに連絡します。カードの利用停止や、振込を取り消す手続きが可能かを確認します。 [金融庁の注意喚起](https://www.fsa.go.jp/news/r8/sonota/20261106/20261106.html) [IPAの被害時の対処](https://www.ipa.go.jp/security/anshin/attention/2025/mgdayori20250828.html)
 - **遠隔操作された、不正なアプリを入れた疑いがある。** 操作された端末はまず通信を切ります。スマホは機内モードにしてWi-Fiも切り、パソコンはWi-Fiを切るか通信ケーブルを抜きます。連絡やパスワード変更は別の安全な端末から行い、端末の復旧は専門窓口に相談します。 [IPAの遠隔操作を切断する手順](https://www.ipa.go.jp/security/anshin/attention/2023/mgdayori20230411.html)
@@ -50,30 +61,29 @@ hasAffiliate: false
 
 **リンクを開いただけの場合**は、まず画面を閉じます。情報を入力したり、アプリのインストールや権限の許可をしたりしたかで、次の対応が変わります。該当する場合は上の手順に沿って対応します。 [IPAのフィッシング被害時の案内](https://www.ipa.go.jp/security/anshin/attention/2025/mgdayori20250828.html)
 
-</div>
+</UrgentPanel>
 
-</section>
+</Section>
 
-<div className="feature-bridge feature-wide-copy">
+<Bridge>
 
 メールの配信を委託された会社から連絡先が漏れる。以前使っていたサービスに、当時の情報が残っている。正規の通販サイトでも、買い物のときに入力したカード情報が抜き取られることがある。前提編の事例を振り返ると、どれも普段の使い方に落ち度がなくても起こり得ます。 [前提編｜情報漏えいが相次ぐのはなぜ？](/articles/202611-data-breach-ai-security/)
 
 漏れた情報は、本人らしい連絡を作る材料になります。使い回したパスワードが漏れれば、別の口座やアカウントにも被害が広がります。そこで、**詐欺との接点を減らす、乗っ取られにくくする、異変に気づいて被害を抑える**という順で、暮らしの中の対策を整えます。
 
-<aside className="feature-first-action">
+<FirstAction>
 
 **今日の一手は、普段使うクレジットカード1枚の利用通知をオンにすることです。** カード会社の公式アプリか会員サイトを開いて設定します。 [利用通知の設定を見る](#カードの利用通知をオンにする)
 
-</aside>
+</FirstAction>
 
-</div>
+</Bridge>
 
-<section className="feature-section feature-section--stage">
+<Section variants={["stage"]}>
 
 ## 第1段階　詐欺との接点を減らす
 
-<div className="feature-pair feature-pair--practice">
-<div>
+<Pair practice>
 
 ### <img className="feature-product-icon" src="/images/articles/202611-personal-data-leak-protection/logos/gmail.webp" width="80" height="80" alt="" loading="lazy" decoding="async" />Gmailで迷惑メールを減らす
 
@@ -87,23 +97,20 @@ hasAffiliate: false
 
 知らない番号からの着信には出ず、留守番電話に任せます。スマホには**電話帳ナビ**を入れ、案内に沿って着信識別を有効にします。お金を求める電話が来たときは、相手が警察・銀行・家族を名乗っていても、いったん切って自分で確認した番号にかけ直します。認証コードや復旧コードも伝えないようにします。 [電話帳ナビの設定案内](https://www.telnavi.jp/static/help/) [大阪府警の注意喚起](https://www.police.pref.osaka.lg.jp/seikatsu/jugyoinsagikaramamoru/22004.html)
 
-</div>
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-personal-data-leak-protection/b-04-imagegen.webp"
+  alt="メールやSMSのリンクを開く代わりに自分で公式アプリを開き、必要なら公式窓口で確認する。"
+  caption="見た目の真偽判断だけに頼らない行動の例。概念図。"
+/>
+</Pair>
 
-<figure class="article-slide-figure article-slide-figure--portrait">
-  <img src="/images/articles/202611-personal-data-leak-protection/b-04-imagegen.webp" width="1122" height="1402" alt="メールやSMSのリンクを開く代わりに自分で公式アプリを開き、必要なら公式窓口で確認する。" loading="lazy" decoding="async" />
-  <figcaption>見た目の真偽判断だけに頼らない行動の例。概念図。</figcaption>
-</figure>
+</Section>
 
-</div>
-
-</section>
-
-<section className="feature-section feature-section--stage feature-wide-copy">
+<Section variants={["stage"]} wide>
 
 ## 第2段階　乗っ取られにくくする
 
-<div className="feature-pair feature-pair--practice">
-<div>
+<Pair practice>
 
 ### パスワードを使い回さず、管理アプリで保管する
 
@@ -111,33 +118,31 @@ hasAffiliate: false
 
 優先順は、**メインのメールとGoogle・Appleアカウント → 銀行・証券・カード・決済アプリ → カードを登録した通販 → LINEやSNS → そのほか**。昔の買い物サイトと銀行で同じパスワードを使っていたなら、どちらも別々のものに変えます。漏えいしたサービスが停止中でも、使い回し先の変更は先に進められます。 [個人情報保護委員会の注意喚起](https://www.ppc.go.jp/news/careful_information/pw_chuui/)
 
-<div className="feature-product-options">
-<div className="feature-product-option">
+<ProductOptions>
+<ProductOption>
 
 #### <img className="feature-product-icon" src="/images/articles/202611-personal-data-leak-protection/logos/1password.svg" width="48" height="48" alt="" loading="lazy" decoding="async" />1Password
 
 保存したパスワードを「Watchtower」で点検し、使い回しや弱いものから変えます。Emergency Kitは自宅の安全な場所に保管します。 [Watchtowerの使い方](https://support.1password.com/watchtower/) [Emergency Kitの案内](https://support.1password.com/emergency-kit/)
 
-</div>
-<div className="feature-product-option">
+</ProductOption>
+<ProductOption>
 
 #### <img className="feature-product-icon" src="/images/articles/202611-personal-data-leak-protection/logos/bitwarden.svg" width="280" height="309" alt="" loading="lazy" decoding="async" />Bitwarden
 
 個人向け無料プランでパスワードの生成・保存・端末間の同期ができます。まずはメインのメールなど、優先度の高いアカウントから登録します。 [Bitwardenの無料プラン](https://bitwarden.com/help/password-manager-plans/)
 
-</div>
-</div>
+</ProductOption>
+</ProductOptions>
 
 どちらを選んでも、管理アプリ自体には固有の長いパスワードを設定し、復旧に必要な情報は安全な場所に保管します。 [すまラボのパスワード管理ガイド](/articles/password-manager-guide/)
 
-</div>
-
-<figure class="article-slide-figure article-slide-figure--portrait">
-  <img src="/images/articles/202611-personal-data-leak-protection/b-02-imagegen.webp" width="1122" height="1402" alt="同じパスワードを使うと別サービスも狙われる。異なるパスワードなら同じ認証情報による被害拡大を防げる。" loading="lazy" decoding="async" />
-  <figcaption>鍵Aの漏えいを仮定した概念図。</figcaption>
-</figure>
-
-</div>
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-personal-data-leak-protection/b-02-imagegen.webp"
+  alt="同じパスワードを使うと別サービスも狙われる。異なるパスワードなら同じ認証情報による被害拡大を防げる。"
+  caption="鍵Aの漏えいを仮定した概念図。"
+/>
+</Pair>
 
 ### OSとアプリを更新し、使っていないアプリは削除する
 
@@ -147,14 +152,13 @@ hasAffiliate: false
 
 外でスマホを使うときは、のぞき見防止フィルターを使いましょう。暗証番号やパスワードを入力するときは、手元と周囲にも気を配ります。
 
-</section>
+</Section>
 
-<section className="feature-section feature-section--stage feature-wide-copy">
+<Section variants={["stage"]} wide>
 
 ## 第3段階　異変に気づき、被害を抑える
 
-<div className="feature-pair feature-pair--practice feature-auth-step">
-<div>
+<Pair practice className="feature-auth-step">
 
 ### メールや重要なアカウントの2段階認証を設定する
 
@@ -166,17 +170,14 @@ hasAffiliate: false
 - **iCloudメール**は、iPhoneの「設定」から自分の名前、「サインインとセキュリティ」、「2ファクタ認証」の順に確認します。 [Appleの設定手順](https://support.apple.com/ja-jp/102660)
 - **Yahoo!メール、Outlook、携帯会社などのメール**は、公式の会員ページで2段階認証やパスキーに対応しているか確認します。使える追加認証がなければ、そのメール専用の長いパスワードと復旧手段を整えます。銀行などの重要な登録先は、追加認証に対応するメールに移す方法もあります。 [IPAの日頃の対策](https://www.ipa.go.jp/security/anshin/attention/2026/mgdayori20261026.html)
 
-</div>
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-personal-data-leak-protection/b-01-imagegen.webp"
+  alt="メインのメールは通販、SNS、金融サービスなどの復旧に使われる場合があり、乗っ取りが他のサービスに波及するおそれがある。"
+  caption="復旧方法はサービスごとに異なります。概念図。"
+/>
+</Pair>
 
-<figure class="article-slide-figure article-slide-figure--portrait">
-  <img src="/images/articles/202611-personal-data-leak-protection/b-01-imagegen.webp" width="1122" height="1402" alt="メインのメールは通販、SNS、金融サービスなどの復旧に使われる場合があり、乗っ取りが他のサービスに波及するおそれがある。" loading="lazy" decoding="async" />
-  <figcaption>復旧方法はサービスごとに異なります。概念図。</figcaption>
-</figure>
-
-</div>
-
-<div className="feature-pair feature-pair--practice feature-auth-step">
-<div>
+<Pair practice className="feature-auth-step">
 
 ### 対応先ではパスキーを設定する
 
@@ -184,14 +185,12 @@ hasAffiliate: false
 
 銀行・証券などの対応先ではパスキーを優先します。パスワードで入れる経路が残るなら、固有のパスワードと2段階認証でも保護します。サービスがパスワードによるログインの停止に対応していれば、先にパスキーと復旧手段を確認してから切り替えます。パスキーに非対応なら、利用できる2段階認証を使い、確認コードは自分で開いた公式画面でだけ入力します。共用端末への登録は避けましょう。 [金融庁の認証対策](https://www.fsa.go.jp/ordinary/chuui/chuui_phishing.html) [Googleの設定上の注意](https://support.google.com/accounts/answer/13548313?hl=ja)
 
-</div>
-
-<figure class="article-slide-figure article-slide-figure--portrait">
-  <img src="/images/articles/202611-personal-data-leak-protection/b-03-imagegen.webp" width="1122" height="1402" alt="端末の本人確認でパスキーを利用し、登録した正規サービスで認証する。生体情報そのものは送らない。" loading="lazy" decoding="async" />
-  <figcaption>認証の仕組みを簡略化した概念図。端末の安全と復旧経路にも注意。</figcaption>
-</figure>
-
-</div>
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-personal-data-leak-protection/b-03-imagegen.webp"
+  alt="端末の本人確認でパスキーを利用し、登録した正規サービスで認証する。生体情報そのものは送らない。"
+  caption="認証の仕組みを簡略化した概念図。端末の安全と復旧経路にも注意。"
+/>
+</Pair>
 
 ### カードの利用通知をオンにする
 
@@ -219,9 +218,9 @@ hasAffiliate: false
 
 使っていないクレジットカードや銀行・証券口座を減らしましょう。解約の前に残高や保有商品、未確定の支払い、定期的な引き落とし、ポイント、必要な明細や記録を確認します。見ておくべき明細や通知が減ると、異変に気づきやすくなります。
 
-</section>
+</Section>
 
-<section className="feature-section feature-section--extra feature-wide-copy feature-section--responses">
+<Section variants={["extra", "responses"]} wide>
 
 ## 漏えい後、被害を広げない
 
@@ -240,14 +239,13 @@ hasAffiliate: false
 
 被害を止める対応を済ませたら、日時、取引内容、不審なメッセージなどを安全な範囲で記録します。金銭被害の窓口はカード会社・金融機関、アカウント復旧はサービス事業者です。不正アプリなどの技術的な相談はIPA、犯罪被害や不審な電話は警察に相談できます。 [IPA情報セキュリティ安心相談窓口](https://www.ipa.go.jp/security/anshin/about.html) [大阪府警の相談案内](https://www.police.pref.osaka.lg.jp/seikatsu/jugyoinsagikaramamoru/22004.html)
 
-</section>
+</Section>
 
-<section className="feature-section feature-section--extra feature-section--checklist">
+<Section variants={["extra", "checklist"]}>
 
 ## 今日から始めるチェック
 
-<div className="feature-pair feature-pair--practice">
-<div>
+<Pair practice>
 
 今日やることを一つに絞り、残りは順に進めます。
 
@@ -257,24 +255,17 @@ hasAffiliate: false
 
 - **余裕があるとき**は、マネーフォワード MEで明細をまとめ、カードの限度額を設定します。使っていないカードや口座を整理します。
 
-</div>
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-personal-data-leak-protection/b-05-password-management.webp"
+  alt="守る力の3段階。1 詐欺との接点を減らす。2 乗っ取られにくくする。3 異変に気づき、被害を抑える。今日の一手はカードの利用通知をオンにすること。"
+  caption="守る力の3段階と今日の一手。"
+/>
+</Pair>
 
-<figure class="article-slide-figure article-slide-figure--portrait">
-  <img src="/images/articles/202611-personal-data-leak-protection/b-05-password-management.webp" width="1122" height="1402" alt="守る力の3段階。1 詐欺との接点を減らす。2 乗っ取られにくくする。3 異変に気づき、被害を抑える。今日の一手はカードの利用通知をオンにすること。" loading="lazy" decoding="async" />
-  <figcaption>守る力の3段階と今日の一手。</figcaption>
-</figure>
+<ActionButton href="#カードの利用通知をオンにする" label="カードの利用通知をオンにする" />
 
-</div>
-
-<p className="feature-checklist-action"><a className="feature-button" href="#カードの利用通知をオンにする">カードの利用通知をオンにする<span aria-hidden="true"> →</span></a></p>
-
-<aside className="feature-series-link" aria-label="シリーズの前の記事">
-<a href="/articles/202611-data-breach-ai-security/">
-  <strong className="feature-button"><span aria-hidden="true">← </span>前提編を読む</strong>
-  <span className="feature-series-title">情報漏えいが相次ぐのはなぜ？</span>
-</a>
-</aside>
+<SeriesLink href="/articles/202611-data-breach-ai-security/" button="前提編を読む" title="情報漏えいが相次ぐのはなぜ？" direction="back" />
 
 設定手順と公表資料の確認日：2026年11月29日。設定名や使える機能はサービスや端末によって異なります。
 
-</section>
+</Section>

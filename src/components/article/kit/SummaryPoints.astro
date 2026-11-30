@@ -1,0 +1,8 @@
+---
+// 記事キット: 冒頭の4つの要点。速報・ガイドとも必須（検品 summary_points）。
+// what=これは何？ / happened=何があった？ / who=誰に関係ある？ / verdict=結局どうなの？
+interface Props { what: string; happened: string; who: string; verdict: string }
+const { what, happened, who, verdict } = Astro.props;
+const points = [["これは何？", what], ["何があった？", happened], ["誰に関係ある？", who], ["結局どうなの？", verdict]];
+---
+<ol class="feature-summary-points" role="list">{points.map(([label, text]) => <li><strong>{label}</strong> {text}</li>)}</ol>

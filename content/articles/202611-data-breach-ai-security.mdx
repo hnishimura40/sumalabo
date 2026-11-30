@@ -34,11 +34,21 @@ publishAt: "2026-11-29T19:56:26+09:00"
 hasAffiliate: false
 ---
 
+import Case from "../../src/components/article/kit/Case.astro";
+import CaseGrid from "../../src/components/article/kit/CaseGrid.astro";
+import Conversation from "../../src/components/article/kit/Conversation.astro";
+import ExplainedFigure from "../../src/components/article/kit/ExplainedFigure.astro";
+import Pair from "../../src/components/article/kit/Pair.astro";
+import Section from "../../src/components/article/kit/Section.astro";
+import SeriesLink from "../../src/components/article/kit/SeriesLink.astro";
+import SummaryBody from "../../src/components/article/kit/SummaryBody.astro";
+import SummaryIntro from "../../src/components/article/kit/SummaryIntro.astro";
+import SummaryPoints from "../../src/components/article/kit/SummaryPoints.astro";
 import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
 
-<section className="feature-section feature-section--summary">
+<Section variants={["summary"]}>
 
-<div className="feature-summary-heading">
+<SummaryIntro>
 
 ## 30秒サマリー
 
@@ -48,33 +58,33 @@ import CharacterBubble from "../../src/components/article/CharacterBubble.astro"
 
 情報漏えいとは、企業などが管理している情報が、権限のない人に見られたり、外部に持ち出されたりすることです。なぜ起きるのか、どんな被害につながるのかを、実際の事例から見ていきます。
 
-</div>
+</SummaryIntro>
 
-<div className="feature-summary-copy">
+<SummaryBody>
 
-<ol className="feature-summary-points" role="list">
-  <li><strong>これは何？</strong> 委託先や、公開前のシステムを試す開発環境からも、個人情報が漏れることがあります。</li>
-  <li><strong>何があった？</strong> システムの安全上の弱点や情報管理上の不備が関係した事例が公表されました。一部の攻撃ではAIの関与を示す痕跡も報告されています。</li>
-  <li><strong>誰に関係ある？</strong> 昔の利用者や贈り物の届け先も対象になることがあります。氏名や連絡先はなりすましの材料になります。</li>
-  <li><strong>結局どうなの？</strong> メールの保護、パスワードの使い分け、公式アプリでの確認、決済通知で、漏えい後の被害を減らせます。</li>
-</ol>
+<SummaryPoints
+  what="委託先や、公開前のシステムを試す開発環境からも、個人情報が漏れることがあります。"
+  happened="システムの安全上の弱点や情報管理上の不備が関係した事例が公表されました。一部の攻撃ではAIの関与を示す痕跡も報告されています。"
+  who="昔の利用者や贈り物の届け先も対象になることがあります。氏名や連絡先はなりすましの材料になります。"
+  verdict="メールの保護、パスワードの使い分け、公式アプリでの確認、決済通知で、漏えい後の被害を減らせます。"
+/>
 
 - **関係がある人**は、事業者から連絡が来た人や、過去の利用時期が対象に含まれる人です。企業の公式発表で自分の利用状況と対象情報を確認してください。
 - **急いで気にしなくてよい人**は、その事案で対象外と確認できた人です。普段の認証や利用通知を見直すところから始められます。
 
 **身に覚えのない決済・送金がある方は、カード会社・金融機関の公式窓口へ直ちに連絡してください。** 端末の遠隔操作が疑われる場合は通信を切り、別の安全な端末から連絡します。 [実践編の初動を読む](/articles/202611-personal-data-leak-protection/#いま被害が疑われるときはここから)
 
-</div>
+</SummaryBody>
 
-</section>
+</Section>
 
-<section className="feature-section">
+<Section>
 
 ## まず知ってほしい3つの事件
 
-<div className="feature-case-grid">
+<CaseGrid>
 
-<div className="feature-case">
+<Case>
 
 ### アララ：知らない会社からも漏れる
 
@@ -88,9 +98,9 @@ import CharacterBubble from "../../src/components/article/CharacterBubble.astro"
 
 [アララ公式発表（11月6日）](https://www.arara.com/news/info/20261106_arara)
 
-</div>
+</Case>
 
-<div className="feature-case">
+<Case>
 
 ### Peach：昔の情報が今になって漏れる
 
@@ -102,9 +112,9 @@ Peach自身の基幹システムが攻撃された事案ではありません。
 
 [Peach公式発表（11月26日、PDF）](https://www.flypeach.com/application/files/3617/9568/1472/20261126_INFO_JP.pdf)
 
-</div>
+</Case>
 
-<div className="feature-case">
+<Case>
 
 ### 六花亭：本物の通販サイトでもカード情報が漏れる可能性
 
@@ -116,23 +126,22 @@ Peach自身の基幹システムが攻撃された事案ではありません。
 
 [六花亭公式発表（11月21日）](https://www.rokkatei.co.jp/news/info/20261121-25796/) ／ [すまラボの詳しい解説](/articles/202611-scout-mwqsykka/)
 
-</div>
+</Case>
 
-</div>
+</CaseGrid>
 
-<div className="feature-conversation" role="group" aria-label="ひまりとらぼまるの会話">
+<Conversation>
   <CharacterBubble speaker="himari" mood="curious">本物のお店で買い物をしていても、危ないことがあるんだね。</CharacterBubble>
   <CharacterBubble speaker="labo" mood="worried">そう。企業が情報を守ることと、私たちが漏れた後の被害に備えることを分けて考えよう。</CharacterBubble>
-</div>
+</Conversation>
 
-</section>
+</Section>
 
-<section className="feature-section">
+<Section>
 
 ## 企業から情報が漏れるのはなぜ？
 
-<div className="feature-pair">
-<div>
+<Pair>
 
 不正アクセスという言葉だけでは、侵入の原因は分かりません。どんな問題が重なったのか、二つの事案から見てみます。
 
@@ -162,23 +171,20 @@ Peachの事案では、委託先のサーバーの脆弱性（システムの安
 
 原因が明らかになっていない事件もあります。流出元や件数が似ていても、同じ攻撃だと決めつけることはできません。
 
-</div>
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-data-breach-ai-security/a-01-imagegen.webp"
+  alt="通販・旅行予約・通信などから外部委託先に情報が渡る場合がある。"
+  caption="委託関係はサービスによって異なります。概念図。"
+/>
+</Pair>
 
-<figure class="article-slide-figure article-slide-figure--portrait">
-  <img src="/images/articles/202611-data-breach-ai-security/a-01-imagegen.webp" width="1122" height="1402" alt="通販・旅行予約・通信などから外部委託先に情報が渡る場合がある。" loading="lazy" decoding="async" />
-  <figcaption>委託関係はサービスによって異なります。概念図。</figcaption>
-</figure>
+</Section>
 
-</div>
-
-</section>
-
-<section className="feature-section">
+<Section>
 
 ## なぜ2026年秋に相次いでいる？ AIは何を変えたのか
 
-<div className="feature-pair">
-<div>
+<Pair>
 
 サイバー攻撃への対応を支援するJPCERT/CCは10月15日、国内外のサービスを狙った一部の攻撃で、攻撃者がAIを使ってシステムの弱点を調べたり攻撃したりしていたことを確認したと報告しました。
 
@@ -186,30 +192,27 @@ AIが調査や判断、繰り返し作業を支援することで、攻撃者の
 
 また、情報通信研究機構（NICT）は10月13日、公開アプリの情報を手掛かりに企業のサーバーを狙う攻撃について報告しました。アプリは会員情報などを企業のシステムから取得することがあります。狙われているのはその裏側です。
 
-<div className="feature-conversation" role="group" aria-label="ひまりとらぼまるの会話">
+<Conversation>
   <CharacterBubble speaker="himari" mood="curious">それならAndroidからiPhoneに変えた方がいいの？</CharacterBubble>
   <CharacterBubble speaker="labo" mood="worried">企業のシステムが狙われる問題だから、スマホを買い替えるだけでは解決できないよ。</CharacterBubble>
-</div>
+</Conversation>
 
 [参考：JPCERT/CC（10月15日）](https://blogs.jpcert.or.jp/ja/2026/10/web_api_attacks.html) ／ [参考：NICT（10月13日）](https://www.nict.go.jp/press/2026/10/13-1.html)
 
-</div>
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-data-breach-ai-security/a-03-imagegen.webp"
+  alt="既存の自動化に加え、AIが調査・分析を支援する形で悪用される場合がある。"
+  caption="AIの関与は一部の攻撃で確認。数値比較ではありません。概念図。"
+/>
+</Pair>
 
-<figure class="article-slide-figure article-slide-figure--portrait">
-  <img src="/images/articles/202611-data-breach-ai-security/a-03-imagegen.webp" width="1122" height="1402" alt="既存の自動化に加え、AIが調査・分析を支援する形で悪用される場合がある。" loading="lazy" decoding="async" />
-  <figcaption>AIの関与は一部の攻撃で確認。数値比較ではありません。概念図。</figcaption>
-</figure>
+</Section>
 
-</div>
-
-</section>
-
-<section className="feature-section">
+<Section>
 
 ## 漏れた情報が、どんな被害につながるのか
 
-<div className="feature-pair">
-<div>
+<Pair>
 
 情報漏えいと不正利用は別の段階です。漏れたからといって必ず金銭被害が起きるわけではありません。反対に、金銭被害がまだ確認されていなくても、警戒する意味があります。
 
@@ -219,14 +222,12 @@ AIが調査や判断、繰り返し作業を支援することで、攻撃者の
 - **カード情報**が対象なら、利用通知や明細を確認し、必要に応じてカード会社に連絡します。
 - **本人確認書類**が対象なら、書類の種類や画像の状態を確かめ、事業者の案内に沿って相談します。
 
-</div>
-
-<figure class="article-slide-figure article-slide-figure--portrait">
-  <img src="/images/articles/202611-data-breach-ai-security/a-02-imagegen.webp" width="1122" height="1402" alt="企業からの漏えい、悪用、被害発生を分けて考える。個人の対策は主に悪用と被害を減らす。" loading="lazy" decoding="async" />
-  <figcaption>すべての漏えいが二次被害につながるわけではありません。概念図。</figcaption>
-</figure>
-
-</div>
+<ExplainedFigure slot="figure"
+  src="/images/articles/202611-data-breach-ai-security/a-02-imagegen.webp"
+  alt="企業からの漏えい、悪用、被害発生を分けて考える。個人の対策は主に悪用と被害を減らす。"
+  caption="すべての漏えいが二次被害につながるわけではありません。概念図。"
+/>
+</Pair>
 
 実際の事例もあります。
 
@@ -240,17 +241,17 @@ AIが調査や判断、繰り返し作業を支援することで、攻撃者の
 
 情報漏えいや新しい認証方式への変更を口実とする詐欺も報告されています。設定変更を案内された場合も、届いたメールのリンクではなく、自分で公式アプリや公式サイトを開いてください。[フィッシング対策協議会（11月17日）](https://www.antiphishing.jp/news/alert/sec_20261117.html)
 
-</section>
+</Section>
 
-<section className="feature-section">
+<Section>
 
 ## 自分が対象かを確認するとき
 
 企業の公式発表では、発表日だけでなく、対象サービス、利用した時期、漏えいした情報の項目を見ます。「漏えいを確認した」「漏えいのおそれがある」「不正利用を確認した」は、それぞれ何が分かっているかが違います。件数には重複を含むものもあり、人数や口座数とは区別します。複数の続報がある場合は、最新の個別案内を確認してください。
 
-</section>
+</Section>
 
-<section className="feature-section">
+<Section>
 
 ## 個人でできることと、企業がすべきこと
 
@@ -260,12 +261,7 @@ AIが調査や判断、繰り返し作業を支援することで、攻撃者の
 
 **今日の一手は、普段使うクレジットカードの利用通知をオンにすることです。** カード会社の公式アプリか会員サイトから設定します。メール通知が使える場合は、有効にしておきましょう。
 
-<aside className="feature-series-link" id="next-practice" aria-label="シリーズの次の記事">
-  <a href="/articles/202611-personal-data-leak-protection/">
-    <strong className="feature-button">実践編へ進む<span aria-hidden="true"> →</span></strong>
-    <span className="feature-series-title">今日から自分と家族を守る3段階</span>
-  </a>
-</aside>
+<SeriesLink href="/articles/202611-personal-data-leak-protection/" button="実践編へ進む" title="今日から自分と家族を守る3段階" id="next-practice" />
 
 [参考：IPA 個人情報が漏えいした際の対処と日頃の対策](https://www.ipa.go.jp/security/anshin/attention/2026/mgdayori20261026.html)
 
@@ -273,4 +269,4 @@ AIが調査や判断、繰り返し作業を支援することで、攻撃者の
 
 2026年11月29日に確認した公表資料を基に作成。各社の調査により対象範囲・原因・対応が変わる場合があります。
 
-</section>
+</Section>

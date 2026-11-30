@@ -1,0 +1,12 @@
+---
+// 記事キット: シリーズの前後の記事へのボタン（feature-series-link）。
+// direction: next=「→」を後ろに / back=「←」を前に。
+interface Props { href: string; button: string; title: string; direction?: "next" | "back"; label?: string; id?: string }
+const { href, button, title, direction = "next", label = direction === "back" ? "シリーズの前の記事" : "シリーズの次の記事", id } = Astro.props;
+---
+<aside class="feature-series-link" id={id} aria-label={label}>
+  <a href={href}>
+    <strong class="feature-button">{direction === "back" && <span aria-hidden="true">← </span>}{button}{direction === "next" && <span aria-hidden="true"> →</span>}</strong>
+    <span class="feature-series-title">{title}</span>
+  </a>
+</aside>

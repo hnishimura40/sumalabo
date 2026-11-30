@@ -33,6 +33,12 @@ const articles = defineCollection({
     thumbnail: z.string().default(""),
     thumbnailAlt: z.string().default(""),
     thumbnailFit: z.literal("contain").optional(),
+    // 記事の型（2026-11-30）。news=速報の型 / guide=ガイドの型。docs/sumalabo-editorial-identity.md「記事の型と検品」。
+    // guide は Google 限定 noindex の対象から自動で外れる（src/lib/google-noindex.ts）。
+    // 検品: npm run article:template-check -- --slug <slug>
+    articleTemplate: z.enum(["news", "guide"]).optional(),
+    // 実際に試した内容を体験として書く記事だけに、試した日と方法の記録先を書く（検品 untested_experience）。
+    handsOnEvidence: z.string().optional(),
     featureArticle: z.object({
       label: z.string().min(1),
       takeaway: z.string().min(1).optional(),

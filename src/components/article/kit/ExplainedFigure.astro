@@ -1,0 +1,10 @@
+---
+// 記事キット: 説明文つきの図。caption は必須（検品 figure_caption）。
+// 概念図なら caption の末尾に「概念図。」と書き、実在の画面や数値と誤解されないようにする。
+interface Props { src: string; alt: string; caption: string; width?: number; height?: number; portrait?: boolean }
+const { src, alt, caption, width = 1122, height = 1402, portrait = true } = Astro.props;
+---
+<figure class:list={["article-slide-figure", portrait && "article-slide-figure--portrait"]}>
+  <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+  <figcaption>{caption}</figcaption>
+</figure>
