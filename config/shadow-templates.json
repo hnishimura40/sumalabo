@@ -1,0 +1,17 @@
+{
+  "description": "並走（新しい型の記事を公開せずに作って保存する）の設定。scripts/shadow/shadow-run.mjs が読む。夜間本番（night-run.ps1 以下）はこのファイルを読まない。",
+  "enabled": false,
+  "targetNights": 3,
+  "sourceRepoPath": "D:\\media-dashboard-runner",
+  "nightRunnerLocksPath": "D:\\work\\sumalabo-night-runner\\data\\automation\\locks",
+  "outputRoot": "D:\\work\\sumalabo-shadow",
+  "blockedHours": { "from": 4, "to": 9 },
+  "maxArticleAgeHours": 30,
+  "codex": {
+    "model": "gpt-6.2-sol",
+    "reasoningEffort": "high",
+    "timeoutMs": 1500000,
+    "maxAttempts": 2
+  },
+  "productionBaseUrl": "https://sumalabo.com"
+}

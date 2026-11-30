@@ -1,0 +1,8 @@
+---
+// 記事キット: 章（feature-section）。手で整えた見本記事（2026-11-29）と同じマークアップを出す。
+// variants: summary / urgent / extra / stage / checklist / responses など（feature-section--◯◯）。
+// wide: 本文を広い幅で組む（feature-wide-copy）。
+interface Props { variants?: string[]; wide?: boolean; id?: string; label?: string }
+const { variants = [], wide = false, id, label } = Astro.props;
+---
+<section id={id} aria-label={label} class:list={["feature-section", ...variants.map((v) => `feature-section--${v}`), wide && "feature-wide-copy"]}><slot /></section>

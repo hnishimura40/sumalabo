@@ -1,0 +1,6 @@
+---
+// 記事キット: 行動を促すボタン（feature-button）。記事内の手順やシリーズの次の記事へ送る。
+interface Props { href: string; label: string }
+const { href, label } = Astro.props;
+---
+<p class="feature-checklist-action"><a class="feature-button" href={href}>{label}<span aria-hidden="true"> →</span></a></p>

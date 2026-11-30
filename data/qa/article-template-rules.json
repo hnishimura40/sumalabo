@@ -1,0 +1,29 @@
+{
+  "description": "記事の型（速報 news / ガイド guide）の検品条件。scripts/qa/article-template-check.mjs が読む。説明は docs/sumalabo-editorial-identity.md「記事の型と検品」。",
+  "publicHostPatterns": ["\\.go\\.jp$", "\\.lg\\.jp$", "\\.gov$", "\\.gov\\.[a-z]+$", "(^|\\.)europa\\.eu$", "(^|\\.)ipa\\.go\\.jp$", "(^|\\.)jpcert\\.or\\.jp$", "(^|\\.)antiphishing\\.jp$", "(^|\\.)nisc\\.go\\.jp$", "(^|\\.)police\\.pref\\.[a-z]+\\.lg\\.jp$", "(^|\\.)kokusen\\.go\\.jp$", "(^|\\.)nict\\.go\\.jp$"],
+  "mediaHostPatterns": ["phoronix\\.com$", "gigazine\\.net$", "itmedia\\.co\\.jp$", "impress\\.co\\.jp$", "biggo\\.", "engadget\\.com$", "theverge\\.com$", "techcrunch\\.com$", "9to5", "macrumors\\.com$", "reuters\\.com$", "bloomberg\\.", "nikkei\\.com$", "cnet\\.com$", "gizmodo\\.", "smhn\\.info$", "wired\\.", "unite\\.ai$", "digiday\\.", "bcnretail\\.com$", "axios\\.com$", "x\\.com$", "twitter\\.com$", "note\\.com$", "medium\\.com$", "youtube\\.com$", "wikipedia\\.org$"],
+  "experiencePhrases": ["試してみ", "使ってみ", "実際に使って", "実際に試", "触ってみ", "やってみた", "検証した", "編集部で試", "筆者が試", "私も使"],
+  "genericHeadings": ["^あなたに関係ある", "^自分に関係ある", "^注意点", "^もう少し詳しく", "^すまラボまとめ", "^参考情報$", "^今回何が変わった"],
+  "templates": {
+    "news": {
+      "minOfficialSources": 1,
+      "maxCharsWarning": 3200,
+      "maxCharsBlocking": 4500,
+      "minFigures": 0,
+      "requiredHeadings": {
+        "section_what_happened": "(何が|なにが)(起き|あった|変わ|分か|決ま)|何があった",
+        "section_impact": "(自分|あなた|誰|だれ|私たち|生活|影響|関係)"
+      }
+    },
+    "guide": {
+      "minOfficialSources": 3,
+      "maxCharsWarning": 12000,
+      "maxCharsBlocking": 20000,
+      "minFigures": 1,
+      "minFiguresWarning": 2,
+      "minStages": 2
+    }
+  },
+  "sentence": { "avgWarning": 48, "longChars": 70, "longRateWarning": 15 },
+  "thumbnailAlt": { "min": 15, "maxWarning": 70 }
+}

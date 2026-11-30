@@ -1,0 +1,6 @@
+---
+// 記事キット: ひまりとらぼまるの会話（中に CharacterBubble を並べる）。
+interface Props { label?: string }
+const { label = "ひまりとらぼまるの会話" } = Astro.props;
+---
+<div class="feature-conversation" role="group" aria-label={label}><slot /></div>

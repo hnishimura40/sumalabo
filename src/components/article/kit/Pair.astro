@@ -1,0 +1,7 @@
+---
+// 記事キット: 説明文と図の横並び（feature-pair）。本文は既定スロット、図は slot="figure" に ExplainedFigure を渡す。
+// practice: 手順向けの組み方（feature-pair--practice）。className: 追加クラス（例 feature-auth-step）。
+interface Props { practice?: boolean; className?: string }
+const { practice = false, className } = Astro.props;
+---
+<div class:list={["feature-pair", practice && "feature-pair--practice", className]}><div><slot /></div><slot name="figure" /></div>
