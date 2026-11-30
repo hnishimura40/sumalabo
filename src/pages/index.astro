@@ -13,7 +13,7 @@ const sorted = (await import("../lib/articles")).getSortedVisibleArticles(all);
 // ヒーロー = 最新1本、新着グリッド = その次から
 const [lead, ...restAll] = sorted;
 const rest = restAll.slice(0, 6);
-// トップの「定番ガイド」で、端末選びの2記事を先頭に並べる。
+// トップの「定番ガイド」で、Spacefastを先頭に並べる。
 const excludedHomeStaples = new Set([
   "202611-automattic-spacefast-chatgpt-claude",
   "202611-data-breach-ai-security",
@@ -25,6 +25,11 @@ const excludedHomeStaples = new Set([
 const stapleCards = [
   ...buildStapleCards(sorted, [
     {
+      slug: "202611-automattic-spacefast-chatgpt-claude",
+      label: "Spacefastの料金・使い方ガイド",
+      blurb: "AIで作ったアプリの公開方法と、無料・有料プランの違いを解説。",
+    },
+    {
       slug: "mnp-smartphone-price-comparison",
       label: "乗り換え時のスマホ端末価格を比較",
       blurb: "公式オンラインショップの一括価格と返却時の負担を比べる。",
@@ -33,11 +38,6 @@ const stapleCards = [
       slug: "iphone-18-pro-return-price-watch",
       label: "iPhone 18 Proの2年返却費用",
       blurb: "返却までの端末代と手数料を、確認できたオンライン販売先ごとに比較。",
-    },
-    {
-      slug: "202611-automattic-spacefast-chatgpt-claude",
-      label: "Spacefastの料金・使い方ガイド",
-      blurb: "AIで作ったアプリの公開方法と、無料・有料プランの違いを解説。",
     },
     {
       slug: "202611-data-breach-ai-security",
