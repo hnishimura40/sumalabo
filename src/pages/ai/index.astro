@@ -31,6 +31,11 @@ import '../../styles/ai-guide.css';
   </header>
   <AiFeatured />
   <AiPurposeDirectory />
+  <section class="ai-publish-guide" aria-labelledby="ai-publish-guide-title">
+   <h2 id="ai-publish-guide-title">AIで作ったアプリを公開する</h2>
+   <p>完成したアプリを共有する手順と、無料・有料プランの違いが分かります。</p>
+   <a href="/articles/202611-automattic-spacefast-chatgpt-claude/">Spacefastの料金・使い方ガイド →</a>
+  </section>
   <AiReferenceDirectory />
   <AiGuideChangelog />
   <AiGuideReadingNotes entryCount={entries.length} />
@@ -38,6 +43,20 @@ import '../../styles/ai-guide.css';
  <script type="application/json" id="ai-guide-directory-data" set:html={JSON.stringify({entries,featured:featured.map(p=>p.id),sections:guideSections.map(s=>({slug:s.slug,ids:s.ids}))}).replace(/</g,'\u003c')}></script>
 </BaseLayout>
 <style>
+ .ai-publish-guide {
+  margin-top: var(--guide-section-space);
+  padding-top: var(--guide-section-inset);
+  border-top: 1px solid var(--line);
+ }
+ .ai-publish-guide h2 { margin: 0 0 8px; font-size: var(--guide-heading-size); }
+ .ai-publish-guide p { margin: 0; }
+ .ai-publish-guide a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+ }
+
  .ai-directory {
   --guide-section-space: clamp(25px, 3.1vw, 40px);
   --guide-section-inset: clamp(17px, 2vw, 25px);

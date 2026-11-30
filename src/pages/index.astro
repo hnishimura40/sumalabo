@@ -15,6 +15,9 @@ const [lead, ...restAll] = sorted;
 const rest = restAll.slice(0, 6);
 // トップの「定番ガイド」で、端末選びの2記事を先頭に並べる。
 const excludedHomeStaples = new Set([
+  "202611-automattic-spacefast-chatgpt-claude",
+  "202611-data-breach-ai-security",
+  "202611-personal-data-leak-protection",
   "202607-gemini-spark-pro-us-japan-ultra",
   "202607-school-ai-class-proposal-explained",
   "ai-model-benchmark-cost-guide-2026",
@@ -30,6 +33,21 @@ const stapleCards = [
       slug: "iphone-18-pro-return-price-watch",
       label: "iPhone 18 Proの2年返却費用",
       blurb: "返却までの端末代と手数料を、確認できたオンライン販売先ごとに比較。",
+    },
+    {
+      slug: "202611-automattic-spacefast-chatgpt-claude",
+      label: "Spacefastの料金・使い方ガイド",
+      blurb: "AIで作ったアプリの公開方法と、無料・有料プランの違いを解説。",
+    },
+    {
+      slug: "202611-data-breach-ai-security",
+      label: "情報漏えいの前編｜AI時代の脅威",
+      blurb: "2026年の事例から、漏れた情報がどう悪用されるかを知る。",
+    },
+    {
+      slug: "202611-personal-data-leak-protection",
+      label: "情報漏えいの後編｜今日からできる対策",
+      blurb: "アカウントの守り方と、異変に気づいたときの行動を3段階で確認。",
     },
   ]),
   ...buildStapleCards(all, getListStapleTargets().filter(({ slug }) => !excludedHomeStaples.has(slug))),

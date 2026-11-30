@@ -1,0 +1,28 @@
+.article-shell .article-content .spacefast-guide :is(h2, h3, .feature-section[id]) {
+  scroll-margin-top: 7rem;
+}
+
+.article-shell .article-content .spacefast-guide :is(table, thead, tbody, tr, th, td, caption) {
+  background: transparent;
+  color: var(--article-table-ink);
+}
+
+.article-content .spacefast-guide table {
+  box-shadow: none;
+}
+
+.article-shell .article-content .spacefast-guide :is(th, td, caption) :is(a, strong) {
+  color: inherit;
+}
+
+@media (max-width: 600px) {
+  .article-shell .article-content .spacefast-guide .wide-comparison :is(th, td) {
+    padding: .55rem .375rem;
+    font-size: .875rem;
+    line-height: 1.5;
+  }
+
+  .article-content .spacefast-guide .wide-comparison th {
+    white-space: nowrap;
+  }
+}
