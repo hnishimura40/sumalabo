@@ -1,3 +1,4 @@
+import arenaTextSnapshot from '../../public/data/ai-benchmarks/arena-text-current.json';
 // Official model-card facts and published benchmark snapshots, not SumaLabo test results.
 // Country identifies the developing organisation's disclosed base, not hosting or data residency.
 export const modelFactsCheckedAt = '2026-11-15';
@@ -109,16 +110,12 @@ export const benchmarkSnapshots = [
     conditions: 'v5発表時。モデルのAPI評価であり、ChatGPT等のサービス全体の点数ではない。',
     url: 'https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5/',
   },
-  {
-    name: 'Arena Text / Overall', date: '2026-11-11', model: 'Gemini 4 Carbon (High)', score: '1526 ±10（暫定）',
-    conditions: '公式画面の更新日。4,273票。人の選好による相対評価で、正解率ではない。暫定値と順位幅に注意。',
-    url: 'https://arena.ai/leaderboard/chat/text',
-  },
-  {
-    name: 'Arena Text / Overall', date: '2026-11-11', model: 'Gemini 4 Argon (High)', score: '1522 ±5',
-    conditions: '公式画面の更新日。20,779票。カテゴリ・補正を変えた表の数値と混ぜない。僅差は不確実性を含む。',
-    url: 'https://arena.ai/leaderboard/chat/text',
-  },
+  ...arenaTextSnapshot.rows.map(row => ({
+    name: arenaTextSnapshot.benchmark, date: arenaTextSnapshot.checkedAt, model: row.model,
+    score: `${row.score}（95%信頼区間 ${row.confidenceInterval95.low}〜${row.confidenceInterval95.high}）`,
+    conditions: `確認日。公式の更新表示は${arenaTextSnapshot.rankingUpdatedDisplayJst}（日本時間）。${row.votes.toLocaleString('ja-JP')}票、順位の幅は${row.rankSpread[0]}〜${row.rankSpread[1]}位。人の選好による相対評価で、正解率ではない。区間が重なる僅差を確定的な順位と扱わず、別カテゴリ・補正の点数と混ぜない。`,
+    url: row.source,
+  })),
   {
     name: 'OSWorld 2.0', date: '2026-11-15', model: 'Claude Opus 4.8 / maximum thinking', score: '完全達成20.6% / 部分点54.8%',
     conditions: '確認日。研究ページ掲載の108長期タスク、500 steps、batched tool calls。旧OSWorldやOSWorld-Verifiedの値とは別。',

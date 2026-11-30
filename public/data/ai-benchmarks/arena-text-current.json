@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-11-30",
+  "benchmark": "Arena Text / Overall",
+  "scope": "Human preference evaluation of named models and reasoning settings, not subscription app scores. Rank spread and confidence intervals express uncertainty.",
+  "source": "https://arena.ai/leaderboard/chat/text",
+  "rankingUpdatedAt": "2026-11-22T17:00:00.000Z",
+  "rankingUpdatedDisplayJst": "2026-11-23",
+  "previousSnapshot": "/data/ai-benchmarks/archive/2026-11-11-a319c972a878.json",
+  "previousSnapshotSha256": "a319c972a878728dac71b64d90e6cf01fe8b48b5709024363db09e43040b7441",
+  "rows": [
+    {
+      "model": "Gemini 4 Carbon (High)",
+      "effort": "High",
+      "score": 1527,
+      "confidenceInterval95": {
+        "low": 1517,
+        "high": 1536
+      },
+      "displayedUncertainty": 10,
+      "votes": 4255,
+      "rank": 1,
+      "rankSpread": [
+        1,
+        4
+      ],
+      "source": "https://arena.ai/leaderboard/chat/text/models/gemini-4-carbon-high-pzpi"
+    },
+    {
+      "model": "Gemini 4 Argon (High)",
+      "effort": "High",
+      "score": 1520,
+      "confidenceInterval95": {
+        "low": 1515,
+        "high": 1525
+      },
+      "displayedUncertainty": 5,
+      "votes": 28856,
+      "rank": 2,
+      "rankSpread": [
+        1,
+        4
+      ],
+      "source": "https://arena.ai/leaderboard/chat/text/models/gemini-4-argon-high-0p8w"
+    }
+  ]
+}
