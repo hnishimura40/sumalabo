@@ -22,9 +22,28 @@
     word-break: auto-phrase;
   }
 
-  .article-shell .article-content .spacefast-experience .feature-wide-copy > p {
+  .article-shell .article-content .spacefast-guide.spacefast-experience :is(p, li, .note, figcaption, .copyable-prompt pre) {
+    line-break: strict;
     text-wrap: wrap;
     word-break: normal;
+  }
+
+  .article-shell .article-content .spacefast-experience :is(h2, h3) {
+    text-wrap: balance;
+    word-break: normal;
+  }
+
+  .article-shell--feature:has(.spacefast-experience) :is(.article-heading > p, .feature-takeaway > p, .article-toc li) {
+    line-break: strict;
+    text-wrap: pretty;
+  }
+
+  .spacefast-experience .feature-section li > strong:first-child {
+    display: inline-block;
+  }
+
+  .spacefast-experience .summary [data-summary-point] > strong {
+    display: block;
   }
 
   .article-shell .article-content .spacefast-guide .spacefast-phrase {
