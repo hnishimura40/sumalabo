@@ -15,13 +15,13 @@
     "audio": {
       "categoryId": "audio",
       "status": "published",
-      "headline": "3台マルチポイントが公称で確認できる中で最安",
-      "model": "EAH-AZ80",
-      "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/noah-shopping/cabinet/audio/panasonic/imgrc0088157464.jpg",
+      "headline": "初代Boseのイヤーチップ型。更新で2台同時に接続",
+      "model": "QuietComfort Ultra Earbuds",
+      "imageUrl": "https://tshop.r10s.jp/noah-shopping/cabinet/default/qcueblk.jpg",
       "imageVerified": true,
-      "issue": "2026.11",
+      "issue": "2026.12",
       "href": "/articles/202611-earphone-headphone-comparison/",
-      "publishedVersion": "9a1ae62170f6e255540221a1"
+      "publishedVersion": "88d64fd28fee18f8047d60bf"
     },
     "power-bank": {
       "categoryId": "power-bank",
