@@ -145,7 +145,7 @@ function resolveCodexCli() {
   return { command: "codex", argsPrefix: [] };
 }
 
-export function buildPrompt({ item, outputFile, planPath, correction = "" }) {
+function buildImagePrompt({ item, correction = "" }) {
   const performanceBlock = item.performanceBlock || `## 演出ブロック（互換補完）
 - 衣装: 記事テーマから導いた衣装・アクセサリーを必ず使う。標準衣装を許すのは中立解説系で、標準にする理由を明記した場合だけ
 - 小道具: 対象セクションで意味のある道具を最低1点使う。手で持たせなくても、傍らに置く・首かけ・肩掛け・バッジ・ヘッドセット・机上装置で演出してよい
@@ -158,12 +158,11 @@ export function buildPrompt({ item, outputFile, planPath, correction = "" }) {
 - 主要モチーフ: 対象セクション固有の作業・対象物
 - 日付ラベル: なし
 - 直近10記事類型チェック: 汎用補完のため類似なし`;
-  return `画像生成ジョブを1件だけ実行してください。必ず imagegen スキルと built-in imagegen を使います。
-
-添付した2枚はキャラクター正本です。最初に両方を見比べ、「同一性」と「演出」を混同せずに描いてください。
+  return `添付した2枚はキャラクター正本です。最初に両方を見比べ、「同一性」と「演出」を混同せずに描いてください。
 
 【同一性（正本厳守・変更禁止）】
 - ひまり: 金髪サイドテール、水色〜ティールのリボン、大きな青い瞳、正本と同じ顔立ち・頭身・体型。
+- サイドテールの根元、リボン、ヘアピンはすべてひまり本人の左側。正面から見て画面右側にそろえる。鏡像にせず、横顔や斜め向きでも本人の左側を維持する。
 - らぼまる: 白い卵型ボディ、黄緑アンテナ1本、黒い丸い目、胸のオレンジのハートボタン、青い首輪バンド、左右の青い耳ビレ。
 - 耳ビレは正本同様の横へ伸びる青い形を保つ。短く丸い突起へ縮めすぎない。首輪バンドと耳ビレを省略しない。
 - 別人化、人型メカ化、アンテナ増加、体型変更は禁止。
@@ -200,9 +199,7 @@ ${performanceBlock}
 演出ブロックと身体構造ルールが競合して見える場合は、身体構造を守りつつ、開いた手・軽く添える手・片手だけの単純動作へ置き換えて演出密度を維持する。手を隠す構図や演出項目の削除へ退避してはならない。
 
 対象: ${item.id}
-出力: PNG ${item.width}×${item.height}px
-保存先（絶対パス）: ${outputFile}
-slide_plan: ${planPath}
+画面の向き: ${item.id === "thumbnail" ? "横長（16:9）" : "縦長（4:5）"}
 
 対象セクション:
 ${item.section}
@@ -211,9 +208,19 @@ ${item.section}
 - 日本語は対象セクションの表記を1文字ずつ正確に描く。特に 目/自、未/末、微/徴、数字、日付、$ 記号を確認する。
 - 実在企業ロゴ、ブランドロゴ、実在人物を描かない。英字の商品名は文字情報としてのみ扱う。
 - 明るく読みやすい日本のアニメ調・パステル調。文字を見切れさせない。
+${correction ? `\n修正指示（今回必ず直す）:\n${correction}\n対象図の指摘箇所を修正する。共通の演出ブロックで指定された衣装・背景、キャラクター正本、同じ図番号と伝える事実は引き継ぐ。\n` : ""}`.trim();
+}
+
+export function buildPrompt({ item, outputFile, planPath, correction = "" }) {
+  return `画像生成ジョブを1件だけ実行してください。必ず imagegen スキルと built-in imagegen を使います。
+
+${buildImagePrompt({ item, correction })}
+
+出力: PNG ${item.width}×${item.height}px
+保存先（絶対パス）: ${outputFile}
+slide_plan: ${planPath}
 - このプロジェクト内は一切変更・保存しない。指定した外部PNGだけを作成する。
 - 生成後、指定パスにファイルが存在し、寸法が完全一致するところまで行う。
-${correction ? `\n修正指示（今回必ず直す）:\n${correction}\n` : ""}
 完了時は、保存した絶対パスだけを最終回答に書いてください。`;
 }
 
@@ -344,19 +351,32 @@ function parseArgs(argv) {
     else if (token === "--timeout-ms") args.timeoutMs = Number(argv[++i]);
     else if (token === "--correction") args.correction = argv[++i];
     else if (token === "--dry-run") args.dryRun = true;
+    else if (token === "--prompt-only") args.promptOnly = true;
   }
   return args;
 }
 
 export async function runImageStage(options) {
   const { slug } = options;
-  if (!slug) throw new Error("--slug is required");
+  if (!slug || !/^[a-z0-9][a-z0-9-]*$/.test(slug)) throw new Error("valid --slug is required");
   for (const canonical of CANONICAL) if (!existsSync(canonical)) throw new Error(`canonical_missing:${canonical}`);
   const planPath = path.join(ROOT, "drafts", "refinement", slug, "slide_plan.md");
   if (!existsSync(planPath)) throw new Error(`slide_plan_missing:${planPath}`);
   const allItems = parseSlidePlan(readFileSync(planPath, "utf8"));
   const items = options.only?.length ? allItems.filter((item) => options.only.includes(item.id)) : allItems;
   if (!items.length) throw new Error("no_generation_items");
+  if (options.promptOnly) {
+    if (options.only?.some(id => !items.some(item => item.id === id))) throw new Error("unknown_generation_item");
+    return {
+      ok: true,
+      slug,
+      jobs: items.map(item => ({
+        id: item.id,
+        prompt: buildImagePrompt({ item, correction: options.correction }),
+        referenced_image_paths: CANONICAL,
+      })),
+    };
+  }
   const outputDir = options.outputDir || path.join(process.env.SUMALABO_CODEX_IMAGE_OUTPUT_ROOT || DEFAULT_OUTPUT_ROOT, slug);
   if (options.dryRun) return { ok: true, dryRun: true, slug, outputDir, items };
   mkdirSync(outputDir, { recursive: true });

@@ -67,6 +67,39 @@ test("parent ImageGen action stays pending without launching a nested carrier or
   } finally { rmSync(stateFile, { force: true }); }
 });
 
+test("prompt-only retry keeps the original illustration styling and both references", t => {
+  const root = path.resolve(import.meta.dirname, "../..");
+  const slug = "prompt-only-retry-regression";
+  const folder = path.join(root, "drafts/refinement", slug);
+  mkdirSync(folder);
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  writeFileSync(path.join(folder, "slide_plan.md"), [
+    "## 演出ブロック",
+    "- 衣装: くすんだ青のニットベスト",
+    "- 背景・状況: 日中の経理室",
+    "## slide01",
+    "- 主題: 評価の順位",
+    "## slide03",
+    "- 主題: 各モデルの処理時間",
+  ].join("\n"), "utf8");
+  const result = spawnSync(process.execPath, [
+    "scripts/automation/codex-image-stage.mjs", "--slug", slug,
+    "--prompt-only", "--only", "slide03", "--correction", "比例しない棒を数値表に替える",
+  ], { cwd: root, encoding: "utf8", timeout: 10000 });
+  assert.equal(result.status, 0, result.stderr);
+  const { jobs } = JSON.parse(result.stdout);
+  assert.deepEqual(jobs.map(job => job.id), ["slide03"]);
+  assert.deepEqual(jobs[0].referenced_image_paths.map(file => path.basename(file)), [
+    "himari-canonical.png", "labomaru-canonical.png",
+  ]);
+  assert.match(jobs[0].prompt, /くすんだ青のニットベスト/);
+  assert.match(jobs[0].prompt, /日中の経理室/);
+  assert.match(jobs[0].prompt, /ひまり本人の左側。正面から見て画面右側/);
+  assert.match(jobs[0].prompt, /比例しない棒を数値表に替える/);
+  assert.match(jobs[0].prompt, /各モデルの処理時間/);
+  assert.doesNotMatch(jobs[0].prompt, /評価の順位/);
+});
+
 test("generation advance validates all nine real PNGs, IDs, dimensions and hashes", async () => {
   const dir = mkdtempSync(path.join(tmpdir(), "sumalabo-image-manifest-"));
   const slug = "image-manifest-test";

@@ -60,15 +60,18 @@ function newest(items) {
 
 export function normalizeHandoffFailure(handoff) {
   const original = String(handoff?.errorReason || "phase_a_handoff_failed");
-  const reason = /image_(?:hand|quality|body|structure).*gate_failed|hand_gate_failed/i.test(original)
-    ? "image_quality_gate_failed"
-    : "phase_a_handoff_failed";
+  const failedChecks = (Array.isArray(handoff?.failedChecks) ? handoff.failedChecks : [])
+    .map(entry => typeof entry === "string" ? entry : entry?.check)
+    .filter(check => typeof check === "string" && check.length > 0);
+  const imageFailure = failedChecks.includes("independent_image_inspection")
+    || /image_(?:hand|quality|body|structure).*gate_failed|hand_gate_failed/i.test(original);
+  const reason = imageFailure ? "image_quality_gate_failed" : "phase_a_handoff_failed";
   return {
     reason,
     detail: [
       `slug=${handoff?.slug || "unknown"}`,
       `original=${original}`,
-      Array.isArray(handoff?.failedChecks) && handoff.failedChecks.length ? `checks=${handoff.failedChecks.join(",")}` : null,
+      failedChecks.length ? `checks=${failedChecks.join(",")}` : null,
     ].filter(Boolean).join("; "),
   };
 }
@@ -242,7 +245,15 @@ function main() {
   const command = args._[0];
   const root = args.root ? path.resolve(String(args.root)) : ROOT;
   if (command === "inspect") {
-    console.log(JSON.stringify(inspectFailedRun({ root, startedAt: args["started-at"], slug: typeof args.slug === "string" ? args.slug : null }), null, 2));
+    const result = inspectFailedRun({ root, startedAt: args["started-at"], slug: typeof args.slug === "string" ? args.slug : null });
+    if (args.summary) {
+      // The PowerShell caller only needs these stable fields. Keep the original
+      // detailed diagnostics in the handoff file, not in the native command pipe.
+      const { found, slug, reason } = result;
+      console.log(JSON.stringify({ found, slug, reason }));
+    } else {
+      console.log(JSON.stringify(result, null, 2));
+    }
     return;
   }
   if (command === "recover") {

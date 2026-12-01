@@ -55,6 +55,19 @@ test("image hand gate failure is recorded as the real image quality failure", ()
   assert.match(result.detail, /thumbnail-hand3/);
 });
 
+test("structured image checks preserve the true failure and check names", () => {
+  const result = normalizeHandoffFailure({
+    slug: SLUG,
+    errorReason: "再生成した図3でサイドテールが正本と左右逆",
+    failedChecks: [
+      { check: "independent_image_inspection", asset: "slide03" },
+      { check: "workspace_gate", detail: "画像採用を保留" },
+    ],
+  });
+  assert.equal(result.reason, "image_quality_gate_failed");
+  assert.match(result.detail, /checks=independent_image_inspection,workspace_gate/);
+});
+
 test("failed run artifacts move to a unique recovery directory without hash loss", () => {
   const { root, paths } = fixture();
   const outputRoot = mkdtempSync(path.join(os.tmpdir(), "sumalabo-night-output-"));

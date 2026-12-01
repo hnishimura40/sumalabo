@@ -57,9 +57,10 @@ function Log($msg) {
   Write-Host $line
 }
 
-function Record-ContractOutcome([string]$Mode, [string]$Reason, [string]$Detail = "") {
+function Record-ContractOutcome([string]$Mode, [string]$Reason, [string]$Detail = "", [string]$Slug = "") {
   $args = @($ContractScript, $Mode, "--run-id", $RunId, "--started-at", $RunStartedAt, "--reason", $Reason)
   if ($Detail) { $args += @("--detail", $Detail) }
+  if ($Slug) { $args += @("--slug", $Slug) }
   $result = & node @args 2>&1
   $code = $LASTEXITCODE
   Log (($result | Out-String).Trim())
@@ -337,15 +338,19 @@ try {
         exit $exitCode
       }
     } else {
-      $failureText = (& node $FailureRecoveryScript inspect --started-at $RunStartedAt 2>&1 | Out-String).Trim()
+      $failureText = (& node $FailureRecoveryScript inspect --started-at $RunStartedAt --slug $refinement.slug --summary 2> (Join-Path $NightTempDir 'handoff-inspection.stderr.log') | Out-String).Trim()
       $failureInspectionExit = $LASTEXITCODE
       $failureInspection = $null
-      try { $failureInspection = $failureText | ConvertFrom-Json } catch {}
+      try { $failureInspection = $failureText | ConvertFrom-Json -ErrorAction Stop } catch {}
       if ($failureInspectionExit -ne 0 -or -not $failureInspection) {
-        throw "phase_a_failure_inspection_failed: $failureText"
+        $failureDiagnostics = Get-Content -LiteralPath (Join-Path $NightTempDir 'handoff-inspection.stderr.log') -Raw -ErrorAction SilentlyContinue
+        Log "Phase A handoff inspection failed: exit=$failureInspectionExit stdout=$failureText stderr=$failureDiagnostics"
+        $exitCode = Record-ContractOutcome "fail" "phase_a_failure_inspection_failed" "exit=$failureInspectionExit" $refinement.slug
+        exit $exitCode
       }
       if ($failureInspection.found) {
-        $exitCode = Record-ContractOutcome "fail" ([string]$failureInspection.reason) ([string]$failureInspection.detail)
+        $failedSlug = [string]$failureInspection.slug
+        $exitCode = Record-ContractOutcome "fail" ([string]$failureInspection.reason) "logs/article/$failedSlug.publish-handoff.json" $failedSlug
         exit $exitCode
       }
       $exitCode = Record-ContractOutcome "fail" "phase_a_output_missing" "Codex exited 0 but produced neither a ready nor failed handoff for this run"
