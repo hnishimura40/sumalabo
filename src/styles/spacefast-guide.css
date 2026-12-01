@@ -22,6 +22,11 @@
     word-break: auto-phrase;
   }
 
+  .article-shell .article-content .spacefast-experience .feature-wide-copy > p {
+    text-wrap: wrap;
+    word-break: normal;
+  }
+
   .article-shell .article-content .spacefast-guide .spacefast-phrase {
     display: inline-block;
     max-inline-size: 100%;
