@@ -9,7 +9,7 @@ import Section from "../../src/components/article/kit/Section.astro";
 import Pair from "../../src/components/article/kit/Pair.astro";
 import "../../src/styles/spacefast-guide.css";
 
-<div class="spacefast-guide">
+<div class="spacefast-guide spacefast-experience">
 
 <Bridge>
 
@@ -41,11 +41,11 @@ Spacefastは、作ったページをインターネットに公開し、公開�
 
 ## Claude CodeからSpacefastに公開できる
 
-手元にHTMLがあれば、Claude Codeにフォルダーの公開を頼めます。Spacefastは公開先のURLを返し、更新のたびに版を記録します。今回は、運営中のYouTubeチャンネルの案内用に、トップとプライバシー案内の静的HTML2ページを使いました。
+手元のHTMLフォルダーをClaude Codeに渡し、Spacefastへの公開を頼めます。公開後はURLが分かり、更新するたびに版が残ります。今回使ったのは、運営中のYouTubeチャンネルの案内です。トップページと<span class="spacefast-phrase">プライバシー</span>案内の2ページを静的HTMLで公開しました。
 
-**検証条件**は2026年11月30日、Windows 11、Spacefastの無料プランPersonal、CLIの`sf` 0.10.0です。導入とサインインを済ませてから計ると、公開コマンドは **9.1秒**。コマンドを始めてから、サインインなしでHTTP 200（正常な応答）を確認するまで **約14秒** でした。
+**検証条件**は2026年11月30日、Windows 11、Spacefastの無料プランPersonal、CLIの`sf` 0.10.0です。導入とサインインを済ませてから計ると、公開コマンドは <strong class="spacefast-phrase">9.1秒</strong>。コマンドを始めてから、サインインなしで<span class="spacefast-phrase">HTTP 200</span>（正常な応答）を確認するまで <strong class="spacefast-phrase">約14秒</strong> でした。
 
-初回は、CLIのインストールを始めてからページが開くまで**17分19秒**。うち約14分は、運営者がサインインして許可するのを待った時間です。公開、更新、前の版への切り戻しまで、カード登録なしの無料プランで行いました。
+初回は、CLIのインストールを始めてからページが開くまで<strong class="spacefast-phrase">17分19秒</strong>。うち約14分は、運営者がサインインして許可するのを待った時間です。公開、更新、前の版への切り戻しまで、カード登録なしの無料プランで行いました。
 
 先に知っておくと進めやすいのは、Windowsで再公開が止まった場合の対処、閲覧計測の設定、英語の許可画面の読み方です。
 
