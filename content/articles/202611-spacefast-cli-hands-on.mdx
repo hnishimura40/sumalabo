@@ -4,7 +4,7 @@ slug: "202611-spacefast-cli-hands-on"
 type: "foundation"
 articleTemplate: "guide"
 category: "やってみた・検証"
-description: "Claude Codeで静的HTMLをSpacefastに公開する手順と依頼文。更新と切り戻しの実測、閲覧計測を止める設定も紹介します。"
+description: "Claude Codeから公開する手順と依頼文。Spacefastでの更新と切り戻し、閲覧計測を止める設定を実測で紹介します。"
 thumbnail: "/images/thumbnails/202611-spacefast-cli-hands-on.webp"
 thumbnailAlt: "Spacefast公式サイトのトップ画面。夜明けの草地にSpacefastの見出しが表示されている。"
 thumbnailFit: "contain"
@@ -46,9 +46,9 @@ Spacefastは、作ったページをインターネットに<span class="spacefa
 
 <Summary30>
   <ol>
-    <li data-summary-point="subject"><strong>できること</strong> HTMLフォルダーを公開し、更新や切り戻しができます。</li>
+    <li data-summary-point="subject"><strong>できること</strong> HTMLの公開・更新・<span class="spacefast-phrase">切り戻し</span>ができます。</li>
     <li data-summary-point="context"><strong>初回に人がすること</strong> ブラウザーで<span class="spacefast-phrase">サインイン</span>し、CLIに操作を許可します。</li>
-    <li data-summary-point="audience"><strong>試した条件</strong> 無料プランと<span class="spacefast-phrase">Windows 11</span>で静的HTMLを<span class="spacefast-phrase">2ページ</span>公開。CLIは<span class="spacefast-phrase">sf 0.10.0</span>です。</li>
+    <li data-summary-point="audience"><strong>試した条件</strong> 無料プランで静的HTMLを<span class="spacefast-phrase">2ページ</span>公開。環境は<span class="spacefast-phrase">Windows 11</span>、CLIは<span class="spacefast-phrase">sf 0.10.0</span>。</li>
     <li data-summary-point="answer"><strong>公開後に見るところ</strong> <span class="spacefast-phrase">サインイン</span>せずに開き、ページの表示と通信を確かめます。</li>
   </ol>
 </Summary30>
@@ -116,8 +116,8 @@ Claude Codeで公開したいHTMLフォルダーを開きます。**フォルダ
 
 <Pair practice>
 
-1. **CLIを入れる。** `npm install -g spacefast`を使います。npmでの導入にはNode.js 22.19以上が必要です。今回の導入は1分5秒でした。[CLIの導入方法](https://spacefast.com/docs/cli/#install)
-2. **サインインの準備をする。** `sf login --no-open`で確認用リンクとコードが出ます。ブラウザーでリンクを開き、端末と同じコードか確認して「Continue」で進みます。[ログインコマンドの公式リファレンス](https://spacefast.com/docs/cli/login/#flags)
+1. **CLIを入れる。** `npm install -g spacefast`を使います。npmでの導入には<span class="spacefast-phrase">Node.js 22.19以上</span>が必要です。今回の導入は1分5秒でした。[CLIの導入方法](https://spacefast.com/docs/cli/#install)
+2. **サインインの準備をする。** <span class="spacefast-phrase"><code>sf login --no-open</code></span>で確認用リンクとコードが出ます。ブラウザーでリンクを開き、端末と同じコードか確認して「Continue」で進みます。[ログインコマンドの公式リファレンス](https://spacefast.com/docs/cli/login/#flags)
 3. **ブラウザーでサインインする。** 今回の表示ではメール、WordPress.com、Google、Xから選べました。
 4. **操作を許可する。** 確認用の画面に戻り、「Continue」から許可画面に進みます。対象チームと権限を読み、許可する場合は「Allow」を押します。今回は途中の「Continue」をClaude Codeが押し、<span class="spacefast-phrase">サインイン</span>と「Allow」は運営者が操作しました。Claude Codeにブラウザー操作を任せられない場合は、「Continue」も自分で押します。
 5. **HTMLフォルダーを公開する。** 一度の`sf publish`で、今回の2ページが公開されました。端末側で完了するまで9.1秒でした。
