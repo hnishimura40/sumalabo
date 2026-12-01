@@ -13,16 +13,16 @@ import "../../src/styles/spacefast-guide.css";
 
 <Bridge>
 
-<Note>すまラボは2026年11月30日に、AutomatticのSpacefast提携プログラムへの参加を承認されました。検証は報酬が発生する前に、すまラボの環境と無料プランで行いました。Spacefastへのリンクは通常の公式リンクです。</Note>
+<Note>すまラボは2026年11月30日に、AutomatticのSpacefast<span class="spacefast-phrase">提携プログラム</span>への参加を<span class="spacefast-phrase">承認</span>されました。検証は報酬が発生する前に、すまラボの環境と無料プランで行いました。Spacefastへのリンクは通常の公式リンクです。</Note>
 
-Spacefastは、作ったページをインターネットに公開し、公開後の更新も管理できるサービスです。Claude Codeに公開するフォルダーと閲覧範囲を伝え、CLI（コマンドを入力して操作する道具）で進めます。
+Spacefastは、作ったページをインターネットに<span class="spacefast-phrase">公開</span>し、あとから更新できるサービスです。Claude Codeに、<span class="spacefast-phrase">公開</span>するフォルダーと閲覧範囲を伝えます。操作にはCLI（コマンドを入力して使う道具）を使います。
 
 <Summary30>
   <ol>
-    <li data-summary-point="subject"><strong>できること：</strong>HTMLフォルダーを公開し、変更を反映したり前の版に戻したりできます。</li>
-    <li data-summary-point="context"><strong>初回に人がすること：</strong>ブラウザーでサインインし、CLIに操作を許可します。</li>
-    <li data-summary-point="audience"><strong>試した条件：</strong>無料プラン、Windows 11、CLIのsf 0.10.0で静的HTML2ページを公開しました。</li>
-    <li data-summary-point="answer"><strong>公開後に見るところ：</strong>サインインなしで開けるか、公開したページからどんな通信が出るかを確かめます。</li>
+    <li data-summary-point="subject"><strong>できること</strong> HTMLの公開・更新・<span class="spacefast-phrase">切り戻し</span></li>
+    <li data-summary-point="context"><strong>初回に人がすること</strong> ブラウザーで<span class="spacefast-phrase">サインイン</span>し、CLIに操作を許可します。</li>
+    <li data-summary-point="audience"><strong>試した条件</strong> 無料プランで静的HTMLを<span class="spacefast-phrase">2ページ公開</span>。<span class="spacefast-phrase">Windows 11</span>と<span class="spacefast-phrase">sf 0.10.0</span>を使用。</li>
+    <li data-summary-point="answer"><strong>公開後に見るところ</strong> <span class="spacefast-phrase">サインイン</span>せずに開き、ページの表示と通信を確かめます。</li>
   </ol>
 </Summary30>
 
@@ -89,12 +89,12 @@ Claude Codeで公開したいHTMLフォルダーを開きます。**フォルダ
 
 <Pair practice>
 
-1. **CLIを入れる。** `npm install -g spacefast`を使います。npmでの導入にはNode.js 22.19以上が必要です。今回の導入は1分5秒でした。[CLIの導入方法](https://spacefast.com/docs/cli/#install)
-2. **サインインの準備をする。** `sf login --no-open`で確認用リンクとコードが出ます。ブラウザーでリンクを開き、端末と同じコードか確認して「Continue」で進みます。[ログインコマンドの公式リファレンス](https://spacefast.com/docs/cli/login/#flags)
+1. **CLIを入れる。** `npm install -g spacefast`を使います。npmでの導入には<span class="spacefast-phrase">Node.js 22.19以上</span>が必要です。今回の導入は1分5秒でした。[CLIの導入方法](https://spacefast.com/docs/cli/#install)
+2. **サインインの準備をする。** <span class="spacefast-phrase"><code>sf login --no-open</code></span>で確認用リンクとコードが出ます。ブラウザーでリンクを開き、端末と同じコードか確認して「Continue」で進みます。[ログインコマンドの公式リファレンス](https://spacefast.com/docs/cli/login/#flags)
 3. **ブラウザーでサインインする。** 今回の表示ではメール、WordPress.com、Google、Xから選べました。
-4. **操作を許可する。** 確認用の画面に戻り、「Continue」から許可画面に進みます。対象チームと権限を読み、許可する場合は「Allow」を押します。今回は途中の「Continue」をClaude Codeが押し、サインインと「Allow」は運営者が操作しました。Claude Codeにブラウザー操作を任せられない場合は、「Continue」も自分で押します。
+4. **操作を許可する。** 確認用の画面に戻り、「Continue」から許可画面に進みます。対象チームと権限を読み、許可する場合は「Allow」を押します。今回は途中の「Continue」をClaude Codeが押し、<span class="spacefast-phrase">サインイン</span>と「Allow」は運営者が操作しました。Claude Codeにブラウザー操作を任せられない場合は、「Continue」も自分で押します。
 5. **HTMLフォルダーを公開する。** 一度の`sf publish`で、今回の2ページが公開されました。端末側で完了するまで9.1秒でした。
-6. **公開されたURLを開く。** シークレットウィンドウなど、サインインしていない状態で開き、予定どおり閲覧できるかを確かめます。
+6. **公開されたURLを開く。** シークレットウィンドウなど、<span class="spacefast-phrase">サインイン</span>していない状態で開き、予定どおり閲覧できるかを確かめます。
 
 次は今回使った新規公開のコマンド例です。`.`は今開いているフォルダーです。例のサイト名と表示名は置き換えています。新しいサイトを作るときは、`--access`を省くとチームの既定が使われるため、意図する公開範囲を指定します。[公開コマンドとオプションの公式案内](https://spacefast.com/docs/cli/publish/#space-metadata-flags)
 
