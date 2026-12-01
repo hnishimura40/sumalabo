@@ -4,13 +4,13 @@
     "wifi-router": {
       "categoryId": "wifi-router",
       "status": "published",
-      "headline": "1Gbps回線なら、9,169円のこれで足りる",
-      "model": "WSR-3000AX4L",
-      "imageUrl": "https://thumbnail.image.rakuten.co.jp/@0_mall/jism/cabinet/0096/4981254077016.jpg",
+      "headline": "10Gbps回線で、2.5Gbpsの有線機器を複数つなぐなら",
+      "model": "Archer BE550 Pro",
+      "imageUrl": "https://tshop.r10s.jp/r-kojima/cabinet/n0000001488/8885020624823_1.jpg",
       "imageVerified": true,
-      "issue": "2026.11",
+      "issue": "2026.12",
       "href": "/articles/202611-wifi-router-comparison/",
-      "publishedVersion": "36a659401fccf941a7b66594"
+      "publishedVersion": "504e9617afe037b69af5316e"
     },
     "usb-charger": {
       "categoryId": "usb-charger",
