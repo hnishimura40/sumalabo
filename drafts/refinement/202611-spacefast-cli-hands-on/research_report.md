@@ -11,5 +11,5 @@
 
 - [一般公開の発表](https://automattic.com/2026/11/09/meet-spacefast/)・[公式料金表](https://spacefast.com/pricing/)・[料金と利用上限](https://spacefast.com/docs/pricing/#at-the-limit)
 - [匿名公開の期限と復旧](https://spacefast.com/docs/anonymous-and-claim/#the-clock)・[CLI](https://spacefast.com/docs/cli/)・[版の履歴](https://spacefast.com/docs/versions/)
-- [公開コマンドの直接参照](https://spacefast.com/docs/cli/publish/)・[ログインコマンド](https://spacefast.com/docs/cli/reference/#sf-login)・[共有と閲覧範囲](https://spacefast.com/docs/share/)
+- [公開コマンドの直接参照](https://spacefast.com/docs/cli/publish/#space-metadata-flags)・[ログインコマンド](https://spacefast.com/docs/cli/login/#flags)・[共有と閲覧範囲](https://spacefast.com/docs/share/)・[検索登録の仕様](https://spacefast.com/docs/platforms/api/reference/spaces/updatespace/)
 - [配信側の閲覧数集計](https://spacefast.com/docs/stats/#where-the-numbers-come-from)・[Superpowersの設定](https://spacefast.com/docs/config-file/#superpowers)・[設定形式の制約](https://spacefast.com/docs/config-file/#the-strict-v1-shape)

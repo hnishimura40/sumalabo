@@ -28,13 +28,28 @@ const { label, prompt, heading = false, folded = false } = Astro.props;
     const status = example.querySelector('[role="status"]');
     if (!button || !code || !status) continue;
 
+    const label = button.textContent;
+    const accessibleLabel = button.getAttribute('aria-label');
+    let resetLabelTimer: number | undefined;
+
+    const resetLabel = () => {
+      button.textContent = label;
+      if (accessibleLabel) button.setAttribute('aria-label', accessibleLabel);
+    };
+
     button.hidden = false;
     button.addEventListener('click', async () => {
       status.textContent = '';
       try {
         await navigator.clipboard.writeText(code.textContent ?? '');
+        window.clearTimeout(resetLabelTimer);
+        button.textContent = 'コピーしました';
+        if (accessibleLabel) button.setAttribute('aria-label', `${accessibleLabel}しました`);
+        resetLabelTimer = window.setTimeout(resetLabel, 2000);
         status.textContent = '依頼文をコピーしました。';
       } catch {
+        window.clearTimeout(resetLabelTimer);
+        resetLabel();
         const disclosure = code.closest("details");
         if (disclosure) disclosure.open = true;
         const selection = window.getSelection();
@@ -67,6 +82,7 @@ const { label, prompt, heading = false, folded = false } = Astro.props;
   }
   button {
     min-height: 44px;
+    white-space: nowrap;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-sm);
     padding: .35rem .8rem;

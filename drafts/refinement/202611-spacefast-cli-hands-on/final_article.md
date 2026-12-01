@@ -90,13 +90,13 @@ Claude Codeで公開したいHTMLフォルダーを開きます。**フォルダ
 <Pair practice>
 
 1. **CLIを入れる。** `npm install -g spacefast`を使います。npmでの導入にはNode.js 22.19以上が必要です。今回の導入は1分5秒でした。[CLIの導入方法](https://spacefast.com/docs/cli/#install)
-2. **サインインの準備をする。** `sf login --no-open`で確認用リンクとコードが出ます。ブラウザーでリンクを開き、端末と同じコードか確認して「Continue」で進みます。[ログインコマンドの公式リファレンス](https://spacefast.com/docs/cli/reference/#sf-login)
+2. **サインインの準備をする。** `sf login --no-open`で確認用リンクとコードが出ます。ブラウザーでリンクを開き、端末と同じコードか確認して「Continue」で進みます。[ログインコマンドの公式リファレンス](https://spacefast.com/docs/cli/login/#flags)
 3. **ブラウザーでサインインする。** 今回の表示ではメール、WordPress.com、Google、Xから選べました。
 4. **操作を許可する。** 確認用の画面に戻り、「Continue」から許可画面に進みます。対象チームと権限を読み、許可する場合は「Allow」を押します。今回は途中の「Continue」をClaude Codeが押し、サインインと「Allow」は運営者が操作しました。Claude Codeにブラウザー操作を任せられない場合は、「Continue」も自分で押します。
 5. **HTMLフォルダーを公開する。** 一度の`sf publish`で、今回の2ページが公開されました。端末側で完了するまで9.1秒でした。
 6. **公開されたURLを開く。** シークレットウィンドウなど、サインインしていない状態で開き、予定どおり閲覧できるかを確かめます。
 
-次は今回使った新規公開のコマンド例です。`.`は今開いているフォルダーです。例のサイト名と表示名は置き換えています。[公開コマンドとオプションの公式案内](https://spacefast.com/docs/cli/publish/)
+次は今回使った新規公開のコマンド例です。`.`は今開いているフォルダーです。例のサイト名と表示名は置き換えています。新しいサイトを作るときは、`--access`を省くとチームの既定が使われるため、意図する公開範囲を指定します。[公開コマンドとオプションの公式案内](https://spacefast.com/docs/cli/publish/#space-metadata-flags)
 
 ```bash
 sf publish . --slug example-site --name "案内ページ" --access public --no-open
@@ -108,7 +108,7 @@ sf publish . --slug example-site --name "案内ページ" --access public --no-o
 
 <ExplainedFigure src="/images/articles/202611-spacefast-cli-hands-on/published.webp" alt="Spacefastの公開サイト概要でLiveとPublicが表示されている。" caption="2ページを公開したサイトの概要画面。Publicが設定されています。識別情報は伏せています。" width={800} height={499} portrait={false} />
 
-管理画面の「Share」で公開範囲と、検索エンジンへの登録設定を確認します。今回のサイトはPublicで、検索エンジンへの登録もオンでした。検索結果に出したくない場合は、このスイッチをオフにしてからURLを共有します。閲覧できる相手を絞りたい場合は、公開範囲も変更します。[公開範囲の公式案内](https://spacefast.com/docs/share/)
+管理画面の「Share」で公開範囲と、検索エンジンへの登録設定を確認します。今回のサイトはPublicで、検索エンジンへの登録もオンでした。検索結果に出したくない場合は、このスイッチをオフにしてからURLを共有します。閲覧できる相手を絞りたい場合は、公開範囲も変更します。[公開範囲の公式案内](https://spacefast.com/docs/share/)・[検索登録の公式仕様（noindex）](https://spacefast.com/docs/platforms/api/reference/spaces/updatespace/)
 
 **スマホでも開いて確認します。** 今回はPC上でAndroidスマホとして表示させた自動操作で確認画面が出ました。同日のEdge（幅375px）ではページが開きました。運営者の報告では、手元のスマホ1台でも、確認画面を挟まずに2ページが開きました。確認画面が出る条件は未確認です。
 
