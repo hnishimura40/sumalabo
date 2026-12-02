@@ -9,6 +9,7 @@ import RelatedGuides from "../components/RelatedGuides.astro";
 import AiIntroSeries from "../components/AiIntroSeries.astro";
 import SameCategoryLatest from "../components/SameCategoryLatest.astro";
 import MobileCampaignPresentation from "../components/article/MobileCampaignPresentation.astro";
+import ArticleReadingFlow from "../components/article/ArticleReadingFlow.astro";
 
 import { siteConfig } from "../config/site";
 import { getCategoryByName } from "../lib/categories";
@@ -185,6 +186,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema).replace(/</g, "\\u003c")} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")} />
+  <ArticleReadingFlow enabled={article.slug === "202611-spacefast-cli-hands-on"}>
   <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
     {!isGithubEditorial && !isAssistantEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">{siteConfig.siteName}</a>
@@ -394,6 +396,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
 
     <ArticleNavigation previousArticle={previousArticle} nextArticle={nextArticle} />
   </article>
+  </ArticleReadingFlow>
 
   <!-- 画像ライトボックス（記事本文のスライド画像のみ対象。JSで動的に配線） -->
   <div class="lightbox" id="article-lightbox" role="dialog" aria-modal="true" aria-label="画像の拡大表示" hidden>

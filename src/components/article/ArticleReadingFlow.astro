@@ -1,0 +1,12 @@
+---
+import { preserveJapaneseWords } from "../../lib/japanese-article-wrap";
+
+interface Props {
+  enabled: boolean;
+}
+
+const { enabled } = Astro.props;
+const articleMarkup = enabled ? preserveJapaneseWords(await Astro.slots.render("default")) : undefined;
+---
+
+{articleMarkup === undefined ? <slot /> : <Fragment set:html={articleMarkup} />}

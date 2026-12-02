@@ -15,6 +15,10 @@
   color: inherit;
 }
 
+.article-shell--feature .article-reading-unit {
+  white-space: nowrap;
+}
+
 @media (max-width: 600px) {
   .article-shell .article-content .spacefast-guide :is(p, li, h2, h3, .note) {
     line-break: strict;
@@ -29,7 +33,7 @@
   }
 
   .article-shell .article-content .spacefast-experience :is(h2, h3) {
-    text-wrap: balance;
+    text-wrap: wrap;
     word-break: normal;
   }
 

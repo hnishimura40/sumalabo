@@ -70,7 +70,7 @@ Spacefastは、作ったページをインターネットに<span class="spacefa
 
 手元のHTMLフォルダーをClaude Codeに渡し、Spacefastへの公開を頼めます。公開後はURLが分かり、更新するたびに版が残ります。今回使ったのは、運営中のYouTubeチャンネルの案内です。トップページと<span class="spacefast-phrase">プライバシー</span>案内の2ページを静的HTMLで公開しました。
 
-**検証条件**は2026年11月30日、Windows 11、Spacefastの無料プランPersonal、CLIの`sf` 0.10.0です。導入とサインインを済ませてから計ると、公開コマンドは <strong class="spacefast-phrase">9.1秒</strong>。コマンドを始めてから、サインインなしで<span class="spacefast-phrase">HTTP 200</span>（正常な応答）を確認するまで <strong class="spacefast-phrase">約14秒</strong> でした。
+**検証条件**は2026年11月30日、Windows 11、Spacefastの無料プランPersonal、CLIの<span class="spacefast-phrase"><code>sf</code> 0.10.0</span>です。導入とサインインを済ませてから計ると、公開コマンドは <strong class="spacefast-phrase">9.1秒</strong>。コマンドを始めてから、サインインなしで<span class="spacefast-phrase">HTTP 200</span>（正常な応答）を確認するまで <strong class="spacefast-phrase">約14秒</strong> でした。
 
 初回は、CLIのインストールを始めてからページが開くまで<strong class="spacefast-phrase">17分19秒</strong>。うち約14分は、運営者がサインインして許可するのを待った時間です。公開、更新、前の版への切り戻しまで、カード登録なしの無料プランで行いました。
 
@@ -183,7 +183,7 @@ sf publish . --slug example-site --name "案内ページ" --access public --no-o
 
 CLIが初回に作った設定ファイルを、2回目の公開で読めず、`global_config_invalid`が出ました。エラー文は、一部の利用者に書き込みが可能なファイル権限を指摘していました。エラー画面の案内に沿ってその設定ファイルを別名で退避し、コマンドの`--team`で公開先を指定すると、再公開できました。
 
-Windows 11と`sf` 0.10.0を組み合わせた、今回の環境での結果です。最初にCLIが作った設定ファイルが次回に拒否された原因は、切り分けていません。
+Windows 11と<span class="spacefast-phrase"><code>sf</code> 0.10.0</span>を組み合わせた、今回の環境での結果です。最初にCLIが作った設定ファイルが次回に拒否された原因は、切り分けていません。
 
 </Section>
 
