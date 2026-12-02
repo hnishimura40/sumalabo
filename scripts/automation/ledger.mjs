@@ -28,6 +28,8 @@ const QUEUE_PATH = path.join(ROOT, "data", "automation", "sumahon-queue.json");
 const XPOSTED_PATH = X_POSTED_LEDGER_PATH;
 const AUTONOMY_PATH = path.join(ROOT, "data", "automation", "autonomy.json");
 const ARTICLES_DIR = path.join(ROOT, "content", "articles");
+import { reviewApiHeaders } from "../run/review-api-headers.mjs";
+
 const REVIEW_ITEMS_URL = process.env.REVIEW_ITEMS_URL || "https://sumalabo.com/api/review-items";
 
 const FIELDS = [
@@ -105,7 +107,7 @@ function listPublishedArticles() {
 
 async function fetchReviewItems() {
   try {
-    const r = await fetch(REVIEW_ITEMS_URL, { cache: "no-store" });
+    const r = await fetch(REVIEW_ITEMS_URL, { cache: "no-store", redirect: "error", headers: reviewApiHeaders(REVIEW_ITEMS_URL) });
     if (!r.ok) return [];
     const j = await r.json();
     return Array.isArray(j.items) ? j.items : [];

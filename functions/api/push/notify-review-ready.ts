@@ -1,3 +1,7 @@
+import { openReviewStorage, storagePending } from "../../../src/lib/review-storage.mjs";
+import { hasMachineAccess } from "../../../src/lib/review-access.mjs";
+import { webPushEndpoint } from "../../../src/lib/web-push-endpoint.mjs";
+
 // Cloudflare Pages Function: POST /api/push/notify-review-ready
 //
 // 役割:
@@ -27,6 +31,7 @@ interface Env {
 }
 
 interface PushSubscriptionRecord {
+  operatorVerified?: boolean;
   endpoint: string;
   keys: { p256dh: string; auth: string };
   hash?: string;
@@ -125,7 +130,7 @@ async function signVapidJwt(audience: string, subject: string, publicKey: string
   return `${signingInput}.${b64urlEncode(sig)}`;
 }
 
-async function listSubscriptions(kv: KVNamespace): Promise<PushSubscriptionRecord[]> {
+async function listSubscriptions(kv: NonNullable<Awaited<ReturnType<typeof openReviewStorage>>>): Promise<PushSubscriptionRecord[]> {
   const idxRaw = await kv.get("push:subscription:index", "text");
   if (!idxRaw) return [];
   let hashes: string[] = [];
@@ -141,7 +146,7 @@ async function listSubscriptions(kv: KVNamespace): Promise<PushSubscriptionRecor
     if (!raw) continue;
     try {
       const rec = JSON.parse(raw) as PushSubscriptionRecord;
-      if (rec.endpoint && rec.keys && rec.keys.p256dh && rec.keys.auth) {
+      if (rec.operatorVerified === true && webPushEndpoint(rec.endpoint) && rec.keys?.p256dh && rec.keys?.auth) {
         out.push(rec);
       }
     } catch {
@@ -151,7 +156,7 @@ async function listSubscriptions(kv: KVNamespace): Promise<PushSubscriptionRecor
   return out;
 }
 
-async function removeSubscription(kv: KVNamespace, hash: string): Promise<void> {
+async function removeSubscription(kv: NonNullable<Awaited<ReturnType<typeof openReviewStorage>>>, hash: string): Promise<void> {
   await kv.delete(`push:subscription:${hash}`);
   const idxRaw = await kv.get("push:subscription:index", "text");
   let hashes: string[] = [];
@@ -168,9 +173,8 @@ async function removeSubscription(kv: KVNamespace, hash: string): Promise<void> 
 }
 
 async function sendPush(record: PushSubscriptionRecord, jwt: string, vapidPublic: string): Promise<{ status: number }> {
-  const endpoint = record.endpoint;
-  const aud = new URL(endpoint);
-  const audience = `${aud.protocol}//${aud.host}`;
+  const endpoint = webPushEndpoint(record.endpoint);
+  if (!endpoint) throw new Error("Unsupported Web Push service");
   // We send a payload-less push (no encrypted body). The Service Worker still
   // receives the push and falls back to fetching /api/review-items.
   const headers: Record<string, string> = {
@@ -179,36 +183,34 @@ async function sendPush(record: PushSubscriptionRecord, jwt: string, vapidPublic
     TTL: "60",
     Urgency: "normal",
   };
-  // re-sign per-audience to be safe
-  audience;
-  const res = await fetch(endpoint, { method: "POST", headers });
+  const res = await fetch(endpoint, { method: "POST", headers, redirect: "error" });
   return { status: res.status };
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
-  if (!env.SUMALABO_REVIEW_KV) {
-    return json({ ok: false, message: "KV namespace SUMALABO_REVIEW_KV is not bound." }, 500);
-  }
-  if (!env.REVIEW_NOTIFY_SECRET) {
-    return json({ ok: false, message: "REVIEW_NOTIFY_SECRET is not configured." }, 500);
-  }
-  if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY || !env.VAPID_SUBJECT) {
-    return json({ ok: false, message: "VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT のいずれかが未設定です。" }, 500);
-  }
-
   let body: Record<string, unknown> = {};
   try {
     body = (await request.json()) as Record<string, unknown>;
   } catch {
     return json({ ok: false, message: "Body must be JSON." }, 400);
   }
-  const providedSecret = (request.headers.get("X-Notify-Secret") || request.headers.get("x-notify-secret") || (typeof body.secret === "string" ? body.secret : "") || "").trim();
-  if (providedSecret !== env.REVIEW_NOTIFY_SECRET) {
+  const providedSecret = (request.headers.get("X-Notify-Secret") || request.headers.get("x-notify-secret") || (typeof body?.secret === "string" ? body.secret : "") || "").trim();
+  if (!await hasMachineAccess(request, env.REVIEW_NOTIFY_SECRET, providedSecret)) {
     return json({ ok: false, message: "secretが一致しません。" }, 401);
   }
 
-  const item = (body.item || {}) as Record<string, unknown>;
+  if (!env.SUMALABO_REVIEW_KV) {
+    return json({ ok: false, message: "KV namespace SUMALABO_REVIEW_KV is not bound." }, 500);
+  }
+  if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY || !env.VAPID_SUBJECT) {
+    return json({ ok: false, message: "VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT のいずれかが未設定です。" }, 500);
+  }
+
+  const kv = await openReviewStorage(env.SUMALABO_REVIEW_KV);
+  if (!kv) return storagePending();
+  const item = (body?.item || {}) as Record<string, unknown>;
   const slug = typeof item.slug === "string" ? item.slug.trim() : "";
+  if (slug && !/^[a-z0-9][a-z0-9-]{0,199}$/i.test(slug)) return json({ ok: false, message: "slugが不正です。" }, 400);
   const title = typeof item.title === "string" ? item.title : "確認待ち記事があります";
   const previewUrl = typeof item.previewUrl === "string" ? item.previewUrl : "/review/";
   const prUrl = typeof item.prUrl === "string" ? item.prUrl : "";
@@ -219,7 +221,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     // 既存レコードとマージする（vetoedAt 等、他経路で書かれたフィールドを消さない）
     let existing: Record<string, unknown> = {};
     try {
-      const raw = await env.SUMALABO_REVIEW_KV.get(`review:item:${slug}`, "text");
+      const raw = await kv.get(`review:item:${slug}`, "text");
       if (raw) existing = JSON.parse(raw) as Record<string, unknown>;
     } catch {
       existing = {};
@@ -242,8 +244,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       autonomyLevel: typeof item.autonomyLevel === "number" ? item.autonomyLevel : undefined,
       trigger: typeof item.trigger === "string" ? item.trigger : undefined,
     };
-    await env.SUMALABO_REVIEW_KV.put(`review:item:${slug}`, JSON.stringify(record));
-    const idxRaw = await env.SUMALABO_REVIEW_KV.get("review:index", "text");
+    await kv.put(`review:item:${slug}`, JSON.stringify(record));
+    const idxRaw = await kv.get("review:index", "text");
     let slugs: string[] = [];
     if (idxRaw) {
       try {
@@ -256,10 +258,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     slugs = slugs.filter((s) => s !== slug);
     slugs.unshift(slug);
     if (slugs.length > 200) slugs.length = 200;
-    await env.SUMALABO_REVIEW_KV.put("review:index", JSON.stringify(slugs));
+    await kv.put("review:index", JSON.stringify(slugs));
   }
 
-  const subscriptions = await listSubscriptions(env.SUMALABO_REVIEW_KV);
+  const subscriptions = await listSubscriptions(kv);
   if (subscriptions.length === 0) {
     return json({ ok: true, message: "通知購読者がいません。", sent: 0, item: slug || null });
   }
@@ -281,7 +283,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   let sent = 0;
   let failed = 0;
-  const failures: Array<{ endpoint: string; status: number }> = [];
+  const failures: Array<{ service: string; status: number }> = [];
 
   for (const sub of subscriptions) {
     try {
@@ -297,16 +299,16 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         sent++;
       } else if (res.status === 404 || res.status === 410) {
         // Gone — remove subscription
-        if (sub.hash) await removeSubscription(env.SUMALABO_REVIEW_KV, sub.hash);
+        if (sub.hash) await removeSubscription(kv, sub.hash);
         failed++;
-        failures.push({ endpoint: sub.endpoint, status: res.status });
+        failures.push({ service: new URL(sub.endpoint).hostname, status: res.status });
       } else {
         failed++;
-        failures.push({ endpoint: sub.endpoint, status: res.status });
+        failures.push({ service: new URL(sub.endpoint).hostname, status: res.status });
       }
     } catch (err) {
       failed++;
-      failures.push({ endpoint: sub.endpoint, status: 0 });
+      failures.push({ service: new URL(sub.endpoint).hostname, status: 0 });
     }
   }
 

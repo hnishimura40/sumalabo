@@ -69,7 +69,7 @@ GitHub Actions の Budgets 設定で Actions が停止する状態でも、**ロ
 
 ### 前提
 
-- Node.js 20 系
+- Node.js 22 系
 - Wrangler がアカウント認証済み (1 回だけ実行):
   ```bash
   npx wrangler login
@@ -250,7 +250,7 @@ Direct Upload 方式なので、Pages プロジェクトは「空のプロジェ
 | Root directory | `dashboard` |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node.js version | `NODE_VERSION=20` |
+| Node.js version | `NODE_VERSION=22` |
 
 ## pages.dev / 独自ドメインの扱い
 

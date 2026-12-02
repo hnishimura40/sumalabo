@@ -1,3 +1,7 @@
+import { openReviewStorage, storagePending } from "../../../src/lib/review-storage.mjs";
+import { hasReviewAccess, unauthorized } from "../../../src/lib/review-access.mjs";
+import { webPushEndpoint } from "../../../src/lib/web-push-endpoint.mjs";
+
 // Cloudflare Pages Function: POST /api/push/subscribe
 //
 // 役割:
@@ -9,10 +13,10 @@
 //   push:subscription:index   → JSON配列のハッシュ一覧
 //
 // セキュリティ:
-//   公開エンドポイント（VAPID公開鍵で生成された subscription を受け取る）。
-//   個人運用前提のためBASIC認証等は付けない。将来Cloudflare Accessでガード可。
+//   レビュー担当者の認証を確認し、対応する Web Push サービスの購読だけを保存する。
 
 interface Env {
+  REVIEW_NOTIFY_SECRET?: string;
   SUMALABO_REVIEW_KV?: KVNamespace;
 }
 
@@ -41,7 +45,7 @@ async function hashEndpoint(endpoint: string): Promise<string> {
   return hex.slice(0, 32);
 }
 
-async function loadIndex(kv: KVNamespace): Promise<string[]> {
+async function loadIndex(kv: NonNullable<Awaited<ReturnType<typeof openReviewStorage>>>): Promise<string[]> {
   const raw = await kv.get("push:subscription:index", "text");
   if (!raw) return [];
   try {
@@ -52,22 +56,25 @@ async function loadIndex(kv: KVNamespace): Promise<string[]> {
   }
 }
 
-async function saveIndex(kv: KVNamespace, hashes: string[]): Promise<void> {
+async function saveIndex(kv: NonNullable<Awaited<ReturnType<typeof openReviewStorage>>>, hashes: string[]): Promise<void> {
   await kv.put("push:subscription:index", JSON.stringify(hashes));
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  if (!await hasReviewAccess(request, env.REVIEW_NOTIFY_SECRET)) return unauthorized();
   if (!env.SUMALABO_REVIEW_KV) {
     return json({ ok: false, message: "KV namespace SUMALABO_REVIEW_KV is not bound." }, 500);
   }
+  const kv = await openReviewStorage(env.SUMALABO_REVIEW_KV);
+  if (!kv) return storagePending();
   let body: { subscription?: PushSubscriptionJSON } = {};
   try {
     body = (await request.json()) as { subscription?: PushSubscriptionJSON };
   } catch {
     return json({ ok: false, message: "Body must be JSON." }, 400);
   }
-  const sub = body.subscription;
-  if (!sub || typeof sub.endpoint !== "string" || !sub.endpoint || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) {
+  const sub = body?.subscription;
+  if (!sub || !webPushEndpoint(sub.endpoint) || typeof sub.keys?.p256dh !== "string" || !/^[A-Za-z0-9_-]{87}=?$/.test(sub.keys.p256dh) || typeof sub.keys.auth !== "string" || !/^[A-Za-z0-9_-]{22}(?:==)?$/.test(sub.keys.auth)) {
     return json({ ok: false, message: "subscription（endpoint / keys.p256dh / keys.auth）が不正です。" }, 400);
   }
   const hash = await hashEndpoint(sub.endpoint);
@@ -75,15 +82,22 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     endpoint: sub.endpoint,
     expirationTime: sub.expirationTime ?? null,
     keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth },
+    operatorVerified: true,
     createdAt: new Date().toISOString(),
     hash,
   };
-  await env.SUMALABO_REVIEW_KV.put(`push:subscription:${hash}`, JSON.stringify(record));
-  const idx = await loadIndex(env.SUMALABO_REVIEW_KV);
+  const idx = await loadIndex(kv);
+  if (!idx.includes(hash) && idx.length >= 50) {
+    // Unconfirmed historical subscriptions must not prevent the operator from enrolling.
+    const records = await Promise.all(idx.map(id => kv.get("push:subscription:" + id, "json")));
+    const inactive = records.findIndex(record => !(record as { operatorVerified?: boolean } | null)?.operatorVerified);
+    if (inactive < 0) return json({ ok: false, message: "購読数が上限に達しました。" }, 409);
+    idx.splice(inactive, 1);
+  }
+  await kv.put(`push:subscription:${hash}`, JSON.stringify(record));
   if (!idx.includes(hash)) {
     idx.unshift(hash);
-    if (idx.length > 50) idx.length = 50;
-    await saveIndex(env.SUMALABO_REVIEW_KV, idx);
+    await saveIndex(kv, idx);
   }
   return json({ ok: true, hash });
 };

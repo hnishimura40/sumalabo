@@ -1,4 +1,5 @@
 ---
+import { inlineJson } from "../../lib/inline-json.mjs";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AiFeatured from '../../components/AiFeatured.astro';
 import AiPurposeDirectory from '../../components/AiPurposeDirectory.astro';
@@ -13,7 +14,7 @@ import {buildAiGuideSchema} from '../../lib/ai-guide-seo';
 import '../../styles/ai-guide.css';
 ---
 <BaseLayout title={publication.title} description={publication.description} canonicalPath="/ai/">
- <script type="application/ld+json" set:html={JSON.stringify(buildAiGuideSchema()).replace(/</g,'\u003c')} />
+ <script type="application/ld+json" set:html={inlineJson(buildAiGuideSchema())} />
  <div class="ai-guide ai-directory">
   <header class="directory-hero">
    <div class="directory-hero-copy">
@@ -40,7 +41,7 @@ import '../../styles/ai-guide.css';
   <AiGuideChangelog />
   <AiGuideReadingNotes entryCount={entries.length} />
  </div>
- <script type="application/json" id="ai-guide-directory-data" set:html={JSON.stringify({entries,featured:featured.map(p=>p.id),sections:guideSections.map(s=>({slug:s.slug,ids:s.ids}))}).replace(/</g,'\u003c')}></script>
+ <script type="application/json" id="ai-guide-directory-data" set:html={inlineJson({entries,featured:featured.map(p=>p.id),sections:guideSections.map(s=>({slug:s.slug,ids:s.ids}))})}></script>
 </BaseLayout>
 <style>
  .ai-publish-guide {

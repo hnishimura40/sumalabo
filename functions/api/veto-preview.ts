@@ -1,3 +1,6 @@
+import { openReviewStorage, storagePending } from "../../src/lib/review-storage.mjs";
+import { hasReviewAccess, unauthorized } from "../../src/lib/review-access.mjs";
+
 // Cloudflare Pages Function: POST /api/veto-preview
 //
 // 役割 (L1: Autonomy Ladder):
@@ -10,6 +13,7 @@
 // （全体 kill switch。こちらは記事単位ではなく自動運転そのものを止める）。
 
 interface Env {
+  REVIEW_NOTIFY_SECRET?: string;
   SUMALABO_REVIEW_KV?: KVNamespace;
 }
 
@@ -21,30 +25,35 @@ function json(payload: unknown, status = 200): Response {
 }
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  if (!await hasReviewAccess(request, env.REVIEW_NOTIFY_SECRET)) return unauthorized();
   if (!env.SUMALABO_REVIEW_KV) {
     return json({ ok: false, message: "KV namespace SUMALABO_REVIEW_KV is not bound." }, 500);
   }
+  const kv = await openReviewStorage(env.SUMALABO_REVIEW_KV);
+  if (!kv) return storagePending();
   let body: Record<string, unknown> = {};
   try {
     body = (await request.json()) as Record<string, unknown>;
   } catch {
     return json({ ok: false, message: "Body must be JSON." }, 400);
   }
-  const slug = typeof body.slug === "string" ? body.slug.trim() : "";
-  if (!slug || !/^[a-z0-9][a-z0-9-]*$/i.test(slug)) {
+  const slug = typeof body?.slug === "string" ? body.slug.trim() : "";
+  if (!/^[a-z0-9][a-z0-9-]{0,199}$/i.test(slug)) {
     return json({ ok: false, message: "slugが指定されていないか不正です。" }, 400);
   }
 
   const key = `review:item:${slug}`;
   let item: Record<string, unknown> = {};
-  const raw = await env.SUMALABO_REVIEW_KV.get(key, "text");
-  if (raw) {
-    try {
-      item = JSON.parse(raw) as Record<string, unknown>;
-    } catch {
-      item = {};
-    }
+  const raw = await kv.get(key, "text");
+  if (!raw) return json({ ok: false, message: "該当するレビュー項目がありません。" }, 404);
+  try {
+    item = JSON.parse(raw) as Record<string, unknown>;
+  } catch {
+    return json({ ok: false, message: "レビュー項目を読み取れません。" }, 409);
   }
+  if (!item || typeof item !== "object" || item.slug !== slug) return json({ ok: false, message: "レビュー項目を読み取れません。" }, 409);
+  if (item.status === "vetoed") return json({ ok: true, slug, vetoedAt: item.vetoedAt });
+  if (item.status !== "review_waiting" && item.status !== "review") return json({ ok: false, message: "この記事は公開停止の対象外です。" }, 409);
   const now = new Date().toISOString();
   const record = {
     ...item,
@@ -53,7 +62,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     vetoedAt: now,
     updatedAt: now,
   };
-  await env.SUMALABO_REVIEW_KV.put(key, JSON.stringify(record));
+  await kv.put(key, JSON.stringify(record));
 
   return json({
     ok: true,

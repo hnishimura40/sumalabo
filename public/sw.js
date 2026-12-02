@@ -7,7 +7,15 @@
 // インストール後、`/review/` ページから `navigator.serviceWorker.register('/sw.js')` で登録される。
 // VAPID公開鍵での subscribe は `/review/` 側で行い、購読情報を `/api/push/subscribe` に送る。
 
-const CACHE_VERSION = "sumalabo-pwa-v1";
+function reviewNotificationUrl(value) {
+  try {
+    const target = new URL(value, self.location.origin);
+    const preview = target.protocol === "https:" && !target.port && /^[a-z0-9-]+\.sumalabo\.pages\.dev$/.test(target.hostname);
+    if (target.username || target.password || (target.origin !== self.location.origin && !preview)) return "/review/";
+    if (target.pathname !== "/review/" && !/^\/articles\/[a-z0-9-]+\/$/i.test(target.pathname)) return "/review/";
+    return target.origin + target.pathname;
+  } catch { return "/review/"; }
+}
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -21,7 +29,8 @@ self.addEventListener("push", (event) => {
   let payload = {};
   if (event.data) {
     try {
-      payload = event.data.json();
+      const parsed = event.data.json();
+      if (parsed && typeof parsed === "object") payload = parsed;
     } catch {
       try {
         payload = { title: "すまラボ", body: event.data.text() };
@@ -33,7 +42,7 @@ self.addEventListener("push", (event) => {
 
   const title = payload.title || "すまラボ レビュー";
   const body = payload.body || "確認待ちの記事があります。";
-  const url = payload.url || "/review/";
+  const url = reviewNotificationUrl(payload?.url || "/review/");
   const tag = payload.tag || "sumalabo-review";
 
   const options = {
@@ -51,7 +60,7 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || "/review/";
+  const url = reviewNotificationUrl(event.notification.data?.url || "/review/");
 
   event.waitUntil((async () => {
     const allClients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });

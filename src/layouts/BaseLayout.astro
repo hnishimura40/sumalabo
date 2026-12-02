@@ -1,4 +1,5 @@
 ---
+import { inlineJson } from "../lib/inline-json.mjs";
 import "../styles/global.css";
 import { siteConfig } from "../config/site";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
@@ -40,7 +41,7 @@ const canonicalPathname = canonicalPath ?? Astro.url.pathname;
 const pageTitle = title === siteConfig.siteName
   ? (canonicalPathname === "/" ? siteConfig.homeTitle : title)
   : title + " | " + siteConfig.siteName;
-const siteJsonLd = JSON.stringify(buildSiteGraph()).replace(/</g, "\\u003c");
+const siteJsonLd = inlineJson(buildSiteGraph());
 const hasSiteUrl = siteConfig.siteUrl.length > 0;
 // TODO: 本番公開URL確定後は src/config/site.ts の siteUrl を設定し、canonical/OGP URLを絶対URLで出力する。
 const canonicalUrl = hasSiteUrl ? new URL(canonicalPathname, siteConfig.siteUrl).toString() : canonicalPathname;
@@ -98,7 +99,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
     <link rel="icon" type="image/png" sizes="32x32" href={`/favicon-32x32.png?v=${faviconVersion}`} />
     <link rel="icon" type="image/png" sizes="16x16" href={`/favicon-16x16.png?v=${faviconVersion}`} />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href={canonicalPathname === "/review/" ? "/site.webmanifest" : "/reader.webmanifest"} />
     <meta property="og:site_name" content={siteConfig.siteName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

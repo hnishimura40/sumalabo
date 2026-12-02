@@ -35,6 +35,8 @@
 
 import { parseArgs as nodeParseArgs } from "node:util";
 
+import { reviewApiHeaders } from "./review-api-headers.mjs";
+
 const DEFAULT_API_URL = "https://sumalabo.com/api/review-items";
 const ALLOWED_STATUSES = new Set([
   "review",
@@ -61,16 +63,12 @@ Allowed statuses: ${Array.from(ALLOWED_STATUSES).join(", ")}
 `);
 }
 
-async function fetchExisting(apiUrl, slug) {
-  try {
-    const res = await fetch(apiUrl, { method: "GET" });
-    if (!res.ok) return null;
-    const body = await res.json();
-    if (!body || !Array.isArray(body.items)) return null;
-    return body.items.find((it) => it && it.slug === slug) || null;
-  } catch {
-    return null;
-  }
+async function fetchExisting(apiUrl, slug, headers) {
+  const res = await fetch(apiUrl, { method: "GET", headers, redirect: "error" });
+  if (!res.ok) throw new Error("レビュー一覧を取得できませんでした（HTTP " + res.status + "）。");
+  const body = await res.json();
+  if (!Array.isArray(body?.items)) throw new Error("レビュー一覧の応答形式が不正です。");
+  return body.items.find(it => it && it.slug === slug) || null;
 }
 
 async function main() {
@@ -124,7 +122,9 @@ async function main() {
     process.exit(2);
   }
 
-  const existing = await fetchExisting(apiUrl, slug);
+  const headers = reviewApiHeaders(apiUrl, secret);
+  if (!headers["X-Notify-Secret"]) throw new Error("運営用の認証先は本番のレビューAPIに限ります。");
+  const existing = await fetchExisting(apiUrl, slug, headers);
 
   const item = {
     slug,
@@ -156,9 +156,10 @@ async function main() {
   try {
     res = await fetch(apiUrl, {
       method: "POST",
+      redirect: "error",
       headers: {
         "Content-Type": "application/json",
-        "X-Notify-Secret": secret,
+        ...headers,
         Accept: "application/json",
       },
       body: JSON.stringify({ item }),

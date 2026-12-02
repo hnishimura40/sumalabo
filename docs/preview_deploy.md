@@ -46,7 +46,7 @@ preview deploy が自動生成され、`gh pr view ... --json statusCheckRollup`
    - Framework preset: Astro
    - Build command: `npm run build`
    - Build output directory: `dist`
-   - Node version: 22.12.0 以上 (env var `NODE_VERSION=22.12.0`)
+   - Node version: 22.23.4 以上 (env var `NODE_VERSION=22.23.4`)
 4. **Settings → General → Source** (Git repo) を GitHub に接続
    - **P1（2026-07）で Git 連携の自動ビルド（auto-deploy）と Deploy Hook は廃止。**
      GitHub 連携は Preview 用途に限定し、本番反映は wrangler 正規手順
