@@ -38,6 +38,7 @@ const {
 const robotsContent = noindex ? "noindex, nofollow" : "max-image-preview:large";
 const faviconVersion = "2";
 const canonicalPathname = canonicalPath ?? Astro.url.pathname;
+const isReviewPage = canonicalPathname === "/review/";
 const pageTitle = title === siteConfig.siteName
   ? (canonicalPathname === "/" ? siteConfig.homeTitle : title)
   : title + " | " + siteConfig.siteName;
@@ -99,7 +100,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
     <link rel="icon" type="image/png" sizes="32x32" href={`/favicon-32x32.png?v=${faviconVersion}`} />
     <link rel="icon" type="image/png" sizes="16x16" href={`/favicon-16x16.png?v=${faviconVersion}`} />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href={canonicalPathname === "/review/" ? "/site.webmanifest" : "/reader.webmanifest"} />
+    <link rel="manifest" href={isReviewPage ? "/site.webmanifest" : "/reader.webmanifest"} />
     <meta property="og:site_name" content={siteConfig.siteName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -110,8 +111,8 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
     {/* このページが焼かれたビルドID。/version.json と比較して新デプロイを検知する */}
     <meta name="sumalabo-build" content={BUILD_ID} />
-    <GoogleAnalytics />
-    <DrainageTracking />
+    {!isReviewPage && <GoogleAnalytics />}
+    {!isReviewPage && <DrainageTracking />}
     <title>{pageTitle}</title>
     <script type="application/ld+json" set:html={siteJsonLd} />
   </head>

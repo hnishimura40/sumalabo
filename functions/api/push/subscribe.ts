@@ -2,7 +2,7 @@ import { openReviewStorage, storagePending } from "../../../src/lib/review-stora
 import { hasReviewAccess, unauthorized } from "../../../src/lib/review-access.mjs";
 import { webPushEndpoint } from "../../../src/lib/web-push-endpoint.mjs";
 
-// Cloudflare Pages Function: POST /api/push/subscribe
+// Cloudflare Pages Function: GET / POST /api/push/subscribe
 //
 // 役割:
 //   PWA画面（/review/）から送られる Web Push subscription オブジェクトを
@@ -17,6 +17,7 @@ import { webPushEndpoint } from "../../../src/lib/web-push-endpoint.mjs";
 
 interface Env {
   REVIEW_NOTIFY_SECRET?: string;
+  VAPID_PUBLIC_KEY?: string;
   SUMALABO_REVIEW_KV?: KVNamespace;
 }
 
@@ -60,6 +61,21 @@ async function saveIndex(kv: NonNullable<Awaited<ReturnType<typeof openReviewSto
   await kv.put("push:subscription:index", JSON.stringify(hashes));
 }
 
+export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+  if (!await hasReviewAccess(request, env.REVIEW_NOTIFY_SECRET)) return unauthorized();
+  const publicKey = (env.VAPID_PUBLIC_KEY || "").trim().replace(/=$/, "");
+  if (/^[A-Za-z0-9_-]{87}$/.test(publicKey)) {
+    try {
+      const bytes = Uint8Array.from(atob(publicKey.replace(/-/g, "+").replace(/_/g, "/") + "="), c => c.charCodeAt(0));
+      if (bytes[0] === 4) {
+        await crypto.subtle.importKey("raw", bytes, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+        return json({ publicKey });
+      }
+    } catch { /* Configuration error: return only a generic message. */ }
+  }
+  return json({ ok: false, message: "通知用の公開鍵が設定されていないか、形式が正しくありません。" }, 503);
+};
+
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!await hasReviewAccess(request, env.REVIEW_NOTIFY_SECRET)) return unauthorized();
   if (!env.SUMALABO_REVIEW_KV) {
@@ -67,9 +83,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
   const kv = await openReviewStorage(env.SUMALABO_REVIEW_KV);
   if (!kv) return storagePending();
-  let body: { subscription?: PushSubscriptionJSON } = {};
+  let body: { subscription?: PushSubscriptionJSON; previousEndpoint?: string } = {};
   try {
-    body = (await request.json()) as { subscription?: PushSubscriptionJSON };
+    body = (await request.json()) as { subscription?: PushSubscriptionJSON; previousEndpoint?: string };
   } catch {
     return json({ ok: false, message: "Body must be JSON." }, 400);
   }
@@ -87,6 +103,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     hash,
   };
   const idx = await loadIndex(kv);
+  const oldHash = webPushEndpoint(body.previousEndpoint) && body.previousEndpoint !== sub.endpoint
+    ? await hashEndpoint(body.previousEndpoint!) : null;
+  const oldIndex = oldHash ? idx.indexOf(oldHash) : -1;
+  if (oldIndex >= 0) idx.splice(oldIndex, 1);
   if (!idx.includes(hash) && idx.length >= 50) {
     // Unconfirmed historical subscriptions must not prevent the operator from enrolling.
     const records = await Promise.all(idx.map(id => kv.get("push:subscription:" + id, "json")));
@@ -95,9 +115,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     idx.splice(inactive, 1);
   }
   await kv.put(`push:subscription:${hash}`, JSON.stringify(record));
-  if (!idx.includes(hash)) {
-    idx.unshift(hash);
+  if (!idx.includes(hash) || oldIndex >= 0) {
+    if (!idx.includes(hash)) idx.unshift(hash);
     await saveIndex(kv, idx);
   }
+  if (oldHash && oldIndex >= 0) await kv.delete("push:subscription:" + oldHash);
   return json({ ok: true, hash });
 };

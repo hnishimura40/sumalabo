@@ -10,7 +10,8 @@ import { onRequest as migrationRoute } from "../../functions/api/review-storage-
 import { reviewApiHeaders } from "../../scripts/run/review-api-headers.mjs";
 import { onRequestGet as list, onRequestPost as updateItem } from "../../functions/api/review-items.ts";
 import { onRequestPost as veto } from "../../functions/api/veto-preview.ts";
-import { onRequestPost as register } from "../../functions/api/push/subscribe.ts";
+import { enableReviewPush } from "../../public/review-push.js";
+import { onRequestGet as registrationSettings, onRequestPost as register } from "../../functions/api/push/subscribe.ts";
 import { onRequestPost as notify } from "../../functions/api/push/notify-review-ready.ts";
 import { onRequestPost as check } from "../../functions/api/push/check-secret.ts";
 import { onRequest as verify } from "../../functions/api/verify-publication.ts";
@@ -62,7 +63,7 @@ test("browser codes are scoped to their origin, time window and operator role", 
 });
 
 test("operator-only routes reject unauthenticated access before using storage", async () => {
-  for (const handler of [list, veto, register]) {
+  for (const handler of [list, veto, register, registrationSettings]) {
     const c = context("/");
     c.env.SUMALABO_REVIEW_KV = undefined;
     assert.equal((await handler(c)).status, 401);
@@ -172,4 +173,70 @@ test("cutover imports legacy review history once, preserves live changes and ret
   assert.equal(await v2.get("review:index"), '["fixture"]');
   await kv.put("review:item:fixture", '{"slug":"fixture","status":"published"}');
   assert.equal((await v2.get("review:item:fixture", "json")).status, "vetoed");
+});
+
+test("registration settings return only a valid runtime public key to an operator", async () => {
+  const c = context("/", code);
+  const keypair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const publicKey = Buffer.from(await crypto.subtle.exportKey("raw", keypair.publicKey)).toString("base64url");
+  c.env.VAPID_PUBLIC_KEY = publicKey;
+  c.env.VAPID_PRIVATE_KEY = "fixture-private-field";
+  const response = await registrationSettings(c);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.deepEqual(await response.json(), { publicKey });
+  c.env.VAPID_PUBLIC_KEY = "A".repeat(87);
+  assert.equal((await registrationSettings(c)).status, 503);
+  delete c.env.VAPID_PUBLIC_KEY;
+  assert.equal((await registrationSettings(c)).status, 503);
+});
+
+test("iOS permission starts inside the click and a valid existing subscription is re-registered", async () => {
+  const calls = [];
+  const key = Uint8Array.from({ length: 65 }, (_, i) => i);
+  const notifications = { permission: "default", requestPermission() { calls.push("permission"); return Promise.resolve("granted"); } };
+  const sub = { options: { applicationServerKey: key.buffer }, toJSON: () => subscription };
+  const registration = { pushManager: { getSubscription: async () => sub } };
+  const result = enableReviewPush(notifications, async () => registration, async (url, init) => {
+    assert.equal(url, "/api/push/subscribe");
+    calls.push(init?.method || "GET");
+    if (!init) return Response.json({ publicKey: Buffer.from(key).toString("base64url") });
+    assert.deepEqual(JSON.parse(init.body), { subscription });
+    return Response.json({ ok: true });
+  });
+  assert.deepEqual(calls, ["permission"]);
+  await result;
+  assert.deepEqual(calls, ["permission", "GET", "POST"]);
+});
+
+test("key rotation replaces the existing endpoint after an authenticated config read", async () => {
+  const kv = storage();
+  const live = await openReviewStorage(kv);
+  const first = await register(context("/", code, { subscription }, kv));
+  const oldHash = (await first.json()).hash;
+  const key = Uint8Array.from({ length: 65 }, (_, i) => i);
+  const updated = { ...subscription, endpoint: "https://web.push.apple.com/updated" };
+  let old = { options: { applicationServerKey: new Uint8Array(65) }, endpoint: subscription.endpoint, unsubscribe: async () => { old = null; return true; } };
+  const manager = {
+    getSubscription: async () => old,
+    subscribe: async options => {
+      assert.deepEqual(options.applicationServerKey, key);
+      return { toJSON: () => updated };
+    },
+  };
+  await enableReviewPush({ permission: "granted" }, async () => ({ pushManager: manager }), async (url, init) => {
+    if (!init) return Response.json({ publicKey: Buffer.from(key).toString("base64url") });
+    return register(context(url, code, JSON.parse(init.body), kv));
+  });
+  assert.equal(old, null);
+  assert.equal(await live.get("push:subscription:" + oldHash), null);
+  const [newHash] = await live.get("push:subscription:index", "json");
+  assert.equal((await live.get("push:subscription:" + newHash, "json")).endpoint, updated.endpoint);
+});
+
+test("an unauthenticated config response leaves the existing browser subscription intact", async () => {
+  let registrationRead = false;
+  const read = async () => { registrationRead = true; };
+  await assert.rejects(enableReviewPush({ permission: "granted" }, read, async () => Response.json({ message: "fixture-auth" }, { status: 401 })), /fixture-auth/);
+  assert.equal(registrationRead, false);
 });
