@@ -282,7 +282,7 @@ try {
       $refinementText = @{ ok=($gateExit -eq 0); slug=$ResumeSlug; runId=$RunId; nextStep=$resumeStep } | ConvertTo-Json -Compress
       $refinementExit = $gateExit
     } else {
-      $refinementText = (& node scripts/automation/codex-refinement-step.mjs 2>&1 | Out-String).Trim()
+      $refinementText = (& node scripts/automation/codex-refinement-step.mjs 2> (Join-Path $NightTempDir 'refinement.stderr.log') | Out-String).Trim()
       $refinementExit = $LASTEXITCODE
     }
     Log $refinementText
@@ -290,7 +290,16 @@ try {
     try { $refinement = $refinementText | ConvertFrom-Json } catch {}
     $allowedNextSteps = if ($ResumeSlug) { $workspaceSteps } else { @("save_drafts") }
     if ($refinementExit -ne 0 -or -not $refinement -or -not $refinement.ok -or $refinement.runId -ne $RunId -or $refinement.nextStep -notin $allowedNextSteps) {
-      $exitCode = Record-ContractOutcome "fail" "outer_refinement_failed" $refinementText
+      $detail = "exit=$refinementExit"
+      $failedSlug = ""
+      if ($refinement -and $refinement.runId -eq $RunId) {
+        if ($refinement.slug -match '^20\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*$') { $failedSlug = $refinement.slug }
+        if ($refinement.reason -match '^[a-z0-9_:-]+$') { $detail += " reason=$($refinement.reason)" }
+        if ($refinement.step -match '^chatgpt_turn[1-6]_[a-z]+$') { $detail += " step=$($refinement.step) attempt=$($refinement.attempt)" }
+        $checks = @($refinement.failedChecks | Where-Object { $_ -match '^[a-z0-9_]+$' })
+        if ($checks.Count) { $detail += " checks=$($checks -join ',')" }
+      }
+      $exitCode = Record-ContractOutcome "fail" "outer_refinement_failed" $detail $failedSlug
       exit $exitCode
     }
     $Prompt += "`n`n外側の本文工程の対象slug: $($refinement.slug)。このslugを --slug に指定し、$($refinement.nextStep)から再開する。doneの工程・画像・合格済み検品を維持し、再生成しない。"

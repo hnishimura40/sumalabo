@@ -72,19 +72,35 @@ export function parseReaderTranslationPlan(source = "") {
   return { hasSection: Boolean(section), terms };
 }
 
-function firstUseExplained(source, term) {
-  const publicMaterial = stripNonPublicMaterial(source);
+function findFirstUse(publicMaterial, term) {
   const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const termPattern = /^[A-Za-z0-9 _+.-]+$/u.test(term)
     ? `(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`
     : escaped;
   const match = new RegExp(termPattern, "iu").exec(publicMaterial);
-  if (!match) return false;
+  return match && { match, termPattern };
+}
+
+function firstUseExplained(publicMaterial, firstUse) {
+  if (!firstUse) return false;
+  const { match, termPattern } = firstUse;
   const around = publicMaterial.slice(Math.max(0, match.index - 30), match.index + match[0].length + 130);
   const plainNouns = "仕組み|ソフト|道具|機能|サービス|制度|技術|作業場|呼び名|こと|無料版|種類|設計方式|設定画面|作り方|考え方";
   const explainedAfter = new RegExp(`[（(][^）)\\n]{3,90}[）)]|(?:とは|というのは|は、|は「|ここでいう|つまり|ざっくり言えば|普通の言葉でいうと).{2,100}(?:${plainNouns})`, "u").test(around);
-  const explanationBefore = new RegExp(`(?:${plainNouns}).{0,45}[（(]?(?:\\*\\*)?${termPattern}(?:\\*\\*)?[）)]?`, "iu").test(around);
-  return explainedAfter || explanationBefore;
+  const explanationBefore = new RegExp(`(?:${plainNouns})[^。！？\\n]{0,45}[（(]?(?:\\*\\*)?${termPattern}(?:\\*\\*)?[）)]?`, "iu").test(around);
+  // Also recognize definitions attached to the term in ordinary prose.
+  // Bound these checks to the first use and its own sentence.
+  const before = publicMaterial.slice(Math.max(0, match.index - 120), match.index)
+    .split(/[。！？\n<>]/u).at(-1).replace(/\*\*/g, "").trimEnd();
+  const after = publicMaterial.slice(match.index + match[0].length, match.index + match[0].length + 120)
+    .split(/[。！？\n<>]/u, 1)[0].replace(/\*\*/g, "").trimStart();
+  const descriptionAfter = /^(?:とは|は)[、,]?.{4,90}(?:部分|場所|範囲|契約|割合|手順|段階|役割|方法)(?:の一つ)?(?:です(?:[、,]|$)|[、,]|$)/u.test(after);
+  const namedDescription = /^(?:[」』])?と(?:呼(?:ぶ|び)|して|定義する|い(?:う|います))/u.test(after)
+    && /(?:割合|範囲|契約|(?:する|進める)(?:部分|AI|仕組み))を[、,]?\s*[「『]?$/u.test(before);
+  const actionBefore = /(?:[^、,「『]{2,45}を[^、,「『]{0,32}(?:突き合わせる|数え上げる|読み取る|置いておく)|数えて合計を出す)\s*$/u.test(before);
+  const accessExplanationBefore = /(?:プレビュー|ベータ(?:版)?|先行提供)$/u.test(match[0])
+    && /(?:正式(?:な)?(?:提供|公開|リリース)|審査|招待|承認|選ばれた).{0,65}(?:試せる|使える|利用できる|参加できる)\s*$/u.test(before);
+  return explainedAfter || explanationBefore || descriptionAfter || namedDescription || actionBefore || accessExplanationBefore;
 }
 
 export function validatePlannedTermExplanations(article, planSource) {
@@ -99,10 +115,17 @@ export function validatePlannedTermExplanations(article, planSource) {
     return { plan, issues };
   }
   if (plan.terms.length === 1 && /^(?:なし|専門用語なし)$/u.test(plan.terms[0].term)) return { plan, issues };
+  const publicMaterial = stripNonPublicMaterial(article);
   for (const { term } of plan.terms) {
-    if (!firstUseExplained(article, term)) {
-      issues.push(issue("jargon_first_use_unexplained", "major", `専門用語「${term}」が、本文の初出付近で普通の日本語に説明されていません。`));
-    }
+    const firstUse = findFirstUse(publicMaterial, term);
+    if (firstUseExplained(publicMaterial, firstUse)) continue;
+    const index = firstUse?.match.index;
+    const lineStart = index > 0 ? publicMaterial.lastIndexOf("\n", index - 1) + 1 : 0;
+    const line = index === undefined ? null : publicMaterial.slice(lineStart).split(/\r?\n/, 1)[0];
+    issues.push({
+      ...issue("jargon_first_use_unexplained", "major", `専門用語「${term}」が、本文の初出付近で普通の日本語に説明されていません。`),
+      term, line,
+    });
   }
   return { plan, issues };
 }
