@@ -109,3 +109,8 @@ export function buildMallLink(store: MallStore, rawUrl: string): { href: string;
     `&pl_id=${encodeURIComponent(p.plId)}&url=${encodeURIComponent(rawUrl)}`;
   return { href, affiliate: true };
 }
+
+// Spacefast（Automattic提携プログラム・2026-12-02 受領）。すまラボ専用の英語ランディングページに着地する。
+// 使う場所は src/components/article/SpacefastCTA.astro（rel="sponsored noopener"・ボタン文言の末尾に「（広告）」）。
+// 公式ドキュメント・料金表・発表記事などの出典リンクには使わない。
+export const spacefastAffiliateUrl = "https://automattic.pxf.io/X4MVL3";
