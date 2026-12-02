@@ -32,6 +32,9 @@ export type CapabilityKey=typeof capabilityAxes[number]['key'];
 const googlePlans='https://gemini.google/jp/subscriptions/?hl=ja';
 const googleTasks='https://support.google.com/gemini/answer/17094507?hl=en';
 const chatPlans='https://chatgpt.com/pricing/';
+export const chatgptJapanPricingUrl='https://chatgpt.com/ja-JP/pricing/';
+export const chatgptChatModelsUrl='https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt';
+export const chatgptLunaNote='無料版・Goは、日本向け料金表にGPT-6 Luna、通常Chatの公式ヘルプにGPT-5.6 Lunaと記載されています。実際に使えるモデルは、利用中のアカウントのChat画面で確認してください。';
 const chatTools='https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview';
 const claudePlans='https://claude.com/ja/pricing';
 const claudeImages='https://support.claude.com/en/articles/9002504-can-claude-produce-images';
@@ -108,7 +111,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
 
 export const serviceModelRows=[
  {id:'gemini',name:'Gemini',models:'無料：Auto／AI Plus：Gemini 4 Hydrogen／Pro：Neon／Ultra：Carbon',access:'無料は自動選択。AI PlusはHydrogen、ProはNeon・Hydrogen、UltraはCarbonとNeonの上位アクセス。',media:'画像：Nano Banana／動画：Gemini Omni／音楽：Lyria',note:'日本の個人向けプランで確認。アプリの自動選択と、APIのモデル名・評価条件は別。',checkedAt:'2026-11-19',source:googlePlans},
- {id:'chatgpt',name:'ChatGPT',models:'無料・Go：GPT-5.6 Luna／Chat：GPT-6.2（Sol調整版）／Pro推論：GPT-6 Pro。Work・Codex：GPT-6.2 Astra・Sol',access:'11/23からPlus・Pro・Business・EnterpriseのChatにもGPT-6.2を世界順次提供。Instant・Thinkingが対象で、Pro推論はGPT-6 Proのまま。Work・Codexのモデルと枠は別。',media:'画像生成・Liveは別の機能。Soraは提供終了。',note:'Chat向け6.2は会話用のSol調整版。Astra・Solの外部API評価の点数や設定を、そのままChatへ当てはめない。無料・Goは今回のChat展開の対象外。',checkedAt:'2026-11-25',source:'https://help.openai.com/en/articles/6825453-chatgpt-release-notes',extraSource:'https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt'},
+ {id:'chatgpt',name:'ChatGPT',models:'無料・Go：Luna（公式案内に差）／有料のChat：GPT-6.2／Work・Codex：GPT-6.2 Astra・Sol',access:'通常Chatは対象の有料プランでGPT-6.2のInstant・Thinkingを順次提供。Pro推論はGPT-6 Pro。Work・Codexはプランや設定に応じてAstra・Solを選べます。',media:'画像生成・Liveは別の機能。Soraは提供終了。',note:chatgptLunaNote+' 外部ベンチマークはAPIモデルの評価です。',checkedAt:'2026-12-02',source:chatgptChatModelsUrl,extraSource:chatgptJapanPricingUrl},
  {id:'claude',name:'Claude',models:'Haiku 5.5／Sonnet 5.5／Opus 5.5／Fable 5.2',access:'軽い仕事はHaiku、日常はSonnet、複雑な仕事はOpus・Fable。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。',media:'図解：HTML/SVG／Motion：コードのアニメ。写真生成モデルはなし。',note:'FableとOpusは別モデル。APIクレジットでアプリの使用量が増えるわけではない。',checkedAt:'2026-11-21',source:'https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings',extraSource:'https://claude.com/ja/pricing'},
  {id:'grok',name:'Grok',models:'Grok 4.7',access:'会話・コードを担当。推論量はlow〜xhigh。画像・映像には別モデルを使う。',media:'画像：Grok Imagine Image 2.0／動画：Video 1.5／音声：Voice',note:'Web・X検索は検索ツールで情報を取得する。',source:'https://docs.x.ai/developers/models'},
  {id:'copilot',name:'Copilot',models:'GPT系／Claude系（Researcherのモデル選択）',access:'Microsoft 365の対象ライセンス。Claudeの利用は管理者設定、Model CouncilはFrontier。',media:'画像作成／Clipchamp素材編集／生成クリップは米国先行',note:'Copilot全体に一つの固定モデル名・点数は付けない。',source:'https://support.microsoft.com/en-us/microsoft-365-copilot/use-model-council-with-researcher-in-microsoft-365-copilot'},

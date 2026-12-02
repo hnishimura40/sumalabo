@@ -51,7 +51,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
                     <p>{row.note}</p>
                     <div class="evidence-row-sources">
                       <a href={row.source} target="_blank" rel="noopener noreferrer">モデル・提供条件の公式根拠 ↗</a>
-                      {row.extraSource && <a href={row.extraSource} target="_blank" rel="noopener noreferrer">{row.id === 'chatgpt' ? 'Chatで使うモデル・プランの公式根拠' : 'プラン・提供面の追加資料'} ↗</a>}
+                      {row.extraSource && <a href={row.extraSource} target="_blank" rel="noopener noreferrer">{row.id === 'chatgpt' ? '日本向けの公式料金・機能表' : 'プラン・提供面の追加資料'} ↗</a>}
                       {row.id === 'muse' && <a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse" target="_blank" rel="noopener noreferrer">Spark 1.3の公開設計 ↗</a>}
                     </div>
                   </div>
