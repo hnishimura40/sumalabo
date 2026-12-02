@@ -18,6 +18,8 @@ const endings = /されました|しました|できます|できました|ま�
 const fixedPhrases = new RegExp([englishNames.source, articleTerms, quantities.source, endings.source].join("|"), "gu");
 const opening = /[（「『【〈《〔(]$/u;
 const closing = /^[、。！？％：・…）」』】〉》〕,.;:!?)]/u;
+const particle = /^[のがをはにでとへも]$/u;
+const endsInWord = /[\p{Letter}\p{Number}]$/u;
 
 const textTags = new Set(["h1", "h2", "h3", "h4", "p", "li", "figcaption", "th", "td", "summary", "pre"]);
 const excludedTags = new Set(["script", "style", "svg", "textarea", "template", "button"]);
@@ -35,7 +37,8 @@ function groupWords(text: string) {
   for (const { segment, index } of words.segment(text)) {
     const previous = groups.at(-1);
     if (previous && (fixed.some(phrase => phrase.start < index && index < phrase.end)
-      || opening.test(previous) || (closing.test(segment) && !/\s$/u.test(previous)))) {
+      || opening.test(previous) || (closing.test(segment) && !/\s$/u.test(previous))
+      || (particle.test(segment) && endsInWord.test(previous)))) {
       groups[groups.length - 1] += segment;
     } else {
       groups.push(segment);
