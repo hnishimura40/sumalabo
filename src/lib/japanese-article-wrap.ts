@@ -8,7 +8,7 @@ const japanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const englishNames = /Claude Code|GitHub Pages|Windows 11|HTTP 200|sf 0\.10\.0|Traffic stats|Page enhancements/u;
 // Longer phrases come first so shorter alternatives cannot split them.
 const articleTerms = [
-  "知っておくこと[①②③]", "再公開が止まったら", "止める設定", "公開の手順",
+  "知っておくこと[①②③]", "Windowsで(?=再公開が止まったら)", "再公開が止まったら", "止める設定", "公開の手順",
   "再公開", "画面サイズ", "閲覧計測", "設定ファイル", "ファイル権限", "公開範囲",
   "切り戻し", "サインイン", "依頼文", "プライバシー", "無料プラン", "静的HTML",
   "読み込み", "管理画面", "検索エンジン", "検索結果", "実行結果", "独自ドメイン",
@@ -18,8 +18,6 @@ const endings = /されました|しました|できます|できました|ま�
 const fixedPhrases = new RegExp([englishNames.source, articleTerms, quantities.source, endings.source].join("|"), "gu");
 const opening = /[（「『【〈《〔(]$/u;
 const closing = /^[、。！？％：・…）」』】〉》〕,.;:!?)]/u;
-const particle = /^[のがをはにでとへも]$/u;
-const endsInWord = /[\p{Letter}\p{Number}]$/u;
 
 const textTags = new Set(["h1", "h2", "h3", "h4", "p", "li", "figcaption", "th", "td", "summary", "pre"]);
 const excludedTags = new Set(["script", "style", "svg", "textarea", "template", "button"]);
@@ -37,8 +35,7 @@ function groupWords(text: string) {
   for (const { segment, index } of words.segment(text)) {
     const previous = groups.at(-1);
     if (previous && (fixed.some(phrase => phrase.start < index && index < phrase.end)
-      || opening.test(previous) || (closing.test(segment) && !/\s$/u.test(previous))
-      || (particle.test(segment) && endsInWord.test(previous)))) {
+      || opening.test(previous) || (closing.test(segment) && !/\s$/u.test(previous)))) {
       groups[groups.length - 1] += segment;
     } else {
       groups.push(segment);
