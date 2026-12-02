@@ -88,6 +88,21 @@ test("固定ラベルがなくても、4つの要点と前半の読者条件が�
   assert.equal(result.hasMarkedAudience, true);
 });
 
+test("冒頭で名前に先立って役割を説明できる", () => {
+  const body = naturalArticle.replace(
+    'eSIMは、カードを挿さずスマホに通信契約を設定する仕組みです。',
+    '新機能の概要を整理します。',
+  );
+  const lead = '開発元が、プログラムの不具合を探す仕組み「Project C2」を発表しました。';
+  const explained = '# Project C2の発表\n\n' + lead + '\n\n' + body;
+  const generic = explained.replace('プログラムの不具合を探す仕組み', '新しい仕組み');
+  const titleOnly = '# ' + lead + '\n\n' + body;
+  assert.equal(validatePlainLanguageArticle(explained).ok, true);
+  for (const missing of [generic, titleOnly]) {
+    assert.ok(validatePlainLanguageArticle(missing).issues.some(({ code }) => code === "subject_definition_missing"));
+  }
+});
+
 test("マーカーだけの要点と記事後半の読者条件では通らない", () => {
   const late = "設定の手順を読み進めます。".repeat(150);
   const incomplete = naturalArticle

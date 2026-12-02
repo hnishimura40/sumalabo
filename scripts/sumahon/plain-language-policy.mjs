@@ -140,7 +140,13 @@ export function validatePlainLanguageArticle(source = "", { requireNewsStructure
 
     const hasWhatIs = /(?:そもそも.{0,40}(?:とは|って何)|これは何[？?]?|^|。)(?:[^。]{0,90})(?:とは|というのは|は、)(?:[^。]{2,100})(?:サービス|制度|技術|ソフト|道具|製品|機能|仕組み|開発環境|こと)/u.test(early)
       || /^##\s*(?:そもそも|これは何)/m.test(publicMaterial);
-    if (!hasWhatIs) issues.push(issue("subject_definition_missing", "major", "冒頭で『そもそも何か』を専門知識ゼロの読者向けに説明できていません。"));
+    // Also accept an introductory description before the quoted name. A
+    // category or adjective alone (e.g. 新機能「X」) explains no purpose.
+    const lead = visibleArticleText(publicMaterial.split(/<Summary30\b|^##\s/m, 1)[0].replace(/^#\s+.+$/gm, "")).slice(0, 1500);
+    const describesNamedSubject = /[^。！？「」『』]{2,70}を[^。！？「」『』]{0,32}(?:する|できる|探す|調べる|読み取る|見つける|守る|作る|減らす|まとめる)(?:ための)?(?:サービス|制度|技術|ソフト|道具|製品|機能|仕組み|開発環境)\s*[「『][^」』。]{2,60}[」』]/u.test(lead);
+    if (!hasWhatIs && !describesNamedSubject) {
+      issues.push(issue("subject_definition_missing", "major", "冒頭で主題が何をするものか説明してください。「Xとは、…を調べる仕組みです」「…を調べる仕組み『X』」のように書けます。"));
+    }
 
     if (!hasScope("relevant") && !/(?:関係がある人|こんな人に関係)/u.test(publicMaterial)) {
       issues.push(issue("relevant_people_missing", "major", "記事前半に『関係がある人』がありません。"));
