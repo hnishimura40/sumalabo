@@ -1,9 +1,22 @@
 ---
 // Spacefastを始めるボタン（2026-12-02 から広告リンク）。
 // 広告リンクは src/config/affiliate.ts の spacefastAffiliateUrl で一元管理する。
+// 2026-12-02: Spacefastが作った、すまラボ読者向けの提携ページ（英語）の画面写真を小さく添える。
+// 枠の中のリンクは広告ボタン1つだけ（画像にはリンクを付けない）。
+// スマホ幅（599px以下）では、ロゴと見出しが読めるよう、PC幅の写真の左上を切り出した版を出す。
 import { spacefastAffiliateUrl } from "../../config/affiliate";
+
+const shotAlt = "Spacefastのすまラボ読者向けページの冒頭。「spacefast × Sumalabo」のロゴ、「For Sumalabo readers」の表示、英語の見出し「Put what your AI makes online.」が並ぶ。";
 ---
 <aside class="spacefast-cta" aria-label="Spacefastの公式申込先（広告）">
+  <div class="spacefast-cta-partner">
+    <p class="spacefast-cta-heading">Spacefastに、<wbr />すまラボ読者向けの<wbr />ページが<wbr />できました</p>
+    <p class="spacefast-cta-lang">英語のページです。<wbr />日本語版は<wbr />準備中と<wbr />聞いています。</p>
+    <picture class="spacefast-cta-shot">
+      <source media="(max-width: 599px)" srcset="/images/partners/spacefast-sumalabo-pc-crop.webp" width="360" height="280" />
+      <img src="/images/partners/spacefast-sumalabo-pc.webp" width="800" height="500" alt={shotAlt} loading="lazy" decoding="async" />
+    </picture>
+  </div>
   <a class="feature-button" href={spacefastAffiliateUrl} target="_blank" rel="sponsored noopener">
     Spacefast公式サイトで始める（広告）
   </a>
@@ -17,6 +30,44 @@ import { spacefastAffiliateUrl } from "../../config/affiliate";
     border: 1px solid var(--feature-line);
     border-radius: var(--radius-lg);
     text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .spacefast-cta-partner {
+    margin: 0 0 1rem;
+  }
+
+  .spacefast-cta :is(.spacefast-cta-heading, .spacefast-cta-lang) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .spacefast-cta .spacefast-cta-heading {
+    margin: 0;
+    color: var(--fg);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .spacefast-cta .spacefast-cta-lang {
+    margin: .25rem 0 .75rem;
+  }
+
+  .spacefast-cta-shot img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin-inline: auto;
+    border: 1px solid var(--feature-line);
+    border-radius: var(--radius-md, 8px);
+  }
+
+  @media (max-width: 599px) {
+    .spacefast-cta-shot img {
+      max-width: 360px;
+    }
   }
 
   .spacefast-cta a {
