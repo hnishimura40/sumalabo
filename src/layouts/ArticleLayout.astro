@@ -188,7 +188,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
 >
   <script type="application/ld+json" set:html={inlineJson(articleSchema)} />
   <script type="application/ld+json" set:html={inlineJson(breadcrumbSchema)} />
-  <ArticleReadingFlow enabled={article.slug === "202611-spacefast-cli-hands-on"}>
+  <ArticleReadingFlow enabled prose={article.slug !== "202611-spacefast-cli-hands-on"}>
   <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
     {!isGithubEditorial && !isAssistantEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">{siteConfig.siteName}</a>
@@ -842,6 +842,18 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     font-size: 17px;
     line-height: 1.85;
     overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 720px) {
+    .article-shell :global(.article-reading-text) {
+      line-break: strict;
+      overflow-wrap: anywhere;
+      word-break: keep-all;
+    }
+
+    .article-shell :global(.article-reading-text .article-reading-unit) {
+      white-space: nowrap;
+    }
   }
 
   .article-shell--comparison .article-content {
