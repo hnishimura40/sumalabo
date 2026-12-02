@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { aiPolicy } from "./ai-article-v2.mjs";
@@ -104,19 +104,35 @@ export function refineStep(state, step, pick, { env, runId, temp }) {
       encoding: "utf8", timeout: timeoutMs, maxBuffer: 8 * 1024 * 1024, windowsHide: true,
     });
     writeFileSync(events, result.stdout || "", "utf8");
-    if (result.error || result.status !== 0) throw new Error(`codex_refinement_${step.name}_failed:${result.error?.code || result.status}`);
+    if (result.error || result.status !== 0) {
+      throw Object.assign(new Error(`codex_refinement_${step.name}_failed:${result.error?.code || result.status}`), {
+        diagnostics: { step: step.name, attempt, failedChecks: ["codex_process_failed"] },
+      });
+    }
+    const attemptReport = `${base}.attempt${attempt}.health.json`;
     const health = runNode("chatgpt-response-health.mjs", [
-      "--input", events, "--codex-jsonl", "--output", output, "--report", report, "--step", step.name,
+      "--input", events, "--codex-jsonl", "--output", output, "--report", attemptReport, "--step", step.name,
       "--attempt", String(attempt), "--original-prompt", original, "--retry-prompt", retry,
-      ...(step.name === "chatgpt_turn5_final" ? ["--reader-plan", path.join(path.dirname(output), "editorial_selection.md")] : []),
-    ], env);
+      ...(step.name === "chatgpt_turn5_final" ? [
+        "--reader-plan", path.join(path.dirname(output), "editorial_selection.md"),
+        ...(attempt === 2 ? ["--prior-codex-jsonl", `${base}.attempt1.codex.jsonl`] : []),
+      ] : []),
+    ], env, `${base}.attempt${attempt}.health.log`);
+    if (existsSync(attemptReport)) copyFileSync(attemptReport, report);
     if (health === 0) {
       if (step.name === "chatgpt_turn2_selection" && /^判定[:：]\s*不採用\s*$/m.test(readFileSync(output, "utf8"))) {
         throw new Error("night_refinement_editorial_rejected");
       }
       return report;
     }
-    if (health !== 12) throw new Error(`codex_refinement_${step.name}_health_failed:${health}`);
+    if (health !== 12 || attempt === 2) {
+      const failedChecks = existsSync(attemptReport)
+        ? JSON.parse(readFileSync(attemptReport, "utf8")).failureCodes || []
+        : ["response_health_process_failed"];
+      throw Object.assign(new Error(`codex_refinement_${step.name}_health_failed:${health}`), {
+        diagnostics: { step: step.name, attempt, failedChecks },
+      });
+    }
   }
   throw new Error(`codex_refinement_${step.name}_retry_exhausted`);
 }
@@ -147,10 +163,12 @@ export function runNightRefinement(pick, { runId, startedAt, temp } = {}) {
     if (gate !== 0) throw new Error(`night_refinement_draft_gate_failed:${gate}`);
     return { ok: true, slug, runId, bodyFigures: 8, nextStep: "save_drafts" };
   } catch (error) {
+    const failure = { reason: error.message, ...error.diagnostics };
     writeFileSync(handoff, JSON.stringify({
-      schemaVersion: 1, slug, runId, status: "failed", createdAt: new Date().toISOString(), errorReason: error.message,
+      schemaVersion: 1, slug, runId, status: "failed", createdAt: new Date().toISOString(), errorReason: failure.reason,
+      ...error.diagnostics,
     }) + "\n", { flag: "wx" });
-    return { ok: false, slug, runId, reason: error.message };
+    return { ok: false, slug, runId, ...failure };
   }
 }
 
@@ -165,7 +183,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     console.log(JSON.stringify(result));
     process.exitCode = result.ok ? 0 : 30;
   } catch (error) {
-    console.log(JSON.stringify({ ok: false, reason: error.message }));
+    console.log(JSON.stringify({ ok: false, runId: process.env.SUMALABO_NIGHT_RUN_ID, reason: error.message }));
     process.exitCode = 30;
   }
 }

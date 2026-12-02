@@ -48,6 +48,54 @@ test("night final copy with missing reader guidance is returned for a targeted r
   assert.match(retryPrompt, /専門用語「本登録」/);
 });
 
+test("夜間本文の用語修正は対象行だけを置き換え、本文全体を再検査する", () => {
+  const terms = "## 読者翻訳設計\n- 限定プレビュー → 正式発表前に選ばれた利用者が試す段階";
+  const lead = [
+    "# 新サービスの提供条件",
+    "資料から文字を読み取るサービス「文書読み取り」が発表されました。",
+    "",
+    '<p data-reader-scope="relevant">仕事で資料を読む人は利用条件を確認してください。</p>',
+    '<p data-reader-scope="unaffected">今の仕事で資料を扱わない人は、対応を急ぐ必要はありません。</p>',
+    "",
+    "<Summary30>",
+    '<li data-summary-point="subject">資料の文字を読み取ります。</li>',
+    '<li data-summary-point="context">提供は限定プレビューです。日本から参加できるかは未確認です。</li>',
+    '<li data-summary-point="audience">仕事で資料を読む人に関係します。</li>',
+    '<li data-summary-point="answer">申込みの条件を確認します。</li>',
+    "</Summary30>",
+  ].join("\r\n");
+  const text = lead + "\r\n\r\n" + completeReport.repeat(5);
+  const priorCodexTurn = { text, source: "codex_exec_jsonl" };
+  const options = { step: "chatgpt_turn5_final", readerPlan: terms };
+  const first = runHealthCheck({ ...options, codexTurn: priorCodexTurn });
+  assert.deepEqual(first.failureCodes, ["jargon_first_use_unexplained"]);
+  assert.match(first.retryPrompt, /対象行/);
+  assert.ok(first.retryPrompt.includes(JSON.stringify(text)));
+
+  const checkRetry = (edits) => runHealthCheck({
+    ...options, attempt: 2, priorCodexTurn,
+    codexTurn: { text: JSON.stringify({ edits }), source: "codex_exec_jsonl" },
+  });
+  const original = "提供は限定プレビューです。日本から参加できるかは未確認です。";
+  const corrected = "提供は限定プレビュー（正式提供前に審査を通った利用者が試せる段階）です。日本から参加できるかは未確認です。";
+  const edit = { line: 9, text: corrected };
+  const second = checkRetry([edit]);
+  assert.equal(second.metrics.healthy, true, second.metrics.reasons.join(", "));
+  assert.equal(second.extracted.text, text.replace(original, corrected));
+  assert.ok(checkRetry([{ ...edit, text: original }]).failureCodes.includes("jargon_first_use_unexplained"));
+  for (const edits of [
+    [edit, { line: 2, text: "別の冒頭にします。" }],
+    [{ ...edit, line: 2 }],
+    [{ ...edit, text: "提供は<em>限定プレビュー</em>です。" }],
+    [{ ...edit, text: "提供は見送られました。" }],
+  ]) {
+    const rejected = checkRetry(edits);
+    assert.equal(rejected.metrics.healthy, false);
+    assert.ok(rejected.failureCodes.includes("night_term_repair_invalid"));
+    assert.equal(rejected.extracted.text, text);
+  }
+});
+
 function message(id, role, text, createTime) {
   return {
     id,

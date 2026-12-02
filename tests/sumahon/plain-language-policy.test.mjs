@@ -121,6 +121,34 @@ test("読者翻訳設計の専門語を初出説明へ結び付ける", () => {
   assert.equal(validatePlannedTermExplanations(bad, plan).issues.filter((item) => item.code === "jargon_first_use_unexplained").length, 2);
 });
 
+test("先行公開の条件を日本語の自然な語順で説明できる", () => {
+  const plan = "## 読者翻訳設計\n- 限定プレビュー → 正式な提供の前に審査を通った利用者が試せる段階";
+  const good = '<li data-summary-point="context">正式提供前に審査を通った利用者が試せる限定プレビューで、日本から参加できるかは未確認です。</li>';
+  assert.deepEqual(validatePlannedTermExplanations(good, plan).issues, []);
+  for (const bad of [
+    "提供は新しい限定プレビューです。",
+    "招待された人は先に試せることがあります。提供は限定プレビューです。",
+  ]) {
+    assert.equal(validatePlannedTermExplanations(bad, plan).issues[0]?.code, "jargon_first_use_unexplained");
+  }
+});
+
+test("定義を表す述語や用語に直接かかる説明を認識する", () => {
+  for (const [term, explanation, article] of [
+    ["コア", "CPUの中で計算を担当する部分", "**コア**は、CPUの中で計算を担当する部分の一つです。"],
+    ["メモリ", "処理に使うデータを置く場所", "**メモリ**は、処理に使うデータを一時的に置いておく場所です。"],
+    ["無料枠", "料金を払わずに使える範囲", "**無料枠**は料金を払わずに使える範囲、という説明に続きます。"],
+    ["合格率", "基準を満たした試行の割合", "基準を満たした試行の割合を**合格率**として比較しました。"],
+    ["AIエージェント", "割り当てられた作業を進めるAI", "割り当てられた作業を進めるAIを、**AIエージェント**と呼びます。"],
+    ["照合", "別々の資料を突き合わせること", "別々の資料を突き合わせる**照合**を行いました。"],
+    ["集計", "決めた条件で数えて合計を出すこと", "決めた条件で数えて合計を出す**集計**の結果です。"],
+  ]) {
+    const plan = `## 読者翻訳設計\n- ${term} → ${explanation}`;
+    assert.deepEqual(validatePlannedTermExplanations(article, plan).issues, [], term);
+    assert.equal(validatePlannedTermExplanations(`今回は${term}を調べました。`, plan).issues[0]?.code, "jargon_first_use_unexplained");
+  }
+});
+
 test("内部工程の文脈だけを検出し、正当なsystem/prompt/veto記事は誤検出しない", () => {
   const leaks = `図のポイント（コピー可能）\nスカウト元の見出しではこうです。\nこの記事の自動公開を停止してください。`;
   assert.equal(scanInternalResidue(leaks).length, 3);

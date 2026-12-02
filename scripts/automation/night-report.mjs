@@ -80,6 +80,9 @@ export function buildReport(slug) {
     ? (state?.humanInterventionReason || entry?.humanInterventionReason || "manual_intervention")
     : (unattendedCompleted ? "なし" : contractOutcome?.reason || state?.haltReason || "成否契約未達");
   lines.push("- 無人完走できたか: " + (unattendedCompleted ? "はい" : "いいえ") + " / 人の介入: " + (humanIntervention ? "あり" : "なし") + " / 理由: " + interventionReason);
+  if (contractOutcome?.reason === "outer_refinement_failed" && /^exit=-?\d+(?: [a-z]+=[a-z0-9_,:-]+)*$/i.test(contractOutcome.detail || "")) {
+    lines.push("- 本文工程の失敗詳細 " + contractOutcome.detail);
+  }
   lines.push(`- 契約判定: 本体${primaryStatus === "success" ? "成功" : "失敗"}／X${secondaryStatus === "success" ? "成功" : secondaryStatus === "not_run" ? "未実行" : "失敗"}`);
   lines.push(`- notify: ${searchNotify?.status || "not_run"}${searchNotify?.reason ? `（${searchNotify.reason}）` : ""}`);
   lines.push("");
