@@ -1,8 +1,13 @@
-<aside class="spacefast-cta" aria-label="Spacefastの公式申込先">
-  <a class="feature-button" href="https://my.spacefast.com/start" target="_blank" rel="noopener">
-    Spacefast公式サイトで始める
+---
+// Spacefastを始めるボタン（2026-12-02 から広告リンク）。
+// 広告リンクは src/config/affiliate.ts の spacefastAffiliateUrl で一元管理する。
+import { spacefastAffiliateUrl } from "../../config/affiliate";
+---
+<aside class="spacefast-cta" aria-label="Spacefastの公式申込先（広告）">
+  <a class="feature-button" href={spacefastAffiliateUrl} target="_blank" rel="sponsored noopener">
+    Spacefast公式サイトで始める（広告）
   </a>
-  <p>無料のPersonalはカード登録不要です。</p>
+  <p>無料のPersonalはカード登録不要です。リンク先は英語のページです。</p>
 </aside>
 
 <style>

@@ -489,28 +489,65 @@ function checkImageStage(slug, mdx) {
 //   (1) 生のアフィリエイトリンク URL（各 ASP / モールのアフィリエイトドメイン）
 //   (2) アフィリエイト系コンポーネントの使用（ProductCard / CTABox / AffiliateLinks。
 //       ID 設定後にリンクが自動有効化されるため「広告枠あり」として扱う）
+// 広告リンクのドメインは src/config/affiliate.ts の affiliateLinkHosts（2026-12-02）。
+// 記事用部品（src/components/article/*.astro）のうち、このドメインか広告リンク用の設定値を使うものも
+// (2) として扱う（例: SpacefastCTA）。
 // ルール:
 //   - ニュースレーン（frontmatter type: news）に (1)(2) いずれかがあれば violation
 //     （ニュース記事には広告を入れない = 信頼と Discover 適性を守る）
+//   - 「やってみた・検証」は、運営者が自分で試したサービスに限り広告を入れてよい（2026-12-02 編集長決定）。
+//     frontmatter handsOnEvidence（試した記録）が無いまま (1)(2) を含めば violation
 //   - (1)(2) を含むのに frontmatter hasAffiliate: true が無ければ violation
-//     （広告表示ラベルが出ないままアフィリエイトを含む記事は公開不可）
+//     （記事の一番上にPR表示が出ないままアフィリエイトを含む記事は公開不可）
 //   - type: news で hasAffiliate: true も violation（ニュースにラベルは出さない）
-const AFFILIATE_URL_PATTERNS = [
-  { re: /af\.moshimo\.com/i, label: "もしもアフィリエイト" },
-  { re: /px\.a8\.net|a8ejpredirect/i, label: "A8.net" },
-  { re: /hb\.afl\.rakuten\.co\.jp/i, label: "楽天アフィリエイト" },
-  { re: /ck\.jp\.ap\.valuecommerce\.com/i, label: "バリューコマース" },
-  { re: /amzn\.to\//i, label: "Amazon 短縮リンク" },
-  { re: /amazon\.co\.jp\/[^\s"')>]*[?&]tag=/i, label: "Amazon アソシエイトタグ" },
-];
-const AFFILIATE_COMPONENT_RE = /<(ProductCard|CTABox|AffiliateLinks|ComparisonPriceButtons|RakutenAffiliateImage|MobileCarrierCTA|MnpMobileCarrierAds)\b/;
+// 判定はリンクのURLのホスト名の完全一致だけで行う（2026-12-02）。本文でドメイン名に触れるだけの文や、
+// 同じ会社の通常サイト（例 www.a8.net、network.mobile.rakuten.co.jp、item.rakuten.co.jp）は広告にしない。
+const AFFILIATE_COMPONENTS = ["ProductCard", "CTABox", "AffiliateLinks", "ComparisonPriceButtons", "RakutenAffiliateImage", "MobileCarrierCTA", "MnpMobileCarrierAds"];
+
+/** src/config/affiliate.ts の affiliateLinkHosts を読む（文字列リテラルの配列として書かれている前提） */
+export function loadAffiliateLinkHosts(file = path.join(REPO_ROOT, "src/config/affiliate.ts")) {
+  const src = readFileSync(file, "utf8");
+  const m = /export const affiliateLinkHosts\s*=\s*\[([\s\S]*?)\]/.exec(src);
+  if (!m) throw new Error("affiliateLinkHosts が src/config/affiliate.ts に見つかりません");
+  const hosts = [...m[1].matchAll(/"([a-z0-9.-]+)"/gi)].map((x) => x[1].toLowerCase());
+  if (!hosts.length) throw new Error("affiliateLinkHosts が空です");
+  return hosts;
+}
+
+/** 広告リンクを出す記事用部品の名前（固定リスト＋登録ドメインか広告リンクの設定値を使う部品） */
+export function loadAffiliateComponents(hosts, dir = path.join(REPO_ROOT, "src/components/article")) {
+  const names = new Set(AFFILIATE_COMPONENTS);
+  for (const f of existsSync(dir) ? readdirSync(dir) : []) {
+    if (!f.endsWith(".astro")) continue;
+    const src = readFileSync(path.join(dir, f), "utf8");
+    if (affiliateLinkHits(src, hosts).length || /\b\w+AffiliateUrl\b/.test(src)) names.add(f.replace(/\.astro$/, ""));
+  }
+  return [...names];
+}
+
+/** 文字列に含まれるURLのうち、広告リンクのホスト（完全一致）と Amazon の広告形式だけを返す */
+export function affiliateLinkHits(text, hosts) {
+  const hits = new Set();
+  for (const m of text.matchAll(/https?:\/\/[^\s"'<>)\]]+/gi)) {
+    let u;
+    try { u = new URL(m[0]); } catch { continue; }
+    const host = u.hostname.toLowerCase();
+    if (hosts.includes(host)) hits.add(host);
+    else if (host === "amzn.to") hits.add("amzn.to（Amazon 短縮リンク）");
+    else if (/(^|\.)amazon\.co\.jp$/.test(host) && u.searchParams.has("tag")) hits.add("Amazon アソシエイトタグ");
+  }
+  return [...hits];
+}
+
+const AFFILIATE_HOSTS = loadAffiliateLinkHosts();
+const AFFILIATE_COMPONENT_RE = new RegExp(`<(${loadAffiliateComponents(AFFILIATE_HOSTS).join("|")})\\b`);
 
 function checkAffiliate(slug, mdx) {
   if (!mdx) return;
   const { body, fm } = mdx;
   const label = `content/articles/${slug}.mdx`;
 
-  const linkHits = AFFILIATE_URL_PATTERNS.filter((p) => p.re.test(body)).map((p) => p.label);
+  const linkHits = affiliateLinkHits(body, AFFILIATE_HOSTS);
   const hasComponent = AFFILIATE_COMPONENT_RE.test(body);
   const hasAffiliateContent = linkHits.length > 0 || hasComponent;
 
@@ -518,23 +555,28 @@ function checkAffiliate(slug, mdx) {
   const fmCategory = fm ? frontmatterValue(fm, "category") : null;
   const fmHasAffiliate = fm ? frontmatterValue(fm, "hasAffiliate") : null;
 
-  if (fmType === "news" || fmCategory === "やってみた・検証") {
+  if (fmType === "news") {
     if (hasAffiliateContent) {
       const what = [...linkHits, ...(hasComponent ? ["アフィリエイト系コンポーネント"] : [])].join(" / ");
       report("violation", "affiliate-lane", label,
-        `ニュースレーンまたはhands-onの記事にアフィリエイトは入れられません（検出: ${what}）。hands-onにも当面は無広告原則を適用します`);
+        `ニュースレーンの記事にアフィリエイトは入れられません（検出: ${what}）`);
     }
     if (fmHasAffiliate === "true") {
       report("violation", "affiliate-lane", label,
-        "ニュースレーンまたはhands-onの記事に hasAffiliate: true は設定できません（当面は無広告の方針）");
+        "ニュースレーンの記事に hasAffiliate: true は設定できません（ニュースは無広告の方針）");
     }
     return;
+  }
+
+  if (fmCategory === "やってみた・検証" && hasAffiliateContent && !(fm && frontmatterValue(fm, "handsOnEvidence"))) {
+    report("violation", "affiliate-lane", label,
+      "「やってみた・検証」に広告リンクを入れられるのは、運営者が自分で試したサービスの記事だけです（frontmatter handsOnEvidence に試した記録が必要）");
   }
 
   if (hasAffiliateContent && fmHasAffiliate !== "true") {
     const what = [...linkHits, ...(hasComponent ? ["アフィリエイト系コンポーネント"] : [])].join(" / ");
     report("violation", "affiliate-disclosure", label,
-      `アフィリエイト(${what})を含むのに frontmatter に hasAffiliate: true がありません（記事冒頭の広告表示ラベルが出ない = 景表法ステマ規制違反のリスク）`);
+      `アフィリエイト(${what})を含むのに frontmatter に hasAffiliate: true がありません（記事の一番上にPR表示が出ない = 景表法ステマ規制違反のリスク）`);
   }
   if (!hasAffiliateContent && fmHasAffiliate === "true") {
     report("warning", "affiliate-disclosure", label,

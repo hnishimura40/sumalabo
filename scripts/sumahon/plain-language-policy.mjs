@@ -2,6 +2,8 @@ import {validateAiV2Mdx} from '../automation/ai-v2-checks.mjs';
 import {validateComparisonRenewal} from '../automation/comparison-renewal-checks.mjs';
 const SUMMARY_LABELS = ["これは何？", "何があった？", "誰に関係ある？", "結局どうなの？"];
 const SUMMARY_POINTS = ["subject", "context", "audience", "answer"];
+// 記事キットの SummaryPoints（src/components/article/kit/）は4つの問いを属性で受け取る（2026-12-02）
+const KIT_SUMMARY_PROPS = ["what", "happened", "who", "verdict"];
 
 function issue(code, severity, message) {
   return { code, severity, message };
@@ -156,8 +158,10 @@ export function validatePlainLanguageArticle(source = "", { requireNewsStructure
       issues.push(issue("summary30_missing", "major", "30秒サマリー（Summary30）がありません。"));
     } else {
       const points = usesMarkedSummary ? markedText(summary, "li", "data-summary-point") : null;
+      const kitPoints = summary.match(/<SummaryPoints\b[\s\S]*?\/>/u)?.[0] || null;
       const missing = SUMMARY_LABELS.filter((label, index) =>
-        points ? !points.has(SUMMARY_POINTS[index]) : !summary.includes(label));
+        kitPoints ? !new RegExp(`(?:^|\\s)${KIT_SUMMARY_PROPS[index]}="[^"]{2,}"`, "u").test(kitPoints)
+          : points ? !points.has(SUMMARY_POINTS[index]) : !summary.includes(label));
       if (missing.length) issues.push(issue("summary30_fields_missing", "major", `30秒サマリーの項目が不足しています: ${missing.join(" / ")}`));
     }
 

@@ -109,3 +109,22 @@ export function buildMallLink(store: MallStore, rawUrl: string): { href: string;
     `&pl_id=${encodeURIComponent(p.plId)}&url=${encodeURIComponent(rawUrl)}`;
   return { href, affiliate: true };
 }
+
+// Spacefast（Automattic提携プログラム・2026-12-02 受領）。すまラボ専用の英語ランディングページに着地する。
+// 使う場所は src/components/article/SpacefastCTA.astro（rel="sponsored noopener"・ボタン文言の末尾に「（広告）」）。
+// 公式ドキュメント・料金表・発表記事などの出典リンクには使わない。
+export const spacefastAffiliateUrl = "https://automattic.pxf.io/X4MVL3";
+
+/**
+ * 広告リンクとして扱うドメイン（2026-12-02）。記事ゲート scripts/sumalabo-gate.mjs がこの配列を読み、
+ * 記事本文や記事用部品（src/components/article/）にこのドメインのリンクがあれば「広告あり」と判定する。
+ * 直リンクで使う提携先を増やしたら、ここにドメインを足す。
+ * ゲートはこのファイルを文字列として読むため、文字列リテラルの配列のまま書く（変数・式を使わない）。
+ */
+export const affiliateLinkHosts = [
+  "hb.afl.rakuten.co.jp",
+  "af.moshimo.com",
+  "px.a8.net",
+  "ck.jp.ap.valuecommerce.com",
+  "automattic.pxf.io",
+];
