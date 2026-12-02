@@ -202,7 +202,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     {
       article.hasAffiliate && !usesSharedEditorial && (
         <p class="ad-disclosure" role="note">
-          {article.adDisclosure ? <><strong>PR</strong> {article.adDisclosure}</> : "本記事は広告（アフィリエイトリンク）を含みます。"}<a href="/disclosure/">広告掲載の方針</a>
+          <strong>PR</strong> {article.adDisclosure || "本記事は広告（アフィリエイトリンク）を含みます。"}<a href="/disclosure/">広告掲載の方針</a>
         </p>
       )
     }
