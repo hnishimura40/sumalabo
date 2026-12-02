@@ -500,14 +500,8 @@ function checkImageStage(slug, mdx) {
 //   - (1)(2) を含むのに frontmatter hasAffiliate: true が無ければ violation
 //     （記事の一番上にPR表示が出ないままアフィリエイトを含む記事は公開不可）
 //   - type: news で hasAffiliate: true も violation（ニュースにラベルは出さない）
-const AFFILIATE_URL_PATTERNS = [
-  { re: /af\.moshimo\.com/i, label: "もしもアフィリエイト" },
-  { re: /px\.a8\.net|a8ejpredirect/i, label: "A8.net" },
-  { re: /hb\.afl\.rakuten\.co\.jp/i, label: "楽天アフィリエイト" },
-  { re: /ck\.jp\.ap\.valuecommerce\.com/i, label: "バリューコマース" },
-  { re: /amzn\.to\//i, label: "Amazon 短縮リンク" },
-  { re: /amazon\.co\.jp\/[^\s"')>]*[?&]tag=/i, label: "Amazon アソシエイトタグ" },
-];
+// 判定はリンクのURLのホスト名の完全一致だけで行う（2026-12-02）。本文でドメイン名に触れるだけの文や、
+// 同じ会社の通常サイト（例 www.a8.net、network.mobile.rakuten.co.jp、item.rakuten.co.jp）は広告にしない。
 const AFFILIATE_COMPONENTS = ["ProductCard", "CTABox", "AffiliateLinks", "ComparisonPriceButtons", "RakutenAffiliateImage", "MobileCarrierCTA", "MnpMobileCarrierAds"];
 
 /** src/config/affiliate.ts の affiliateLinkHosts を読む（文字列リテラルの配列として書かれている前提） */
@@ -526,24 +520,34 @@ export function loadAffiliateComponents(hosts, dir = path.join(REPO_ROOT, "src/c
   for (const f of existsSync(dir) ? readdirSync(dir) : []) {
     if (!f.endsWith(".astro")) continue;
     const src = readFileSync(path.join(dir, f), "utf8");
-    if (hosts.some((h) => src.includes(h)) || /\b\w+AffiliateUrl\b/.test(src)) names.add(f.replace(/\.astro$/, ""));
+    if (affiliateLinkHits(src, hosts).length || /\b\w+AffiliateUrl\b/.test(src)) names.add(f.replace(/\.astro$/, ""));
   }
   return [...names];
 }
 
+/** 文字列に含まれるURLのうち、広告リンクのホスト（完全一致）と Amazon の広告形式だけを返す */
+export function affiliateLinkHits(text, hosts) {
+  const hits = new Set();
+  for (const m of text.matchAll(/https?:\/\/[^\s"'<>)\]]+/gi)) {
+    let u;
+    try { u = new URL(m[0]); } catch { continue; }
+    const host = u.hostname.toLowerCase();
+    if (hosts.includes(host)) hits.add(host);
+    else if (host === "amzn.to") hits.add("amzn.to（Amazon 短縮リンク）");
+    else if (/(^|\.)amazon\.co\.jp$/.test(host) && u.searchParams.has("tag")) hits.add("Amazon アソシエイトタグ");
+  }
+  return [...hits];
+}
+
 const AFFILIATE_HOSTS = loadAffiliateLinkHosts();
 const AFFILIATE_COMPONENT_RE = new RegExp(`<(${loadAffiliateComponents(AFFILIATE_HOSTS).join("|")})\\b`);
-const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 function checkAffiliate(slug, mdx) {
   if (!mdx) return;
   const { body, fm } = mdx;
   const label = `content/articles/${slug}.mdx`;
 
-  const linkHits = [...new Set([
-    ...AFFILIATE_URL_PATTERNS.filter((p) => p.re.test(body)).map((p) => p.label),
-    ...AFFILIATE_HOSTS.filter((h) => new RegExp(`https?://${escapeRe(h)}`, "i").test(body)),
-  ])];
+  const linkHits = affiliateLinkHits(body, AFFILIATE_HOSTS);
   const hasComponent = AFFILIATE_COMPONENT_RE.test(body);
   const hasAffiliateContent = linkHits.length > 0 || hasComponent;
 

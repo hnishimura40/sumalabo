@@ -1,4 +1,4 @@
-# 並走（shadow）の Windows タスクを登録・解除する。夜間本番のタスクには触れない。
+﻿# 並走（shadow）の Windows タスクを登録・解除する。夜間本番のタスクには触れない。
 #   powershell -ExecutionPolicy Bypass -File scripts\shadow\register-shadow-task.ps1             # 登録（毎日 9:30）
 #   powershell -ExecutionPolicy Bypass -File scripts\shadow\register-shadow-task.ps1 -Unregister # 解除
 # 一時的に止めるだけなら config\shadow-templates.json の enabled を false にする（タスクは残してよい）。
