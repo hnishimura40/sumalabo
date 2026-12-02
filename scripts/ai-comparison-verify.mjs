@@ -72,7 +72,7 @@ for (const id of payload.featured) {
  assert.ok(html.includes(`href="${route}"`), `Missing AI card link for ${id}`);
  const page=read(route);
  assert.match(page, /<table[^>]*service-plan-table/);
- assert.equal((page.match(/<details[^>]*service-faq/g)||[]).length, 3);
+ assert.equal((page.match(/<details[^>]*service-faq/g)||[]).length, id === "chatgpt" ? 4 : 3);
  assert.ok(payload.featured.filter(other=>other!==id).every(other=>page.includes(`href="/ai/services/${other}/"`)));
  pages.push([route,page]);
 }

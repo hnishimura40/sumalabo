@@ -1,4 +1,5 @@
 import type { ServiceGuide } from './types';
+import { chatgptChatModelsUrl, chatgptJapanPricingUrl, chatgptLunaNote } from '../ai-featured-guide';
 
 const work = ['ChatGPT WorkとCodexの利用条件', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'] as const;
 const dots = ['Dotsの利用条件と設定', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'] as const;
@@ -41,6 +42,7 @@ export default {
     links: [['共通の架空売上CSV', '/data/ai-service-guides/common-sales.csv'], ['提供されたChatGPTのExcel出力例', '/data/ai-service-guides/chatgpt-sales-example.xlsx']],
   },
   faqs: [
+    { question: '無料版とGoではどのモデルが使えますか？', answer: chatgptLunaNote, sources: [['日本向けの公式料金・機能表', chatgptJapanPricingUrl], ['通常Chatの公式ヘルプ', chatgptChatModelsUrl]] },
     { question: 'パソコンを閉じても仕事は進みますか？', answer: '対象のクラウド作業や予約タスクはクライアントを閉じた後も実行されます。ローカルで処理する場合はPCと接続が必要です。スマホで途中経過を見るRemoteは、実行場所をクラウドへ切り替える機能とは別です。', sources: [work, tasks] },
     { question: '学習設定を切れば、共有した会話も消えますか？', answer: 'モデル改善、会話履歴、メモリ、保存したファイル、共有リンクはそれぞれ設定があります。外部への共有を止めたい場合は、共有リンクの状態も確認してください。', sources: [data] },
     { question: '動画や音楽を作るならどの入口ですか？', answer: '静止画、GIF、音声会話にはそれぞれ対応する機能があります。動画・楽曲の生成が主目的なら、対応機能が明示されているGeminiや、短い動画のGrokも比較できます。', sources: [['Geminiの解説', '/ai/services/gemini/'], ['Grokの解説', '/ai/services/grok/']] },
