@@ -5,6 +5,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 import StapleGuideCard from "../components/StapleGuideCard.astro";
 import AiGuideEntry from "../components/AiGuideEntry.astro";
+import ArticleReadingFlow from "../components/article/ArticleReadingFlow.astro";
 import { buildStapleCards } from "../lib/staple-cards";
 import { getListStapleTargets } from "../lib/related-guides";
 
@@ -69,7 +70,7 @@ const homeTitleBreaks: Record<string, string[]> = {
   "iphone-18-pro-return-price-watch": ["2年返却費用", "【定点観測】"],
   "202611-automattic-spacefast-chatgpt-claude": ["料金・使い方ガイド"],
   "202611-spacefast-cli-hands-on": ["公開・更新手順"],
-  "202611-data-breach-ai-security": ["AI時代の脅威"],
+  "202611-data-breach-ai-security": ["AI時代の脅威", "新しい脅威"],
   "202611-personal-data-leak-protection": ["今日からできる対策"],
   "mobile-plan-cost-comparison": ["料金比較"],
   "ai-work-productivity-experience-2026": ["一段階", "実務体験"],
@@ -166,8 +167,10 @@ const homeCategories = [
             </div>
             <div class="lead-body">
               <span class="lead-eyebrow">最新記事</span>
-              <h2 class="lead-title">{lead.data.title}</h2>
-              {leadSummary && <p class="lead-summary">{leadSummary}</p>}
+              <ArticleReadingFlow enabled>
+                <h2 class="lead-title">{lead.data.title}</h2>
+                {leadSummary && <p class="lead-summary">{leadSummary}</p>}
+              </ArticleReadingFlow>
               <span class="lead-cta">この記事を読む →</span>
             </div>
           </a>
@@ -199,9 +202,11 @@ const homeCategories = [
         <a class="section-action" href="/articles/">記事一覧を見る</a>
       </div>
       <div class="article-list">
-        {rest.map(({ data }) => (
-          <ArticleCard article={data} titleParts={homeTitleParts(data.slug, data.title)} />
-        ))}
+        <ArticleReadingFlow enabled>
+          {rest.map(({ data }) => (
+            <ArticleCard article={data} titleParts={homeTitleParts(data.slug, data.title)} />
+          ))}
+        </ArticleReadingFlow>
       </div>
     </section>
 
@@ -216,9 +221,11 @@ const homeCategories = [
             </div>
           </div>
           <div class="article-list">
-            {stapleCards.map((card) => (
-              <StapleGuideCard card={card} titleParts={homeTitleParts(card.slug, card.label)} />
-            ))}
+            <ArticleReadingFlow enabled>
+              {stapleCards.map((card) => (
+                <StapleGuideCard card={card} titleParts={homeTitleParts(card.slug, card.label)} />
+              ))}
+            </ArticleReadingFlow>
           </div>
         </section>
       )

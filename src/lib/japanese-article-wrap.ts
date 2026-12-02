@@ -9,11 +9,11 @@ const englishNames = /Claude Code|GitHub Pages|Windows 11|HTTP 200|sf 0\.10\.0|T
 // Longer phrases come first so shorter alternatives cannot split them.
 const articleTerms = [
   "知っておくこと[①②③]", "Windowsで(?=再公開が止まったら)", "再公開が止まったら", "止める設定", "公開の手順",
-  "再公開", "画面サイズ", "閲覧計測", "設定ファイル", "ファイル権限", "公開範囲",
+  "Spacefastに(?=公開する方法)", "公開する方法｜?", "更新と切り戻しまで", "再公開", "画面サイズ", "閲覧計測", "設定ファイル", "ファイル権限", "公開範囲",
   "切り戻し", "サインイン", "依頼文", "プライバシー", "無料プラン", "静的HTML",
   "読み込み", "管理画面", "検索エンジン", "検索結果", "実行結果", "独自ドメイン",
 ].join("|");
-const quantities = /\d+(?:\.\d+)?(?:時間(?:\d+分)?|分(?:\d+秒)?|秒|日(?:間|以内)?|ドル|ページ|人|回)/u;
+const quantities = /\d+(?:\.\d+)?(?:時間(?:\d+分)?|分(?:\d+秒)?|秒|日(?:間|以内)?|年|ドル|ページ|人|回)/u;
 const endings = /されました|しました|できます|できました|ませんでした|してください|しています|したら|されています/u;
 const fixedPhrases = new RegExp([englishNames.source, articleTerms, quantities.source, endings.source].join("|"), "gu");
 const opening = /[（「『【〈《〔(]$/u;

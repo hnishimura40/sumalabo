@@ -356,7 +356,12 @@ html.dark .home-editorial .ai-entry-services [data-ai-logo="chatgpt"] {
   font-weight: 800;
 }
 
+.home-editorial .article-reading-unit {
+  white-space: nowrap;
+}
+
 .home-editorial .lead-title {
+  text-wrap: wrap;
   font-size: clamp(1.625rem, 3.1vw, 2.9rem);
   font-weight: 850;
   line-height: 1.21;
@@ -492,6 +497,7 @@ html.dark .home-editorial .ai-entry-services [data-ai-logo="chatgpt"] {
 }
 
 .home-editorial .article-list h3 {
+  text-wrap: wrap;
   display: block;
   overflow: visible;
   font-size: clamp(1rem, 1.58vw, 1.25rem);
@@ -815,7 +821,6 @@ html.dark .home-editorial .ai-entry-services [data-ai-logo="chatgpt"] {
   .home-editorial .article-list h3 {
     font-size: .875rem;
     line-break: strict;
-    text-wrap: balance;
   }
 
   .home-editorial .article-list .title-phrase {
