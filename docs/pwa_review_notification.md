@@ -191,7 +191,7 @@ API はレスポンスとして `{ ok, sent, failed, subscribers, item, title, p
 ## セキュリティ
 
 - `VAPID_PRIVATE_KEY` / `REVIEW_NOTIFY_SECRET` は **Functions 側でのみ参照**。`PUBLIC_` プレフィックスは使わない
-- `VAPID_PUBLIC_KEY` は client にも出るが、これは公開してよい値（subscribe 用）
+- 通知を登録するとき、運営画面は認証後に Cloudflare から `VAPID_PUBLIC_KEY` を取得します。秘密鍵はサーバー側で署名するときだけ使います。
 - `/api/push/notify-review-ready` は `REVIEW_NOTIFY_SECRET` がないと拒否
 - レビュー一覧の取得、通知購読の保存、プレビューの停止には運営者の認証が必要です。自動処理は本番 API に既存の `X-Notify-Secret` を送信します。
 - 通知はpayloadなしで送るため、機密情報は通知本文に含まれない。詳細はService WorkerからAPI再取得で表示
@@ -219,7 +219,7 @@ API はレスポンスとして `{ ok, sent, failed, subscribers, item, title, p
 
 | 症状 | 主な原因 | 対処 |
 |---|---|---|
-| 「VAPID公開鍵が未設定です。」 | `VAPID_PUBLIC_KEY` がCloudflareに無い、またはビルド時に渡っていない | 環境変数を設定して再デプロイ |
+| 通知用の公開鍵を取得できない | 運営者認証が期限切れ、または Cloudflare の実行環境で公開鍵が未設定・形式不正 | 運営者コードで再認証し、対象環境の `VAPID_PUBLIC_KEY` が未圧縮 P-256 公開鍵の base64url 表記か確認 |
 | 「通知許可が得られませんでした。」 | iOS側でブラウザ通知拒否、または旧Safariで開いた | ホーム画面追加版PWAで開き直して再試行 |
 | 「購読の保存に失敗しました」 | KV namespace 未binding | Cloudflare Pages の Functions → KV bindings 設定 |
 | 通知が来ない（API は ok 返す） | iOS デバイスがロックされていて Apple Push Notification Service が遅延 | 数分待つ、画面起こす |

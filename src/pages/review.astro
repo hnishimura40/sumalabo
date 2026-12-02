@@ -1,15 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-// VAPID公開鍵はビルド時に環境変数から埋め込む。
-// 公開鍵はクライアント側でsubscribeに使うため公開可。
-// 秘密鍵はサーバー側のみで使うため、import.meta.env.VAPID_PRIVATE_KEY は client bundle に出さない。
-const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
 ---
 
 <BaseLayout
   title="レビュー | すまラボ"
-  description="確認待ち記事の一覧と承認用画面（運営者向け）。"
+  description="確認待ち記事の一覧と通知設定（運営者向け）。"
   canonicalPath="/review/"
   noindex
 >
@@ -49,7 +45,9 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
   </section>
 </BaseLayout>
 
-<script define:vars={{ vapidPublicKey }}>
+<script is:inline type="module">
+  import { reviewFetch } from "/review-access.js";
+  import { enableReviewPush } from "/review-push.js";
   const $ = (id) => document.getElementById(id);
   const enableBtn = $("review-enable-push");
   const refreshBtn = $("review-refresh");
@@ -90,6 +88,7 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
   function renderItems(items) {
     if (!Array.isArray(items) || items.length === 0) {
       loading.hidden = true;
+      emptyEl.textContent = "確認待ちの記事はありません。";
       emptyEl.hidden = false;
       listEl.hidden = true;
       listEl.innerHTML = "";
@@ -132,7 +131,7 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
               <h2 class="review-item-title">${title}</h2>
               <p class="review-item-sub"><code>${slug}</code> <span class="review-muted">${branch}</span></p>
               <div class="review-item-actions">${previewLink} ${prLink}</div>
-              <p class="review-item-hint">承認はPreview記事ページ末尾の「この記事を承認して公開」ボタンから行います。</p>
+              <p class="review-item-hint">自動公開を停止する場合は、プレビュー記事の末尾にある停止ボタンを押してください。</p>
             </div>
           </li>`;
       })
@@ -144,7 +143,6 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
     emptyEl.hidden = true;
     listEl.hidden = true;
     try {
-      const { reviewFetch } = await import("/review-access.js");
       const res = await reviewFetch("/api/review-items", { headers: { Accept: "application/json" } }, interactive);
       if (!res.ok) {
         loading.hidden = true;
@@ -161,15 +159,6 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
     }
   }
 
-  function urlBase64ToUint8Array(base64String) {
-    const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
-    const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
-    const raw = atob(base64);
-    const out = new Uint8Array(raw.length);
-    for (let i = 0; i < raw.length; ++i) out[i] = raw.charCodeAt(i);
-    return out;
-  }
-
   async function registerServiceWorkerIfNeeded() {
     if (!("serviceWorker" in navigator)) {
       throw new Error("このブラウザはService Workerに対応していません。");
@@ -183,47 +172,14 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
   }
 
   async function enablePush() {
-    if (!vapidPublicKey) {
-      setPushStatus("VAPID公開鍵が未設定です。Cloudflare Pagesの環境変数 VAPID_PUBLIC_KEY を設定してください。");
-      return;
-    }
-    if (!("Notification" in window)) {
-      setPushStatus("このブラウザは通知に対応していません。");
-      return;
-    }
     enableBtn.disabled = true;
     setPushStatus("通知設定を準備しています…");
     try {
-      const reg = await registerServiceWorkerIfNeeded();
-      const permission = await Notification.requestPermission();
-      if (permission !== "granted") {
-        setPushStatus("通知許可が得られませんでした。");
-        enableBtn.disabled = false;
-        return;
-      }
-      let sub = await reg.pushManager.getSubscription();
-      if (!sub) {
-        sub = await reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
-        });
-      }
-      const { reviewFetch } = await import("/review-access.js");
-      const res = await reviewFetch("/api/push/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subscription: sub.toJSON ? sub.toJSON() : sub }),
-      });
-      if (res.ok) {
-        setPushStatus("通知を有効にしました。新しい確認待ち記事ができたら通知します。");
-        enableBtn.textContent = "通知は有効です";
-      } else {
-        const data = await res.json().catch(() => ({}));
-        setPushStatus("購読の保存に失敗しました: " + (data.message || `HTTP ${res.status}`));
-        enableBtn.disabled = false;
-      }
-    } catch (err) {
-      setPushStatus("通知設定でエラーが発生しました: " + String(err && err.message ? err.message : err));
+      await enableReviewPush(Notification, registerServiceWorkerIfNeeded, reviewFetch);
+      setPushStatus("通知を有効にしました。新しい確認待ち記事ができたら通知します。");
+      enableBtn.textContent = "通知は有効です";
+    } catch (error) {
+      setPushStatus(error.message || "通知を設定できませんでした。");
       enableBtn.disabled = false;
     }
   }
