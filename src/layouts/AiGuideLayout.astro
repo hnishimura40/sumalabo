@@ -1,4 +1,5 @@
 ---
+import { inlineJson } from "../lib/inline-json.mjs";
 import BaseLayout from './BaseLayout.astro';
 import {guideSections} from '../data/ai-guide-sections';
 import {checkedAt} from '../data/ai-comparison';
@@ -7,7 +8,7 @@ import '../styles/ai-guide.css';
 const {title,description,path,current}=Astro.props;
 ---
 <BaseLayout title={title} description={description} canonicalPath={path}>
- <script type="application/ld+json" set:html={JSON.stringify(buildAiGuideSchema(title,description,path,current)).replace(/</g,'\u003c')} />
+ <script type="application/ld+json" set:html={inlineJson(buildAiGuideSchema(title,description,path,current))} />
  <div class="ai-guide ai-category-page">
   <nav class="ai-breadcrumb" aria-label="パンくず"><a href="/ai/">AI比較</a><span aria-hidden="true">/</span><span>{current}</span></nav>
   <header class="ai-page-heading"><p class="ai-eyebrow">すまラボのAI比較</p><h1>{title}</h1><p>{description}</p><small>公式情報の確認：<time datetime={checkedAt}>{checkedAt}</time> · 国・地域は提供組織の拠点。保存先とは別です。</small></header>

@@ -13,6 +13,7 @@
 //   - REVIEW_NOTIFY_SECRET（必須）
 //   - REVIEW_NOTIFY_API_URL（任意、既定 https://sumalabo.com/api/push/notify-review-ready）
 
+import { reviewApiHeaders } from "../run/review-api-headers.mjs";
 import { validateMainPreviewUrl } from "./preview-url-policy.mjs";
 import { sanitizeReportText } from "./filter-report-output.mjs";
 
@@ -44,9 +45,11 @@ export async function notifyReviewReady({ item, apiUrl, secret, timeoutMs } = {}
   const effectiveTimeout = Number.isFinite(timeoutMs) ? timeoutMs : DEFAULT_TIMEOUT_MS;
   const cleanItem = sanitizeNotificationItem(item);
 
+  const authHeaders = reviewApiHeaders(effectiveApi, effectiveSecret);
+  const trustedTarget = Object.hasOwn(authHeaders, "X-Notify-Secret") && new URL(effectiveApi).pathname === "/api/push/notify-review-ready";
   const meta = {
     requestedAt: new Date().toISOString(),
-    apiUrl: effectiveApi,
+    apiUrl: trustedTarget ? effectiveApi : undefined,
     item: cleanItem,
     secretConfigured: effectiveSecret.length > 0,
   };
@@ -60,6 +63,8 @@ export async function notifyReviewReady({ item, apiUrl, secret, timeoutMs } = {}
       meta,
     };
   }
+
+  if (!trustedTarget) return { ok: false, skipped: true, reason: "untrusted_api_target", meta };
 
   if (!cleanItem) {
     return {
@@ -92,9 +97,10 @@ export async function notifyReviewReady({ item, apiUrl, secret, timeoutMs } = {}
   try {
     const res = await fetch(effectiveApi, {
       method: "POST",
+      redirect: "error",
       headers: {
         "Content-Type": "application/json",
-        "X-Notify-Secret": effectiveSecret,
+        ...authHeaders,
         Accept: "application/json",
       },
       body: JSON.stringify({ item: cleanItem }),

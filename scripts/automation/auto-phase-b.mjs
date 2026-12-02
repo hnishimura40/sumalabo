@@ -38,6 +38,8 @@ import { assertRenewalSourceRelease, renewalApproval } from "./renewal-release-g
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = resolve(dirname(__filename), "..", "..");
+import { reviewApiHeaders } from "../run/review-api-headers.mjs";
+
 const REVIEW_ITEMS_URL = process.env.REVIEW_ITEMS_URL || "https://sumalabo.com/api/review-items";
 
 export function parseArgs(argv) {
@@ -79,7 +81,7 @@ async function loadItems(args) {
     const raw = JSON.parse(readFileSync(args.itemsFile, "utf-8"));
     return Array.isArray(raw) ? raw : raw.items || [];
   }
-  const res = await fetch(REVIEW_ITEMS_URL, { cache: "no-store" });
+  const res = await fetch(REVIEW_ITEMS_URL, { cache: "no-store", redirect: "error", headers: reviewApiHeaders(REVIEW_ITEMS_URL) });
   if (!res.ok) throw new Error(`review-items API returned ${res.status}`);
   const body = await res.json();
   return Array.isArray(body.items) ? body.items : [];
@@ -194,7 +196,7 @@ async function main() {
   } catch (e) {
     console.error(`[auto-phase-b] review-items 取得失敗: ${e && e.message}`);
     writeGithubOutput("eligible", "none");
-    process.exitCode = args.decide ? 0 : 1;
+    process.exitCode = 1;
     return;
   }
   if (!decision.ok) {

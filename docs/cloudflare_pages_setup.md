@@ -55,15 +55,14 @@ Cloudflare PagesでGitHub連携する場合の設定値:
 | Build output directory | `dist` |
 | Root directory | リポジトリ直下 |
 | Production branch | `main` |
-| Node.js version | `22.12.0` 以上、推奨は Node 22系 |
+| Node.js version | `22.23.4` 以上、推奨は Node 22系 |
 
-ローカルの `node_modules/astro/package.json` では、Astro `6.1.10` の Node 条件が `>=22.12.0` でした。
-Cloudflare Pages側では、環境変数で `NODE_VERSION=22.12.0` 以上を指定するのが無難です。
+Astro 7 のビルドには Node.js 22.23.4 以上が必要です。Cloudflare Pages で Node.js を環境変数で固定する場合も、この要件に合わせます。
 
 例:
 
 ```text
-NODE_VERSION=22.12.0
+NODE_VERSION=22.23.4
 ```
 
 または、Cloudflare側でNode 22系の最新利用が選べる場合は、それを使います。

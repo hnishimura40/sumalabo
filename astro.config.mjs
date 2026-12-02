@@ -73,11 +73,13 @@ const buildTime = new Date();
 
 export default defineConfig({
   site: "https://sumalabo.com",
+  // Keep HTML spacing between inline elements when compiling with Astro 7.
+  compressHTML: true,
   integrations: [
     mdx(),
     sitemap({
-      // noindex の社内確認ページは sitemap に載せない
-      filter: (page) => !page.includes("/design-preview/") && !page.includes("/review/"),
+      // 共通の noindex を付けたページを全検索エンジン向けのサイトマップから除く。
+      filter: (page) => !["/design-preview/", "/review/", "/search/"].includes(new URL(page).pathname),
       serialize(item) {
         const m = item.url.match(/\/articles\/([^/]+)\/?$/);
         if (new URL(item.url).pathname.startsWith('/ai/')) {

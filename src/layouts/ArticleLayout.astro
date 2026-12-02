@@ -1,4 +1,5 @@
 ---
+import { inlineJson } from "../lib/inline-json.mjs";
 import "../styles/comparison-editorial.css";
 import "../styles/article-feature.css";
 import BaseLayout from "./BaseLayout.astro";
@@ -184,8 +185,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
   paper={renewal && !usesNewsFeature}
   googlebotNoindex={isGooglebotNoindexArticle(article)}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema).replace(/</g, "\\u003c")} />
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c")} />
+  <script type="application/ld+json" set:html={inlineJson(articleSchema)} />
+  <script type="application/ld+json" set:html={inlineJson(breadcrumbSchema)} />
   <ArticleReadingFlow enabled={article.slug === "202611-spacefast-cli-hands-on"}>
   <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
     {!isGithubEditorial && !isAssistantEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">

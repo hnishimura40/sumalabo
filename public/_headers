@@ -3,6 +3,14 @@
 # ※ version.json は Astro が静的ファイルとして出力するため、エンドポイント側の Response
 #    ヘッダー(no-store)は反映されない。ここで確実に no-store を付ける。
 
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'self'
+
 /version.json
   Cache-Control: no-store, max-age=0, must-revalidate
 

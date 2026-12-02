@@ -20,6 +20,7 @@
 //
 // セキュリティ: CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID の値は出力しない。
 
+import { reviewApiHeaders } from "../run/review-api-headers.mjs";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -191,7 +192,7 @@ async function verifyRestored(result, slug, timeoutMs, dryRun) {
   while (Date.now() < deadline) {
     attempts++;
     try {
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await fetch(url, { cache: "no-store", redirect: "error", headers: reviewApiHeaders(url) });
       const body = await res.json().catch(() => null);
       if (body && body.status === "published") {
         result.steps.verify = { status: "ok", mode: "strict", attempts, slug };

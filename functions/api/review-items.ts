@@ -1,3 +1,6 @@
+import { openReviewStorage, storagePending } from "../../src/lib/review-storage.mjs";
+import { hasMachineAccess, hasReviewAccess, unauthorized } from "../../src/lib/review-access.mjs";
+
 // Cloudflare Pages Function: GET / POST /api/review-items
 //
 // 役割:
@@ -12,7 +15,7 @@
 //
 // セキュリティ:
 //   POST は REVIEW_NOTIFY_SECRET ヘッダーまたはBodyのsecret一致を必須
-//   GET は本番運用前に Cloudflare Access / パスコード等でガードする想定（docs参照）
+//   GET は運営者コードまたは自動処理用の認証が必要。
 
 interface ReviewItem {
   slug: string;
@@ -57,7 +60,7 @@ function getProvidedSecret(request: Request, body: Record<string, unknown>): str
   );
 }
 
-async function loadIndex(kv: KVNamespace): Promise<string[]> {
+async function loadIndex(kv: NonNullable<Awaited<ReturnType<typeof openReviewStorage>>>): Promise<string[]> {
   const raw = await kv.get("review:index", "text");
   if (!raw) return [];
   try {
@@ -68,41 +71,26 @@ async function loadIndex(kv: KVNamespace): Promise<string[]> {
   }
 }
 
-async function saveIndex(kv: KVNamespace, slugs: string[]): Promise<void> {
+async function saveIndex(kv: NonNullable<Awaited<ReturnType<typeof openReviewStorage>>>, slugs: string[]): Promise<void> {
   await kv.put("review:index", JSON.stringify(slugs));
 }
 
-async function loadItem(kv: KVNamespace, slug: string): Promise<ReviewItem | null> {
-  const raw = await kv.get(`review:item:${slug}`, "text");
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw) as ReviewItem;
-  } catch {
-    return null;
-  }
-}
-
-export const onRequestGet: PagesFunction<Env> = async ({ env }) => {
-  if (!env.SUMALABO_REVIEW_KV) {
-    return json({ items: [], message: "KV namespace SUMALABO_REVIEW_KV is not bound." }, 200);
-  }
-  const slugs = await loadIndex(env.SUMALABO_REVIEW_KV);
+export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+  if (!await hasReviewAccess(request, env.REVIEW_NOTIFY_SECRET)) return unauthorized();
+  const kv = await openReviewStorage(env.SUMALABO_REVIEW_KV);
+  if (!kv) return storagePending();
+  const slugs = await loadIndex(kv);
+  const rows = await kv.getMany(slugs.map(slug => "review:item:" + slug));
   const items: ReviewItem[] = [];
-  for (const slug of slugs) {
-    const item = await loadItem(env.SUMALABO_REVIEW_KV, slug);
-    if (item) items.push(item);
+  for (const raw of rows.values()) {
+    if (raw) {
+      try { items.push(JSON.parse(raw)); } catch { /* ignore malformed rows */ }
+    }
   }
   return json({ items });
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
-  if (!env.SUMALABO_REVIEW_KV) {
-    return json({ ok: false, message: "KV namespace SUMALABO_REVIEW_KV is not bound." }, 500);
-  }
-  if (!env.REVIEW_NOTIFY_SECRET) {
-    return json({ ok: false, message: "REVIEW_NOTIFY_SECRET is not configured." }, 500);
-  }
-
   let body: Record<string, unknown> = {};
   try {
     body = (await request.json()) as Record<string, unknown>;
@@ -110,17 +98,23 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json({ ok: false, message: "Body must be JSON." }, 400);
   }
 
+  if (!body || typeof body !== "object") return json({ ok: false, message: "Body must be JSON." }, 400);
   const providedSecret = getProvidedSecret(request, body);
-  if (providedSecret !== env.REVIEW_NOTIFY_SECRET) {
+  if (!await hasMachineAccess(request, env.REVIEW_NOTIFY_SECRET, providedSecret)) {
     return json({ ok: false, message: "secretが一致しません。" }, 401);
   }
 
+  const kv = await openReviewStorage(env.SUMALABO_REVIEW_KV);
+  if (!kv) return storagePending();
   const item = (body.item || body) as Record<string, unknown>;
   const slug = typeof item.slug === "string" ? item.slug.trim() : "";
-  if (!slug) {
+  if (!/^[a-z0-9][a-z0-9-]{0,199}$/i.test(slug)) {
     return json({ ok: false, message: "slugが指定されていません。" }, 400);
   }
+  const previous = await kv.get("review:item:" + slug, "json") as ReviewItem | null;
   const now = new Date().toISOString();
+  const vetoedAt = previous?.vetoedAt || (typeof item.vetoedAt === "string" ? item.vetoedAt : undefined);
+  const requested = typeof item.status === "string" ? item.status : "review";
   const record: ReviewItem = {
     slug,
     title: typeof item.title === "string" ? item.title : undefined,
@@ -128,24 +122,24 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     previewUrl: typeof item.previewUrl === "string" ? item.previewUrl : undefined,
     prUrl: typeof item.prUrl === "string" ? item.prUrl : undefined,
     thumbnail: typeof item.thumbnail === "string" ? item.thumbnail : undefined,
-    status: typeof item.status === "string" ? item.status : "review",
+    status: vetoedAt && ["review", "review_waiting"].includes(requested) ? "vetoed" : requested,
     sourceCheckPassed: typeof item.sourceCheckPassed === "boolean" ? item.sourceCheckPassed : undefined,
     createdAt: typeof item.createdAt === "string" ? item.createdAt : now,
     updatedAt: now,
     previewReadyAt: typeof item.previewReadyAt === "string" ? item.previewReadyAt : undefined,
     vetoDeadline: typeof item.vetoDeadline === "string" ? item.vetoDeadline : undefined,
-    vetoedAt: typeof item.vetoedAt === "string" ? item.vetoedAt : undefined,
+    vetoedAt,
     autonomyLevel: typeof item.autonomyLevel === "number" ? item.autonomyLevel : undefined,
     trigger: typeof item.trigger === "string" ? item.trigger : undefined,
   };
 
-  await env.SUMALABO_REVIEW_KV.put(`review:item:${slug}`, JSON.stringify(record));
-  const slugs = await loadIndex(env.SUMALABO_REVIEW_KV);
+  await kv.put(`review:item:${slug}`, JSON.stringify(record));
+  const slugs = await loadIndex(kv);
   const filtered = slugs.filter((s) => s !== slug);
   filtered.unshift(slug);
   // Cap to 200 items to avoid unbounded growth
   if (filtered.length > 200) filtered.length = 200;
-  await saveIndex(env.SUMALABO_REVIEW_KV, filtered);
+  await saveIndex(kv, filtered);
 
   return json({ ok: true, item: record });
 };

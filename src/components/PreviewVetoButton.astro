@@ -21,7 +21,8 @@ const previewVetoScript = `
         button.disabled = true;
         status.textContent = "自動公開を停止しています…";
         try {
-          const response = await fetch("/api/veto-preview", {
+          const { reviewFetch } = await import("/review-access.js");
+          const response = await reviewFetch("/api/veto-preview", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ slug }),

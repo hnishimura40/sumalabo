@@ -45,6 +45,7 @@ jobs:
         id: decide
         run: node scripts/automation/auto-phase-b.mjs --decide
         env:
+          REVIEW_NOTIFY_SECRET: ${{ secrets.REVIEW_NOTIFY_SECRET }}
           GH_TOKEN: ${{ github.token }}
 
       - name: Install dependencies

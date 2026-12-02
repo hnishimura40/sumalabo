@@ -17,7 +17,7 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
     <header class="review-header">
       <p class="review-eyebrow">SUMALAB REVIEW</p>
       <h1>確認待ち記事</h1>
-      <p>Preview記事の一覧です。承認はPreview記事ページの「この記事を承認して公開」ボタンから行います。</p>
+      <p>運営者コードで一覧を開けます。自動公開を停止する場合は、対象の記事のプレビューを開いてください。</p>
     </header>
 
     <section class="review-actions" aria-label="通知設定">
@@ -30,7 +30,7 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
             通知を有効にする
           </button>
           <button type="button" id="review-refresh" class="review-button">
-            一覧を再読み込み
+            一覧を開く・再読み込み
           </button>
         </div>
         <p class="review-status" id="review-push-status" role="status" aria-live="polite"></p>
@@ -76,6 +76,17 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
     }
   }
 
+  function allowedReviewLink(value, kind) {
+    if (!value) return "";
+    try {
+      const url = new URL(value, location.origin);
+      if (url.username || url.password || url.protocol !== "https:" || url.port) return "";
+      if (kind === "pr") return url.origin === "https://github.com" && /^\/hnishimura40\/sumalabo\/pull\/\d+\/?$/.test(url.pathname) ? url.href : "";
+      if (url.hostname === "sumalabo.com" || url.hostname === "www.sumalabo.com" || url.hostname === "sumalabo.pages.dev" || /^[a-z0-9-]+\.sumalabo\.pages\.dev$/.test(url.hostname)) return url.href;
+    } catch { /* Ignore malformed URLs in legacy records. */ }
+    return "";
+  }
+
   function renderItems(items) {
     if (!Array.isArray(items) || items.length === 0) {
       loading.hidden = true;
@@ -92,11 +103,11 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
         const title = escapeHtml(it.title || it.slug || "(無題)");
         const slug = escapeHtml(it.slug || "");
         const branch = escapeHtml(it.branch || "");
-        const created = formatDate(it.createdAt);
+        const created = escapeHtml(formatDate(it.createdAt));
         const status = escapeHtml(it.status || "review");
-        const previewUrl = it.previewUrl ? String(it.previewUrl) : "";
-        const prUrl = it.prUrl ? String(it.prUrl) : "";
-        const thumb = it.thumbnail ? String(it.thumbnail) : "";
+        const previewUrl = allowedReviewLink(it.previewUrl, "preview");
+        const prUrl = allowedReviewLink(it.prUrl, "pr");
+        const thumb = allowedReviewLink(it.thumbnail, "thumbnail");
         const sourceCheckBadge = it.sourceCheckPassed === false
           ? '<span class="review-badge review-badge--warn">sourceCheck 要修正</span>'
           : '<span class="review-badge review-badge--ok">sourceCheck OK</span>';
@@ -128,16 +139,17 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
       .join("");
   }
 
-  async function loadItems() {
+  async function loadItems(interactive = false) {
     loading.hidden = false;
     emptyEl.hidden = true;
     listEl.hidden = true;
     try {
-      const res = await fetch("/api/review-items", { headers: { Accept: "application/json" } });
+      const { reviewFetch } = await import("/review-access.js");
+      const res = await reviewFetch("/api/review-items", { headers: { Accept: "application/json" } }, interactive);
       if (!res.ok) {
         loading.hidden = true;
         emptyEl.hidden = false;
-        emptyEl.textContent = `一覧の取得に失敗しました（HTTP ${res.status}）`;
+        emptyEl.textContent = res.status === 401 ? "「一覧を開く・再読み込み」から、このサイト用の運営者コードを入力してください。" : `一覧の取得に失敗しました（HTTP ${res.status}）`;
         return;
       }
       const data = await res.json();
@@ -196,7 +208,8 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
           applicationServerKey: urlBase64ToUint8Array(vapidPublicKey),
         });
       }
-      const res = await fetch("/api/push/subscribe", {
+      const { reviewFetch } = await import("/review-access.js");
+      const res = await reviewFetch("/api/push/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ subscription: sub.toJSON ? sub.toJSON() : sub }),
@@ -226,7 +239,7 @@ const vapidPublicKey = (import.meta.env.VAPID_PUBLIC_KEY || "") + "";
         enableBtn.addEventListener("click", () => { enablePush(); });
       }
     }
-    if (refreshBtn) refreshBtn.addEventListener("click", () => { loadItems(); });
+    if (refreshBtn) refreshBtn.addEventListener("click", () => { loadItems(true); });
   }
 
   setupButtons();

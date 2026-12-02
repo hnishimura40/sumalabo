@@ -32,7 +32,8 @@ POST /api/push/notify-review-ready
 
 | ファイル | 役割 |
 |---|---|
-| `public/site.webmanifest` | PWAマニフェスト。`start_url: /review/?utm_source=pwa`、レビューshortcut追加、maskableアイコン |
+| `public/site.webmanifest` | 運営用。既存インストールの識別子と起動画面は `/review/?utm_source=pwa`、対象範囲は `/review/` |
+| `public/reader.webmanifest` | 一般ページのホーム画面追加用。識別子・起動画面は `/` |
 | `public/sw.js` | Service Worker。`push` 受信で通知表示、`notificationclick` で画面遷移 |
 | `src/pages/review.astro` | 確認待ち記事一覧画面と「通知を有効にする」UI |
 | `functions/api/review-items.ts` | GET（一覧）／POST（登録、secret必須） |
@@ -75,8 +76,8 @@ Cloudflare Pages の Settings → Functions → KV namespace bindings に
 
 1. Safariで `https://sumalabo.com/review/` を開く（または本番ドメインの `/review/`）
 2. 共有メニュー → 「ホーム画面に追加」
-3. 名前は「すまラボ」のまま、追加
-4. ホーム画面の「すまラボ」アイコンをタップ → 全画面PWAとして起動
+3. 名前「すまラボレビュー」を確認して追加
+4. ホーム画面のレビュー用アイコンをタップ → 全画面PWAとして起動
 
 ## 通知を許可する手順
 
@@ -140,7 +141,6 @@ PowerShell の例：
 ```powershell
 $secret = $env:REVIEW_NOTIFY_SECRET
 $body = @{
-  secret = $secret
   item = @{
     slug = "202605-iphone-18-pro-dynamic-island-top-left-rumor"
     title = "iPhone 18 Pro、Dynamic Islandはあんまり変わらない？普通の人向けに要点を整理"
@@ -166,7 +166,6 @@ curl -X POST "https://sumalabo.com/api/push/notify-review-ready" \
   -H "Content-Type: application/json" \
   -d @- <<'JSON'
 {
-  "secret": "...",
   "item": {
     "slug": "...",
     "title": "...",
@@ -194,10 +193,27 @@ API はレスポンスとして `{ ok, sent, failed, subscribers, item, title, p
 - `VAPID_PRIVATE_KEY` / `REVIEW_NOTIFY_SECRET` は **Functions 側でのみ参照**。`PUBLIC_` プレフィックスは使わない
 - `VAPID_PUBLIC_KEY` は client にも出るが、これは公開してよい値（subscribe 用）
 - `/api/push/notify-review-ready` は `REVIEW_NOTIFY_SECRET` がないと拒否
-- `/api/review-items` の **GET** は将来 Cloudflare Access / Basic Auth でガード可能（個人運用なのでまずは未保護でよい）
+- レビュー一覧の取得、通知購読の保存、プレビューの停止には運営者の認証が必要です。自動処理は本番 API に既存の `X-Notify-Secret` を送信します。
 - 通知はpayloadなしで送るため、機密情報は通知本文に含まれない。詳細はService WorkerからAPI再取得で表示
 
-将来パスコードロックを足す場合は、`/review/` ページの最上段にパスフレーズ入力＋localStorage判定を入れる、または Cloudflare Access の Application を `/review/` パスに設定する。
+### 運営者コードの使い方
+
+1. 通知用の環境変数を設定済みの運営端末で `node scripts/run/review-operator-code.mjs` を実行します。本番用コードは発行から24時間有効です。プレビュー用は同じコマンドの末尾に対象の `https://〈デプロイ名〉.sumalabo.pages.dev` を指定してください。コードは指定したオリジンでのみ有効です。
+2. 本番の `/review/` で「一覧を開く・再読み込み」または「通知を有効にする」を押し、コードを入力します。プレビューの停止は対象プレビュー用のコードを使います。画面を再読み込みすると入力したコードは消去されます。
+3. 保護の導入前から通知を利用している端末では、一度「通知を有効にする」を押して既存の購読を認証してください。本人確認済みの購読に通知が届きます。
+
+通知は対応するブラウザの HTTPS プッシュサービスに限り送信します。公開状態の確認 API は一般利用時に KV を変更しません。
+
+### 既存レビューの切り替え（初回の保守作業）
+
+本番・プレビューは同じ運営用 KV を使います。新しい Functions は初回の移行完了までレビュー取得・登録・停止を HTTP 503 で保留します。一般の記事閲覧は継続できます。保守時間中は夜間処理・自動公開・運営者による記事操作を一時停止し、移行は本番から一人で行います。Cloudflare Workers KV は拠点間の反映に時間がかかります。
+
+1. 更新版の Functions を本番に反映し、通知用秘密を設定済みの運営端末で `node scripts/run/review-storage-migration.mjs` を実行してください。`state: prepared` と旧索引の件数、索引外を含む全レビュー件数、待機・停止件数、内容を照合する SHA-256 値を確認します。この段階では書き込みはありません。
+2. `node scripts/run/review-storage-migration.mjs --activate 〈照合値〉` で有効化します。差分を検出した場合は HTTP 409 で停止するため、保守時間内に一度目の集計から再確認します。旧レビューの全レコードと索引を一つの専用キーに同時に保存します。旧端末の通知購読はコピーしません。
+3. `node scripts/run/review-storage-migration.mjs` を再実行し、`state: active`、同じ照合値、同じ件数を確認します。本番のレビュー画面を運営者コードで開いて一覧を照合します。移行後の追加・停止・状態変更は専用キーに追記されるため、同じ照合値で有効化を再実行しても保持されます。
+4. `node scripts/run/review-storage-migration.mjs --retire-index 〈照合値〉` で、旧デプロイが一覧表示に使う索引を空にします。旧データが移行時点から変わっていれば HTTP 409 で停止します。`state: retired` を確認し、拠点への反映を待って現行画面の一覧と自動処理の再開を確認してください。旧レビューの個別レコードと元の索引は保持されます。旧プレビューの記事画面の停止ボタンは旧領域にしか反映されないため、操作には更新版のプレビューを使います。
+
+移行時の一括読み取りは100件ずつ、最大3,000件・旧データ4 MiBまでです。処理上限や破損データで停止した場合は書き込み前に件数・容量と Cloudflare の KV 読み取りを確認してください。以前のデプロイ固有URLには引き続き旧コードが存在するため、旧経路を閉じる場合は Cloudflare Access の適用範囲を確認します。
 
 ## 失敗時の確認ポイント
 
@@ -215,7 +231,7 @@ API はレスポンスとして `{ ok, sent, failed, subscribers, item, title, p
 
 Cloudflare 側の Secret 値は管理画面で表示できないため、ローカル側で持っている `REVIEW_NOTIFY_SECRET` と Cloudflare に登録された値が一致しているかは目視で確認できない。これを安全に確認するための専用エンドポイント `POST /api/push/check-secret` を用意している。
 
-このエンドポイントは秘密値そのものは絶対に返さない。`headerLength` と `envSecretLength` だけ返すため、PowerShell 側の文字列に空白や改行が混ざっていないかも分かる。
+応答には一致したかどうかだけを含めます。空白や改行の混入は運営端末で確認します。
 
 ### curl
 
@@ -235,11 +251,8 @@ Invoke-RestMethod -Method Post -Uri "https://sumalabo.com/api/push/check-secret"
 
 | 返り値 | 意味 | 対処 |
 |---|---|---|
-| `{ ok: true, matched: true, headerLength: n, envSecretLength: m }` | 一致 | OK。`/api/push/notify-review-ready` が動くはず |
-| `{ ok: false, matched: false, headerLength: n, envSecretLength: m }` (HTTP 401) | 不一致 | n と m を比べる：等しいなら中身違い、違えば改行・空白混入の可能性 |
-| `{ ok: false, envSecretConfigured: false }` (HTTP 500) | Cloudflare側未設定 | Cloudflare Pages → Settings → Environment variables に `REVIEW_NOTIFY_SECRET` を登録（Preview/Production 両方を推奨） |
-
-`headerLength` と `envSecretLength` は **文字数のみ** で、内容そのものや先頭/末尾の文字、hash値は一切返さない。比較は定数時間で行うため、長さ違いによるタイミング差で値を推測できないようになっている。
+| HTTP 200、matched が true | 一致 | 通知を送信できます |
+| HTTP 401、matched が false | 不一致または設定なし | 端末と Cloudflare の設定を確認してください |
 
 ## 既知の制限
 

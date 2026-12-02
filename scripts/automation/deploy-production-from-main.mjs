@@ -68,6 +68,8 @@ const ROOT = resolve(__dirname, "..", "..");
 
 // undici(fetch) を使わない HTTP GET (JSON)。keep-alive を持たず、リクエスト完了で
 // ソケットを閉じるためプロセスの自然終了を妨げない。
+import { reviewApiHeaders } from "../run/review-api-headers.mjs";
+
 function httpGetJson(url, { headers = {}, timeoutMs = 15000 } = {}) {
   return new Promise((resolvePromise) => {
     const lib = url.startsWith("https:") ? https : http;
@@ -427,7 +429,7 @@ async function stepVerify(result, slug, verifyUrl, timeoutMs, noVerify) {
   console.log(`[5/5] verify-publication polling: ${url} (timeout ${timeoutMs}ms)`);
   while (Date.now() < deadline) {
     attempts++;
-    const res = await httpGetJson(url);
+    const res = await httpGetJson(url, { headers: reviewApiHeaders(url) });
     if (res.status === 0) {
       // network error — retry
       await new Promise((r) => setTimeout(r, intervalMs));

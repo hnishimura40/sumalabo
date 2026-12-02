@@ -1,4 +1,5 @@
 ---
+import { inlineJson } from "../../../lib/inline-json.mjs";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AiServiceLogo from '../../../components/AiServiceLogo.astro';
 import CharacterBubble from '../../../components/article/CharacterBubble.astro';
@@ -46,7 +47,7 @@ const structuredData = {
 ---
 
 <BaseLayout title={title} description={guide.summary} canonicalPath={path} ogType="article">
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  <script type="application/ld+json" set:html={inlineJson(structuredData)} />
   <article class:list={['ai-guide', 'service-guide', `service-${profile.id}`]}>
     <nav class="ai-breadcrumb" aria-label="パンくず">
       <a href="/ai/">AI比較ガイド</a>

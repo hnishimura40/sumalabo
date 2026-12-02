@@ -1,4 +1,5 @@
 import { isDeviceOfferEnded } from "../../src/lib/mnp-device-prices.mjs";
+import { withSecurityHeaders } from "../../src/lib/response-security.mjs";
 
 // A cached static build may still contain prices whose deadline has passed.
 export function filterExpiredMnpPrices(response, now) {
@@ -28,5 +29,5 @@ export async function onRequestGet({ request, next }) {
   headers.delete("If-None-Match");
   headers.delete("If-Modified-Since");
   const response = await next(new Request(request, { headers }));
-  return filterExpiredMnpPrices(response, Date.now());
+  return withSecurityHeaders(filterExpiredMnpPrices(response, Date.now()));
 }

@@ -1,3 +1,6 @@
+import { openReviewStorage, storagePending } from "../../src/lib/review-storage.mjs";
+import { hasMachineAccess } from "../../src/lib/review-access.mjs";
+
 // Cloudflare Pages Function: GET /api/verify-publication?slug={slug}
 //
 // 役割:
@@ -16,11 +19,11 @@
 //   - PRODUCTION_HOST (任意, default "sumalabo.com")
 //
 // セキュリティ:
-//   - GET 専用 (副作用は KV の published 更新のみ、idempotent)
-//   - secret / token は読まない
+//   - 公開 GET は表示確認のみ。認証済みの自動処理だけが KV を更新する。
 //   - エラー詳細にも URL 内部情報を含めない
 
 interface Env {
+  REVIEW_NOTIFY_SECRET?: string;
   SUMALABO_REVIEW_KV?: KVNamespace;
   PRODUCTION_HOST?: string;
 }
@@ -103,7 +106,7 @@ async function fetchWithCacheBust(url: string): Promise<Response> {
 }
 
 async function updateKvToPublished(
-  kv: KVNamespace,
+  kv: NonNullable<Awaited<ReturnType<typeof openReviewStorage>>>,
   slug: string,
   productionUrl: string,
 ): Promise<{ updated: boolean; reason?: string }> {
@@ -136,7 +139,7 @@ async function updateKvToPublished(
 }
 
 async function markKvVerifyFailed(
-  kv: KVNamespace,
+  kv: NonNullable<Awaited<ReturnType<typeof openReviewStorage>>>,
   slug: string,
   reason: string,
 ): Promise<void> {
@@ -200,7 +203,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 
   const url = new URL(request.url);
   const slug = (url.searchParams.get("slug") || "").trim();
-  if (!slug || !/^[a-z0-9][a-z0-9-]*$/i.test(slug)) {
+  if (!/^[a-z0-9][a-z0-9-]{0,199}$/i.test(slug)) {
     return jsonResponse({ ok: false, message: "有効な slug を ?slug= で指定してください。" }, 400);
   }
 
@@ -291,15 +294,17 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 
   // 6. KV 更新
   let kvUpdate: { updated: boolean; reason?: string } | undefined;
-  if (env.SUMALABO_REVIEW_KV) {
+  if (env.SUMALABO_REVIEW_KV && await hasMachineAccess(request, env.REVIEW_NOTIFY_SECRET)) {
+    const kv = await openReviewStorage(env.SUMALABO_REVIEW_KV);
+    if (!kv) return storagePending();
     if (allPass) {
-      kvUpdate = await updateKvToPublished(env.SUMALABO_REVIEW_KV, slug, productionUrl);
+      kvUpdate = await updateKvToPublished(kv, slug, productionUrl);
     } else if (status === "awaiting_production_deploy") {
       // 本番反映前の通常状態。KV は変えない (published に進めない)。
       kvUpdate = { updated: false, reason: "awaiting_production_deploy" };
     } else {
       // failed: reason を KV に記録
-      await markKvVerifyFailed(env.SUMALABO_REVIEW_KV, slug, `verify_failed:${failedChecks.join(",")}`);
+      await markKvVerifyFailed(kv, slug, `verify_failed:${failedChecks.join(",")}`);
       kvUpdate = { updated: false, reason: "verify_failed" };
     }
   }
