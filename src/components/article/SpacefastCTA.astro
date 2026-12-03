@@ -1,20 +1,21 @@
 ---
 // Spacefastを始めるボタン（2026-12-02 から広告リンク）。
 // 広告リンクは src/config/affiliate.ts の spacefastAffiliateUrl で一元管理する。
-// 2026-12-02: Spacefastが作った、すまラボ読者向けの提携ページ（英語）の画面写真を小さく添える。
+// 2026-12-02: Spacefastが作った、すまラボ読者向けの提携ページの画面写真を小さく添える。
+// 2026-12-03: 提携ページが日本語版になったため、写真と説明を日本語版に差し替えた。
 // 枠の中のリンクは広告ボタン1つだけ（画像にはリンクを付けない）。
 // スマホ幅（599px以下）では、ロゴと見出しが読めるよう、PC幅の写真の左上を切り出した版を出す。
 import { spacefastAffiliateUrl } from "../../config/affiliate";
 
-const shotAlt = "Spacefastのすまラボ読者向けページの冒頭。「spacefast × Sumalabo」のロゴ、「For Sumalabo readers」の表示、英語の見出し「Put what your AI makes online.」が並ぶ。";
+const shotAlt = "Spacefastのすまラボ読者向けページ（日本語）の冒頭。「spacefast × すまラボ」のロゴ、「すまラボの読者のみなさまへ」の表示、見出し「AIで作ったものをネットに公開。」が並ぶ。";
 ---
 <aside class="spacefast-cta" aria-label="Spacefastの公式申込先（広告）">
   <div class="spacefast-cta-partner">
     <p class="spacefast-cta-heading">Spacefastに、<wbr />すまラボ読者向けの<wbr />ページが<wbr />できました</p>
-    <p class="spacefast-cta-lang">英語のページです。<wbr />日本語版は<wbr />準備中と<wbr />聞いています。</p>
+    <p class="spacefast-cta-lang">すまラボ読者向けの<wbr />日本語ページです。</p>
     <picture class="spacefast-cta-shot">
-      <source media="(max-width: 599px)" srcset="/images/partners/spacefast-sumalabo-pc-crop.webp" width="360" height="280" />
-      <img src="/images/partners/spacefast-sumalabo-pc.webp" width="800" height="500" alt={shotAlt} loading="lazy" decoding="async" />
+      <source media="(max-width: 599px)" srcset="/images/partners/spacefast-sumalabo-ja-pc-crop.webp" width="360" height="238" />
+      <img src="/images/partners/spacefast-sumalabo-ja-pc.webp" width="800" height="500" alt={shotAlt} loading="lazy" decoding="async" />
     </picture>
   </div>
   <a class="feature-button" href={spacefastAffiliateUrl} target="_blank" rel="sponsored noopener">

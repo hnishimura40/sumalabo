@@ -110,10 +110,11 @@ export function buildMallLink(store: MallStore, rawUrl: string): { href: string;
   return { href, affiliate: true };
 }
 
-// Spacefast（Automattic提携プログラム・2026-12-02 受領）。すまラボ専用の英語ランディングページに着地する。
+// Spacefast（Automattic提携プログラム・2026-12-02 受領）。2026-12-03 から、すまラボ専用の日本語ランディングページ
+// （spacefast.com/ja/aff/sumalabo/）に着地するリンクに切り替えた。
 // 使う場所は src/components/article/SpacefastCTA.astro（rel="sponsored noopener"・ボタン文言の末尾に「（広告）」）。
 // 公式ドキュメント・料金表・発表記事などの出典リンクには使わない。
-export const spacefastAffiliateUrl = "https://automattic.pxf.io/X4MVL3";
+export const spacefastAffiliateUrl = "https://automattic.pxf.io/xJgAqx";
 
 /**
  * 広告リンクとして扱うドメイン（2026-12-02）。記事ゲート scripts/sumalabo-gate.mjs がこの配列を読み、
