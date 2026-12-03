@@ -1,0 +1,20 @@
+[
+  {
+    "file": "サムネイル案A.png",
+    "bg": "linear-gradient(135deg,#0e3a5c,#1f6a8a)",
+    "kicker": "iPhone 11以降・XS・XR",
+    "kc": "#14202b", "kb": "#ffe14a",
+    "mainHtml": "その<em>更新</em>、<br>もう入ってる？",
+    "size": 110, "stroke": "#0a2238",
+    "badge": "設定画面での確かめ方"
+  },
+  {
+    "file": "サムネイル案B.png",
+    "bg": "linear-gradient(135deg,#3b2a5c,#7a3b6a)",
+    "kicker": "11月のiPhone安全更新",
+    "kc": "#fff", "kb": "#c62f3b",
+    "mainHtml": "<em>自動更新オン</em><br>でも確認を",
+    "size": 124, "stroke": "#24143a",
+    "badge": "入っている版の見かた"
+  }
+]
