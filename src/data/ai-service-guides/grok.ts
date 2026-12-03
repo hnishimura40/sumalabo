@@ -1,6 +1,7 @@
 import type { ServiceGuide } from './types';
 
-const pricing = ['The X Subscriptionの公式価格', 'https://docs.x.ai/x-subscription/pricing'] as const;
+const pricing = ['The X Subscriptionの利用条件', 'https://docs.x.ai/x-subscription/pricing'] as const;
+const japanPricing = ['日本向けWebの月額・年額', 'https://grok.com/plans'] as const;
 const usage = ['共有される利用枠', 'https://docs.x.ai/x-subscription/usage-limits'] as const;
 const bot = ['Grok Botの契約条件', 'https://docs.x.ai/x-subscription/grok-bot'] as const;
 
@@ -22,13 +23,14 @@ export default {
     { name: 'Grok BuildとCursorで開発する', access: 'Grok Build・Cursorの対象アカウント', description: '短いコードの質問は通常Grokから。リポジトリの編集やテストにはGrok Buildなどの開発用の入口があります。The X Subscriptionと連携したCursorでは対象のGrokモデルが共有枠を使い、他社モデルは追加クレジットが関係します。', example: '開発で使うなら、毎週どの作業でどの枠を使ったかを記録する。', sources: [['Grok Buildの公式紹介', 'https://x.ai/build'], usage] },
   ],
   plans: [
-    { name: 'Free', price: '$0', use: '検索、チャット、画像などを制限付きで試す。' },
-    { name: 'Plus', price: '$8 / 月', use: '基本の有料枠。動画やGrok Botを使う場合はPremiumから確認。' },
-    { name: 'Premium', price: '$30 / 月', use: '動画やGrok Botが必要になったとき。' },
-    { name: 'Super / Ultra', price: '$100 / $200・月', use: '複数の作業で週次の利用量を増やす。' },
+    { name: 'Free', price: '¥0', use: '検索、チャット、画像などを制限付きで試す。' },
+    { name: 'Plus', price: '¥1,280/月・¥12,800/年', use: '基本の有料枠。動画やGrok Botを使う場合はPremiumから確認。' },
+    { name: 'Premium', price: '¥5,280/月・¥52,800/年', use: '動画やGrok Botが必要になったとき。' },
+    { name: 'Super', price: '¥17,800/月・¥178,000/年', use: '複数の作業で週次の利用量を増やす。' },
+    { name: 'Ultra', price: '¥34,800/月・¥348,000/年', use: '一番大きい週次枠。Superでも足りない場合に検討。' },
   ],
-  pricingNote: '新規のThe X Subscriptionの米ドル・税別の月払い。年払いもあります。既存のSuperGrok・X Premium・Cursorは移行条件が別。Grok・Bot・対応Cursorは週次枠を共有し、追加購入には別の条件があります。',
-  pricingSources: [pricing, usage, ['既存契約の移行条件', 'https://docs.x.ai/x-subscription/do-i-have-to-switch'], ['追加利用の費用制御', 'https://docs.x.ai/x-subscription/spending-caps']],
+  pricingNote: '2026-12-03に日本向けWebで確認。表示額に税・手数料は含まれません。年額は年払いの一括請求額です。契約は自動更新。アプリ内購入や既存のSuperGrok・X Premium・Cursorには別条件があります。Grok・Bot・対応Cursorは週次枠を共有します。',
+  pricingSources: [japanPricing, pricing, usage, ['既存契約の移行条件', 'https://docs.x.ai/x-subscription/do-i-have-to-switch'], ['追加利用の費用制御', 'https://docs.x.ai/x-subscription/spending-caps']],
   trial: {
     intro: 'Xで見つけた一つの話題を、一次情報までさかのぼれるか試します。決済や投稿をする必要はありません。',
     prompt: 'この話題について、Xの元投稿とメーカーまたは公的機関の発表を探してください。公表日、対象地域、公式に確認できた内容、投稿者の見解を分けて、リンクを付けてください。確認できない条件は「未確認」としてください。',

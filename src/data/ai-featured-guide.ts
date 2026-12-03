@@ -85,7 +85,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
   video:yes('Imagineで映像を生成・編集。新規Premium以上','https://x.ai/pricing'),
   music:no('独立した楽曲生成なし。動画の音声とは別','https://docs.x.ai/developers/models'),
   voice:yes('音声で会話。無料枠あり',grokFaq),
-  automation:limited('別アプリGrok Bot。新規Premium $30/月以上','https://docs.x.ai/x-subscription/grok-bot'),
+  automation:limited('別アプリGrok Bot。新規Premium以上','https://docs.x.ai/x-subscription/grok-bot'),
  },
  copilot:{
   free:yes('チャット・画像生成・ファイル添付。容量上限あり',copilotTools),
@@ -122,7 +122,7 @@ export const serviceStories:Record<string,{headline:string;question:string;answe
  gemini:{headline:'画像・動画・音楽を、一つの入口で。',question:'旅行の写真から、紹介動画もBGMも作りたい！ AIを何個も契約するの？',answer:'Geminiは、画像のNano Banana、動画のGemini Omni、曲のLyriaへ進めるのが選びどころ。相談だけで終わらず、作品づくりへつなげやすいよ。Googleの資料やメールと使う人にも入口がまとまる。',tryIt:'例えば「この写真をもとに旅行紹介の構成を考えて。次に画像、動画、BGMを作りたい」と順番に頼む。',boundary:'動画は有料AIプラン・18歳以上。曲にも年齢・生成枠がある。すべて無料・無制限ではない。',source:googlePlans},
  chatgpt:{headline:'調べる → 考える → 成果物にする。',question:'調査結果を読むだけじゃなく、比較表や説明資料まで仕上げたいな。',answer:'SearchやDeep Researchで調べ、文章・表・画像にまとめ、WorkやCodexで実際の作業へつなげられる。やることが途中で変わっても、相談しながら成果物へ進む使い方を選びやすいよ。',tryIt:'例えば「3案を調べ、根拠付きの比較表を作り、家族向けの説明資料にして」と依頼をつなぐ。',boundary:'Chat向けGPT-6.2はPlus等へ順次提供。Pro推論はGPT-6 Proのまま。Work・Codex・Dotsは枠と入口が別。SpaceはFreeでは開けず、APIクレジットでアプリの上限は増えない。Soraは終了済み。',source:chatPlans},
  claude:{headline:'長い資料を読み、文章と資料を仕上げる。',question:'手元の資料を読んで、筋の通った説明や、使えるファイルにしてほしい。',answer:'Claudeは、文章・資料からDocs、Slides、ArtifactsやOffice形式のファイルへ進めるのが選びどころ。図はSVGやHTMLで、コードはClaude Codeで作れる。写真を描くAIとは、強みの場所が違うんだ。',tryIt:'例えば「この資料の矛盾を整理して、結論・根拠・未記載の点を分けた報告書にして」と頼む。',boundary:'写真・イラスト生成は×。Motionはコードのアニメ。Coworkの継続作業は有料。Max・UltraのAPIクレジットで、アプリやCodeの上限は増えない。',source:'https://claude.com/ja/pricing'},
- grok:{headline:'Xの今を調べて、画像・映像へ。',question:'いまXで何が話題？ 元の投稿や公式発表までたどって確かめたい。',answer:'GrokはWebとXを検索でき、Imagineの画像・動画生成も同じサービスから使える。話題を集めて背景を整理したり、見つけた題材を創作につなげたい人に向いているよ。',tryIt:'例えば「この話題の元投稿と公式発表を分け、事実と感想を整理して」と頼む。',boundary:'検索した投稿が正しいとは限らない。常時稼働のGrok Botは別アプリで、新規契約ではPremium以上。',source:'https://x.ai/grok'},
+ grok:{headline:'Xの今を調べて、画像・映像へ。',question:'いまXで何が話題？ 元の投稿や公式発表までたどって確かめたい。',answer:'GrokはWebとXを検索でき、Imagineの画像・動画生成も同じサービスから使える。話題を集めて背景を整理したり、見つけた題材を創作につなげたい人に向いているよ。',tryIt:'例えば「この話題の元投稿と公式発表を分け、事実と感想を整理して」と頼む。',boundary:'検索した投稿が正しいとは限らない。常時稼働のGrok Botは別アプリで、新規契約ではPremium以上。動画やBotが目当てなら、日本向けの月額と年払いを見比べてね。',source:'https://x.ai/grok'},
  copilot:{headline:'いつものWord・Excel・PowerPointのそばで。',question:'新しいAI画面へコピーするより、いつもの仕事のファイルと一緒に使いたい！',answer:'Copilotの選びどころはMicrosoft 365との近さ。表計算の数字を読み、文書へまとめ、プレゼンにする仕事で、アプリと契約の組合せから選べる。対象契約のResearcherやCoworkも使い分けよう。',tryIt:'例えば「売上表の変化を説明し、会議用の要点とスライドの構成を作って」と、対象のアプリで頼む。',boundary:'個人Coworkの実行はPremium・Proのプレビューで、Personal・Familyでは使えない。旧Tasksから移った予約は初期状態で停止するので、自分で再有効化しよう。AI機能は契約者本人用。',source:'https://www.microsoft.com/en-us/copilot/solutions/individuals'},
  muse:{headline:'無料から、動き続けるAI秘書を持つ。',question:'「調べておいて」を無料で頼めて、アプリを閉じても続けてくれるの？',answer:'そこがMuseの大きな選びどころ。無料枠でタスク実行を始められ、専用クラウド環境で用事を続ける。調べもの、予定、価格の監視などを頼み、結果を受け取るAI秘書を、いきなり月額契約せず試せるんだ。',tryIt:'例えば「旅行の候補を調べておいて」「この商品の価格を見守って」と依頼する。重要な送信や購入は本人の確認を挟む。',boundary:'無料は使用量上限あり。上限後は回復を待つか有料へ。無料枠の固定トークン数は公表されていない。高度音声の日本提供は別案内。',source:museTools},
 };

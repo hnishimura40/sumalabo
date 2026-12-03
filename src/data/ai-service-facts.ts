@@ -32,9 +32,9 @@ const googleNote = '提供法人Google LLCは米国Delaware設立・Mountain Vie
 export const serviceFacts: Record<string, ServiceFact> = {
   grok: {
     country: '米国', countryNote: '現行個人規約の提供法人はSpaceX Super Intelligence LLC、米国Nevada設立・Austin拠点。旧xAI表記やストア販売元と区別し、処理先・保存国を意味しない。',
-    price: '新規Web向けX SubscriptionはFree $0、Plus $8/月・$80/年、Premium $30/月・$300/年、Super $100/月・$1,000/年、Ultra $200/月・$2,000/年。税別。GrokとCursorで週次枠共有、他社モデル・追加枠は別。既存SuperGrok等は継続条件、アプリ内価格とは別。',
+    price: '新規の日本向けWeb契約は無料枠あり。Plus ¥1,280/月・¥12,800/年、Premium ¥5,280/月・¥52,800/年、Super ¥17,800/月・¥178,000/年、Ultra ¥34,800/月・¥348,000/年。税・手数料別。GrokとCursorで週次枠を共有。既存SuperGrok、アプリ内契約、他社モデルの追加利用は別条件。',
     japan: '日本App Storeに公式アプリ・日本語対応。iOS17.4以上、ストアの年齢区分16+。規約の最低年齢・保護者同意と区別。Web・各生成機能・Grok Botの契約と地域条件は個別確認。', japanStatus: 'available',
-    sources: [s('製品・画像・動画・検索', 'https://x.ai/grok'), s('現行料金・税・既存プラン', 'https://docs.x.ai/x-subscription/pricing'), s('利用枠・別製品・ファイル', 'https://docs.x.ai/grok/faq'), s('日本App Store・対応言語', 'https://apps.apple.com/jp/app/grok/id6670324846'), s('提供法人・米国・年齢条件', 'https://x.ai/legal/terms-of-service')],
+    sources: [s('製品・画像・動画・検索', 'https://x.ai/grok'), s('日本向けWebの月額・年額・税', 'https://grok.com/plans'), s('既存プランと共通の契約条件', 'https://docs.x.ai/x-subscription/pricing'), s('利用枠・別製品・ファイル', 'https://docs.x.ai/grok/faq'), s('日本App Store・対応言語', 'https://apps.apple.com/jp/app/grok/id6670324846'), s('提供法人・米国・年齢条件', 'https://x.ai/legal/terms-of-service')],
   },
   'chatgpt-work': {
     country: '米国', countryNote: openaiNote,
@@ -122,8 +122,8 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   cursor: {
     country: '米国', countryNote: '米国Anysphere提供。2026/8/14にSpaceXによる買収完了を公式発表。選択する他社モデルの開発国とは区別。',
-    price: '現行X Subscription：Free $0、Plus $8/月（Grokのみ）、Premium $30、Super $100、Ultra $200/月・税別。他社モデルはPremium以上で別従量課金。旧Pro/Pro+は既存契約用。',
+    price: 'X Subscriptionの日本向けWeb月額：Plus ¥1,280（Grokの利用枠）、Premium ¥5,280、Super ¥17,800、Ultra ¥34,800。無料枠あり。税・手数料別。他社モデルはPremium以上で別従量課金。旧Pro/Pro+は既存契約用。',
     japan: '日本専用の公式提供国一覧は未確認。規約は18歳または成年以上、地域法・輸出規制に従う。利用画面で契約・モデル・決済を確認。', japanStatus: 'conditional',
-    sources: [s('法人・米国住所・年齢', 'https://cursor.com/terms-of-service'), s('SpaceX買収完了', 'https://prod.cursor.com/blog/joining-spacex'), s('現行料金・税別・追加課金', 'https://cursor.com/pricing'), s('新規販売と旧契約の区別', 'https://prod.cursor.com/docs/models-and-pricing')],
+    sources: [s('法人・米国住所・年齢', 'https://cursor.com/terms-of-service'), s('SpaceX買収完了', 'https://prod.cursor.com/blog/joining-spacex'), s('日本向け統合プラン価格', 'https://grok.com/plans'), s('現行プラン・追加課金', 'https://cursor.com/pricing'), s('新規販売と旧契約の区別', 'https://prod.cursor.com/docs/models-and-pricing')],
   },
 };
