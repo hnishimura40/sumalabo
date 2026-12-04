@@ -1,9 +1,10 @@
 ---
 import catalog from "../../../data/mnp-device-prices.json";
 import benchmarkCatalog from "../../../data/mobile-device-benchmarks.json";
+import MnpDeviceFinder from "./MnpDeviceFinder.astro";
 import MnpPriceScatter from "./MnpPriceScatter.astro";
 import { mobileCarrierLinks, type MobileCarrierKey } from "../../data/mobileCarrierLinks";
-import { isDeviceOfferEnded, validateCatalog } from "../../lib/mnp-device-prices.mjs";
+import { isDeviceOfferEnded, isDeviceOfferStale, validateCatalog } from "../../lib/mnp-device-prices.mjs";
 
 import { getBuildNow } from "../../lib/articles";
 
@@ -12,7 +13,7 @@ const rows = validateCatalog(catalog).rows.slice().sort((a, b) => a.mnpYen - b.m
   ...row,
   benchmark: benchmarkCatalog.devices[row.id as keyof typeof benchmarkCatalog.devices],
   ended: isDeviceOfferEnded(row, now),
-  stale: now - Date.parse(row.checkedAt) >= 48 * 60 * 60 * 1000,
+  stale: isDeviceOfferStale(row, now),
 }));
 const activeRows = rows.filter(row => !row.ended);
 const lastChecked = activeRows.map(row => row.checkedAt).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
@@ -35,6 +36,8 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
   weight: numericSpec(row.specs.weight), screen: numericSpec(row.specs.display),
 });
 ---
+
+<MnpDeviceFinder rows={activeRows.filter(row => row.status === "verified" && !row.stale)} />
 
 <section class="mnp-prices" aria-labelledby="mnp-prices-title" data-mnp-prices>
   <div class="mnp-heading">
@@ -180,7 +183,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
 </section>
 
 <script>
-  import { isDeviceOfferEnded } from "../../lib/mnp-device-prices.mjs";
+  import { isDeviceOfferEnded, isDeviceOfferStale } from "../../lib/mnp-device-prices.mjs";
 
   for (const section of document.querySelectorAll<HTMLElement>("[data-mnp-prices]")) {
     const filters = section.querySelector<HTMLElement>("[data-mnp-filters]")!;
@@ -204,7 +207,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
       for (const row of rows) {
         const price = Number(row.dataset.price);
         const ended = isDeviceOfferEnded({ status: row.dataset.state, endsAt: row.dataset.mnpEnds }, now);
-        const stale = now - Date.parse(row.dataset.checked!) >= 48 * 60 * 60 * 1000;
+        const stale = isDeviceOfferStale({ checkedAt: row.dataset.checked }, now);
         const deadline = Date.parse(row.dataset.mnpEnds ?? "");
         if (!ended && deadline > now) nextExpiry = Math.min(nextExpiry, deadline);
         const reference = references.get(row.dataset.mnpId);

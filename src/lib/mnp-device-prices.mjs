@@ -43,6 +43,11 @@ export function isDeviceOfferEnded({ status, endsAt }, now) {
   return status === "ended" || Boolean(endsAt && Date.parse(endsAt) <= now);
 }
 
+export function isDeviceOfferStale({ checkedAt }, now) {
+  const checked = Date.parse(checkedAt);
+  return !Number.isFinite(checked) || now - checked >= 48 * 60 * 60 * 1000;
+}
+
 export function validateCatalog(catalog) {
   if (catalog?.schemaVersion !== 1 || !Array.isArray(catalog.rows) || !catalog.rows.length)
     throw Error("価格データがありません");

@@ -502,6 +502,117 @@
       "specUrl": "https://www.iijmio.jp/device/motorola/edge70fusion.html",
       "checkedAt": "2026-12-03T23:04:36.831Z",
       "status": "verified"
+    },
+    {
+      "id": "iijmio-oppo-a5-5g-128",
+      "carrier": "iijmio",
+      "real": null,
+      "status": "verified",
+      "checkedAt": "2026-12-04T01:27:05.054Z",
+      "plan": "ギガプランの音声SIMまたは音声eSIM",
+      "option": "端末補償は任意",
+      "eligibility": "他社から音声回線にMNPし、対象端末を同時に購入。1契約者（mioID）1台。申込月を含む過去12カ月に回線と同時購入の端末特価を利用した場合や、JALモバイル・BIC SIM等の対象外経路からの申込には適用されません。",
+      "period": "2026/12/01〜2027/01/04 21:59",
+      "endsAt": "2027-01-04T22:00:00+09:00",
+      "termsUrl": "https://www.iijmio.jp/info/iij/1795480853.html",
+      "returnNote": "買い切り。返却を条件とした価格の掲載なし",
+      "model": "OPPO A5 5G",
+      "storage": "128GB",
+      "normalYen": 22800,
+      "mnpYen": 2990,
+      "officialUrl": "https://www.iijmio.jp/device/detail.html?key=OPPO_A5_5G",
+      "specUrl": "https://www.oppo.com/jp/smartphones/series-a/a5-5g/specs/",
+      "specs": {
+        "display": "約6.7インチ",
+        "weight": "約194g",
+        "feature": "おサイフケータイ・eSIM対応"
+      }
+    },
+    {
+      "id": "iijmio-galaxy-a36-5g-128",
+      "carrier": "iijmio",
+      "real": null,
+      "status": "verified",
+      "checkedAt": "2026-12-04T01:27:05.054Z",
+      "plan": "ギガプランの音声SIMまたは音声eSIM",
+      "option": "端末補償は任意",
+      "eligibility": "他社から音声回線にMNPし、対象端末を同時に購入。1契約者（mioID）1台。申込月を含む過去12カ月に回線と同時購入の端末特価を利用した場合や、JALモバイル・BIC SIM等の対象外経路からの申込には適用されません。",
+      "period": "2026/12/01〜2027/01/04 21:59",
+      "endsAt": "2027-01-04T22:00:00+09:00",
+      "termsUrl": "https://www.iijmio.jp/info/iij/1795480853.html",
+      "returnNote": "買い切り。返却を条件とした価格の掲載なし",
+      "model": "Galaxy A36 5G",
+      "storage": "128GB",
+      "normalYen": 42980,
+      "mnpYen": 29800,
+      "officialUrl": "https://www.iijmio.jp/device/detail.html?key=Galaxy_A36_5G",
+      "specUrl": "https://www.samsung.com/jp/smartphones/galaxy-a/galaxy-a36-5g-awesome-white-128gb-sm-a366qzaasjp/",
+      "specs": {
+        "display": "約6.7インチ・有機EL",
+        "weight": "約195g",
+        "feature": "防水・おサイフケータイ対応"
+      }
+    },
+    {
+      "id": "uq-iphone-17e-256",
+      "carrier": "uq",
+      "status": "verified",
+      "checkedAt": "2026-12-04T01:27:05.054Z",
+      "endsAt": null,
+      "plan": "コミコミプランバリューまたはトクトクプラン2",
+      "option": "増量オプションⅡ（月550円。無料期間は適用条件あり）",
+      "eligibility": "UQ mobile公式オンラインショップで対象の他社から乗り換え、端末を同時購入。au・povoからの移行はこのオンラインの掲載価格の対象外。",
+      "model": "iPhone 17e",
+      "storage": "256GB",
+      "normalYen": 132800,
+      "mnpYen": 88800,
+      "real": {
+        "yen": 5547,
+        "installments": 24,
+        "return": "購入後13〜25カ月目までに回収・査定。初回245円と2〜23回目の各241円の合計。最終回83,253円は返却特典適用時に免除。破損等で最大22,000円の負担または特典対象外。",
+        "plan": "対象プラン・増量オプションⅡ・スマホトクするプログラム",
+        "url": "https://www.uqwimax.jp/mobile/plan/discount/tokusuru-program/"
+      },
+      "period": "2026/12/04から・終了日未定（在庫限り）",
+      "officialUrl": "https://shop.uqmobile.jp/detail/iphone17e/",
+      "termsUrl": "https://www.uqwimax.jp/mobile/cp/mnpotoku2612/",
+      "specUrl": "https://www.apple.com/jp/iphone-17e/specs/",
+      "specs": {
+        "display": "6.1インチ・有機EL",
+        "weight": "169g",
+        "feature": "A19チップ／eSIM専用"
+      }
+    },
+    {
+      "id": "uq-aquos-sense10-128",
+      "carrier": "uq",
+      "status": "verified",
+      "checkedAt": "2026-12-04T01:27:05.054Z",
+      "endsAt": null,
+      "plan": "コミコミプランバリューまたはトクトクプラン2",
+      "option": "増量オプションⅡ（月550円。無料期間は適用条件あり）",
+      "eligibility": "UQ mobile公式オンラインショップで対象の他社から乗り換え、端末を同時購入。au・povoからの移行はこのオンラインの掲載価格の対象外。",
+      "model": "AQUOS sense10",
+      "storage": "128GB",
+      "normalYen": 61900,
+      "mnpYen": 39900,
+      "real": {
+        "yen": 9900,
+        "installments": 24,
+        "return": "購入後13〜25カ月目までに回収・査定。初回440円と2〜23回目の各430円の合計。最終回30,000円は返却特典適用時に免除。破損等で最大22,000円の負担または特典対象外。",
+        "plan": "対象プラン・増量オプションⅡ・スマホトクするプログラム",
+        "url": "https://www.uqwimax.jp/mobile/plan/discount/tokusuru-program/"
+      },
+      "period": "終了日未公表",
+      "officialUrl": "https://shop.uqmobile.jp/detail/aquos_sense10/",
+      "termsUrl": "https://shop.uqmobile.jp/shop/otokuwari/",
+      "specUrl": "https://www.uqwimax.jp/mobile/products/sp/sharp_aquos_sense10/",
+      "specs": {
+        "display": "約6.1インチ",
+        "weight": "約166g",
+        "feature": "おサイフケータイ対応",
+        "battery": "5,000mAh"
+      }
     }
   ]
 }

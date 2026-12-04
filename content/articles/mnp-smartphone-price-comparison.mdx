@@ -3,7 +3,7 @@ title: "乗り換え（MNP）で安く買えるスマホ"
 slug: "mnp-smartphone-price-comparison"
 type: "foundation"
 category: "通信費を下げる"
-description: "今の電話番号のまま携帯会社を替えて、スマホも買うときの端末代です。5社の公式オンラインショップで、一括で払う額と返すときの負担を機種ごとに比べられます。店頭と量販店は対象外です。"
+description: "電話番号を引き継いでスマホを買い替える人向け。手元に残すか返却するか、予算と使い方の3問で候補を探せます。携帯会社5社のオンライン価格と、24カ月の支払いの比べ方も紹介します。"
 thumbnail: "/images/thumbnails/mnp-smartphone-price-comparison.webp"
 heroIllustration: "/images/articles/mnp-smartphone-price-comparison/hero-editorial-navy.webp"
 heroIllustrationAlt: "紺の背景にスマートフォン2台の背面カメラを並べたイメージ"
@@ -15,7 +15,7 @@ characterUse:
   recommended: true
   count: 2
 tags: ["MNP", "スマホ価格", "携帯キャンペーン"]
-related: ["mobile-plan-cost-comparison", "202608-ahamo-40gb", "202608-arrows-alpha-iij-3-11-4", "202607-uq-ymobile-no-bundle-discount-compare"]
+related: ["mobile-plan-cost-comparison", "smartphone-under-30000-guide", "iphone-18-pro-return-price-watch", "used-smartphone-guide"]
 pubDate: "2026-11-28"
 updated: "2026-12-04"
 updatedAt: "2026-12-04T08:04:36+09:00"
@@ -23,23 +23,24 @@ publishAt: "2026-11-28T11:00:00+09:00"
 ---
 
 import MnpDevicePrices from "../../src/components/article/MnpDevicePrices.astro";
+import MnpCostComparison from "../../src/components/article/MnpCostComparison.astro";
 import MnpMobileCarrierAds from "../../src/components/article/MnpMobileCarrierAds.astro";
 import Summary30 from "../../src/components/article/Summary30.astro";
 import CharacterDialogue from "../../src/components/characters/CharacterDialogue.astro";
 
 <div class="editorial-opening">
 <div>
-  <h2>手元に残すか、返却するか</h2>
-  <p>MNPは、電話番号を変えずに携帯会社を替えられる仕組みです。5社の公式オンラインショップで、乗り換えと同時にスマホを買うときの端末代を調べました。</p>
-  <p data-reader-scope="relevant">携帯会社を替える機会にスマホも買い替えるなら、価格が近い機種は写真や画面の大きさ、重さまで見比べると選びやすくなります。</p>
-  <p data-reader-scope="unaffected">今のスマホを使い続けるなら、<a href="/articles/mobile-plan-cost-comparison/#mobile-campaigns">回線の料金と特典</a>から比べられます。</p>
+  <h2>手元に残すか、約2年で返すか</h2>
+  <p data-reader-scope="relevant">MNPとは、今の電話番号を変えずに携帯会社を乗り換える仕組みです。スマホも買い替えるなら、何年使いたいかを先に決めると、購入と返却のどちらが合うか見えてきます。</p>
+  <p>機種で迷っている人は<a href="#mnp-device-finder">3問で候補を探す</a>。携帯会社や機種が決まっている人は<a href="#mnp-prices-title">価格の早見表</a>へ。</p>
+  <p data-reader-scope="unaffected">今のスマホを使うなら<a href="/articles/mobile-plan-cost-comparison/">回線の料金と特典</a>、携帯会社を替えずに端末を買うなら<a href="/categories/smartphone/">スマホの選び方</a>へ。</p>
 </div>
-<Summary30 title="価格表の見方">
+<Summary30 title="先に見るところ">
   <ul>
-    <li data-summary-point="answer"><strong>手元に残すなら「乗り換え一括」</strong>。返すなら<strong>「返却時の端末負担額」</strong>と返却期限を一緒に見ます。</li>
-    <li data-summary-point="subject">「乗り換え値引き前」は、回線の契約がなくても受けられる端末の値下げを反映した価格です。</li>
-    <li data-summary-point="context">端末代が安くても、指定プランやオプションで月々の支払いが増えることがあります。</li>
-    <li data-summary-point="audience">会社が決まっているなら、表の上で絞れます。予算が決まっているなら、一括の価格帯から探せます。</li>
+    <li data-summary-point="answer"><strong>手元に残すなら購入総額。返すなら端末負担額と返却時期。</strong> 返却時にかかる利用料や査定の条件も見ます。</li>
+    <li data-summary-point="subject">掲載対象は5社の公式オンラインショップです。店頭・量販店の価格は比較対象外です。</li>
+    <li data-summary-point="context">端末代に回線・オプション・事務手数料を足して、同じ24カ月で比べます。</li>
+    <li data-summary-point="audience">申込前に、今の携帯会社からの移行でも掲載の割引が使えるかを確かめます。</li>
   </ul>
 </Summary30>
 </div>
@@ -54,16 +55,29 @@ import CharacterDialogue from "../../src/components/characters/CharacterDialogue
 <CharacterDialogue
   image="/images/characters/duo_talk_half.webp"
   lines={[
-    { speaker: "ひまり", text: "端末は安いけど、このプランにすると今より月額が上がるなあ。" },
-    { speaker: "らぼまる", text: "月額がいくら上がって、何カ月その条件が続くかを見よう。端末の値引きと並べると、乗り換え後の支払いをイメージしやすいよ。" }
+    { speaker: "ひまり", text: "端末が1万円安いけど、今より回線代が月500円上がる。どっちが安いの？" },
+    { speaker: "らぼまる", text: "月500円の差が24カ月続くと1万2千円。端末の値引きも合わせると、支払いは2千円増えるね。" }
   ]}
 />
 
+<h2 id="mnp-total-cost">24カ月でいくら払うか</h2>
+
+**端末代 ＋ 24カ月分の回線・必須オプション料 ＋ 事務手数料 ＋ 端末負担額に含まれていない返却時の費用**を並べて比べます。回線やオプションに無料期間があるときは、無料が終わった後の月額も入れます。ポイントや下取りは、受け取れる条件と金額を支払額とは別に書き出すと比較しやすくなります。
+
+- **手元に残す場合**は、端末の購入総額を使います。分割払いなら、24カ月を過ぎても支払いが残るか確認します。
+- **返却する場合**は、期限内に返すときの負担額を使います。次に使うスマホの代金や、傷・故障がある場合の追加費用も考えておきます。
+- **SIMフリー端末を別に買う場合**も、端末代と使いたい回線の料金を足せば同じ条件で比べられます。申し込む前に、その端末が回線の動作確認対象かを見ます。
+
+<MnpCostComparison />
+
 <h2 id="mnp-buy-checks">申込前に確かめる条件</h2>
 
-まず「対象」の欄で、今の携帯会社からの乗り換えでも同じ価格になるかを見ます。その次に、プランとオプション。返却するなら、返す月と、傷などで追加費用がかかる条件も押さえておきたいところです。端末を手元に残す場合は、残りの支払いが発生します。
+1. **移行元**。今の携帯会社から乗り換えた場合に、掲載の割引が適用されるか。
+2. **プランとオプション**。指定プランや有料オプション、専用ページからの申込が必要か。
+3. **機種と在庫**。希望の容量・色と新品／中古の区分が合い、注文できるか。
+4. **返却時期と査定**。何カ月目に手続きし、いつまでに返すか。傷や故障があると何円かかり、返さない場合いくら残るか。
 
-表は税込の端末代です。回線の月額、事務手数料、オプション料は別で、下取りや後日受け取るポイントは引いていません。気になる機種が見つかったら、行の「公式価格」「公式条件」で申込時の価格と在庫を見られます。「確認中」や確認日が古い価格は、公式の表示を優先してください。
+価格表には、各行の確認日時と公式リンクを掲載しています。「確認中」は前回の価格です。申し込むときは公式ショップの価格・在庫・条件を確認してください。
 
 <MnpMobileCarrierAds />
 
