@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { apps } from "../data/apps";
+
+const description = "すまラボが作った道具を公開しています。";
+---
+
+<BaseLayout title="つくったもの" description={description} canonicalPath="/apps/">
+  <section class="page-shell static-page">
+    <header class="static-hero">
+      <h1>つくったもの</h1>
+      <p>{description}</p>
+    </header>
+
+    <ul class="static-content app-list" role="list">
+      {apps.map(app => (
+        <li class="static-card">
+          <h2><a href={app.url}>{app.name}</a></h2>
+          <p>{app.description}</p>
+          <p>{app.privacyNote}</p>
+          <p>{app.hostingNote} <a href={app.writeup.href}>{app.writeup.label}</a></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .app-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .app-list a {
+    color: var(--teal-deep);
+    text-underline-offset: .2em;
+  }
+
+  .app-list p a {
+    display: inline-block;
+  }
+</style>
