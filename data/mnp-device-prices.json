@@ -28,7 +28,7 @@
       },
       "specUrl": "https://www.uqwimax.jp/mobile/products/sp/basio_active3/",
       "status": "verified",
-      "checkedAt": "2026-12-03T23:04:36.831Z"
+      "checkedAt": "2026-12-04T02:45:11.177Z"
     },
     {
       "id": "ymobile-aquos-wish6-128",
@@ -83,7 +83,7 @@
       },
       "specUrl": "https://jp.nothing.tech/products/phone-4b",
       "status": "verified",
-      "checkedAt": "2026-12-03T23:04:36.831Z",
+      "checkedAt": "2026-12-04T02:45:11.177Z",
       "returnNote": "この価格は買い切り。返却を条件にした価格は掲載なし",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/nothing-phone-4b-back.webp",
@@ -119,7 +119,7 @@
       },
       "specUrl": "https://network.mobile.rakuten.co.jp/product/smartphone/phone-3/spec/",
       "status": "verified",
-      "checkedAt": "2026-12-03T23:04:36.831Z",
+      "checkedAt": "2026-12-04T02:45:11.177Z",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/nothing-phone-3.webp",
         "alt": "Nothing Phone (3)の実機映像からの一場面",
@@ -154,7 +154,7 @@
       },
       "specUrl": "https://www.oppo.com/jp/smartphones/series-reno/reno16/specs/",
       "status": "verified",
-      "checkedAt": "2026-12-03T23:04:36.831Z",
+      "checkedAt": "2026-12-04T02:45:11.177Z",
       "returnNote": "この価格は買い切り。返却を条件にした価格は掲載なし",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/oppo-reno16-back.webp",
@@ -230,7 +230,7 @@
       },
       "specUrl": "https://network.mobile.rakuten.co.jp/product/smartphone/samsung-galaxy-s26/#spec",
       "status": "verified",
-      "checkedAt": "2026-12-03T23:04:36.831Z",
+      "checkedAt": "2026-12-04T02:45:11.177Z",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/galaxy-s26.webp",
         "alt": "Galaxy S26の画面が点灯した展示端末",
@@ -500,7 +500,7 @@
         "feature": "背面5,000万画素カメラ・防水"
       },
       "specUrl": "https://www.iijmio.jp/device/motorola/edge70fusion.html",
-      "checkedAt": "2026-12-03T23:04:36.831Z",
+      "checkedAt": "2026-12-04T02:45:11.177Z",
       "status": "verified"
     },
     {
@@ -508,7 +508,7 @@
       "carrier": "iijmio",
       "real": null,
       "status": "verified",
-      "checkedAt": "2026-12-04T01:27:05.054Z",
+      "checkedAt": "2026-12-04T02:45:11.177Z",
       "plan": "ギガプランの音声SIMまたは音声eSIM",
       "option": "端末補償は任意",
       "eligibility": "他社から音声回線にMNPし、対象端末を同時に購入。1契約者（mioID）1台。申込月を含む過去12カ月に回線と同時購入の端末特価を利用した場合や、JALモバイル・BIC SIM等の対象外経路からの申込には適用されません。",
@@ -533,7 +533,7 @@
       "carrier": "iijmio",
       "real": null,
       "status": "verified",
-      "checkedAt": "2026-12-04T01:27:05.054Z",
+      "checkedAt": "2026-12-04T02:45:11.177Z",
       "plan": "ギガプランの音声SIMまたは音声eSIM",
       "option": "端末補償は任意",
       "eligibility": "他社から音声回線にMNPし、対象端末を同時に購入。1契約者（mioID）1台。申込月を含む過去12カ月に回線と同時購入の端末特価を利用した場合や、JALモバイル・BIC SIM等の対象外経路からの申込には適用されません。",
@@ -557,7 +557,7 @@
       "id": "uq-iphone-17e-256",
       "carrier": "uq",
       "status": "verified",
-      "checkedAt": "2026-12-04T01:27:05.054Z",
+      "checkedAt": "2026-12-04T02:45:11.177Z",
       "endsAt": null,
       "plan": "コミコミプランバリューまたはトクトクプラン2",
       "option": "増量オプションⅡ（月550円。無料期間は適用条件あり）",
@@ -587,7 +587,7 @@
       "id": "uq-aquos-sense10-128",
       "carrier": "uq",
       "status": "verified",
-      "checkedAt": "2026-12-04T01:27:05.054Z",
+      "checkedAt": "2026-12-04T02:45:11.177Z",
       "endsAt": null,
       "plan": "コミコミプランバリューまたはトクトクプラン2",
       "option": "増量オプションⅡ（月550円。無料期間は適用条件あり）",
