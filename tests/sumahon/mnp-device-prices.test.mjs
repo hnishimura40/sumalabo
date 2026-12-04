@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { isDeviceOfferEnded, validateCatalog, reconcilePrices } from "../../src/lib/mnp-device-prices.mjs";
+import { isDeviceOfferEnded, isDeviceOfferStale, validateCatalog, reconcilePrices } from "../../src/lib/mnp-device-prices.mjs";
 
 const catalog = JSON.parse(readFileSync(new URL("../../data/mnp-device-prices.json", import.meta.url), "utf8"));
 const base = { schemaVersion: 1, rows: [catalog.rows[0]] };
@@ -14,6 +14,14 @@ const observation = (overrides = {}) => ({
   values: { ...row, ...overrides },
 });
 const reconcile = (...observations) => reconcilePrices(base, { observations }, { now });
+
+test("診断用の端末価格は確認から48時間経過した時点で古い扱いになる", () => {
+  const checkedAt = "2026-12-04T08:00:00+09:00";
+  assert.equal(isDeviceOfferStale({ checkedAt }, Date.parse("2026-12-06T07:59:59.999+09:00")), false);
+  const deadline = Date.parse("2026-12-06T08:00:00+09:00");
+  assert.equal(isDeviceOfferStale({ checkedAt }, deadline), true);
+  assert.equal(isDeviceOfferStale({}, deadline), true);
+});
 
 test("要求された五社の公式価格と返却条件が有効", () => {
   assert.equal(new Set(validateCatalog(catalog).rows.map(r => r.carrier)).size, 5);

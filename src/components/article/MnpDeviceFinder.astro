@@ -1,0 +1,250 @@
+---
+import { mobileCarrierLinks, type MobileCarrierKey } from "../../data/mobileCarrierLinks";
+
+interface Offer {
+  carrier: string;
+  model: string;
+  storage: string;
+  mnpYen: number;
+  real: { yen: number; return: string; plan: string } | null;
+  plan: string;
+  option: string;
+  eligibility: string;
+  checkedAt: string;
+  endsAt: string | null;
+  officialUrl: string;
+  termsUrl: string;
+  specs: { display: string; weight: string; feature: string; battery?: string };
+  benchmark?: { score?: { multi: number } } | null;
+}
+
+interface Props {
+  rows: Offer[];
+}
+
+const { rows } = Astro.props;
+const purchaseMethods = [
+  { id: "keep", label: "手元に残す", priceLabel: "乗り換え一括" },
+  { id: "return", label: "約2年で返す", priceLabel: "返却時の端末負担額" },
+] as const;
+const uses = [
+  { id: "everyday", label: "連絡・SNS・動画が中心" },
+  { id: "photo", label: "写真で望遠を使いたい" },
+  { id: "performance", label: "ゲームなどで処理性能を重視" },
+  { id: "battery", label: "電池容量を重視" },
+  { id: "light", label: "軽さを重視" },
+  { id: "simple", label: "通話用の物理ボタンが欲しい" },
+];
+const yen = new Intl.NumberFormat("ja-JP");
+const date = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo", dateStyle: "medium", timeStyle: "short",
+});
+const candidates = rows.map(row => {
+  const battery = row.specs.battery?.match(/([\d,]+)\s*mAh/i)?.[1];
+  const weight = row.specs.weight.match(/([\d.]+)\s*g/i)?.[1];
+  const score = row.benchmark?.score?.multi;
+  const reasons = {
+    everyday: `画面 ${row.specs.display}／重さ ${row.specs.weight}`,
+    photo: row.specs.feature.includes("望遠") ? row.specs.feature : "",
+    performance: score && score >= 6000 ? `Geekbench 7のCPUマルチスコア ${yen.format(score)}点。ゲームの動作はタイトルと設定で変わります。` : "",
+    battery: battery && Number(battery.replaceAll(",", "")) >= 5000
+      ? `電池容量 ${row.specs.battery}。実際の電池持ちは使い方で変わります。` : "",
+    light: weight && Number(weight) <= 180 ? `重さ ${row.specs.weight}（180g以下）` : "",
+    simple: row.specs.feature.includes("通話用の物理ボタン") ? "通話用の物理ボタン付き" : "",
+  };
+  return { ...row, reasons };
+});
+---
+
+<section class="mnp-finder" aria-labelledby="mnp-device-finder" data-mnp-finder>
+  <h2 id="mnp-device-finder">3問でスマホの候補を探す</h2>
+  <form data-mnp-finder-form hidden>
+    <div class="mnp-finder-questions">
+      <label>1. 買ったスマホはどうしたい？
+        <select name="purchase" required>
+          <option value="" selected disabled>選んでください</option>
+          {purchaseMethods.map(method => <option value={method.id}>{method.label}</option>)}
+          <option value="both">両方を比べたい</option>
+        </select>
+      </label>
+      <label>2. 端末にかけられる予算は？
+        <select name="budget" required>
+          <option value="" selected disabled>選んでください</option>
+          <option value="10000">1万円以内</option>
+          <option value="30000">3万円以内</option>
+          <option value="50000">5万円以内</option>
+          <option value="100000">10万円以内</option>
+          <option value="any">上限なし</option>
+        </select>
+      </label>
+      <label>3. 一番重視することは？
+        <select name="use" required>
+          <option value="" selected disabled>選んでください</option>
+          {uses.map(use => <option value={use.id}>{use.label}</option>)}
+        </select>
+      </label>
+    </div>
+    <details class="mnp-finder-extra">
+      <summary>iPhone・Androidを指定する（任意）</summary>
+      <label>スマホの種類
+        <select name="platform">
+          <option value="">どちらでも</option>
+          <option value="iphone">iPhone</option>
+          <option value="android">Android</option>
+        </select>
+      </label>
+    </details>
+    <p class="mnp-finder-note">予算は端末代で絞ります。回線料金・オプション・事務手数料は<a href="#mnp-total-cost">24カ月の費用</a>であわせて確認できます。</p>
+    <div class="mnp-finder-actions">
+      <button type="submit">候補を見る</button>
+      <button type="reset">選び直す</button>
+    </div>
+  </form>
+  <noscript><p><a href="#mnp-prices-title">価格の早見表</a>で一括購入と返却時の金額を比べられます。</p></noscript>
+  <div class="mnp-finder-results" data-mnp-finder-results hidden>
+    <p data-mnp-finder-status role="status" aria-atomic="true"></p>
+    {purchaseMethods.map(method => (
+      <div data-mnp-finder-group={method.id} hidden>
+        <h3>{method.label}</h3>
+        <p data-mnp-finder-empty hidden>掲載中の確認済み価格で、条件に合う機種が見つかりませんでした。</p>
+        <ul>
+          {candidates.filter(row => method.id === "keep" || row.real).sort((a, b) => (
+            method.id === "keep" ? a.mnpYen - b.mnpYen : a.real!.yen - b.real!.yen
+          )).map(row => {
+            const returned = method.id === "return" ? row.real : null;
+            const cost = returned?.yen ?? row.mnpYen;
+            return (
+              <li data-mnp-finder-offer data-mnp-ends={row.endsAt} data-checked-at={row.checkedAt}
+                data-cost={cost} data-reasons={JSON.stringify(row.reasons)} data-model={row.model}
+                data-platform={row.model.startsWith("iPhone ") ? "iphone" : "android"} hidden>
+                <strong>{row.model} {row.storage}</strong>
+                <span>{mobileCarrierLinks[row.carrier as MobileCarrierKey].label}</span>
+                <span>{method.priceLabel} <strong>{yen.format(cost)}円</strong></span>
+                <span data-mnp-finder-reason></span>
+                <details>
+                  <summary>{returned ? "申込条件と返却時の費用" : "申込条件"}</summary>
+                  <p>{row.eligibility}</p>
+                  <p>{returned ? returned.plan : `${row.plan}。 ${row.option}`}</p>
+                  {returned && <p>{returned.return}</p>}
+                </details>
+                <span>価格確認 <time datetime={row.checkedAt}>{date.format(new Date(row.checkedAt))}</time>（日本時間）</span>
+                <span><a href={row.officialUrl}>公式価格・在庫</a> ／ <a href={row.termsUrl}>公式条件</a></span>
+                <a href={`#mnp-cost-${method.id}`} data-mnp-cost-pick={method.id}
+                  data-mnp-cost-yen={cost} data-mnp-cost-name={`${row.model} ${row.storage}（${mobileCarrierLinks[row.carrier as MobileCarrierKey].label}）`}>
+                  この端末代で24カ月の費用を試算
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+    <p><a href="#mnp-prices-title">価格の早見表を見る</a></p>
+  </div>
+</section>
+
+<script>
+  import { isDeviceOfferEnded, isDeviceOfferStale } from "../../lib/mnp-device-prices.mjs";
+
+  for (const finder of document.querySelectorAll<HTMLElement>("[data-mnp-finder]")) {
+    const form = finder.querySelector<HTMLFormElement>("[data-mnp-finder-form]")!;
+    const results = finder.querySelector<HTMLElement>("[data-mnp-finder-results]")!;
+    const status = finder.querySelector<HTMLElement>("[data-mnp-finder-status]")!;
+    const groups = [...results.querySelectorAll<HTMLElement>("[data-mnp-finder-group]")];
+    let selection: FormData | undefined;
+    let nextRefresh: number | undefined;
+
+    function refresh() {
+      window.clearTimeout(nextRefresh);
+      if (!selection) return;
+      const purchase = selection.get("purchase");
+      const budget = selection.get("budget");
+      const use = String(selection.get("use"));
+      const platform = selection.get("platform");
+      const now = Date.now();
+      let count = 0;
+      let nextChange = now + 60_000;
+
+      for (const group of groups) {
+        const offers = group.querySelectorAll<HTMLElement>("[data-mnp-finder-offer]");
+        const found = new Set<string>();
+        group.hidden = purchase !== "both" && purchase !== group.dataset.mnpFinderGroup;
+        for (const offer of offers) {
+          const { cost, checkedAt, mnpEnds, model, platform: offerPlatform } = offer.dataset;
+          const reason = JSON.parse(offer.dataset.reasons!)[use];
+          const available = !isDeviceOfferEnded({ endsAt: mnpEnds }, now) && !isDeviceOfferStale({ checkedAt }, now);
+          const withinBudget = budget === "any" || Number(cost) <= Number(budget);
+          const matchesPlatform = !platform || platform === offerPlatform;
+          offer.hidden = group.hidden || !available || !withinBudget || !matchesPlatform || !reason || found.has(model!) || found.size >= 3;
+          if (!offer.hidden) {
+            found.add(model!);
+            offer.querySelector<HTMLElement>("[data-mnp-finder-reason]")!.textContent = reason;
+            const deadline = Date.parse(mnpEnds ?? "");
+            if (deadline > now) nextChange = Math.min(nextChange, deadline);
+          }
+        }
+        group.querySelector<HTMLElement>("[data-mnp-finder-empty]")!.hidden = found.size > 0;
+        count += found.size;
+      }
+      const message = count
+        ? `条件に合う購入方法と機種の組み合わせを${count}件表示しています。`
+        : "予算やスマホの種類、重視する条件を変えて、もう一度探せます。";
+      if (status.textContent !== message) status.textContent = message;
+      nextRefresh = window.setTimeout(refresh, nextChange - now);
+    }
+
+    form.hidden = false;
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      selection = new FormData(form);
+      results.hidden = false;
+      refresh();
+    });
+    form.addEventListener("reset", () => {
+      selection = undefined;
+      results.hidden = true;
+      refresh();
+    });
+    window.addEventListener("pageshow", refresh);
+  }
+</script>
+
+<style>
+  .mnp-finder { margin-block: 1.5rem 2.25rem; }
+  .mnp-finder h2 { scroll-margin-top: 116px; }
+  .mnp-finder-questions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: .85rem 1rem;
+  }
+  .mnp-finder label { display: grid; gap: .35rem; font-weight: 700; }
+  .mnp-finder :is(select, button) {
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-elev);
+    color: var(--fg);
+    font: inherit;
+    padding: .35rem .7rem;
+  }
+  .mnp-finder button { cursor: pointer; }
+  .mnp-finder button[type="submit"] { border-color: var(--teal-deep); font-weight: 750; }
+  .mnp-finder-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mnp-finder-note { margin-block: .55rem .8rem; }
+  .mnp-finder-extra { margin-block-start: .85rem; }
+  .mnp-finder-extra label { max-width: 15rem; margin-block-start: .45rem; }
+  .mnp-finder-results { margin-block-start: 1rem; }
+  .mnp-finder-results ul { list-style: none; padding: 0; }
+  .mnp-finder-results li {
+    border-block-start: 1px solid var(--guide-rule);
+    display: grid;
+    justify-items: start;
+    gap: .25rem;
+    padding-block: .7rem;
+  }
+  .mnp-finder [hidden] { display: none; }
+  .mnp-finder summary { cursor: pointer; }
+  .mnp-finder-results details p { margin-block: .35rem; }
+</style>

@@ -1,0 +1,178 @@
+---
+const methods = [
+  { id: "keep", label: "手元に残す", deviceLabel: "端末の購入総額", feeLabel: "契約・SIM発行などの手数料" },
+  { id: "return", label: "約2年で返す", deviceLabel: "返却時の端末負担額", feeLabel: "契約・SIM発行などの手数料と、端末負担額に含まれない返却料" },
+] as const;
+---
+
+<div class="mnp-cost" data-mnp-cost hidden>
+  <h3>買い切りと返却の費用を試算</h3>
+  <p>税込の金額を入力してください。回線料には必要なオプションを含め、手数料は合計を入れます。片方だけでも試算できます。</p>
+  <div class="mnp-cost-forms">
+    {methods.map(method => (
+      <form id={`mnp-cost-${method.id}`} aria-labelledby={`mnp-cost-${method.id}-title`} data-cost-method={method.id}>
+        <h4 id={`mnp-cost-${method.id}-title`}>{method.label}</h4>
+        <p data-cost-selected hidden></p>
+        <label>{method.deviceLabel}（円）
+          <input name="device" type="number" inputmode="numeric" min="0" max="10000000" step="1" required />
+        </label>
+        <label>割引終了後の月額（円）
+          <input name="monthly" type="number" inputmode="numeric" min="0" max="10000000" step="1" required />
+        </label>
+        <label>手数料の合計（円）
+          <input name="fees" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="0" aria-describedby={`mnp-cost-${method.id}-fees`} />
+        </label>
+        <p class="mnp-cost-hint" id={`mnp-cost-${method.id}-fees`}>{method.feeLabel}。なければ0円。</p>
+        <div class="mnp-cost-discount">
+          <label>最初の割引期間（月）
+            <input name="months" type="number" inputmode="numeric" min="0" max="24" step="1" value="0" />
+          </label>
+          <label>割引期間中の月額（円）
+            <input name="discounted" type="number" inputmode="numeric" min="0" max="10000000" step="1" disabled />
+          </label>
+        </div>
+        <p class="mnp-cost-hint">月額が変わらない場合は0カ月。</p>
+        <button type="submit">試算する</button>
+        <div class="mnp-cost-result" data-cost-result role="status" aria-atomic="true" hidden></div>
+      </form>
+    ))}
+  </div>
+  <p class="mnp-cost-difference" data-cost-difference role="status" aria-atomic="true" hidden></p>
+  <p>ポイント・下取り・返却時の査定による追加負担は試算の外です。返却後に使う端末の購入費も、別に見込んでください。</p>
+</div>
+
+<script>
+  import { isDeviceOfferEnded, isDeviceOfferStale } from "../../lib/mnp-device-prices.mjs";
+
+  const comparison = document.querySelector<HTMLElement>("[data-mnp-cost]");
+  if (comparison) {
+    comparison.hidden = false;
+    const difference = comparison.querySelector<HTMLElement>("[data-cost-difference]")!;
+    const forms = [...comparison.querySelectorAll<HTMLFormElement>("[data-cost-method]")];
+    const totals = new Map<string, number>();
+    const selected = new WeakMap<HTMLFormElement, { name: string; amount: string }>();
+    const yen = new Intl.NumberFormat("ja-JP");
+
+    const field = (form: HTMLFormElement, name: string) => form.elements.namedItem(name) as HTMLInputElement;
+
+    function showDifference() {
+      const keep = totals.get("keep");
+      const returned = totals.get("return");
+      difference.hidden = keep === undefined || returned === undefined;
+      if (keep === undefined || returned === undefined) {
+        difference.textContent = "";
+        return;
+      }
+      const delta = Math.abs(keep - returned);
+      const lower = keep < returned ? "手元に残す場合" : "返却する場合";
+      difference.textContent = delta === 0
+        ? "この条件では、24カ月の支払額は同じです。"
+        : `この条件では、${lower}の支払額が${yen.format(delta)}円少なくなります。`;
+    }
+
+    function syncFields(form: HTMLFormElement) {
+      const months = Number(field(form, "months").value);
+      const discounted = field(form, "discounted");
+      discounted.disabled = months === 0;
+      discounted.required = months > 0;
+      field(form, "monthly").required = months < 24;
+    }
+
+    function clearTotal(form: HTMLFormElement) {
+      if (!totals.delete(form.dataset.costMethod!)) return;
+      const result = form.querySelector<HTMLElement>("[data-cost-result]")!;
+      result.hidden = true;
+      result.textContent = "";
+      showDifference();
+    }
+
+    for (const form of forms) {
+      syncFields(form);
+      form.addEventListener("input", event => {
+        syncFields(form);
+        clearTotal(form);
+        if (event.target === field(form, "device") && field(form, "device").value !== selected.get(form)?.amount) {
+          selected.delete(form);
+          form.querySelector<HTMLElement>("[data-cost-selected]")!.hidden = true;
+        }
+      });
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const device = Number(field(form, "device").value);
+        const monthly = Number(field(form, "monthly").value);
+        const fees = Number(field(form, "fees").value);
+        const months = Number(field(form, "months").value);
+        const discounted = Number(field(form, "discounted").value);
+        const service = (24 - months) * monthly + months * discounted;
+        const total = device + service + fees;
+        totals.set(form.dataset.costMethod!, total);
+        const result = form.querySelector<HTMLElement>("[data-cost-result]")!;
+        result.hidden = false;
+        result.textContent = `24カ月の費用 ${yen.format(total)}円。端末 ${yen.format(device)}円、回線・オプション ${yen.format(service)}円、手数料 ${yen.format(fees)}円。`;
+        showDifference();
+      });
+    }
+
+    document.addEventListener("click", event => {
+      if (!(event.target instanceof Element) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest<HTMLElement>("[data-mnp-cost-pick]");
+      if (!link) return;
+      const offer = link.closest<HTMLElement>("[data-mnp-finder-offer]");
+      const now = Date.now();
+      if (!offer || isDeviceOfferEnded({ endsAt: offer.dataset.mnpEnds }, now) ||
+          isDeviceOfferStale({ checkedAt: offer.dataset.checkedAt }, now)) return;
+      const form = forms.find(item => item.dataset.costMethod === link.dataset.mnpCostPick);
+      const name = link.dataset.mnpCostName;
+      const amount = link.dataset.mnpCostYen;
+      if (!form || !name || !amount) return;
+      if (selected.get(form)?.name !== name || selected.get(form)?.amount !== amount) {
+        form.reset();
+        syncFields(form);
+        clearTotal(form);
+        field(form, "device").value = amount;
+        selected.set(form, { name, amount });
+        const caption = form.querySelector<HTMLElement>("[data-cost-selected]")!;
+        caption.textContent = name;
+        caption.hidden = false;
+      }
+      event.preventDefault();
+      form.scrollIntoView({ block: "start" });
+      field(form, "monthly").focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .mnp-cost { margin-block: 1.4rem 2rem; }
+  .mnp-cost[hidden], .mnp-cost [hidden] { display: none; }
+  .mnp-cost-forms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+  }
+  .mnp-cost form {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: .85rem;
+    min-width: 0;
+    scroll-margin-top: 116px;
+  }
+  .mnp-cost h4 { margin: 0 0 .65rem; }
+  .mnp-cost label { display: grid; gap: .2rem; margin-block-start: .55rem; font-weight: 650; }
+  .mnp-cost :is(input, button) {
+    background: var(--bg-elev);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    padding: .3rem .55rem;
+    min-width: 0;
+    min-height: 44px;
+  }
+  .mnp-cost input { width: 100%; box-sizing: border-box; }
+  .mnp-cost input:disabled { opacity: .65; }
+  .mnp-cost button { margin-block-start: .55rem; font-weight: 750; cursor: pointer; }
+  .mnp-cost-hint { margin: .25rem 0 0; font-size: .875rem; }
+  .mnp-cost-discount { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .mnp-cost-result, .mnp-cost-difference { margin-top: .7rem; font-weight: 700; }
+</style>
