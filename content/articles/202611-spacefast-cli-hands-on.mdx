@@ -121,7 +121,7 @@ Claude Codeで公開したいHTMLフォルダーを開きます。**フォルダ
 <Pair practice>
 
 1. **CLIを入れる。** `npm install -g spacefast`を使います。npmでの導入には<span class="spacefast-phrase">Node.js 22.19以上</span>が必要です。今回の導入は1分5秒でした。[CLIの導入方法](https://spacefast.com/docs/cli/#install)
-2. **サインインの準備をする。** <span class="spacefast-phrase"><code>sf login --no-open</code></span>で確認用リンクとコードが出ます。ブラウザーでリンクを開き、端末と同じコードか確認して「Continue」で進みます。[ログインコマンドの公式リファレンス](https://spacefast.com/docs/cli/login/#flags)
+2. **サインインの準備をする。** <span class="spacefast-phrase"><code>{"sf login --no-open"}</code></span>で確認用リンクとコードが出ます。ブラウザーでリンクを開き、端末と同じコードか確認して「Continue」で進みます。[ログインコマンドの公式リファレンス](https://spacefast.com/docs/cli/login/#flags)
 3. **ブラウザーでサインインする。** 今回の表示ではメール、WordPress.com、Google、Xから選べました。
 4. **操作を許可する。** 確認用の画面に戻り、「Continue」から許可画面に進みます。対象チームと権限を読み、許可する場合は「Allow」を押します。今回は途中の「Continue」をClaude Codeが押し、<span class="spacefast-phrase">サインイン</span>と「Allow」は運営者が操作しました。Claude Codeにブラウザー操作を任せられない場合は、「Continue」も自分で押します。
 5. **HTMLフォルダーを公開する。** 一度の`sf publish`で、今回の2ページが公開されました。端末側で完了するまで9.1秒でした。
