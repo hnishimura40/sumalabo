@@ -16,7 +16,7 @@ allowGoogleIndex: true
 hasAffiliate: true
 adDisclosure: "この記事には広告リンクが含まれます。すまラボはAutomatticの提携プログラムに参加しており、リンク経由で有料プランが契約されると報酬を受け取ります。"
 status: "published"
-updated: "2026-12-01"
+updated: "2026-12-04"
 pubDate: "2026-12-01"
 publishAt: "2026-12-01T15:30:04+09:00"
 priority: 1
@@ -187,7 +187,9 @@ sf publish . --slug example-site --name "案内ページ" --access public --no-o
 
 CLIが初回に作った設定ファイルを、2回目の公開で読めず、`global_config_invalid`が出ました。エラー文は、一部の利用者に書き込みが可能なファイル権限を指摘していました。エラー画面の案内に沿ってその設定ファイルを別名で退避し、コマンドの`--team`で公開先を指定すると、再公開できました。
 
-Windows 11と<span class="spacefast-phrase"><code>sf</code> 0.10.0</span>を組み合わせた、今回の環境での結果です。最初にCLIが作った設定ファイルが次回に拒否された原因は、切り分けていません。
+最初の再公開は、Windows 11と<span class="spacefast-phrase"><code>sf</code> 0.10.0</span>の組み合わせで確認しました。
+
+その後の確認では、設定ファイルを退避しただけだと次のコマンドでエラーが再発しました。コマンドに毎回 `--team` を付けると、設定ファイルは作られず、エラーも出ませんでした。<span class="spacefast-phrase"><code>sf</code> 0.10.0</span> と <span class="spacefast-phrase"><code>sf</code> 0.12.0</span> の実装を確認した範囲では、WindowsでCLIが作った設定ファイルを読み込むと必ずこの検査に引っかかる作りに見えましたが、Spacefast側の確認は取れていません。
 
 </Section>
 
