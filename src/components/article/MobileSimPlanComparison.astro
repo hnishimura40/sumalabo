@@ -1,0 +1,255 @@
+---
+const checkedOn = "2026-12-04";
+const usageOptions = [1, 3, 5, 10, 15, 20, 30, 35, 40, 50, 60, 120];
+const defaultUsage = 5;
+type Plan = [capacity: number, price: number, label?: string];
+type Carrier = {
+  name: string;
+  plans: Plan[];
+  initialFee: string;
+  support: string;
+  contractSupport?: boolean;
+  priceUrl: string;
+  feeUrl?: string;
+  deviceUrl: string;
+  supportUrl?: string;
+  period?: string;
+  note?: string;
+};
+
+const carriers: Carrier[] = [
+  {
+    name: "IIJmio",
+    plans: [[2, 850], [5, 950], [10, 1400], [15, 1600], [25, 2000], [35, 2400], [45, 3300], [55, 3900]],
+    initialFee: "3,300円＋SIM発行220〜446.6円",
+    support: "取扱店での申込に対応。契約後の問い合わせは専用窓口",
+    priceUrl: "https://help.iijmio.jp/answer/602dc1d407f19b0012186e68/",
+    feeUrl: "https://help.iijmio.jp/answer/61396b9d98bf9c001935a5ae/",
+    deviceUrl: "https://www.iijmio.jp/hdd/devices/",
+    supportUrl: "https://help.iijmio.jp/answer/61172c8ab597a700193174ba/",
+  },
+  {
+    name: "日本通信SIM",
+    plans: [[1, 290], [3, 730, "1GB＋追加2GB"], [5, 1170, "1GB＋追加4GB"], [20, 1390], [50, 2178]],
+    initialFee: "3,300円",
+    support: "申込はアプリ。契約後はヘルプデスク",
+    priceUrl: "https://www.nihontsushin.com/service/index.html",
+    feeUrl: "https://www.nihontsushin.com/plan/plansimple_detail.html",
+    deviceUrl: "https://www.nihontsushin.com/support/",
+    supportUrl: "https://www.nihontsushin.com/support/support_disable_voice.html",
+    note: "シンプル290は1GBを超えると1GBごとに220円。20GB・50GBは国内通話5分以内または月70分を選択。",
+  },
+  {
+    name: "Y!mobile",
+    plans: [[5, 3278, "シンプル3 S・5GB"], [30, 4378, "シンプル3 M・30GB"], [35, 5478, "シンプル3 L・35GB"]],
+    initialFee: "Web 3,850円／店頭 4,950円",
+    support: "店舗で申込・契約後の相談に対応",
+    contractSupport: true,
+    priceUrl: "https://www.ymobile.jp/store/sp/sim/",
+    deviceUrl: "https://www.ymobile.jp/store/lineup/sim_devices/",
+    note: "シンプル3 Lは1回10分以内の国内通話込み。",
+  },
+  {
+    name: "UQ mobile",
+    plans: [[5, 2948, "トクトクプラン2・5GB以下の月"], [35, 3828, "コミコミプランバリュー・35GB"]],
+    initialFee: "Web 3,850円／店頭 4,950円",
+    support: "店舗で申込・契約後の相談に対応",
+    contractSupport: true,
+    priceUrl: "https://www.uqwimax.jp/mobile/oshiete/komikomi/",
+    feeUrl: "https://www.uqwimax.jp/mobile/description/",
+    deviceUrl: "https://www.uqwimax.jp/mobile/products/sim/devices/",
+    note: "トクトクプラン2は5GB超〜30GBで月4,048円。35GBプランは1回10分以内の国内通話込み。",
+  },
+  {
+    name: "ahamo",
+    plans: [[40, 3135, "40GBまで"], [60, 4125, "60GBまで"], [120, 5115, "120GBまで"]],
+    initialFee: "Web 0円",
+    support: "ドコモショップでWeb操作補助。申込時3,300円",
+    priceUrl: "https://ahamo.com/plan/",
+    deviceUrl: "https://ahamo.com/support/supported-phones/",
+    supportUrl: "https://faq.ahamo.com/faq/show/310?site_domain=default",
+    note: "利用量で月額が切り替わります。1回5分以内の国内通話込み。利用上限を40GB・60GBに設定できます。",
+  },
+  {
+    name: "楽天モバイル",
+    plans: [[3, 1078, "3GBまで"], [20, 2178, "20GBまで"], [Infinity, 3278, "20GB超・国内データ無制限"]],
+    initialFee: "0円（累計5回線目から3,850円）",
+    support: "店舗で申込・契約後の相談に対応",
+    contractSupport: true,
+    priceUrl: "https://network.mobile.rakuten.co.jp/fee/saikyo-plan/",
+    feeUrl: "https://network.mobile.rakuten.co.jp/guide/commission/",
+    deviceUrl: "https://network.mobile.rakuten.co.jp/product/certified-products/",
+    note: "使った量で月額が変わります。国内通話の無料対象はRakuten Linkからの発信などに条件があります。",
+  },
+  {
+    name: "povo",
+    plans: [[3, 990], [5, 1380], [30, 2780]],
+    initialFee: "0円（同一名義で過去1年の累計6回線目から3,850円）",
+    support: "申込・相談はオンライン",
+    priceUrl: "https://povo.jp/topping-simulator/",
+    feeUrl: "https://povo.jp/spec/detail/",
+    deviceUrl: "https://povo.jp/product/",
+    period: "30日",
+    note: "容量を購入する方式。長期・大容量の商品もあります。無購入の状態が続く場合は利用停止などの条件があります。",
+  },
+];
+
+const priceText = (price: number) => `${price.toLocaleString("ja-JP")}円`;
+const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
+---
+
+<section class="sim-guide" aria-labelledby="plan-diagnosis">
+  <h2 id="plan-diagnosis">使うデータ量で回線を選ぶ</h2>
+  <p>携帯会社のアプリで直近3カ月の使用量を調べ、普段よく使う月のデータ量に近い数字を選んでください。</p>
+  <div class="sim-controls" data-sim-controls hidden>
+    <label>
+      <span>1カ月に使うデータ量</span>
+      <select data-sim-usage>
+        {usageOptions.map((value) => <option value={value} selected={value === defaultUsage}>{value}GB</option>)}
+        <option value="unlimited">120GB超・無制限</option>
+      </select>
+    </label>
+    <label class="sim-shop-filter">
+      <input type="checkbox" data-sim-shop />
+      <span>契約後も店舗で相談できる回線を表示</span>
+    </label>
+  </div>
+
+  <h3 id="campaign-normal-fees">7社の通常料金と初期費用</h3>
+  <p class="sim-basis"><time datetime={checkedOn}>2026年12月4日</time>公式確認。通話できるSIMを1回線契約する場合の税込料金です。期間限定の特典、家族・固定回線・カードによる割引、別料金の通話・補償などは含みません。povoは30日間で使える3・5・30GBの購入額を載せています。</p>
+  <p class="sim-status" role="status" data-sim-status>{defaultUsage}GBを使う場合の比較・{carriers.length}社</p>
+  <ul class="sim-results" data-sim-results>
+    {carriers.map((carrier) => {
+      const plan = carrier.plans.find(([capacity]) => capacity >= defaultUsage)!;
+      const period = carrier.period ?? "月";
+      return (
+        <li data-sim-carrier data-shop={carrier.contractSupport ? "true" : "false"}>
+          <strong>{carrier.name}</strong>
+          <div class="sim-price">
+            <span data-sim-plan>{planText(plan)}</span>
+            <div class="sim-amount"><strong data-sim-price>{priceText(plan[1])}</strong><span>／{period}</span></div>
+          </div>
+          <dl>
+            <div><dt>初期費用</dt><dd>{carrier.initialFee}</dd></div>
+            <div><dt>サポート</dt><dd>{carrier.support}</dd></div>
+          </dl>
+          {carrier.note && <p class="sim-note">{carrier.note}</p>}
+          <details>
+            <summary>ほかの容量・料金の内訳</summary>
+            <ul>
+              {carrier.plans.map((item) => (
+                <li data-sim-tier data-capacity={item[0]}>
+                  <span data-tier-label>{planText(item)}</span> <strong data-tier-price>{priceText(item[1])}</strong>／{period}
+                </li>
+              ))}
+            </ul>
+          </details>
+          <div class="sim-sources">
+            <a href={carrier.priceUrl} aria-label={`${carrier.name}の公式料金`}>公式料金</a>
+            {carrier.feeUrl && <a href={carrier.feeUrl} aria-label={`${carrier.name}の初期費用・手数料`}>手数料</a>}
+            <a href={carrier.deviceUrl} aria-label={`${carrier.name}の対応端末・利用条件`}>対応端末</a>
+            {carrier.supportUrl && <a href={carrier.supportUrl} aria-label={`${carrier.name}のサポート窓口`}>窓口</a>}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="sim-basis">表示した容量・料金の範囲で比較しています。SIMだけで申し込む前に、対応端末の型番・SIMの種類と、通話・SMSの利用条件を各社のページで確認してください。</p>
+</section>
+
+<script>
+  for (const guide of document.querySelectorAll<HTMLElement>(".sim-guide")) {
+    const controls = guide.querySelector<HTMLElement>("[data-sim-controls]")!;
+    const usage = guide.querySelector<HTMLSelectElement>("[data-sim-usage]")!;
+    const shop = guide.querySelector<HTMLInputElement>("[data-sim-shop]")!;
+    const status = guide.querySelector<HTMLElement>("[data-sim-status]")!;
+    const rows = Array.from(guide.querySelectorAll<HTMLElement>("[data-sim-carrier]"), (row) => ({
+      row,
+      shop: row.dataset.shop === "true",
+      plan: row.querySelector<HTMLElement>("[data-sim-plan]")!,
+      price: row.querySelector<HTMLElement>("[data-sim-price]")!,
+      tiers: Array.from(row.querySelectorAll<HTMLElement>("[data-sim-tier]"), (tier) => ({
+        capacity: Number(tier.dataset.capacity),
+        label: tier.querySelector("[data-tier-label]")!.textContent,
+        price: tier.querySelector("[data-tier-price]")!.textContent,
+      })),
+    }));
+
+    function updateResults() {
+      const capacity = usage.value === "unlimited" ? Infinity : Number(usage.value);
+      let count = 0;
+      for (const { row, shop: inStore, plan, price, tiers } of rows) {
+        const match = tiers.find((tier) => tier.capacity >= capacity);
+        row.hidden = !match || (shop.checked && !inStore);
+        if (row.hidden || !match) continue;
+        plan.textContent = match.label;
+        price.textContent = match.price;
+        count++;
+      }
+      const selected = usage.selectedOptions[0].text;
+      const usageDescription = usage.value === "unlimited" ? "120GBを超えて使う場合" : selected + "を使う場合";
+      status.textContent = count
+        ? `${usageDescription}の比較・${count}社`
+        : `${selected}と店舗の条件に合う回線はありません。データ量や店舗の条件を変更してください。`;
+    }
+    usage.addEventListener("change", updateResults);
+    shop.addEventListener("change", updateResults);
+    updateResults();
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .sim-guide { margin-block: 2rem 3rem; }
+  .sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem 1.5rem;
+    padding: .9rem 1rem;
+    border-block: 1px solid var(--guide-rule, var(--line));
+  }
+  .sim-controls[hidden] { display: none; }
+  .sim-controls label { display: grid; gap: .35rem; font-weight: 700; }
+  .sim-controls select {
+    min-block-size: 2.75rem;
+    padding-inline: .6rem;
+    border: 1px solid var(--line);
+    border-radius: .35rem;
+    background: var(--surface, Canvas);
+    color: inherit;
+    font: inherit;
+  }
+  .sim-controls .sim-shop-filter { display: flex; align-items: center; min-block-size: 2.75rem; }
+  .sim-shop-filter input { inline-size: 1.15rem; block-size: 1.15rem; margin: 0 .3rem 0 0; flex: none; }
+  .sim-basis, .sim-note { font-size: .9em; }
+  .sim-status { font-weight: 700; }
+  .sim-guide .sim-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sim-guide .sim-results > li {
+    padding: .95rem 0 1.05rem;
+    border-top: 1px solid var(--guide-rule, var(--line));
+    margin: 0;
+    min-width: 0;
+  }
+  .sim-results > li > strong { font-size: 1.15em; }
+  .sim-price { margin-block: .3rem .65rem; }
+  .sim-amount strong { font-size: 1.55em; font-variant-numeric: tabular-nums; }
+  .sim-guide dl, .sim-guide dl dd { margin: 0; }
+  .sim-guide dl > div { display: grid; grid-template-columns: 5.2em 1fr; gap: .4rem; }
+  .sim-guide dl dt { font-weight: 700; }
+  .sim-guide .sim-note { margin-block: .5rem; }
+  .sim-guide summary { cursor: pointer; min-block-size: 2rem; }
+  .sim-sources { display: flex; flex-wrap: wrap; gap: .25rem .8rem; font-size: .9em; }
+  .sim-sources a { display: inline-flex; align-items: center; min-block-size: 1.75rem; }
+  @media (max-width: 680px) {
+    .sim-guide .sim-results { grid-template-columns: minmax(0, 1fr); }
+    .sim-controls { gap: .35rem 1rem; padding-inline: 0; }
+  }
+</style>
