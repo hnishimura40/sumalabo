@@ -730,6 +730,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     .mobile-title-separator { display: none; }
   }
 
+  @media (max-width: 360px) {
+    .mobile-title-line { font-size: clamp(1.55rem, 8.2vw, 1.9rem); }
+  }
+
   .article-title-series {
     display: block;
     margin-top: .65rem;
