@@ -32,6 +32,9 @@ export type CapabilityKey=typeof capabilityAxes[number]['key'];
 const googlePlans='https://gemini.google/jp/subscriptions/?hl=ja';
 const googleTasks='https://support.google.com/gemini/answer/17094507?hl=en';
 const chatPlans='https://chatgpt.com/pricing/';
+export const chatgptDotsUrl='https://help.openai.com/en/articles/20001530-getting-started-with-your-dot';
+export const geminiLiveModelsUrl='https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/';
+export const claudeAppleWatchUrl='https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch';
 export const chatgptJapanPricingUrl='https://chatgpt.com/ja-JP/pricing/';
 export const chatgptChatModelsUrl='https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt';
 export const chatgptLunaNote='無料版・Goは、日本向け料金表にGPT-6 Luna、通常Chatの公式ヘルプにGPT-5.6 Lunaと記載されています。実際に使えるモデルは、利用中のアカウントのChat画面で確認してください。';
@@ -54,7 +57,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
   image:yes('Nano Bananaで生成・編集。無料枠あり','https://gemini.google/overview/image-generation/'),
   video:yes('Gemini Omni。AI Plus以上・18歳以上','https://gemini.google/overview/video-generation/'),
   music:yes('Lyriaで歌・インスト。18歳以上・生成枠あり','https://gemini.google/overview/music-generation/'),
-  voice:yes('Gemini Liveで音声会話','https://gemini.google/overview/gemini-live/'),
+  voice:yes('Gemini Liveの音声会話にGemini 4 Liveを順次提供',geminiLiveModelsUrl),
   automation:yes('Tasksは日本で無料枠あり。18歳以上・個人アカウント',googleTasks),
  },
  chatgpt:{
@@ -65,7 +68,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
   video:no('SoraはWeb・アプリ2026年4月26日、API2026年9月24日に終了','https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation'),
   music:no('専用の楽曲生成なし。歌詞や音声会話とは別',chatTools),
   voice:yes('Liveなどで会話。利用モード・枠はプラン別','https://help.openai.com/en/articles/20001274-chatgpt-voice'),
-  automation:limited('予約タスクに無料枠。Dotsは対象Pro・一部Plusに提供','https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt'),
+  automation:limited('無料の予約タスクと、18歳以上のPlus・Pro向けDotsを区別',chatgptDotsUrl),
  },
  claude:{
   free:yes('Web検索・ファイル作成・Artifactsに無料枠',claudePlans),
@@ -74,7 +77,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
   image:no('写真・イラスト生成なし。SVGの図解は作れる',claudeImages),
   video:no('生成映像なし。Motionはコードのアニメ・法人向け',claudeMotion),
   music:no('専用の楽曲生成なし。歌詞や作曲コードは別',claudePlans),
-  voice:yes('音声モード。プランの使用量上限あり',claudePlans),
+  voice:yes('音声モードはApple Watchにも対応。プランの使用量上限あり',claudeAppleWatchUrl),
   automation:yes('Coworkのクラウド・予約実行。Pro以上','https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork'),
  },
  grok:{
@@ -110,7 +113,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
 };
 
 export const serviceModelRows=[
- {id:'gemini',name:'Gemini',models:'無料：Auto／AI Plus：Gemini 4 Hydrogen／Pro：Neon／Ultra：Carbon',access:'無料は自動選択。AI PlusはHydrogen、ProはNeon・Hydrogen、UltraはCarbonとNeonの上位アクセス。',media:'画像：Nano Banana／動画：Gemini Omni／音楽：Lyria',note:'日本の個人向けプランで確認。アプリの自動選択と、APIのモデル名・評価条件は別。',checkedAt:'2026-11-19',source:googlePlans},
+ {id:'gemini',name:'Gemini',models:'無料：Auto／AI Plus：Gemini 4 Hydrogen／Pro：Neon／Ultra：Carbon',access:'無料は自動選択。AI PlusはHydrogen、ProはNeon・Hydrogen、UltraはCarbonとNeonの上位アクセス。',media:'画像：Nano Banana／動画：Gemini Omni／音楽：Lyria／音声：Gemini 4 Live（順次）',note:'日本の個人向けプランで確認。Live TranslateはGoogle翻訳や対象のMeet等で順次提供。APIのモデル・利用料は別。',checkedAt:'2026-12-04',source:googlePlans,extraSource:geminiLiveModelsUrl},
  {id:'chatgpt',name:'ChatGPT',models:'無料・Go：Luna（公式案内に差）／有料のChat：GPT-6.2／Work・Codex：GPT-6.2 Astra・Sol',access:'通常Chatは対象の有料プランでGPT-6.2のInstant・Thinkingを順次提供。Pro推論はGPT-6 Pro。Work・Codexはプランや設定に応じてAstra・Solを選べます。',media:'画像生成・Liveは別の機能。Soraは提供終了。',note:chatgptLunaNote+' 外部ベンチマークはAPIモデルの評価です。',checkedAt:'2026-12-02',source:chatgptChatModelsUrl,extraSource:chatgptJapanPricingUrl},
  {id:'claude',name:'Claude',models:'Haiku 5.5／Sonnet 5.5／Opus 5.5／Fable 5.2',access:'軽い仕事はHaiku、日常はSonnet、複雑な仕事はOpus・Fable。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。',media:'図解：HTML/SVG／Motion：コードのアニメ。写真生成モデルはなし。',note:'FableとOpusは別モデル。APIクレジットでアプリの使用量が増えるわけではない。',checkedAt:'2026-11-21',source:'https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings',extraSource:'https://claude.com/ja/pricing'},
  {id:'grok',name:'Grok',models:'Grok 4.7',access:'会話・コードを担当。推論量はlow〜xhigh。画像・映像には別モデルを使う。',media:'画像：Grok Imagine Image 2.0／動画：Video 1.5／音声：Voice',note:'Web・X検索は検索ツールで情報を取得する。',source:'https://docs.x.ai/developers/models'},
@@ -120,7 +123,7 @@ export const serviceModelRows=[
 
 export const serviceStories:Record<string,{headline:string;question:string;answer:string;tryIt:string;boundary:string;source:string}>={
  gemini:{headline:'画像・動画・音楽を、一つの入口で。',question:'旅行の写真から、紹介動画もBGMも作りたい！ AIを何個も契約するの？',answer:'Geminiは、画像のNano Banana、動画のGemini Omni、曲のLyriaへ進めるのが選びどころ。相談だけで終わらず、作品づくりへつなげやすいよ。Googleの資料やメールと使う人にも入口がまとまる。',tryIt:'例えば「この写真をもとに旅行紹介の構成を考えて。次に画像、動画、BGMを作りたい」と順番に頼む。',boundary:'動画は有料AIプラン・18歳以上。曲にも年齢・生成枠がある。すべて無料・無制限ではない。',source:googlePlans},
- chatgpt:{headline:'調べる → 考える → 成果物にする。',question:'調査結果を読むだけじゃなく、比較表や説明資料まで仕上げたいな。',answer:'SearchやDeep Researchで調べ、文章・表・画像にまとめ、WorkやCodexで実際の作業へつなげられる。やることが途中で変わっても、相談しながら成果物へ進む使い方を選びやすいよ。',tryIt:'例えば「3案を調べ、根拠付きの比較表を作り、家族向けの説明資料にして」と依頼をつなぐ。',boundary:'Chat向けGPT-6.2はPlus等へ順次提供。Pro推論はGPT-6 Proのまま。Work・Codex・Dotsは枠と入口が別。SpaceはFreeでは開けず、APIクレジットでアプリの上限は増えない。Soraは終了済み。',source:chatPlans},
+ chatgpt:{headline:'調べる → 考える → 成果物にする。',question:'調査結果を読むだけじゃなく、比較表や説明資料まで仕上げたいな。',answer:'SearchやDeep Researchで調べ、文章・表・画像にまとめ、WorkやCodexで実際の作業へつなげられる。やることが途中で変わっても、相談しながら成果物へ進む使い方を選びやすいよ。',tryIt:'例えば「3案を調べ、根拠付きの比較表を作り、家族向けの説明資料にして」と依頼をつなぐ。',boundary:'Chat向けGPT-6.2はPlus等へ順次提供。Pro推論はGPT-6 Proのまま。18歳以上のPlus・ProはDotsを使える対象。Plusには順次提供され、Work・Codexを任せた作業は各利用枠を消費するよ。SpaceはFreeでは開けず、APIクレジットでアプリの上限は増えない。Soraは終了済み。',source:chatPlans},
  claude:{headline:'長い資料を読み、文章と資料を仕上げる。',question:'手元の資料を読んで、筋の通った説明や、使えるファイルにしてほしい。',answer:'Claudeは、文章・資料からDocs、Slides、ArtifactsやOffice形式のファイルへ進めるのが選びどころ。図はSVGやHTMLで、コードはClaude Codeで作れる。写真を描くAIとは、強みの場所が違うんだ。',tryIt:'例えば「この資料の矛盾を整理して、結論・根拠・未記載の点を分けた報告書にして」と頼む。',boundary:'写真・イラスト生成は×。Motionはコードのアニメ。Coworkの継続作業は有料。Max・UltraのAPIクレジットで、アプリやCodeの上限は増えない。',source:'https://claude.com/ja/pricing'},
  grok:{headline:'Xの今を調べて、画像・映像へ。',question:'いまXで何が話題？ 元の投稿や公式発表までたどって確かめたい。',answer:'GrokはWebとXを検索でき、Imagineの画像・動画生成も同じサービスから使える。話題を集めて背景を整理したり、見つけた題材を創作につなげたい人に向いているよ。',tryIt:'例えば「この話題の元投稿と公式発表を分け、事実と感想を整理して」と頼む。',boundary:'検索した投稿が正しいとは限らない。常時稼働のGrok Botは別アプリで、新規契約ではPremium以上。動画やBotが目当てなら、日本向けの月額と年払いを見比べてね。',source:'https://x.ai/grok'},
  copilot:{headline:'いつものWord・Excel・PowerPointのそばで。',question:'新しいAI画面へコピーするより、いつもの仕事のファイルと一緒に使いたい！',answer:'Copilotの選びどころはMicrosoft 365との近さ。表計算の数字を読み、文書へまとめ、プレゼンにする仕事で、アプリと契約の組合せから選べる。対象契約のResearcherやCoworkも使い分けよう。',tryIt:'例えば「売上表の変化を説明し、会議用の要点とスライドの構成を作って」と、対象のアプリで頼む。',boundary:'個人Coworkの実行はPremium・Proのプレビューで、Personal・Familyでは使えない。旧Tasksから移った予約は初期状態で停止するので、自分で再有効化しよう。AI機能は契約者本人用。',source:'https://www.microsoft.com/en-us/copilot/solutions/individuals'},
