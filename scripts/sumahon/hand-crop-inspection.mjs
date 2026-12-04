@@ -88,13 +88,14 @@ export function buildHandCropPrompt(items) {
   }));
   return [
     "あなたは画像生成とは別セッションの、手の身体構造だけを検品する担当です。",
-    "添付タイルは同じ部位の CONTEXT（周辺を含む）と DETAIL（bbox拡大）です。",
+    "各シートの上段は元画像全体、下段は部位ごとの CONTEXT（周辺を含む）と DETAIL（bbox拡大）です。",
     "",
     "各ラベルを次の順で必ず個別判定してください。",
     "1. CONTEXTまたはDETAILに、対象キャラクターの「手・手首・前腕」が実際に確認できるか。",
     "2. 見えない、別部位、背景、小道具だけ、または手と断定できない場合は handVisible=false、severity=no_hand_in_crop とする。これは判定対象外であり warning/needs_revision にしてはいけない。",
     "3. handVisible=true の場合だけ、同一の手の内部で、親指位置と手の甲/掌の関係に解剖学的矛盾がないか、手首と腕の接続が自然か、指の長さ・太さ（特に親指）が自然かを確認する。",
     "4. 一次検品の left/right 予測や構図上の期待とは比較しない。observedSide は見える範囲で回答するだけで、left/right/unclear のどれでも単独では異常理由にしない。",
+    "4a. ひまりは元画像全体で左右の肩から肘、袖口、各手首へ別々に輪郭をたどる。腕・袖同士の融合、同じ肩や腕の共有、鞄の帯が腕へつながって見える箇所があれば、手単体が自然でも該当する手は connectionNatural=false、needs_revision。自然な重なりは輪郭が消える位置を note に書き、明確な融合と区別する。",
     "5. 明確な解剖学的左右矛盾・接続異常は needs_revision。比率だけの違和感は warning。問題がなければ ok。",
     "6. 同一キャラクターに実在する手が3つ以上見える場合は needs_revision。bboxが手を捉えていないタイルは本数に数えない。",
     "7. 二重手: 2つの手が近接・平行して同じ方向を指すほぼ同形の手に見える場合は、総数が2でも needs_revision。肩・腕を別々に追えそうでも、画面上で二重手に見えること自体を構造破綻として扱う。",
@@ -130,6 +131,7 @@ export function normalizeNoHandInCrop(result) {
         check.severity = "no_hand_in_crop";
       } else {
         check.handVisible = true;
+        if (check.connectionNatural === false) check.severity = "needs_revision";
       }
     }
     const visible = (image.checks || []).filter((check) => check.handVisible);

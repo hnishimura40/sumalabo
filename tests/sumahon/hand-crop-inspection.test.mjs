@@ -104,3 +104,10 @@ test("second-pass prompt does not expose expectedSide", () => {
   assert.match(prompt, /親指と4本指が同じ側・同じ面/);
   assert.match(prompt, /約70%以上/);
 });
+
+test("an arm connection fault blocks a visible hand despite an optimistic verdict", () => {
+  const check = { handVisible: true, connectionNatural: false, severity: "ok" };
+  const result = normalizeNoHandInCrop({ images: [{ verdict: "ok", checks: [check] }] });
+  assert.equal(result.images[0].verdict, "needs_revision");
+  assert.equal(check.severity, "needs_revision");
+});
