@@ -15,10 +15,11 @@ const articleTerms = [
   "読み込み", "管理画面", "検索エンジン", "検索結果", "実行結果", "独自ドメイン", "個人情報", "更新履歴",
   "スペースファスト", "旅行のしおり",
 ].join("|");
+const quotedProductName = /「[A-Za-z][A-Za-z0-9 .+&/-]{0,19}」/u;
 const estimatedYen = /（約\d[\d,.]*円）/u;
 const quantities = /\d+(?:,\d{3})*(?:\.\d+)?(?:時間(?:\d+分)?|分(?:\d+秒)?|秒|日(?:間|以内)?|年|ドル|円|ページ|人|回)/u;
 const endings = /されました|しました|できます|できました|ませんでした|してください|しています|したら|されています/u;
-const fixedPhrases = new RegExp([englishNames.source, articleTerms, estimatedYen.source, quantities.source, endings.source].join("|"), "gu");
+const fixedPhrases = new RegExp([englishNames.source, articleTerms, quotedProductName.source, estimatedYen.source, quantities.source, endings.source].join("|"), "gu");
 const opening = /[（「『【〈《〔(]$/u;
 const closing = /^[、。！？％：・…）」』】〉》〕,.;:!?)]/u;
 const suffix = /^(?:[はがをにへでとのもや]|です|ます|でも)$/u;
@@ -73,7 +74,7 @@ function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inT
         }
         const text = tree.createTextNode(group);
         const protectedGroup = compact
-          ? /\S\s+\S/u.test(group) || estimatedYen.test(group)
+          ? /\S\s+\S/u.test(group) || estimatedYen.test(group) || quotedProductName.test(group)
           : japanese.test(group) || englishNames.test(group);
         if (protectedGroup) {
           const unit = tree.createElement("span", html.NS.HTML, [{ name: "class", value: "article-reading-unit" }]);

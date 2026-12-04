@@ -97,6 +97,9 @@ const assistantQuickLinks = [
 ];
 const isEditorialGuide = isMnpGuide || isReturnPriceWatch || isCampaignGuide;
 const usesNewsFeature = siteConfig.newsFeatureAppearance && article.type === "news" && !article.featureArticle && !isEditorialGuide && !isGuideEditorial;
+const dotsTitle = article.slug === "202612-openai-ai-dots-chatgpt-plus-gigazine"
+  ? article.title.match(/^([^　]+)　(.+あとも)(.+)$/u)
+  : null;
 const usesSharedEditorial = isMnpGuide || isCampaignGuide;
 const assistantDesktopCover = isAssistantEditorial ? article.heroIllustration : undefined;
 const heroImage = isAssistantEditorial ? article.thumbnail : article.heroIllustration || article.thumbnail;
@@ -221,7 +224,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
           <span class="agent-editorial-title">{assistantTitle[1]}</span>{" "}
           <span class="agent-editorial-title-detail">{assistantTitle[2]}<span class="assistant-title-join">の</span></span>
           <span class="assistant-title-secondary">{assistantTitle[3]}</span>
-        </> : guideTitle ? <><span class="agent-editorial-title">{guideTitle[1]}</span>{" "}<span class="agent-editorial-title-detail">{guideTitle[2]}</span></> : renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : article.title}</h1>
+        </> : guideTitle ? <><span class="agent-editorial-title">{guideTitle[1]}</span>{" "}<span class="agent-editorial-title-detail">{guideTitle[2]}</span></> : renewal && article.title.includes("｜") ? <>{article.title.split("｜")[0]}<br/><span class="renewal-title-mark">{article.title.split("｜").slice(1).join("｜")}</span></> : watchTitle ? <><span class="article-title-line">{watchTitle[1]}</span><span class="article-title-line">{watchTitle[2]}</span></> : editorialTitle ? <><span class="article-title-line">{editorialTitle[1]}</span><span class:list={["article-title-line", {"editorial-title-sub":isCampaignGuide}]}>{editorialTitle[2]}</span></> : dotsTitle ? <>
+          <span class="mobile-title-line">{dotsTitle[1]}</span><span class="mobile-title-separator">　</span><span class="mobile-title-line">{dotsTitle[2]}</span><span class="mobile-title-line">{dotsTitle[3]}</span>
+        </> : article.title}</h1>
         {isMnpGuide && <div class="mnp-hero-date" data-pagefind-ignore="all">
           <time class="article-published" datetime={datePublished}>公開日 {publishedDate}</time>
           <time class="article-updated" datetime={dateModified}>更新日 {article.updated}</time>
@@ -719,6 +724,15 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
   }
 
   .article-title-line { display: block; }
+
+  @media (max-width: 720px) {
+    .mobile-title-line { display: block; }
+    .mobile-title-separator { display: none; }
+  }
+
+  @media (max-width: 360px) {
+    .mobile-title-line { font-size: clamp(1.55rem, 8.2vw, 1.9rem); }
+  }
 
   .article-title-series {
     display: block;

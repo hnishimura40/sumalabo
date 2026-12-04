@@ -51,16 +51,18 @@ export async function makeContactSheet(item, outputFile) {
   const columns = Math.min(2, tiles.length);
   const rows = Math.ceil(tiles.length / columns);
   const canvasWidth = columns * 780;
-  const canvasHeight = 80 + rows * 520;
-  const composites = [];
+  const fullImageHeight = 420;
+  const canvasHeight = 80 + fullImageHeight + rows * 520;
+  const fullImage = await sharp(item.source).resize(canvasWidth - 40, fullImageHeight - 20, { fit: "contain", background: "#ffffff" }).png().toBuffer();
+  const composites = [{ input: fullImage, left: 20, top: 80 }];
   for (let i = 0; i < tiles.length; i++) {
     const left = (i % columns) * 780 + 20;
-    const top = 80 + Math.floor(i / columns) * 520;
+    const top = 80 + fullImageHeight + Math.floor(i / columns) * 520;
     composites.push({ input: tiles[i].crop, left, top });
     const label = `<svg width="740" height="42"><rect width="740" height="42" fill="#111827"/><text x="12" y="28" fill="white" font-size="20" font-family="Arial, sans-serif">${esc(tiles[i].label)}</text></svg>`;
     composites.push({ input: Buffer.from(label), left, top: top + 460 });
   }
-  const header = `<svg width="${canvasWidth}" height="70"><rect width="${canvasWidth}" height="70" fill="#eef2ff"/><text x="20" y="44" fill="#111827" font-size="28" font-family="Arial, sans-serif">HAND CROP QA: ${esc(item.id)} (hand + wrist + forearm)</text></svg>`;
+  const header = `<svg width="${canvasWidth}" height="70"><rect width="${canvasWidth}" height="70" fill="#eef2ff"/><text x="20" y="44" fill="#111827" font-size="28" font-family="Arial, sans-serif">HAND CROP QA: ${esc(item.id)} (full image + hand crops)</text></svg>`;
   await sharp({ create: { width: canvasWidth, height: canvasHeight, channels: 3, background: "#ffffff" } }).composite([{ input: Buffer.from(header), left: 0, top: 0 }, ...composites]).png().toFile(outputFile);
 }
 
