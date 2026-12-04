@@ -1,4 +1,4 @@
-import {capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
+import {chatgptDotsUrl,geminiLiveModelsUrl,claudeAppleWatchUrl,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
 
 // Individual accounts in Japan. No trials, API credits, external plugins or student offers.
 // Shared product negatives retain their scope/evidence in ai-featured-guide.ts.
@@ -19,7 +19,6 @@ const googleTasks='https://support.google.com/gemini/answer/17094507?hl=en';
 const chat='https://chatgpt.com/pricing/';
 const chatTasks='https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt';
 const claude='https://claude.com/ja/pricing';
-const claudeVoice='https://support.claude.com/en/articles/11101966-use-voice-mode';
 const grok='https://x.ai/pricing';
 const copilot='https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app';
 const copilotVoice='https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-voice-features-in-microsoft-365-copilot';
@@ -32,7 +31,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    image:yes('画像生成・編集。無料枠内',google),
    video:no('Geminiアプリの動画生成はAI Plus以上',google),
    music:yes('Lyriaで音楽生成。無料枠内・18歳以上',google),
-   voice:yes('Gemini Live。無料で利用可','https://gemini.google/overview/gemini-live/'),
+   voice:yes('Gemini Liveは無料枠あり。Gemini 4 Liveは順次提供',geminiLiveModelsUrl),
    automation:yes('日本はTasksに無料枠。18歳以上・個人アカウント',googleTasks),
   },
   chatgpt:{...capabilityFacts.chatgpt,
@@ -45,7 +44,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
   claude:{...capabilityFacts.claude,
    files:yes('ファイル作成・Docs・Slides・Artifacts。無料枠内',claude),
    research:yes('Web検索。ResearchはPro以上',claude),
-   voice:yes('音声モード。通常の無料使用量を消費',claudeVoice),
+   voice:yes('Apple Watchでも音声会話。watchOS 26以降・対応iPhoneが必要',claudeAppleWatchUrl),
    automation:no('タスクの委託・予約実行はPro以上',claude),
   },
   grok:{...capabilityFacts.grok,
@@ -78,7 +77,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    image:yes('AI Plus以上：画像の利用量・モデルを拡大',google),
    video:yes('AI Plus以上：動画生成。18歳以上',google),
    music:yes('AI Plus以上：音楽生成の利用量を拡大。18歳以上',google),
-   voice:yes('Gemini Liveは有料でも利用可',capabilityFacts.gemini.voice.source),
+   voice:yes('Gemini Liveは有料でも利用可。Gemini 4 Liveは順次提供',geminiLiveModelsUrl),
    automation:yes('日本は無料からTasks対応。有料は利用枠を拡大',googleTasks),
   },
   chatgpt:{...capabilityFacts.chatgpt,
@@ -86,12 +85,12 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    research:yes('Plus以上：Deep Researchの枠を拡大',chat),
    image:yes('Plus以上：画像生成の利用枠を拡大',chat),
    voice:yes('Go・Plus以上：音声会話の枠を拡大',chat),
-   automation:yes('対象有料枠で時刻指定など。DotsはPro・一部Plusで別提供',chatTasks),
+   automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。Plusは順次提供',chatgptDotsUrl),
   },
   claude:{...capabilityFacts.claude,
    files:yes('Pro以上：使用量を拡大。Sheets・Whiteboardsも利用可（ベータ）',claude),
    research:yes('Pro以上：Web検索に加えResearch',claude),
-   voice:yes('音声モード。契約プランの使用量を消費',claudeVoice),
+   voice:yes('Apple Watchでも音声会話。契約プランの使用量を消費',claudeAppleWatchUrl),
    automation:yes('Pro以上：タスク委託・Coworkの予約実行',claude),
   },
   grok:{...capabilityFacts.grok,
