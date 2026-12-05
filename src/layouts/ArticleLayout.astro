@@ -18,11 +18,13 @@ import { articleDateMetadata, buildBreadcrumbSchema, ORGANIZATION_ID } from "../
 
 type ArticleData = {
   title: string;
+  seoTitle?: string;
   slug: string;
   description: string;
   type: "foundation" | "revenue" | "news";
   category: string;
   thumbnail?: string;
+  ogImage?: string;
   thumbnailAlt?: string;
   thumbnailFit?: "contain";
   featureArticle?: { label: string; takeaway?: string; firstSectionJump?: boolean };
@@ -180,9 +182,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
 ---
 
 <BaseLayout
-  title={article.title}
+  title={article.seoTitle ?? article.title}
   description={article.description}
-  image={article.thumbnail}
+  image={article.ogImage ?? article.thumbnail}
   ogType="article"
   canonicalPath={`/articles/${article.slug}/`}
   featureTheme={Boolean(article.featureArticle) || usesNewsFeature}
