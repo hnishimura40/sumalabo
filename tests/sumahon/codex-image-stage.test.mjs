@@ -100,26 +100,6 @@ test("prompt-only retry keeps the original illustration styling and both referen
   assert.doesNotMatch(jobs[0].prompt, /評価の順位/);
 });
 
-test("anatomy retry gives a new composition priority over the original pose", () => {
-  const [item] = parseSlidePlan([
-    "## 演出ブロック",
-    "- 衣装: ティールのコート",
-    "- 背景・状況: 駅の案内窓口",
-    "## thumbnail",
-    "- 構図: 案内係にスマホを差し出す",
-  ].join("\n"));
-  const input = { item, outputFile: "thumbnail.png", planPath: "slide_plan.md", correction: "案内係の左腕に右手がつながっている" };
-  const ordinary = buildPrompt(input);
-  const retry = buildPrompt({ ...input, anatomyRetry: true });
-  assert.doesNotMatch(ordinary, /身体構造の再生成。この段落の構図を優先/);
-  assert.match(retry, /身体構造の再生成。この段落の構図を優先/);
-  assert.match(retry, /案内係の左腕に右手がつながっている/);
-  assert.match(retry, /主役と周囲の人物を含めてゼロから構図を組み直す/);
-  assert.match(retry, /手で持っていた小道具はスタンドや机に置き/);
-  assert.match(retry, /ティールのコート/);
-  assert.match(retry, /駅の案内窓口/);
-});
-
 test("generation advance validates all nine real PNGs, IDs, dimensions and hashes", async () => {
   const dir = mkdtempSync(path.join(tmpdir(), "sumalabo-image-manifest-"));
   const slug = "image-manifest-test";
@@ -235,7 +215,24 @@ test("performance block is extracted and passed to every image item", () => {
   assert.match(prompt, /「安全のため演出を減らす」は不可/);
   assert.match(prompt, /首かけ・肩掛け・バッジ・ヘッドセット/);
   assert.match(prompt, /標準衣装・棒立ちへの退避は禁止/);
-  assert.match(prompt, /演出の密度は衣装・小物・姿勢・視線・背景で保つ/);
+  assert.match(prompt, /題材を伝えるのに手の動きが不要なら/);
+  assert.match(prompt, /机や操作卓で手首から先を完全に遮る/);
+  assert.match(prompt, /演出項目を省略しない/);
+  assert.doesNotMatch(prompt, /手を隠す構図や演出項目の削除へ退避してはならない/);
+  assert.doesNotMatch(prompt, /修正指示（今回必ず直す）/);
+
+  const correction = "駅員は案内しながら、手はカウンターの下に置く";
+  const retry = buildPrompt({
+    item: items[0],
+    outputFile: "D:/tmp/thumbnail-retry.png",
+    planPath: "D:/repo/slide_plan.md",
+    correction,
+  });
+  assert.ok(retry.includes(correction));
+  assert.match(retry, /通常の手の描き方より今回の修正構図を優先/);
+  assert.match(retry, /指摘されたジェスチャーを再現しない/);
+  assert.match(retry, /別の指摘を直す場合も、事実を伝えるのに不要な手の動作を新たに足さない/);
+  assert.match(retry, /背景や脇役も含め/);
   assert.match(prompt, /点検用ベスト/);
   assert.match(prompt, /真剣に調べる顔/);
   assert.doesNotMatch(prompt, /スライドでは白い標準衣装/);

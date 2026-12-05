@@ -145,7 +145,7 @@ function resolveCodexCli() {
   return { command: "codex", argsPrefix: [] };
 }
 
-function buildImagePrompt({ item, correction = "", anatomyRetry = false }) {
+function buildImagePrompt({ item, correction = "" }) {
   const performanceBlock = item.performanceBlock || `## 演出ブロック（互換補完）
 - 衣装: 記事テーマから導いた衣装・アクセサリーを必ず使う。標準衣装を許すのは中立解説系で、標準にする理由を明記した場合だけ
 - 小道具: 対象セクションで意味のある道具を最低1点使う。手で持たせなくても、傍らに置く・首かけ・肩掛け・バッジ・ヘッドセット・机上装置で演出してよい
@@ -175,7 +175,7 @@ function buildImagePrompt({ item, correction = "", anatomyRetry = false }) {
 - 物を強く握る、両手で別々の動作をする、指を複雑に組む・数えるポーズ、手のクローズアップを避ける。小道具が不可欠な場合だけ片手で軽く持つ。
 - 見える各手は左手／右手として解剖学的に自然な向きにする。親指は手の向きと体側に対して正しい側へ置き、手首と前腕をねじれ・継ぎ足しなく接続し、親指を含む指の長さ・太さを自然な比率にする。
   - 対象セクションで複数パネルへの登場を明示していない限り、ひまり・らぼまるは各1人/1体だけ。構図の穴埋めとして複製・分身を追加しない。
-  - 背景の人物も左右の手と腕を正しく接続する。主題に関係しない人物には、手を使う動きや手前に突き出す身振りを足さない。
+  - 背景や脇役の人物も左右の手と腕を正しく接続する。主題に関係しない人物には、手を使う動きや手前に突き出す身振りを足さない。
   - 描画後に人物ごとに腕・手・脚を数え、腕・脚の長さと太さ、付け根と関節、顔、手指、身体と物体の融合、不快な触手状シルエットがないことを確認してから保存する。
 
 【安全制約の適用範囲】
@@ -197,13 +197,7 @@ function buildImagePrompt({ item, correction = "", anatomyRetry = false }) {
 
 ${performanceBlock}
 
-演出ブロックと身体構造が競合する場合は、主題に必要な手の動作を片手だけの単純動作に替える。演出の密度は衣装・小物・姿勢・視線・背景で保つ。
-${anatomyRetry ? `
-【身体構造の再生成。この段落の構図を優先】
-- 元の身振り、操作位置、カメラ角度を引き継がず、主役と周囲の人物を含めてゼロから構図を組み直す。対象セクションや修正指示に元の手の配置が書かれていても再現しない。
-- 情報を伝えるのに手が不要なら、主役は正面寄りで自然な胸上の画角、周囲の人物は横顔やカウンター越しに置く。手で持っていた小道具はスタンドや机に置き、手首から先が見切れた不自然な手を残さない。場面の意味は表情、視線、姿勢、機器の状態で伝える。
-- 手が事実を伝えるため不可欠なときは、画面の手前に出さず片手だけで行う。左右の肩から袖口、手首、親指へ別々に輪郭をたどれる向きで描く。他の人物に手の動作を追加しない。
-- 元と同じ図番号・要点・確認済みの数値・正本・テーマ衣装を保つ。背景と小物を題材に合わせ、置き方や人物の視線で場面を成立させる。` : ""}
+演出ブロックと身体構造ルールが競合する場合は、まず開いた手・軽く添える手・片手だけの単純動作に置き換える。題材を伝えるのに手の動きが不要なら、道具を置き、前景の机や操作卓で手首から先を完全に遮る自然な構図も使える。表情・視線・小道具・背景で同じ場面を伝え、演出項目を省略しない。
 
 対象: ${item.id}
 画面の向き: ${item.id === "thumbnail" ? "横長（16:9）" : "縦長（4:5）"}
@@ -215,13 +209,13 @@ ${item.section}
 - 日本語は対象セクションの表記を1文字ずつ正確に描く。特に 目/自、未/末、微/徴、数字、日付、$ 記号を確認する。
 - 実在企業ロゴ、ブランドロゴ、実在人物を描かない。英字の商品名は文字情報としてのみ扱う。
 - 明るく読みやすい日本のアニメ調・パステル調。文字を見切れさせない。
-${correction ? `\n修正指示（今回必ず直す）:\n${correction}\n対象図の指摘箇所を修正する。共通の演出ブロックで指定された衣装・背景、キャラクター正本、同じ図番号と伝える事実は引き継ぐ。手の配置は新たに描き足さず、手の動作が不要なら表情・視線・道具の配置で伝える。\n` : ""}`.trim();
+${correction ? `\n修正指示（今回必ず直す）:\n${correction}\n対象図の指摘箇所を修正する。手の向きや腕の接続が指摘された場合は、通常の手の描き方より今回の修正構図を優先し、指摘されたジェスチャーを再現しない。別の指摘を直す場合も、事実を伝えるのに不要な手の動作を新たに足さない。手が必要なら一人につき片手の単純動作とし、背景や脇役も含め、見えている腕は肩から手首までたどれるようにする。共通の演出ブロックで指定された衣装・背景、キャラクター正本、同じ図番号と伝える事実は引き継ぐ。\n` : ""}`.trim();
 }
 
-export function buildPrompt({ item, outputFile, planPath, correction = "", anatomyRetry = false }) {
+export function buildPrompt({ item, outputFile, planPath, correction = "" }) {
   return `画像生成ジョブを1件だけ実行してください。必ず imagegen スキルと built-in imagegen を使います。
 
-${buildImagePrompt({ item, correction, anatomyRetry })}
+${buildImagePrompt({ item, correction })}
 
 出力: PNG ${item.width}×${item.height}px
 保存先（絶対パス）: ${outputFile}
@@ -357,7 +351,6 @@ function parseArgs(argv) {
     else if (token === "--only") args.only.push(...argv[++i].split(",").map((v) => v.trim().toLowerCase()).filter(Boolean));
     else if (token === "--timeout-ms") args.timeoutMs = Number(argv[++i]);
     else if (token === "--correction") args.correction = argv[++i];
-    else if (token === "--anatomy-retry") args.anatomyRetry = true;
     else if (token === "--dry-run") args.dryRun = true;
     else if (token === "--prompt-only") args.promptOnly = true;
   }
@@ -380,7 +373,7 @@ export async function runImageStage(options) {
       slug,
       jobs: items.map(item => ({
         id: item.id,
-        prompt: buildImagePrompt({ item, correction: options.correction, anatomyRetry: options.anatomyRetry }),
+        prompt: buildImagePrompt({ item, correction: options.correction }),
         referenced_image_paths: CANONICAL,
       })),
     };
@@ -394,7 +387,7 @@ export async function runImageStage(options) {
   for (const item of items) {
     const outputFile = path.join(outputDir, `${item.id}.png`);
     const beforeSha = existsSync(outputFile) ? sha256(outputFile) : null;
-    const prompt = buildPrompt({ item, outputFile, planPath, correction: options.correction, anatomyRetry: options.anatomyRetry });
+    const prompt = buildPrompt({ item, outputFile, planPath, correction: options.correction });
     writeFileSync(promptPath(slug, item.id), `${prompt}\n`, "utf8");
     const result = await runCodex({ prompt, outputDir, timeoutMs: options.timeoutMs || DEFAULT_TIMEOUT_MS });
     const runEntry = {

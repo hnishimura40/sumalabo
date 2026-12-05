@@ -1,13 +1,13 @@
 ---
 const methods = [
-  { id: "keep", label: "手元に残す", deviceLabel: "端末の購入総額", feeLabel: "契約・SIM発行などの手数料" },
-  { id: "return", label: "約2年で返す", deviceLabel: "返却時の端末負担額", feeLabel: "契約・SIM発行などの手数料と、端末負担額に含まれない返却料" },
+  { id: "keep", label: "手元に残す", deviceLabel: "端末の購入総額" },
+  { id: "return", label: "約2年で返す", deviceLabel: "返却時の端末負担額" },
 ] as const;
 ---
 
 <div class="mnp-cost" data-mnp-cost hidden>
   <h3>買い切りと返却の費用を試算</h3>
-  <p>税込の金額を入力してください。回線料には必要なオプションを含め、手数料は合計を入れます。片方だけでも試算できます。</p>
+  <p>税込の金額を入力してください。回線料には必要なオプションを含め、初期費用と返却料はそれぞれ入力します。片方だけでも試算できます。</p>
   <div class="mnp-cost-forms">
     {methods.map(method => (
       <form id={`mnp-cost-${method.id}`} aria-labelledby={`mnp-cost-${method.id}-title`} data-cost-method={method.id}>
@@ -19,10 +19,14 @@ const methods = [
         <label>割引終了後の月額（円）
           <input name="monthly" type="number" inputmode="numeric" min="0" max="10000000" step="1" required />
         </label>
-        <label>手数料の合計（円）
-          <input name="fees" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="0" aria-describedby={`mnp-cost-${method.id}-fees`} />
+        <label>初期費用（契約手数料・SIM発行料、円）
+          <input name="fees" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="0" />
         </label>
-        <p class="mnp-cost-hint" id={`mnp-cost-${method.id}-fees`}>{method.feeLabel}。なければ0円。</p>
+        {method.id === "return" && (
+          <label>端末負担額に含まれない返却料（円）
+            <input name="returnFee" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="0" />
+          </label>
+        )}
         <div class="mnp-cost-discount">
           <label>最初の割引期間（月）
             <input name="months" type="number" inputmode="numeric" min="0" max="24" step="1" value="0" />
@@ -32,13 +36,16 @@ const methods = [
           </label>
         </div>
         <p class="mnp-cost-hint">月額が変わらない場合は0カ月。</p>
+        <label>受取条件を満たせるポイント（任意）
+          <input name="points" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="0" />
+        </label>
         <button type="submit">試算する</button>
         <div class="mnp-cost-result" data-cost-result role="status" aria-atomic="true" hidden></div>
       </form>
     ))}
   </div>
   <p class="mnp-cost-difference" data-cost-difference role="status" aria-atomic="true" hidden></p>
-  <p>ポイント・下取り・返却時の査定による追加負担は試算の外です。返却後に使う端末の購入費も、別に見込んでください。</p>
+  <p>ポイントは支払額の外に表示します。下取り、返却時の査定による追加負担、返却後に使う端末の購入費は別に見込んでください。</p>
 </div>
 
 <script>
@@ -101,14 +108,18 @@ const methods = [
         const device = Number(field(form, "device").value);
         const monthly = Number(field(form, "monthly").value);
         const fees = Number(field(form, "fees").value);
+        const returnFee = Number(field(form, "returnFee")?.value ?? 0);
+        const points = Number(field(form, "points").value);
         const months = Number(field(form, "months").value);
         const discounted = Number(field(form, "discounted").value);
         const service = (24 - months) * monthly + months * discounted;
-        const total = device + service + fees;
+        const total = device + service + fees + returnFee;
         totals.set(form.dataset.costMethod!, total);
         const result = form.querySelector<HTMLElement>("[data-cost-result]")!;
         result.hidden = false;
-        result.textContent = `24カ月の費用 ${yen.format(total)}円。端末 ${yen.format(device)}円、回線・オプション ${yen.format(service)}円、手数料 ${yen.format(fees)}円。`;
+        result.textContent = `24カ月の費用 ${yen.format(total)}円。端末 ${yen.format(device)}円、回線・オプション ${yen.format(service)}円、初期費用 ${yen.format(fees)}円。`;
+        if (form.dataset.costMethod === "return") result.textContent += `返却料 ${yen.format(returnFee)}円。`;
+        if (points > 0) result.textContent += `別途 ${yen.format(points)}ポイント（受取条件あり）。`;
         showDifference();
       });
     }

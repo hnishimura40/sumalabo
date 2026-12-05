@@ -14,7 +14,7 @@ interface Offer {
   endsAt: string | null;
   officialUrl: string;
   termsUrl: string;
-  specs: { display: string; weight: string; feature: string; battery?: string };
+  specs: { display: string; weight: string; feature: string; battery?: string; esim?: boolean; wallet?: boolean; processor?: string };
   benchmark?: { score?: { multi: number } } | null;
 }
 
@@ -46,7 +46,7 @@ const candidates = rows.map(row => {
   const reasons = {
     everyday: `画面 ${row.specs.display}／重さ ${row.specs.weight}`,
     photo: row.specs.feature.includes("望遠") ? row.specs.feature : "",
-    performance: score && score >= 6000 ? `Geekbench 7のCPUマルチスコア ${yen.format(score)}点。ゲームの動作はタイトルと設定で変わります。` : "",
+    performance: score && score >= 6000 ? `Geekbench 7のCPUマルチスコア ${yen.format(score)}点。ゲームの動作はタイトルと設定で変わります。` : row.specs.processor ? `搭載チップは${row.specs.processor}。ゲームの動作はタイトルと設定で変わります。` : "",
     battery: battery && Number(battery.replaceAll(",", "")) >= 5000
       ? `電池容量 ${row.specs.battery}。実際の電池持ちは使い方で変わります。` : "",
     light: weight && Number(weight) <= 180 ? `重さ ${row.specs.weight}（180g以下）` : "",
@@ -85,7 +85,7 @@ const candidates = rows.map(row => {
       </label>
     </div>
     <details class="mnp-finder-extra">
-      <summary>iPhone・Androidを指定する（任意）</summary>
+      <summary>機種の種類や必要な機能を指定する（任意）</summary>
       <label>スマホの種類
         <select name="platform">
           <option value="">どちらでも</option>
@@ -93,6 +93,8 @@ const candidates = rows.map(row => {
           <option value="android">Android</option>
         </select>
       </label>
+      <label class="mnp-finder-check"><input type="checkbox" name="wallet" /> おサイフケータイ対応を確認できた機種</label>
+      <label class="mnp-finder-check"><input type="checkbox" name="esim" /> eSIM対応を確認できた機種</label>
     </details>
     <p class="mnp-finder-note">予算は端末代で絞ります。回線料金・オプション・事務手数料は<a href="#mnp-total-cost">24カ月の費用</a>であわせて確認できます。</p>
     <div class="mnp-finder-actions">
@@ -115,12 +117,15 @@ const candidates = rows.map(row => {
             const cost = returned?.yen ?? row.mnpYen;
             return (
               <li data-mnp-finder-offer data-mnp-ends={row.endsAt} data-checked-at={row.checkedAt}
+                data-esim={String(row.specs.esim === true)} data-wallet={String(row.specs.wallet === true)}
                 data-cost={cost} data-reasons={JSON.stringify(row.reasons)} data-model={row.model}
                 data-platform={row.model.startsWith("iPhone ") ? "iphone" : "android"} hidden>
                 <strong>{row.model} {row.storage}</strong>
                 <span>{mobileCarrierLinks[row.carrier as MobileCarrierKey].label}</span>
                 <span>{method.priceLabel} <strong>{yen.format(cost)}円</strong></span>
                 <span data-mnp-finder-reason></span>
+                {row.specs.esim && <span>eSIM対応。利用する回線の対応端末も確認してください。</span>}
+                {row.specs.wallet && <span>おサイフケータイ対応</span>}
                 <details>
                   <summary>{returned ? "申込条件と返却時の費用" : "申込条件"}</summary>
                   <p>{row.eligibility}</p>
@@ -161,6 +166,7 @@ const candidates = rows.map(row => {
       const budget = selection.get("budget");
       const use = String(selection.get("use"));
       const platform = selection.get("platform");
+      const requiredFeatures = ["wallet", "esim"].filter(feature => selection!.has(feature));
       const now = Date.now();
       let count = 0;
       let nextChange = now + 60_000;
@@ -175,7 +181,8 @@ const candidates = rows.map(row => {
           const available = !isDeviceOfferEnded({ endsAt: mnpEnds }, now) && !isDeviceOfferStale({ checkedAt }, now);
           const withinBudget = budget === "any" || Number(cost) <= Number(budget);
           const matchesPlatform = !platform || platform === offerPlatform;
-          offer.hidden = group.hidden || !available || !withinBudget || !matchesPlatform || !reason || found.has(model!) || found.size >= 3;
+          const matchesFeatures = requiredFeatures.every(feature => offer.dataset[feature] === "true");
+          offer.hidden = group.hidden || !available || !withinBudget || !matchesPlatform || !matchesFeatures || !reason || found.has(model!) || found.size >= 3;
           if (!offer.hidden) {
             found.add(model!);
             offer.querySelector<HTMLElement>("[data-mnp-finder-reason]")!.textContent = reason;
@@ -234,6 +241,8 @@ const candidates = rows.map(row => {
   .mnp-finder-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
   .mnp-finder-note { margin-block: .55rem .8rem; }
   .mnp-finder-extra { margin-block-start: .85rem; }
+  .mnp-finder-extra .mnp-finder-check { display: flex; align-items: center; gap: .45rem; min-height: 42px; max-width: none; }
+  .mnp-finder-check input { flex: none; }
   .mnp-finder-extra label { max-width: 15rem; margin-block-start: .45rem; }
   .mnp-finder-results { margin-block-start: 1rem; }
   .mnp-finder-results ul { list-style: none; padding: 0; }
