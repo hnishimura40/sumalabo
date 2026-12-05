@@ -1,0 +1,201 @@
+---
+interface Props {
+  fallbackSrc: string;
+  kind: "prime-explorer" | "prime-estimate" | "proof-experiment";
+}
+
+const { kind, fallbackSrc } = Astro.props;
+const explorer = kind === "prime-explorer";
+const estimate = kind === "prime-estimate";
+const fallback = {
+  "prime-explorer": [1000, 1210, "1から100までの整数のうち、素数25個を青で示した図"],
+  "prime-estimate": [1120, 730, "100万までの素数の近似値は約78,628個、実際は78,498個、差は約130個"],
+  "proof-experiment": [1000, 880, "0から39までを代入すると素数。40を代入すると41×41になり、素数ではない"],
+} as const;
+const [width, height, alt] = fallback[kind];
+const ranges = explorer ? [[100, "100まで"], [500, "500まで"], [1000, "1,000まで"]] :
+  [[10000, "1万"], [100000, "10万"], [1000000, "100万"], [100000000, "1億"]];
+---
+
+<riemann-activity data-kind={kind} class="activity">
+  <p class="activity-title">
+    <strong>{explorer ? "範囲を広げて素数を探す" : estimate ? "素数の近似値と実際の個数を比べる" : "式に数字を代入して反例を探す"}</strong>
+  </p>
+  <figure data-fallback>
+    <img src={fallbackSrc} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+  </figure>
+  <div data-controls hidden>
+    {explorer || estimate ? (
+      <>
+        <div class="controls" role="group" aria-label="整数の範囲">
+          {ranges.map(([value, label]) => (
+            <button type="button" data-range={value} aria-pressed="false">{label}</button>
+          ))}
+        </div>
+        {explorer && (
+          <>
+            <div class="grid" data-grid aria-hidden="true"></div>
+            <p class="legend">青いマスが素数です。100を超える範囲ではマスの色で分布を示します。</p>
+          </>
+        )}
+        <div class="result" role="status">
+          {explorer ? <p data-result></p> : (
+            <dl class="estimates">
+              <div><dt>近似値</dt><dd data-estimate></dd></div>
+              <div><dt>実際の素数の個数</dt><dd data-result></dd></div>
+              <div><dt>差の大きさ</dt><dd data-gap></dd></div>
+            </dl>
+          )}
+        </div>
+      </>
+    ) : (
+      <>
+        <label>
+          代入する数字
+          <input type="range" min="0" max="40" step="1" value="0" />
+        </label>
+        <div class="controls">
+          <button type="button" data-step="-1">前の数字</button>
+          <button type="button" data-step="1">次の数字</button>
+          <button type="button" data-jump>40を代入する</button>
+        </div>
+        <p class="result" role="status" data-result></p>
+      </>
+    )}
+  </div>
+</riemann-activity>
+
+<style>
+  .activity {
+    display: block;
+    margin-block: 1.75rem;
+    padding: clamp(.85rem, 3vw, 1.5rem);
+    border: 1px solid var(--feature-line, var(--line));
+    border-radius: .8rem;
+  }
+  .activity [hidden] { display: none; }
+  .activity .activity-title { margin: 0 0 .65rem; }
+  figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; }
+  .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+  button {
+    min-height: 44px;
+    padding: .35rem .75rem;
+    border: 1px solid var(--feature-line, var(--line));
+    border-radius: .5rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  button[aria-pressed="true"] { border-color: currentColor; font-weight: 700; text-decoration: underline; }
+  button:disabled { opacity: .6; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  label, input { display: block; }
+  input { width: 100%; min-height: 44px; margin: .4rem 0; }
+  .grid { display: grid; gap: 2px; grid-template-columns: repeat(var(--columns, 10), minmax(0, 1fr)); }
+  .grid :global(span) { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid var(--feature-line, var(--line)); border-radius: 3px; font-size: clamp(.65rem, 2vw, .85rem); }
+  .grid :global(.prime) { background: #1c64a5; border-color: #1c64a5; color: #fff; }
+  .activity .legend { font-size: .88em; margin-block: .55rem; }
+  .activity .result { border-top: 1px solid var(--feature-line, var(--line)); margin: .75rem 0 0; padding-top: .65rem; }
+  .result p { margin: 0; }
+  .estimates, .estimates dd { margin: 0; }
+  .estimates div { display: grid; gap: .15rem .8rem; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); align-items: baseline; margin-block: .3rem; }
+  .estimates dd { font-weight: 700; }
+  @media (max-width: 460px) { .estimates div { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const estimates = new Map([
+    [10_000, { count: 1_229, li: 1246.1372158993884 }],
+    [100_000, { count: 9_592, li: 9629.809001050799 }],
+    [1_000_000, { count: 78_498, li: 78627.54915946219 }],
+    [100_000_000, { count: 5_761_455, li: 5762209.375448031 }],
+  ]);
+  const numberFormat = new Intl.NumberFormat("ja-JP");
+
+  function isPrime(value: number) {
+    if (value < 2) return false;
+    for (let divisor = 2; divisor * divisor <= value; divisor++) {
+      if (value % divisor === 0) return false;
+    }
+    return true;
+  }
+
+  class RiemannActivity extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector<HTMLElement>("[data-controls]")!;
+      const fallback = this.querySelector<HTMLElement>("[data-fallback]")!;
+      if (!controls.hidden) return;
+
+      const kind = this.dataset.kind;
+      const result = controls.querySelector<HTMLElement>("[data-result]")!;
+      if (kind === "prime-explorer" || kind === "prime-estimate") {
+        const buttons = Array.from(controls.querySelectorAll<HTMLButtonElement>("[data-range]"));
+        const grid = controls.querySelector<HTMLElement>("[data-grid]");
+        const estimate = controls.querySelector<HTMLElement>("[data-estimate]");
+        const gap = controls.querySelector<HTMLElement>("[data-gap]");
+
+        function render(limit: number) {
+          for (const button of buttons) {
+            button.setAttribute("aria-pressed", String(Number(button.dataset.range) === limit));
+          }
+          if (grid) {
+            const cells = document.createDocumentFragment();
+            let primeCount = 0;
+            for (let value = 1; value <= limit; value++) {
+              const cell = document.createElement("span");
+              if (isPrime(value)) {
+                cell.classList.add("prime");
+                primeCount++;
+              }
+              if (limit === 100) cell.textContent = String(value);
+              cells.append(cell);
+            }
+            grid.style.setProperty("--columns", String(limit === 100 ? 10 : limit === 500 ? 25 : 32));
+            grid.replaceChildren(cells);
+            result.textContent = `${numberFormat.format(limit)}個の整数に素数が${primeCount}個（${(primeCount / limit * 100).toFixed(1)}%）`;
+          } else {
+            const row = estimates.get(limit)!;
+            const difference = Math.abs(row.li - row.count);
+            estimate!.textContent = `約${numberFormat.format(Math.round(row.li))}個`;
+            result.textContent = `${numberFormat.format(row.count)}個`;
+            gap!.textContent = `約${numberFormat.format(Math.round(difference))}個（実際の個数の${(difference / row.count * 100).toFixed(2)}%）`;
+          }
+        }
+
+        for (const button of buttons) {
+          button.addEventListener("click", () => render(Number(button.dataset.range)));
+        }
+        render(grid ? 100 : 1_000_000);
+      } else {
+        const slider = controls.querySelector<HTMLInputElement>("input")!;
+        const [previous, next] = controls.querySelectorAll<HTMLButtonElement>("[data-step]");
+        const jump = controls.querySelector<HTMLButtonElement>("[data-jump]")!;
+
+        function render(value: number) {
+          slider.value = String(value);
+          const calculated = value * value + value + 41;
+          const verdict = isPrime(calculated) ? "素数です。" : "41 × 41 に分解できるので、素数ではありません。";
+          result.textContent = `${value}² ＋ ${value} ＋ 41 ＝ ${numberFormat.format(calculated)}。${verdict}`;
+          previous.disabled = value === 0;
+          next.disabled = value === 40;
+          jump.textContent = value === 40 ? "最初に戻る" : "40を代入する";
+        }
+
+        slider.addEventListener("input", () => render(slider.valueAsNumber));
+        previous.addEventListener("click", () => render(slider.valueAsNumber - 1));
+        next.addEventListener("click", () => render(slider.valueAsNumber + 1));
+        jump.addEventListener("click", () => render(slider.valueAsNumber === 40 ? 0 : 40));
+        render(0);
+      }
+
+      controls.hidden = false;
+      fallback.hidden = true;
+    }
+  }
+
+  if (!customElements.get("riemann-activity")) {
+    customElements.define("riemann-activity", RiemannActivity);
+  }
+</script>

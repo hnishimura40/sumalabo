@@ -448,7 +448,7 @@ function checkImageStage(slug, mdx) {
 
   // 本文中の /images/ 参照を収集（src="..." と markdown 画像の両方）
   const refs = new Set();
-  for (const m of body.matchAll(/(?:src=|\]\()\s*"?(\/images\/[^"\s)]+)/g)) refs.add(m[1]);
+  for (const m of body.matchAll(/(?:src=|fallbackSrc=|\]\()\s*"?(\/images\/[^"\s)]+)/g)) refs.add(m[1]);
 
   for (const ref of refs) {
     const fsPath = path.join(REPO_ROOT, "public", ref.replace(/^\//, "").replace(/\?.*$/, ""));
@@ -461,7 +461,7 @@ function checkImageStage(slug, mdx) {
   }
 
   // サムネイルと記事冒頭の画像
-  for (const field of ["thumbnail", "heroIllustration"]) {
+  for (const field of ["thumbnail", "heroIllustration", "ogImage"]) {
     const ref = fm && frontmatterValue(fm, field);
     if (!ref) continue;
     const assetPath = path.join(REPO_ROOT, "public", ref.replace(/^\//, ""));

@@ -27,11 +27,13 @@ const articles = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().min(1).optional(),
     slug: z.string(),
     type: articleType,
     category: articleCategory,
     description: z.string(),
     thumbnail: z.string().default(""),
+    ogImage: z.string().startsWith("/images/").optional(),
     thumbnailAlt: z.string().default(""),
     thumbnailFit: z.literal("contain").optional(),
     // 記事の型（2026-11-30）。news=速報の型 / guide=ガイドの型。docs/sumalabo-editorial-identity.md「記事の型と検品」。
