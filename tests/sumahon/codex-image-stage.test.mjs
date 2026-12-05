@@ -231,6 +231,8 @@ test("performance block is extracted and passed to every image item", () => {
   assert.ok(retry.includes(correction));
   assert.match(retry, /通常の手の描き方より今回の修正構図を優先/);
   assert.match(retry, /指摘されたジェスチャーを再現しない/);
+  assert.match(retry, /別の指摘を直す場合も、事実を伝えるのに不要な手の動作を新たに足さない/);
+  assert.match(retry, /背景や脇役も含め/);
   assert.match(prompt, /点検用ベスト/);
   assert.match(prompt, /真剣に調べる顔/);
   assert.doesNotMatch(prompt, /スライドでは白い標準衣装/);

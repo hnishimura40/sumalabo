@@ -9,6 +9,7 @@
     "postbuild": "node scripts/ai-comparison-verify.mjs && node scripts/sumahon/table-theme-check.mjs --dist",
     "qa:table-theme": "node scripts/sumahon/table-theme-check.mjs --source --dist",
     "test:table-theme": "node --test tests/sumahon/table-theme-check.test.mjs",
+    "test:table-theme-browser": "node --test tests/sumahon/table-theme-browser-qa.test.mjs",
     "ai:verify-publication": "node scripts/ai-guide-publication-verify.mjs",
     "ai:watch": "node scripts/automation/ai-guide-watch.mjs",
     "ai:test-maintenance": "node --test tests/sumahon/ai-guide-watch.test.mjs",
@@ -89,6 +90,7 @@
   },
   "devDependencies": {
     "@mdx-js/mdx": "3.1.1",
+    "playwright-core": "1.65.2",
     "rehype-raw": "7.0.0",
     "rehype-stringify": "10.0.1",
     "remark-gfm": "4.0.1",

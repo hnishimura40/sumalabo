@@ -9,6 +9,7 @@ import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { probeGitHubToken } from "./github-token-probe.mjs";
 import { markPendingPublishResolved } from "../sumahon/preview-publication.mjs";
+import { checkBuiltArticleTables } from "../sumahon/table-theme-browser-qa.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SLUG_RE = /^20\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -131,6 +132,25 @@ export function verifyEightBodyFigures(slug, root = ROOT) {
   })) throw new Error("image_quality_gate_failed:eight_numbered_body_figures_required");
 }
 
+export async function verifyNightTableTheme(slug, root = ROOT) {
+  const { file, value } = readManifest(slug, root);
+  const reportFile = path.join(root, "logs", "article", `${slug}.table-theme-browser.json`);
+  let result;
+  try { result = await checkBuiltArticleTables({ slug, root }); }
+  catch (error) { result = { ok: false, status: "unavailable", error: error.message }; }
+  writeFileSync(reportFile, JSON.stringify({ slug, runId: process.env.SUMALABO_NIGHT_RUN_ID || null, checkedAt: new Date().toISOString(), ...result }, null, 2) + "\n", "utf8");
+  if (!result.ok) {
+    writeFileSync(file, JSON.stringify({
+      ...value,
+      status: "failed",
+      errorReason: "table_theme_browser_preview_failed",
+      failedChecks: ["table_theme_browser_preview"],
+      tableThemeEvidence: `logs/article/${slug}.table-theme-browser.json`,
+    }, null, 2) + "\n", "utf8");
+    throw new Error(`table_theme_browser_preview_failed: ${reportFile}`);
+  }
+}
+
 async function publish(slug, { requireEightBodyFigures = false } = {}) {
   requireDedicatedToken();
   const { file, value, expected } = readManifest(slug);
@@ -140,6 +160,7 @@ async function publish(slug, { requireEightBodyFigures = false } = {}) {
       writeFileSync(file, JSON.stringify({ ...value, status: "failed", errorReason: error.message }, null, 2) + "\n", "utf8");
       throw error;
     }
+    await verifyNightTableTheme(slug);
   }
   ensureOnlyAllowedChanges(expected);
 

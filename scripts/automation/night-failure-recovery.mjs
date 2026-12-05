@@ -61,13 +61,17 @@ function newest(items) {
 export function normalizeHandoffFailure(handoff) {
   const original = String(handoff?.errorReason || "phase_a_handoff_failed");
   const failedChecks = (Array.isArray(handoff?.failedChecks) ? handoff.failedChecks : [])
-    .map(entry => typeof entry === "string" ? entry : entry?.check)
+    .map(entry => typeof entry === "string" ? entry : entry?.check || entry?.name)
     .filter(check => typeof check === "string" && check.length > 0);
-  const imageFailure = failedChecks.includes("independent_image_inspection")
+  const imageChecks = ["independent_image_inspection", "factcheck_images", "hand_crop_inspection"];
+  const imageFailure = failedChecks.some(check => imageChecks.includes(check) || /^image_factcheck_slide0[1-8]$/.test(check))
     || /image_(?:hand|quality|body|structure).*gate_failed|hand_gate_failed/i.test(original);
-  const reason = imageFailure ? "image_quality_gate_failed" : "phase_a_handoff_failed";
+  let reason = "phase_a_handoff_failed";
+  if (imageFailure) reason = "image_quality_gate_failed";
+  else if (failedChecks.includes("table_theme_browser_preview")) reason = "table_theme_browser_preview_failed";
   return {
     reason,
+    failedChecks: [...new Set(failedChecks)],
     detail: [
       `slug=${handoff?.slug || "unknown"}`,
       `original=${original}`,
@@ -250,7 +254,8 @@ function main() {
       // The PowerShell caller only needs these stable fields. Keep the original
       // detailed diagnostics in the handoff file, not in the native command pipe.
       const { found, slug, reason } = result;
-      console.log(JSON.stringify({ found, slug, reason }));
+      const failedChecks = (result.failedChecks || []).filter(check => /^[a-z0-9_:.-]+$/i.test(check));
+      console.log(JSON.stringify({ found, slug, reason, failedChecks }));
     } else {
       console.log(JSON.stringify(result, null, 2));
     }

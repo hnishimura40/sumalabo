@@ -574,7 +574,11 @@ async function main() {
     return;
   }
   if (command === "fail") {
-    const result = { runId: args["run-id"], outcome: OUTCOMES.FAILED, reason: args.reason || "unspecified_failure", detail: args.detail || null, slug: args.slug || null };
+    const result = {
+      runId: args["run-id"], outcome: OUTCOMES.FAILED, reason: args.reason || "unspecified_failure",
+      detail: args.detail || null, slug: args.slug || null,
+      failedChecks: String(args["failed-checks"] || "").split(",").filter(check => /^[a-z0-9_:.-]+$/i.test(check)),
+    };
     printAndExit(recordRunOutcome(result, { root, startedAt: args["started-at"] || null }));
     return;
   }

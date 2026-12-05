@@ -415,7 +415,7 @@ function onAdvance(state, stepName, resultPath) {
       const issueText = JSON.stringify(fc);
       const japaneseMismatch = /文字化け|誤字|脱字|表記|漢字|目.?自|未.?末|微.?徴|\$記号/i.test(issueText);
       const anchorMismatch = hasIdentityAnchorMismatch(issueText);
-      const bodyStructureMismatch = /身体構造|四肢|手指|手が\d+本|腕が\d+本|余分な手|余分な腕|謎の手|重複.*(?:手|腕)|(?:手|腕).*重複|融合|触手|ホース状|にょき|S字|(?:腕|脚).*(?:長すぎ|細すぎ|不自然.*(?:長|細))|(?:付け根|関節).*(?:破綻|不自然)|不快.*シルエット|(?:同一キャラ|らぼまる|ひまり).*(?:複製|分身|2体|2人)/i.test(issueText);
+      const bodyStructureMismatch = /身体構造|四肢|手指|手の(?:左右|向き)|手が\d+本|腕が\d+本|余分な手|余分な腕|謎の手|重複.*(?:手|腕)|(?:手|腕).*重複|融合|触手|ホース状|にょき|S字|(?:腕|脚).*(?:長すぎ|細すぎ|不自然.*(?:長|細))|(?:付け根|関節).*(?:破綻|不自然)|不快.*シルエット|(?:同一キャラ|らぼまる|ひまり).*(?:複製|分身|2体|2人)/i.test(issueText);
       if (japaneseMismatch || anchorMismatch || bodyStructureMismatch) {
         const retryCount = state.steps.factcheck_images.data?.codexTargetedRetries || 0;
         if (retryCount < 1) {

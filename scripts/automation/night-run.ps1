@@ -57,10 +57,11 @@ function Log($msg) {
   Write-Host $line
 }
 
-function Record-ContractOutcome([string]$Mode, [string]$Reason, [string]$Detail = "", [string]$Slug = "") {
+function Record-ContractOutcome([string]$Mode, [string]$Reason, [string]$Detail = "", [string]$Slug = "", [string[]]$FailedChecks = @()) {
   $args = @($ContractScript, $Mode, "--run-id", $RunId, "--started-at", $RunStartedAt, "--reason", $Reason)
   if ($Detail) { $args += @("--detail", $Detail) }
   if ($Slug) { $args += @("--slug", $Slug) }
+  if ($FailedChecks.Count) { $args += @("--failed-checks", ($FailedChecks -join ",")) }
   $result = & node @args 2>&1
   $code = $LASTEXITCODE
   Log (($result | Out-String).Trim())
@@ -338,15 +339,14 @@ try {
     $handoffText = (node scripts/automation/phase-a-outer-publish.mjs --decide-json --slug $refinement.slug 2>$null | Out-String)
     $handoff = $null
     try { $handoff = $handoffText | ConvertFrom-Json } catch { throw "outer_publish_decision_invalid_json: $handoffText" }
+    $outerPublishExit = $null
     if ($handoff.slug) {
       $publishSlug = [string]$handoff.slug
-      Log "Outer publish: $publishSlug を専用GH_TOKEN経路でcommit/push/PR/finalizeする。"
+      Log "Outer publish: $publishSlug の図解と表を公開前に検品し、専用GH_TOKEN経路でcommit/push/PR/finalizeする。"
       node scripts/automation/phase-a-outer-publish.mjs --slug $publishSlug --require-eight-body-figures 2>&1 | Out-File -FilePath $CodexLog -Encoding utf8 -Append
-      if ($LASTEXITCODE -ne 0) {
-        $exitCode = Record-ContractOutcome "fail" "outer_publish_failed" "outer publisher exit=$LASTEXITCODE"
-        exit $exitCode
-      }
-    } else {
+      $outerPublishExit = $LASTEXITCODE
+    }
+    if (-not $handoff.slug -or $outerPublishExit -ne 0) {
       $failureText = (& node $FailureRecoveryScript inspect --started-at $RunStartedAt --slug $refinement.slug --summary 2> (Join-Path $NightTempDir 'handoff-inspection.stderr.log') | Out-String).Trim()
       $failureInspectionExit = $LASTEXITCODE
       $failureInspection = $null
@@ -359,7 +359,11 @@ try {
       }
       if ($failureInspection.found) {
         $failedSlug = [string]$failureInspection.slug
-        $exitCode = Record-ContractOutcome "fail" ([string]$failureInspection.reason) "logs/article/$failedSlug.publish-handoff.json" $failedSlug
+        $exitCode = Record-ContractOutcome "fail" ([string]$failureInspection.reason) "logs/article/$failedSlug.publish-handoff.json" $failedSlug @($failureInspection.failedChecks)
+        exit $exitCode
+      }
+      if ($outerPublishExit) {
+        $exitCode = Record-ContractOutcome "fail" "outer_publish_failed" "outer publisher exit=$outerPublishExit" $publishSlug
         exit $exitCode
       }
       $exitCode = Record-ContractOutcome "fail" "phase_a_output_missing" "Codex exited 0 but produced neither a ready nor failed handoff for this run"
