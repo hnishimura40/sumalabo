@@ -68,6 +68,23 @@ test("structured image checks preserve the true failure and check names", () => 
   assert.match(result.detail, /checks=independent_image_inspection,workspace_gate/);
 });
 
+test("reports image and browser blockers from the same failed handoff", () => {
+  const result = normalizeHandoffFailure({
+    slug: SLUG,
+    errorReason: "図2の手の向きが不自然でブラウザ接続も失敗",
+    failedChecks: ["factcheck_images", { name: "hand_crop_inspection" }, "table_theme_browser_preview"],
+  });
+  assert.equal(result.reason, "image_quality_gate_failed");
+  assert.deepEqual(result.failedChecks, ["factcheck_images", "hand_crop_inspection", "table_theme_browser_preview"]);
+});
+
+test("a browser blocker is recorded as its own failure", () => {
+  assert.equal(normalizeHandoffFailure({
+    slug: SLUG,
+    failedChecks: ["table_theme_browser_preview"],
+  }).reason, "table_theme_browser_preview_failed");
+});
+
 test("failed run artifacts move to a unique recovery directory without hash loss", () => {
   const { root, paths } = fixture();
   const outputRoot = mkdtempSync(path.join(os.tmpdir(), "sumalabo-night-output-"));

@@ -415,13 +415,14 @@ function onAdvance(state, stepName, resultPath) {
       const issueText = JSON.stringify(fc);
       const japaneseMismatch = /文字化け|誤字|脱字|表記|漢字|目.?自|未.?末|微.?徴|\$記号/i.test(issueText);
       const anchorMismatch = hasIdentityAnchorMismatch(issueText);
-      const bodyStructureMismatch = /身体構造|四肢|手指|手が\d+本|腕が\d+本|余分な手|余分な腕|謎の手|重複.*(?:手|腕)|(?:手|腕).*重複|融合|触手|ホース状|にょき|S字|(?:腕|脚).*(?:長すぎ|細すぎ|不自然.*(?:長|細))|(?:付け根|関節).*(?:破綻|不自然)|不快.*シルエット|(?:同一キャラ|らぼまる|ひまり).*(?:複製|分身|2体|2人)/i.test(issueText);
+      const bodyStructureMismatch = /身体構造|四肢|手指|手の(?:左右|向き)|手が\d+本|腕が\d+本|余分な手|余分な腕|謎の手|重複.*(?:手|腕)|(?:手|腕).*重複|融合|触手|ホース状|にょき|S字|(?:腕|脚).*(?:長すぎ|細すぎ|不自然.*(?:長|細))|(?:付け根|関節).*(?:破綻|不自然)|不快.*シルエット|(?:同一キャラ|らぼまる|ひまり).*(?:複製|分身|2体|2人)/i.test(issueText);
       if (japaneseMismatch || anchorMismatch || bodyStructureMismatch) {
         const retryCount = state.steps.factcheck_images.data?.codexTargetedRetries || 0;
         if (retryCount < 1) {
           const targets = (fc.regenerate || []).map((entry) => entry.which || entry.id).filter(Boolean);
           if (targets.length) {
             const correction = (fc.regenerate || []).map((entry) => `${entry.which || entry.id}: ${entry.reason || "検品指摘を修正"}`).join(" / ");
+            const anatomyHint = bodyStructureMismatch ? " 身体構造の指摘がある対象には --anatomy-retry を付ける。" : "";
             if (NIGHT_ENVIRONMENT.codex.imageTransport === "codex_builtin_imagegen" && !STUB) {
               state.steps.factcheck_images.data = {
                 ...(state.steps.factcheck_images.data || {}),
@@ -430,13 +431,14 @@ function onAdvance(state, stepName, resultPath) {
                 builtinRetryTargets: targets,
               };
               saveState(state);
-              return { ok: false, reason: `builtin_targeted_retry_required: 親CodexのImageGenで対象だけ1回修正する。各対象に node scripts/automation/codex-image-stage.mjs --slug ${state.slug} --prompt-only --only <図ID> --correction "<該当図の指摘と直す構図>" を使い、返ったpromptとreferenced_image_pathsを組で渡す。manifestの実体・SHAを再検査した後に独立検品を再実行する。${correction}` };
+              return { ok: false, reason: `builtin_targeted_retry_required: 親CodexのImageGenで対象だけ1回修正する。各対象に node scripts/automation/codex-image-stage.mjs --slug ${state.slug} --prompt-only --only <図ID> --correction "<該当図の指摘と直す構図>" を使い、返ったpromptとreferenced_image_pathsを組で渡す。${anatomyHint}manifestの実体・SHAを再検査した後に独立検品を再実行する。${correction}` };
             }
             const retry = spawnSync(process.execPath, [
               path.join(ROOT, "scripts", "automation", "codex-image-stage.mjs"),
               "--slug", state.slug,
               "--only", targets.join(","),
               "--correction", correction,
+              ...(bodyStructureMismatch ? ["--anatomy-retry"] : []),
             ], { cwd: ROOT, stdio: "inherit", env: process.env });
             state.steps.factcheck_images.data = {
               ...(state.steps.factcheck_images.data || {}),

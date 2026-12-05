@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { verifyNightTableTheme } from "../../scripts/automation/phase-a-outer-publish.mjs";
+import { checkBuiltArticleTables } from "../../scripts/sumahon/table-theme-browser-qa.mjs";
+
+const SLUG = "202612-test-table";
+const TABLE = '<details><summary>More</summary><table><tr><th>Column</th><td><strong>Link and note</strong></td></tr></table></details>';
+
+function fixture(t) {
+  const root = mkdtempSync(path.join(tmpdir(), "sumalabo-table-browser-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dist = path.join(root, "dist");
+  const articleDir = path.join(dist, "articles", SLUG);
+  const logs = path.join(root, "logs", "article");
+  mkdirSync(articleDir, { recursive: true });
+  mkdirSync(logs, { recursive: true });
+  const handoff = path.join(logs, SLUG + ".publish-handoff.json");
+  const report = path.join(logs, SLUG + ".table-theme-browser.json");
+  writeFileSync(handoff, JSON.stringify({
+    schemaVersion: 1, slug: SLUG, status: "ready", branch: "preview/" + SLUG,
+    paths: [
+      "content/articles/" + SLUG + ".mdx",
+      "public/images/articles/" + SLUG,
+      "public/images/thumbnails/" + SLUG + ".webp",
+      "drafts/refinement/" + SLUG,
+    ],
+  }));
+  const css = path.join(dist, "table.css");
+  writeFileSync(css, "body{background:#fff;color:#000}.dark body{background:#101721;color:#e7eaf0}");
+  const page = (content) => writeFileSync(path.join(articleDir, "index.html"), `<!doctype html>
+    <link rel="stylesheet" href="/table.css">
+    <button id="theme-toggle">Theme</button>
+    <script>document.querySelector("#theme-toggle").onclick=()=>document.documentElement.classList.toggle("dark")</script>
+    <article class="article-shell"><div class="article-content">${content}</div></article>`);
+  return { root, handoff, report, css, page };
+}
+
+test("passes an actual responsive table in four browser modes", async t => {
+  const { root, page } = fixture(t);
+  page(TABLE);
+  const result = await checkBuiltArticleTables({ root, slug: SLUG });
+  assert.equal(result.ok, true, JSON.stringify(result));
+  assert.deepEqual(result.checks.map(({ width, theme }) => [width, theme]), [
+    [1280, "light"], [1280, "dark"], [390, "light"], [390, "dark"],
+  ]);
+  assert.ok(result.checks.every(check => check.tables[0].minContrast > 4.5));
+});
+
+test("the outer publisher records a failed handoff for contrast, fill and overflow regressions", async t => {
+  const { root, page, css, handoff, report } = fixture(t);
+  page(TABLE);
+  const goodCss = readFileSync(css, "utf8");
+  writeFileSync(css, goodCss + ".dark td{background:#111;color:#151515}@media(max-width:500px){table{width:700px}}");
+  await assert.rejects(verifyNightTableTheme(SLUG, root), /table_theme_browser_preview_failed/);
+  const log = JSON.parse(readFileSync(report, "utf8"));
+  assert.equal(log.status, "failed");
+  const darkPhone = log.checks.find(({ width, theme }) => width === 390 && theme === "dark");
+  const findings = darkPhone.findings.map(({ check }) => check);
+  assert.ok(findings.includes("text_contrast"));
+  assert.ok(findings.includes("table_fill"));
+  assert.ok(findings.includes("document_overflow"));
+  const result = JSON.parse(readFileSync(handoff, "utf8"));
+  assert.equal(result.status, "failed");
+  assert.deepEqual(result.failedChecks, ["table_theme_browser_preview"]);
+});
+
+test("an article without tables does not need Chromium", async t => {
+  const { root, page } = fixture(t);
+  page("<p>No table</p>");
+  const result = await checkBuiltArticleTables({ root, slug: SLUG });
+  assert.equal(result.status, "no_tables");
+  assert.equal(result.ok, true);
+});

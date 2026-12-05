@@ -836,12 +836,16 @@ body:has(:is(.article-shell--feature, .article-shell--news-feature)) .site-foote
   background: none;
 }
 
-/* Article tables keep their scroll/wrap behavior and use the page's ink. */
-.article-shell.article-shell--news-feature .article-content :is(table, thead, tbody, tr, th, td) {
+/* Use the shared table colors without changing the scroll/wrap behavior. */
+.article-shell.article-shell--news-feature .article-content :is(table, thead, tbody, tfoot, tr, th, td, caption) {
   background: transparent;
   border-color: var(--feature-line);
-  color: var(--feature-ink);
+  color: var(--article-table-ink);
   box-shadow: none;
+}
+
+.article-shell.article-shell--news-feature .article-content table :is(a, strong, b, em, small, code, span, p) {
+  color: var(--article-table-ink);
 }
 
 .article-shell.article-shell--news-feature .article-content :is(figure, iframe, video) {
