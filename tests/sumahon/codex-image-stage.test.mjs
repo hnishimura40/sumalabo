@@ -215,7 +215,22 @@ test("performance block is extracted and passed to every image item", () => {
   assert.match(prompt, /「安全のため演出を減らす」は不可/);
   assert.match(prompt, /首かけ・肩掛け・バッジ・ヘッドセット/);
   assert.match(prompt, /標準衣装・棒立ちへの退避は禁止/);
-  assert.match(prompt, /手を隠す構図や演出項目の削除へ退避してはならない/);
+  assert.match(prompt, /題材を伝えるのに手の動きが不要なら/);
+  assert.match(prompt, /机や操作卓で手首から先を完全に遮る/);
+  assert.match(prompt, /演出項目を省略しない/);
+  assert.doesNotMatch(prompt, /手を隠す構図や演出項目の削除へ退避してはならない/);
+  assert.doesNotMatch(prompt, /修正指示（今回必ず直す）/);
+
+  const correction = "駅員は案内しながら、手はカウンターの下に置く";
+  const retry = buildPrompt({
+    item: items[0],
+    outputFile: "D:/tmp/thumbnail-retry.png",
+    planPath: "D:/repo/slide_plan.md",
+    correction,
+  });
+  assert.ok(retry.includes(correction));
+  assert.match(retry, /通常の手の描き方より今回の修正構図を優先/);
+  assert.match(retry, /指摘されたジェスチャーを再現しない/);
   assert.match(prompt, /点検用ベスト/);
   assert.match(prompt, /真剣に調べる顔/);
   assert.doesNotMatch(prompt, /スライドでは白い標準衣装/);
