@@ -69,6 +69,8 @@ export function validateCatalog(catalog) {
         || !officialUrl(row.specUrl, [...allowed, ...specHosts]))
       throw Error("条件・確認日時・出典が不正です: " + row.id);
     if ((row.specs.battery != null && !words(row.specs.battery))
+        || (row.specs.processor != null && !words(row.specs.processor))
+        || ["wallet", "esim"].some(key => row.specs[key] != null && typeof row.specs[key] !== "boolean")
         || (row.returnNote != null && !words(row.returnNote)))
       throw Error("補足の仕様または返却価格の注記が不正です: " + row.id);
     const { photo } = row;

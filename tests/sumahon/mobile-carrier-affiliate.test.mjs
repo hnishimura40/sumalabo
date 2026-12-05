@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { mobileSimPlans } from "../../data/mobile-sim-plans.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -38,13 +39,18 @@ test("mobile plan comparison keeps disclosure, fact date, and recommendation ord
   const layout = read("src/layouts/ArticleLayout.astro");
   assert.match(article, /hasAffiliate: true/);
   assert.match(layout, /article\.hasAffiliate[\s\S]*本記事は広告（アフィリエイトリンク）を含みます。/);
-  assert.match(article, /2026年8月4日時点/);
-
-  const large = article.indexOf("### 大容量・無制限を使いたい：楽天モバイル、povo、ahamo");
-  const rakuten = article.indexOf("- **楽天モバイル**", large);
-  const povo = article.indexOf("- **povo**", large);
-  const ahamo = article.indexOf("- **ahamo**", large);
-  assert.ok(large >= 0 && rakuten > large && povo > rakuten && ahamo > povo);
+  const comparison = read("src/components/article/MobileSimPlanComparison.astro");
+  assert.match(comparison, /datetime=\{carrier\.checkedOn\}/);
+  const published = new Set(mobileSimPlans.map(plan => plan.id));
+  assert.equal(published.size, mobileSimPlans.length);
+  for (const plan of mobileSimPlans) {
+    assert.match(plan.checkedOn, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(new URL(plan.priceUrl).protocol, "https:");
+  }
+  const anchors = [...article.matchAll(/href="#sim-plan-([a-z]+)"/g)];
+  assert.ok(anchors.some(([, id]) => id === "linemo"));
+  assert.ok(anchors.some(([, id]) => id === "mineo"));
+  assert.ok(anchors.every(([, id]) => published.has(id)));
 
   const uqCta = article.indexOf('<MobileCarrierCTA carrier="uq"');
   const ahamoCta = article.indexOf('<MobileCarrierCTA carrier="ahamo"');

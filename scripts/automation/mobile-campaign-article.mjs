@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
+import {mobileSimPlans} from '../../data/mobile-sim-plans.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 export const START='{/* mobile-campaigns:start */}';
 export const END='{/* mobile-campaigns:end */}';
@@ -54,9 +55,11 @@ export function renderCampaignSection(catalog,config,now=Date.now()){
       ['受取時期・方法',c.receiveTiming],['申込期限',c.deadlineLabel],['月額料金',c.monthlyCost],['手数料',c.fees],['注意点',c.caveats]];
     return `<details class="campaign-offer" id="offer-${escape(c.id)}" data-campaign-id="${escape(c.id)}" ${attributes(c)}>\n<summary><span class="campaign-company">${escape(name)}</span><span class="campaign-offer-title">${escape(c.title)}</span><span class="campaign-status">${status}</span><span class="campaign-expand">条件・受取方法</span></summary>\n<div class="campaign-offer-body">\n\n<p class="campaign-verified">公式情報の確認 ${escape(date(c.verifiedAt))}（日本時間）</p>\n<dl>\n${pairs.map(([label,value])=>`<div><dt>${label}</dt><dd>${escape(value)}</dd></div>`).join('\n')}\n</dl>\n<p class="campaign-sources">出典 ${c.sources.map((url,i)=>`<a href="${escape(url)}" rel="noopener noreferrer">公式の条件${i+1}</a>`).join(' ／ ')}</p>\n</div>\n</details>`;
   };
+  const planIds=new Set(mobileSimPlans.map(plan=>plan.id));
   const rows=active.map(c=>{
     const v=view(c),name=config.carriers.find(carrier=>carrier.id===c.carrier).name;
-    return `<tr ${attributes(c)}><th scope="row"><span class="campaign-company">${escape(name)}</span><span class="campaign-row-label">${escape(v.label)}</span><a href="#offer-${escape(c.id)}">条件・受取方法へ</a></th><td data-label="特典"><strong>${escape(v.benefit)}</strong></td><td data-label="対象"><span>${escape(audience(c))}</span></td><td data-label="申込期限">${escape(v.deadline)}</td><td data-label="先に確認する条件">${escape(v.condition)}</td></tr>`;
+    const planLink=planIds.has(c.carrier)?` <a href="#sim-plan-${escape(c.carrier)}">通常料金へ</a>`:'';
+    return `<tr ${attributes(c)}><th scope="row"><span class="campaign-company">${escape(name)}</span><span class="campaign-row-label">${escape(v.label)}</span><a href="#offer-${escape(c.id)}">条件・受取方法へ</a>${planLink}</th><td data-label="特典"><strong>${escape(v.benefit)}</strong></td><td data-label="対象"><span>${escape(audience(c))}</span></td><td data-label="申込期限">${escape(v.deadline)}</td><td data-label="先に確認する条件">${escape(v.condition)}</td></tr>`;
   }).join('\n');
   const companies=config.carriers.filter(carrier=>active.some(c=>c.carrier===carrier.id));
   return `${START}

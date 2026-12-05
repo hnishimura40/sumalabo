@@ -53,6 +53,18 @@ const breadcrumbSchema = buildBreadcrumbSchema([{ name: currentCategory.name }])
       <span>{currentCategory.slug}</span>
     </header>
 
+    {currentCategory.slug === "smartphone" && (
+      <section class="phone-guide-links" id="device-only" aria-labelledby="device-only-title">
+        <h2 id="device-only-title">スマホ本体だけ買う</h2>
+        <ul>
+          <li><a href="/articles/smartphone-under-30000-guide/">3万円台のスマホを選ぶ</a></li>
+          <li><a href="/articles/used-smartphone-guide/">中古スマホの状態と保証を確認する</a></li>
+          <li><a href="/articles/iphone-vs-android/">iPhoneとAndroidの違いを見る</a></li>
+        </ul>
+        <p>回線も見直すなら、<a href="/articles/mnp-smartphone-price-comparison/">乗り換え時の端末価格</a>と<a href="/articles/mobile-plan-cost-comparison/#plan-diagnosis">SIMだけの料金</a>を比べられます。</p>
+      </section>
+    )}
+
     {
       articles.length > 0 ? (
         <section class="article-section" aria-labelledby="category-articles-title">
@@ -95,6 +107,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([{ name: currentCategory.name }])
 </BaseLayout>
 
 <style>
+  .phone-guide-links { margin-block: 0 2rem; padding-block: 1rem; border-block: 1px solid var(--line); scroll-margin-top: 110px; }
+  .phone-guide-links h2 { margin-block: 0 .5rem; }
+  .phone-guide-links li + li { margin-top: .35rem; }
   .category-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
