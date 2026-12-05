@@ -24,12 +24,17 @@ const time = (value: string) => new Intl.DateTimeFormat("ja-JP", {
 const carriers = Object.entries(mobileCarrierLinks);
 const numericSpec = (value: string) => Number(value.match(/\d+(?:\.\d+)?/)?.[0]) || null;
 const referenceDetails = {
+  "rakuten-nubia-s2r-64": { label: "端末予算を抑える", use: "連絡や地図に使う入門機。64GBなのでアプリや写真が多い人は容量を確認。" },
+  "iijmio-redmi-15-5g-128": { label: "電池容量を重視", use: "7,000mAh。約217gの重さと、実際の電池持ちが使い方で変わる点も確認。" },
+  "iijmio-motorola-edge-60-128": { label: "離れた被写体を撮る", use: "光学3倍の望遠と約179g。旅行や行事で離れた被写体を撮りたい人向け。" },
+  "iijmio-aquos-sense11-256": { label: "軽さと更新サポート", use: "約157gの国内SIMフリー版。セキュリティ更新は発売から6年とメーカーが案内。" },
+  "iijmio-xiaomi-17t-pro-256": { label: "処理性能と望遠を重視", use: "Dimensity 9500と光学5倍の望遠を搭載。ゲームの動作はタイトルと設定で確認。" },
   "ymobile-aquos-wish6-128": { label: "日常使いの入門機", use: "連絡・地図・動画視聴が中心。大きめの6.6インチ画面と、5,000mAhの電池。" },
   "iijmio-nothing-phone-4b-128": { label: "大画面で動画・SNS", use: "有機ELの大画面で動画やSNSを見たい人。6.77インチと128GB。" },
   "iijmio-oppo-reno16-256": { label: "望遠カメラを使いたい", use: "持ちやすさと写真の両方を重視。6.3インチ、256GB、望遠カメラ付き。" },
   "ahamo-iphone-18-pro-256": { label: "iPhoneの上位モデル", use: "動画編集や負荷の大きいゲームも使う人。A20 Proと256GB。" },
 };
-const references = activeRows.filter(row => row.status === "verified" && row.id in referenceDetails);
+const references = activeRows.filter(row => row.status === "verified" && !row.stale && row.id in referenceDetails);
 const scatterPoint = (row: typeof activeRows[number]) => ({
   id: row.id, name: row.model, carrier: mobileCarrierLinks[row.carrier as MobileCarrierKey].label,
   yen: row.mnpYen, reference: row.id in referenceDetails, cpu: row.benchmark?.score?.multi ?? null,
@@ -99,7 +104,8 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
                   <dt>容量</dt><dd>{row.storage}</dd>
                   <dt>重さ</dt><dd>{row.specs.weight}</dd>
                   {"battery" in row.specs && <><dt>電池</dt><dd>{row.specs.battery}</dd></>}
-                  {row.benchmark && <><dt>CPU</dt><dd>{row.benchmark.chip}</dd></>}
+                  {(row.benchmark?.chip || ("processor" in row.specs && row.specs.processor)) && <><dt>CPU</dt><dd>{row.benchmark?.chip || ("processor" in row.specs && row.specs.processor)}</dd></>}
+                  {"esim" in row.specs && row.specs.esim === true && <><dt>eSIM</dt><dd>対応</dd></>}
                 </dl>
                 <p class="mnp-feature">{row.specs.feature}</p>
                 {row.benchmark?.score ? <p class="mnp-feature">
