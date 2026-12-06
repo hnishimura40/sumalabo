@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { requestOfficialSource } from "./price-source-check.mjs";
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
 export const hash=text=>crypto.createHash("sha256").update(text).digest("hex");
@@ -17,7 +18,7 @@ export function canonicalUrl(value,base){
   url.searchParams.sort();return url.href;
 }
 export function allowedUrl(value,carrier){
-  try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&carrier.hosts.includes(u.hostname)&&
+  try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&carrier.hosts.includes(u.hostname)&&
     carrier.paths.some(p=>u.pathname.startsWith(p))&&!/\/(?:archive|old|close|end_campaign)\//i.test(u.pathname)&&! /\.(?:png|jpg|jpeg|webp|gif|svg|css|js|zip|pdf)$/i.test(u.pathname);}catch{return false;}
 }
 function decode(text){return text.replace(/&(?:amp|lt|gt|quot|apos|nbsp);|&#(?:x[\da-f]+|\d+);/gi,token=>{
@@ -42,16 +43,21 @@ export function extractPage(html,url,carrier,config){
   return {title,text,hash:hash(title+'\n'+text),links:[...new Map(links.map(l=>[l.url,l])).values()].sort((a,b)=>a.url.localeCompare(b.url))};
 }
 export async function fetchPage(url,carrier,config,fetchImpl=fetch){
+  let fallbackEvidence = {};
   try{
     if(!allowedUrl(url,carrier))throw Error('url_not_allowed');
     let current=url;
     for(let redirects=0;redirects<6;redirects++){
-      const res=await fetchImpl(current,{redirect:'manual',signal:AbortSignal.timeout(config.timeoutMs),headers:{'User-Agent':'Mozilla/5.0 (compatible; SumaLaboCampaignWatch/1.0)'}});
+      const { response: res, via, fallbackFrom } = await requestOfficialSource(current,{
+        redirect:'manual',signal:AbortSignal.timeout(config.timeoutMs),
+        headers:{'User-Agent':'Mozilla/5.0 (compatible; SumaLaboCampaignWatch/1.0)'}
+      },fetchImpl);
+      if (fallbackFrom) fallbackEvidence = { via, fallbackFrom };
       if([301,302,303,307,308].includes(res.status)){
         const next=canonicalUrl(res.headers.get('location'),current);
         if(!allowedUrl(next,carrier))throw Error('redirect_not_allowed');current=next;continue;
       }
-      if(!res.ok)return {ok:false,url,status:res.status,error:`http_${res.status}`};
+      if(!res.ok)return {ok:false,url,status:res.status,error:`http_${res.status}`,...fallbackEvidence};
       const contentType=res.headers.get('content-type')||'';
       const bytes=await res.arrayBuffer();
       const charset=(contentType.match(/charset\s*=\s*([\w-]+)/i)||[])[1]||'utf-8';
@@ -61,13 +67,13 @@ export async function fetchPage(url,carrier,config,fetchImpl=fetch){
         const walk=v=>{if(typeof v==='string')values.push(v);else if(v&&typeof v==='object')Object.values(v).forEach(walk);};walk(data);
         if(text.length<config.minimumTextLength||text.length>config.maximumTextLength)throw Error('unusable_json');
         const links=values.flatMap(v=>{try{const link=canonicalUrl(v,current);return /^(?:https:\/\/|\/)/.test(v)&&allowedUrl(link,carrier)&&!link.endsWith('.json')?[{url:link,label:''}]:[];}catch{return [];}});
-        return {ok:true,url,finalUrl:current,status:res.status,title:carrier.name+'公式キャンペーンデータ',text,hash:hash(text),links:[...new Map(links.map(l=>[l.url,l])).values()].sort((a,b)=>a.url.localeCompare(b.url))};
+        return {ok:true,url,finalUrl:current,status:res.status,title:carrier.name+'公式キャンペーンデータ',text,hash:hash(text),links:[...new Map(links.map(l=>[l.url,l])).values()].sort((a,b)=>a.url.localeCompare(b.url)),...fallbackEvidence};
       }
       if(!/text\/html/i.test(contentType))throw Error('not_html');
-      return {ok:true,url,finalUrl:current,status:res.status,...extractPage(html,current,carrier,config)};
+      return {ok:true,url,finalUrl:current,status:res.status,...extractPage(html,current,carrier,config),...fallbackEvidence};
     }
     throw Error('too_many_redirects');
-  }catch(e){return {ok:false,url,error:e.cause?.code||e.message};}
+  }catch(e){return {ok:false,url,error:e.cause?.code||e.message,...fallbackEvidence};}
 }
 async function pool(jobs,limit){let i=0;const results=[];await Promise.all(Array.from({length:Math.min(limit,jobs.length)},async()=>{while(i<jobs.length){const n=i++;results[n]=await jobs[n]();}}));return results;}
 export function compareObservations(previous,observations,now){
@@ -117,12 +123,15 @@ export async function collectCampaigns(config,state={},fetchImpl=fetch){
   for(const carrier of config.carriers){
     const group=listings.filter(v=>v.carrier.id===carrier.id).map(v=>v.result);
     observations.push(...group.map(result=>({...result,carrier:carrier.id,kind:'listing'})));
-    const discovered=group.filter(r=>r.ok).flatMap(r=>r.links.map(l=>l.url));
+    const listingUrls=new Set(group.map(result=>result.url));
+    const discovered=[...new Set(group.filter(r=>r.ok).flatMap(r=>r.links.map(l=>l.url)))]
+      .filter(url=>!listingUrls.has(url));
     // Keep previously observed detail URLs even after removal from the index.
     const tracked=Object.values(state.pages||{}).filter(p=>p.carrier===carrier.id&&p.kind==='detail').map(p=>p.url);
-    const urls=[...new Set([...discovered,...tracked])].filter(url=>allowedUrl(url,carrier));
+    const urls=[...new Set([...discovered,...tracked])].filter(url=>allowedUrl(url,carrier)&&!listingUrls.has(url));
     const selected=urls.slice(0,config.maxDetailsPerCarrier);
-    coverage.push({carrier:carrier.id,listingOk:group.every(r=>r.ok),found:urls.length,selected:selected.length,truncated:urls.length>selected.length,needsBrowser:group.some(r=>!r.ok)||discovered.length<(carrier.minimumDetails||2)});
+    const primaryListing = group[0];
+    coverage.push({carrier:carrier.id,listingOk:group.every(r=>r.ok),found:urls.length,selected:selected.length,truncated:urls.length>selected.length,needsBrowser:group.some(r=>!r.ok)||!primaryListing?.links?.length||discovered.length<(carrier.minimumDetails||2)});
     for(const url of selected)jobs.push(async()=>({...await fetchPage(url,carrier,config,fetchImpl),carrier:carrier.id,kind:'detail'}));
   }
   observations.push(...await pool(jobs,config.concurrency));
@@ -162,7 +171,8 @@ function excerpt(before='',after=''){
 }
 export async function main(argv=process.argv.slice(2)){
   const config=read(path.join(ROOT,'data/automation/mobile-campaign-watch.json'));
-  const dir=path.resolve(ROOT,config.stateDirectory);fs.mkdirSync(dir,{recursive:true});
+  const dir=path.resolve(ROOT,process.env.SUMALABO_MOBILE_CAMPAIGN_STATE_DIR || config.stateDirectory);
+  fs.mkdirSync(dir,{recursive:true});
   const file=path.join(dir,'state.json'),lock=path.join(dir,'watch.lock');
   const handle=fs.openSync(lock,'wx');
   try{
@@ -181,8 +191,9 @@ export async function main(argv=process.argv.slice(2)){
     if(argv[0] && argv[0]!=='check')throw Error('usage: check | status | ack <receipt.json>');
     const {observations,coverage}=await collectCampaigns(config,state);
     const compared=compareObservations(state,observations,now);
-    const failures=observations.filter(o=>!o.ok).map(({carrier,url,status,error})=>({carrier,url,status,error}));
-    const report={at:now,coverage,failures,newChanges:compared.changes.map(({id,kind,carrier,url,title})=>({id,kind,carrier,url,title})),pending:compared.state.pending.length};
+    const failures=observations.filter(o=>!o.ok).map(({carrier,url,status,error,via,fallbackFrom})=>({carrier,url,status,error,via,fallbackFrom}));
+    const recovered=observations.filter(o=>o.ok&&o.fallbackFrom).map(({carrier,url,via,fallbackFrom})=>({carrier,url,via,fallbackFrom}));
+    const report={at:now,coverage,failures,recovered,newChanges:compared.changes.map(({id,kind,carrier,url,title})=>({id,kind,carrier,url,title})),pending:compared.state.pending.length};
     atomicWrite(file,compared.state);atomicWrite(path.join(dir,'latest-check.json'),report);
     console.log(JSON.stringify(report));
     if(failures.length||coverage.some(c=>c.truncated||c.needsBrowser))process.exitCode=2;
