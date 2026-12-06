@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
+import { join } from "node:path";
 import { promisify } from "node:util";
 
 const exec = promisify(execFile);
@@ -11,29 +12,43 @@ function httpsAllowed(address, hosts) {
   return parsed.protocol === "https:" && hosts.has(parsed.hostname) && !parsed.username && !parsed.password && !parsed.port;
 }
 
-async function readSource(url) {
+export async function requestOfficialSource(url, options, fetchImpl = fetch) {
   try {
-    const response = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(15_000) });
-    const body = response.ok ? Buffer.from(await response.arrayBuffer()) : null;
-    return { status: response.status, location: response.headers.get("location"), body, via: "fetch" };
+    return { response: await fetchImpl(url, options), via: "fetch" };
   } catch (error) {
     const original = error.cause?.code;
-    if (process.platform !== "win32" || original !== "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED") throw error;
+    if (fetchImpl !== fetch || process.platform !== "win32" ||
+        original !== "ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED") throw error;
+    const address = new URL(url);
+    if (address.protocol !== "https:" || address.username || address.password || address.port) throw error;
     // Schannel's normal HTTPS validation succeeds where the Node TLS stack cannot connect.
-    const { stdout } = await exec("curl.exe", [
+    const curl = join(process.env.SystemRoot || "C:\\Windows", "System32", "curl.exe");
+    const userAgent = new Headers(options.headers).get("user-agent");
+    const { stdout } = await exec(curl, [
       "--disable", "--silent", "--show-error", "--proto", "=https", "--connect-timeout", "8", "--max-time", "20",
-      "--write-out", "\n%{http_code}\n%{redirect_url}", "--", url,
+      ...(userAgent ? ["--user-agent", userAgent] : []),
+      "--write-out", "\n%{json}", "--", url,
     ], { encoding: "buffer", maxBuffer: 16 * 1024 * 1024, timeout: 23_000, windowsHide: true });
-    const last = stdout.lastIndexOf(10);
-    const statusLine = stdout.lastIndexOf(10, last - 1);
-    return {
-      status: Number(stdout.subarray(statusLine + 1, last).toString()),
-      location: stdout.subarray(last + 1).toString(),
-      body: stdout.subarray(0, statusLine),
-      via: "windows-curl",
-      fallbackFrom: original,
-    };
+    const metadataOffset = stdout.lastIndexOf(10);
+    const result = JSON.parse(stdout.subarray(metadataOffset + 1).toString());
+    const headers = new Headers();
+    if (result.content_type) headers.set("content-type", result.content_type);
+    if (result.redirect_url) headers.set("location", result.redirect_url);
+    const status = result.http_code;
+    const body = status >= 200 && status < 300 && status !== 204 && status !== 205
+      ? stdout.subarray(0, metadataOffset)
+      : null;
+    return { response: new Response(body, { status, headers }), via: "windows-curl", fallbackFrom: original };
   }
+}
+
+async function readSource(url) {
+  const { response, via, fallbackFrom } = await requestOfficialSource(url, {
+    redirect: "manual",
+    signal: AbortSignal.timeout(15_000),
+  });
+  const body = response.ok ? Buffer.from(await response.arrayBuffer()) : null;
+  return { status: response.status, location: response.headers.get("location"), body, via, fallbackFrom };
 }
 
 async function checkTarget(address, hosts) {

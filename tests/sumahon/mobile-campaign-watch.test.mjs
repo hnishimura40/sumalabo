@@ -89,6 +89,21 @@ test('公式の遅延読み込みJSONから新しい詳細URLと期限も観測�
   const result=await fetchPage(resource,c,cfg,async()=>new Response(JSON.stringify([{title:'新規特典',period:'11月3日まで',link:'/campaign/new/'}]),{headers:{'content-type':'application/json'}}));
   assert.equal(result.ok,true);assert.match(result.text,/11月3日/);assert.equal(result.links[0].url,'https://carrier.example/campaign/new/');
 });
+test('公式の補助ページは一度取得し、リンクのない主一覧はブラウザ補完を残す',async()=>{
+  const supplemental=new URL('supplemental/',carrier.url).href;
+  const c={...carrier,resources:[{url:supplemental,format:'html'}],minimumDetails:1};
+  const requests=[];
+  const result=await collectCampaigns({...cfg,carriers:[c]},initial,async url=>{
+    requests.push(url);
+    const links=url===supplemental?'<a href="./">補助一覧</a><a href="../detail/">特典</a>':'';
+    return new Response('<title>公式</title><main>確認できるキャンペーンの公式情報です。'+links+'</main>',{
+      headers:{'content-type':'text/html'},
+    });
+  });
+  assert.equal(requests.filter(url=>url===supplemental).length,1);
+  assert.equal(result.coverage[0].found,1);
+  assert.equal(result.coverage[0].needsBrowser,true);
+});
 test('公開・検品証拠なしの完了扱いを拒否し、確認済みの装飾変更だけは理由付きで処理できる',()=>{
   const state=compareObservations(initial,[page()],now).state;const ids=state.pending.map(e=>e.id);
   assert.throws(()=>acknowledge(state,{eventIds:ids,outcome:'published',reason:'updated'},now));

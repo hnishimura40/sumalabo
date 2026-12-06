@@ -6,7 +6,7 @@
 
 作業の正本はこのリポジトリのmain。ローカルの未コミット変更を消したり、`git add .`したりしない。ランタイム状態はcanonical workspaceの`logs/scout/mobile-campaign-watch/`に置く。公開リポジトリへスナップショット・処理台帳・作業メモ・通知情報を含めない。
 
-1. `node scripts/automation/mobile-campaign-watch.mjs check`を実行する。終了コード2は取得失敗・ブラウザ補完・巡回上限等の要確認であり、キャンペーン終了でも処理成功でもない。`latest-check.json`のcoverage/failuresと、`state.json`のpendingを確認する。
+1. 最新mainの専用checkoutで、環境変数 `SUMALABO_MOBILE_CAMPAIGN_STATE_DIR` にcanonical workspaceの `logs/scout/mobile-campaign-watch` の絶対パスを指定して `node scripts/automation/mobile-campaign-watch.mjs check` を実行する。同じ実行の `packet`・`ack` にも同じパスを使う。WindowsでNodeに特定のTLS接続エラーが出た場合は、通常の証明書検証を行うWindows標準curlで再取得する。リダイレクト先も公式URLの許可範囲を確認する。終了コード2は取得失敗・ブラウザ補完・巡回上限等の要確認であり、キャンペーン終了でも処理成功でもない。`latest-check.json` の coverage/failures/recovered と `state.json` の pending を確認する。
 2. `node scripts/automation/mobile-campaign-watch.mjs packet linemo`など、ブランドごとに差分を読む。packetは抜粋なので、変更前後の全文はstate.pagesとpending内で確認する。初回は既存の掲載内容と照合する初期調査であり、既存キャンペーンを新開始と宣伝しない。
 3. 一覧に加え、見つかった詳細ページ・公式の公開JSON等も確認する。期限到来はページ内容が変わらなくても未処理に入る。一覧から消えた既知の詳細URLも継続取得する。リンク消失、404、TLSエラーを終了とみなさない。取得失敗でも前回正常な証拠と未処理の変更は保全される。
 4. `needsBrowser`、失敗URL、巡回上限超過は、公式の検索・正式なブラウザで必ず補完する。TLS検証を無効にしない。ログイン限定の特典・会員APIを無断取得しない。HTMLに非表示の「終了」バナーが含まれる場合もあるため、単一の文言で終了と断定せず、表示中の条件・日付・公式告知を照合する。確認できなければ開催状況は未確認とし、開催中のおすすめに残さない。
