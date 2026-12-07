@@ -151,7 +151,7 @@ export function checkArticle(src, { template: forced, publicDir = path.join(ROOT
     if (!/<ActionButton\b|<SeriesLink\b|feature-button/.test(text)) warn("action_button", "行動を促すボタン（ActionButton）がない");
   }
 
-  // 7. 文章量・文の長さ・見出し・表の固定配色
+  // 7. 文章量・文の長さ・見出し・インラインスタイル
   if (prose.length > rule.maxCharsBlocking) block("too_long", `本文 ${prose.length} 字（上限 ${rule.maxCharsBlocking}）`);
   else if (prose.length > rule.maxCharsWarning) warn("long", `本文 ${prose.length} 字（目安 ${rule.maxCharsWarning}）`);
   if (avg > RULES.sentence.avgWarning) warn("sentence_avg", `1文の平均 ${Math.round(avg)} 字（目安 ${RULES.sentence.avgWarning} 字以下）`);
@@ -159,7 +159,7 @@ export function checkArticle(src, { template: forced, publicDir = path.join(ROOT
   const generic = h2.filter((h) => RULES.genericHeadings.some((p) => new RegExp(p).test(h.text))).map((h) => h.text);
   if (generic.length) warn("generic_headings", `題材が分からない見出し: ${generic.join(" / ")}`);
   const inline = (text.match(/style=\{\{/g) || []).length;
-  if (inline) warn("inline_styles", `固定のインライン配色 ${inline} 箇所`);
+  if (inline) warn("inline_styles", `インラインスタイル ${inline} 箇所`);
 
   // 8. サムネイル
   if (!fm.thumbnail) block("thumbnail", "サムネイルがない");

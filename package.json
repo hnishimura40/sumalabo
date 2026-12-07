@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "build": "astro build",
-    "postbuild": "node scripts/ai-comparison-verify.mjs && node scripts/sumahon/table-theme-check.mjs --dist",
-    "qa:table-theme": "node scripts/sumahon/table-theme-check.mjs --source --dist",
-    "test:table-theme": "node --test tests/sumahon/table-theme-check.test.mjs",
+    "postbuild": "node scripts/ai-comparison-verify.mjs",
+    "qa:table-theme": "node scripts/sumahon/table-theme-browser-qa.mjs",
+    "test:table-theme": "node --test tests/sumahon/table-theme-browser-qa.test.mjs",
     "test:table-theme-browser": "node --test tests/sumahon/table-theme-browser-qa.test.mjs",
     "ai:verify-publication": "node scripts/ai-guide-publication-verify.mjs",
     "ai:watch": "node scripts/automation/ai-guide-watch.mjs",

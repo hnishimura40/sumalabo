@@ -38,9 +38,10 @@ function fixture(t) {
   return { root, handoff, report, css, page };
 }
 
-test("passes an actual responsive table in four browser modes", async t => {
+test("passes readable table fills and text colors in all four browser modes", async t => {
   const { root, page } = fixture(t);
-  page(TABLE);
+  page(TABLE.replace("<th>", '<th style="background:#184975;color:#fff">')
+    .replace("<td>", '<td style="background:#e3f1ed;color:#164c3d">'));
   const result = await checkBuiltArticleTables({ root, slug: SLUG });
   assert.equal(result.ok, true, JSON.stringify(result));
   assert.deepEqual(result.checks.map(({ width, theme }) => [width, theme]), [
@@ -49,7 +50,7 @@ test("passes an actual responsive table in four browser modes", async t => {
   assert.ok(result.checks.every(check => check.tables[0].minContrast > 4.5));
 });
 
-test("the outer publisher records a failed handoff for contrast, fill and overflow regressions", async t => {
+test("the outer publisher records a failed handoff for poor contrast and overflow", async t => {
   const { root, page, css, handoff, report } = fixture(t);
   page(TABLE);
   const goodCss = readFileSync(css, "utf8");
@@ -60,16 +61,15 @@ test("the outer publisher records a failed handoff for contrast, fill and overfl
   const darkPhone = log.checks.find(({ width, theme }) => width === 390 && theme === "dark");
   const findings = darkPhone.findings.map(({ check }) => check);
   assert.ok(findings.includes("text_contrast"));
-  assert.ok(findings.includes("table_fill"));
   assert.ok(findings.includes("document_overflow"));
   const result = JSON.parse(readFileSync(handoff, "utf8"));
   assert.equal(result.status, "failed");
   assert.deepEqual(result.failedChecks, ["table_theme_browser_preview"]);
 });
 
-test("an article without tables does not need Chromium", async t => {
+test("table markup in code examples does not need Chromium", async t => {
   const { root, page } = fixture(t);
-  page("<p>No table</p>");
+  page('<p>No table</p><pre><code>&lt;table&gt;</code></pre><!-- <table></table> -->');
   const result = await checkBuiltArticleTables({ root, slug: SLUG });
   assert.equal(result.status, "no_tables");
   assert.equal(result.ok, true);
