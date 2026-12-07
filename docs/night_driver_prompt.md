@@ -48,7 +48,7 @@ X本投稿と記事URLリプライの二段階記録は外側の副契約です�
    - 再生成も同じコマンドに `--correction "<その図の指摘と直す構図>"` を付け、図ごとに返った `prompt` と `referenced_image_paths` をセットでImageGenに渡す。演出ブロックの衣装・背景を残し、ひまりのサイドテールの根元・リボン・ヘアピンが本人の左側（正面向きでは画面右）でそろっているか正本と照合する。
    - 修正した図の番号・指摘・直した構図・生成元・SHAを検品記録と画像manifestに反映する。差し替えた画像とWebPを再確認し、事実・文字・キャラクター・クロップの既存検品を同じ条件で通す。再検品が不合格なら指摘箇所をhandoffに残す。
 6. ビルド後、`npm run sumalabo:gate -- --slug <slug> --stage workspace`、事実確認、Markdown残存検査、秘密情報検査をすべて通す。workspace段階は本文・画像・OGPを検査する。Gitへのコミット保全は外側ラッパーがコミット後、push前に`--stage full`で必ず検査する。
-7. 表の固定配色はビルド後の既存検査で直す。無人の夜間runでは、外側ラッパーが組み立て後のビルド済み記事を対象に、専用runner上のヘッドレスChromiumで `docs/table-theme-qa.md` の実表示検査を行う。子Codexから対話ブラウザへの接続は求めない。表の事実や図解内の表はPhase Aで引き続き検品する。
+7. 記事・図解・サムネイルの表や帳票には、題材に合い読みやすい配色を使える。Phase Aでは表の事実・表記・可読性を検品し、塗りつぶし、色帯、黒以外の文字色だけを理由に再生成や公開停止をしない。外側ラッパーは、ビルド済み記事のHTML表を専用runner上のヘッドレスChromiumで `docs/table-theme-qa.md` に従って検査する。子Codexから対話ブラウザへの接続は求めない。
 8. `phase-a-orchestrator.mjs`を最後まで進め、公開アセット候補と記事本文をworkspaceへ置き、`logs/article/<slug>.publish-handoff.json`を生成する。Git操作はしない。
 
 handoff生成後は、slug、ゲート結果、成果物パスを報告して正常終了します。外側ラッパーが固定パスだけを再検査してPhase Bへ進めます。

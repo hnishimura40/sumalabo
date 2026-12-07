@@ -223,6 +223,7 @@ ${slidePlanText.slice(0, 4000)}
 ## (A) factcheck 14 項目（各画像で判定）
 固有名詞の正式表記: ${formalNames}。旧称・表記ゆれは needs_revision とし、
 data/qa/formal-product-names.json を正本として照合する。
+図中の表や帳票（端末画面や小道具を含む）は、事実・文字の正確さと可読性で判定する。背景色・色帯・黒以外の文字色だけを理由に needs_revision や warning にしない。
 
 1. 事実誤認の有無（画像内記述が最終稿と矛盾しない）
 2. 報道/噂段階の明示（未確定を確定と言い切っていない）

@@ -1,7 +1,6 @@
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { scanTableThemeStyles } from "./table-theme-check.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const ORIGIN = "http://sumalabo-preview.test";
@@ -89,14 +88,6 @@ function inspectTables({ theme, width }) {
     const label = table.caption?.textContent.trim() || table.rows[0]?.textContent.trim().replace(/\s+/g, " ").slice(0, 120) || `table ${index + 1}`;
     const row = { index: index + 1, label, minContrast: null, textRuns: 0 };
     visible.push(row);
-    for (const node of [table, ...table.querySelectorAll("caption, colgroup, col, thead, tbody, tfoot, tr, th, td")]) {
-      const style = getComputedStyle(node);
-      if (rgba(style.backgroundColor)[3] > 0 || style.backgroundImage !== "none") {
-        findings.push({ check: "table_fill", table: index + 1, element: node.tagName });
-        break;
-      }
-    }
-
     const walker = document.createTreeWalker(table, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const text = walker.currentNode;
@@ -114,9 +105,6 @@ function inspectTables({ theme, width }) {
       if (!back) {
         findings.push({ check: "unmeasured_background", ...ref });
         continue;
-      }
-      if (theme === "light" && front.some((value, i) => value !== (i === 3 ? 1 : 0))) {
-        findings.push({ check: "light_text_not_black", color: style.webkitTextFillColor || style.color, ...ref });
       }
       const levels = [luminance(blend(front, back)), luminance(back)].sort((a, b) => b - a);
       const ratio = (levels[0] + 0.05) / (levels[1] + 0.05);
@@ -149,8 +137,8 @@ export async function checkBuiltArticleTables({ slug, root = ROOT }) {
   const url = `${ORIGIN}/articles/${slug}/`;
   const dist = realpathSync(path.join(root, "dist"));
   const html = path.join(dist, "articles", slug, "index.html");
-  const tableCount = scanTableThemeStyles(readFileSync(html, "utf8")).tables;
-  if (!tableCount) return { ok: true, status: "no_tables", url, checks: [] };
+  const articleHtml = readFileSync(html, "utf8").replace(/<!--[\s\S]*?-->|<(pre|code|script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+  if (!/<table(?=[\s>])/i.test(articleHtml)) return { ok: true, status: "no_tables", url, checks: [] };
 
   const checks = [];
   // Read-only static preview with ephemeral browser state and no external
