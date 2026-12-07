@@ -1,7 +1,9 @@
 import type { ServiceGuide } from './types';
+import { copilotRegionalCreditsUrl } from '../ai-featured-guide';
 
 const pricing = ['Microsoftの日本向け個人プラン比較', 'https://www.microsoft.com/ja-jp/copilot/pricing/individuals'] as const;
 const limits = ['Microsoft 365のAI機能と利用上限', 'https://support.microsoft.com/ja-jp/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions'] as const;
+const regionalCredits = ['週次上限と追加クレジットの対象地域', copilotRegionalCreditsUrl] as const;
 const cowork = ['個人用Coworkの公式ヘルプ', 'https://support.microsoft.com/ja-jp/microsoft-365-copilot/get-started-with-cowork'] as const;
 
 export default {
@@ -18,7 +20,7 @@ export default {
     { name: '無料のチャットで相談・添付を試す', access: '個人向けMicrosoft CopilotのWeb・アプリ', description: '文章の下書き、調べもの、画像生成、対応ファイルの読み取りを試せます。Microsoft 365の画面内でファイルを直接編集する場合は、利用するアプリと契約を確認します。', example: '架空の議事録の要点をまとめ、会議後に送る文章の下書きを作る。', sources: [pricing, limits] },
     { name: 'Officeアプリ内で既存ファイルを編集する', access: '対象契約のWord・Excel・PowerPoint', description: 'Wordで段落を整え、Excelで開いたブックの表や数式を扱い、PowerPointでプレゼンの初稿を作るといった使い方ができます。既存ファイルを直接編集できる機能では、変更範囲を指定して保存後のファイルを見直します。Excelで使える条件は保存先や形式にも左右されます。', example: '売上表をコピーし、別シートに月別集計を追加。元の表や数式が保たれているか確認する。', sources: [limits, ['個人向けMicrosoft 365の機能案内', 'https://www.microsoft.com/ja-jp/microsoft-365/premium']] },
     { name: 'Researcher・Analyst・Notebooksを使い分ける', access: 'Microsoft 365 Copilotの対象プラン', description: 'Researcherは複数の情報源を調査する用途、Analystはデータの集計・分析に使う入口です。個人向けではPremium・Proが対象。資料を継続してまとめる場合は、PagesやNotebooksの利用条件を確認してください。', example: '公式発表3件の比較はResearcher、架空の売上データの増減理由を確認するならAnalystを選ぶ。', sources: [limits] },
-    { name: 'Coworkと移行済みの予約を確認する', access: 'Premium・Proの個人向けプレビュー', description: '新しい作業を委任するときは個人向けCoworkの条件を確認。以前のCopilot Tasksから移った予約は初期状態で停止しているため、自分で再有効化し、連携先や接続条件を確認します。職場向けCoworkと海外向けAutopilotは対象契約や提供地域が別です。', example: '旧予約を引き継いだ場合、最初の実行時刻、通知先、対象ファイルを確認する。', sources: [cowork, limits] },
+    { name: 'Coworkと移行済みの予約を確認する', access: 'Premium・Proの個人向けプレビュー', description: '新しい作業を委任するときは個人向けCoworkの条件を確認。以前のCopilot Tasksから移った予約は初期状態で停止しているため、自分で再有効化し、連携先や接続条件を確認します。職場向けCoworkと海外向けAutopilotは対象契約や提供地域が別です。2026年12月1日から米国・カナダのPremium・ProでCoworkの週次上限が適用され、提供予定のCodeも同じ対象地域です。上限到達後の追加クレジット購入は米国の対象契約者向けです。', example: '旧予約を引き継いだ場合、最初の実行時刻、通知先、対象ファイルを確認する。', sources: [cowork, limits, regionalCredits] },
     { name: '開発向けのGitHub Copilotと区別する', access: 'GitHub Copilot・職場向けの各製品', description: 'エディタやリポジトリでコードを扱うGitHub Copilotは別製品で、Microsoft 365の家庭向け価格とは契約も利用枠も別です。職場向けのCopilot Codeなどは、利用できる組織契約と管理者設定を確認します。', example: '手元のOffice文書とソフトウェアのリポジトリのどちらを編集したいかで、入口を選ぶ。', sources: [['GitHub Copilotの公式プラン比較', 'https://github.com/features/copilot/plans']] },
   ],
   plans: [
