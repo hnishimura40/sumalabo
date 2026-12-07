@@ -28,7 +28,7 @@
       },
       "specUrl": "https://www.uqwimax.jp/mobile/products/sp/basio_active3/",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z"
+      "checkedAt": "2026-12-07T23:10:19.499Z"
     },
     {
       "id": "ymobile-aquos-wish6-128",
@@ -58,7 +58,7 @@
       },
       "specUrl": "https://www.ymobile.jp/lineup/smartphone/wish6/",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z"
+      "checkedAt": "2026-12-07T23:10:19.499Z"
     },
     {
       "id": "iijmio-nothing-phone-4b-128",
@@ -83,7 +83,7 @@
       },
       "specUrl": "https://jp.nothing.tech/products/phone-4b",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "returnNote": "この価格は買い切り。返却を条件にした価格は掲載なし",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/nothing-phone-4b-back.webp",
@@ -119,7 +119,7 @@
       },
       "specUrl": "https://network.mobile.rakuten.co.jp/product/smartphone/phone-3/spec/",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/nothing-phone-3.webp",
         "alt": "Nothing Phone (3)の実機映像からの一場面",
@@ -154,7 +154,7 @@
       },
       "specUrl": "https://www.oppo.com/jp/smartphones/series-reno/reno16/specs/",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "returnNote": "この価格は買い切り。返却を条件にした価格は掲載なし",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/oppo-reno16-back.webp",
@@ -230,7 +230,7 @@
       },
       "specUrl": "https://network.mobile.rakuten.co.jp/product/smartphone/samsung-galaxy-s26/#spec",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/galaxy-s26.webp",
         "alt": "Galaxy S26の画面が点灯した展示端末",
@@ -271,7 +271,7 @@
       },
       "specUrl": "https://www.apple.com/jp/iphone-17e/specs/",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/iphone-17e.webp",
         "alt": "白いiPhone 17eの実機",
@@ -351,7 +351,7 @@
       },
       "specUrl": "https://www.apple.com/jp/iphone-16/specs/",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/iphone-16-back.webp",
         "alt": "黒いiPhone 16の背面。店頭の展示端末の参考写真",
@@ -389,7 +389,7 @@
       },
       "specUrl": "https://www.apple.com/jp/iphone-17/specs/",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/iphone-17-back.webp",
         "alt": "ラベンダー色のiPhone 17の背面",
@@ -429,7 +429,7 @@
       },
       "specUrl": "https://www.apple.com/jp/iphone-air/specs/",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/iphone-air-back.webp",
         "alt": "白いiPhone Airの背面",
@@ -468,7 +468,7 @@
       },
       "specUrl": "https://www.apple.com/jp/iphone-18-pro/specs/",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "photo": {
         "src": "/images/articles/mnp-smartphone-price-comparison/iphone-18-pro-rear.webp",
         "alt": "iPhone 18 Proの展示機の背面",
@@ -500,7 +500,7 @@
         "feature": "背面5,000万画素カメラ・防水"
       },
       "specUrl": "https://www.iijmio.jp/device/motorola/edge70fusion.html",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "status": "verified"
     },
     {
@@ -508,7 +508,7 @@
       "carrier": "iijmio",
       "real": null,
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "plan": "ギガプランの音声SIMまたは音声eSIM",
       "option": "端末補償は任意",
       "eligibility": "他社から音声回線にMNPし、対象端末を同時に購入。1契約者（mioID）1台。申込月を含む過去12カ月に回線と同時購入の端末特価を利用した場合や、JALモバイル・BIC SIM等の対象外経路からの申込には適用されません。",
@@ -533,7 +533,7 @@
       "carrier": "iijmio",
       "real": null,
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "plan": "ギガプランの音声SIMまたは音声eSIM",
       "option": "端末補償は任意",
       "eligibility": "他社から音声回線にMNPし、対象端末を同時に購入。1契約者（mioID）1台。申込月を含む過去12カ月に回線と同時購入の端末特価を利用した場合や、JALモバイル・BIC SIM等の対象外経路からの申込には適用されません。",
@@ -557,7 +557,7 @@
       "id": "uq-iphone-17e-256",
       "carrier": "uq",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "endsAt": null,
       "plan": "コミコミプランバリューまたはトクトクプラン2",
       "option": "増量オプションⅡ（月550円。無料期間は適用条件あり）",
@@ -587,7 +587,7 @@
       "id": "uq-aquos-sense10-128",
       "carrier": "uq",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "endsAt": null,
       "plan": "コミコミプランバリューまたはトクトクプラン2",
       "option": "増量オプションⅡ（月550円。無料期間は適用条件あり）",
@@ -639,7 +639,7 @@
       },
       "specUrl": "https://www.iijmio.jp/device/samsung/galaxy-a25-5g.html",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "returnNote": "返却を条件にした価格は掲載なし"
     },
     {
@@ -667,7 +667,7 @@
       },
       "specUrl": "https://www.iijmio.jp/device/motorola/moto-g66j5g.html",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "returnNote": "返却を条件にした価格は掲載なし"
     },
     {
@@ -695,7 +695,7 @@
       },
       "specUrl": "https://www.iijmio.jp/device/xiaomi/redmi15-5g.html",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "returnNote": "返却を条件にした価格は掲載なし"
     },
     {
@@ -723,7 +723,7 @@
       },
       "specUrl": "https://www.iijmio.jp/device/motorola/edge60.html",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "returnNote": "返却を条件にした価格は掲載なし"
     },
     {
@@ -750,7 +750,7 @@
       },
       "specUrl": "https://www.iijmio.jp/device/fcnt/arrows_alpha2.html",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "returnNote": "返却を条件にした価格は掲載なし"
     },
     {
@@ -778,7 +778,7 @@
       },
       "specUrl": "https://www.iijmio.jp/device/sharp/sense11.html",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "returnNote": "返却を条件にした価格は掲載なし"
     },
     {
@@ -806,7 +806,7 @@
       },
       "specUrl": "https://www.iijmio.jp/device/xiaomi/xiaomi17Tpro.html",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "returnNote": "返却を条件にした価格は掲載なし"
     },
     {
@@ -833,7 +833,7 @@
       },
       "specUrl": "https://network.mobile.rakuten.co.jp/product/smartphone/nubia-s2r/spec/",
       "status": "verified",
-      "checkedAt": "2026-12-06T23:08:56.673Z",
+      "checkedAt": "2026-12-07T23:10:19.499Z",
       "returnNote": "一括1円は返却不要。ポイント・下取りは含みません。"
     }
   ]
