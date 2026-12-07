@@ -1,0 +1,154 @@
+---
+title: "AWSの新機能で、社員のパスワードを渡さずAIにどこまで任せられる？"
+slug: "202612-aws-ai-id-forbes-japan"
+type: "news"
+category: "ニュースをかみくだく"
+description: "AWSが試験提供するAI用IDで、社員のパスワードを渡さずに支払い記録の読み取りを任せる仕組みを解説。操作履歴、外部サービスの条件、東京・大阪で使えるサービスと費用を図解します。"
+thumbnail: "/images/thumbnails/202612-aws-ai-id-forbes-japan.webp"
+thumbnailAlt: "経理室で、ひまりとらぼまるが同じ端末の支払い記録と読み取り担当のAIのIDを確かめる。"
+thumbnailFit: "contain"
+draft: false
+status: "published"
+priority: 1
+characterUse:
+  recommended: true
+  count: 2
+  primary: "himari_question_icon.webp"
+  secondary: "labomaru_chart_icon.webp"
+related: []
+tags: ["AWS", "AWS IAM", "AIエージェント", "セキュリティ"]
+updated: "2026-12-07"
+pubDate: "2026-12-07"
+publishAt: "2026-12-07T15:52:47+09:00"
+hasAffiliate: false
+---
+
+import Summary30 from "../../src/components/article/Summary30.astro";
+import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
+
+対応するAWS環境で管理者が設定すれば、AI自身のID（どのAIが操作するかを見分ける情報）を使って、社内の支払い記録の読み取りだけを許せます。AWSは、アマゾンが提供する、ネット経由でデータの保管や処理ができるサービスです。 [AWSの公式発表](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/)・[AWSの技術解説](https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/)
+
+<Summary30 title="30秒で分かる">
+<ul>
+<li data-summary-point="subject">AIエージェント（指示を受けてデータを読んだり、システムを操作したりするAI）に個別のIDを付け、どのAIが操作するかを見分ける仕組みです。</li>
+<li data-summary-point="context">AWSは2026年12月1日、AIエージェントや自動処理にこのIDを付ける機能を、試験提供として発表しました。</li>
+<li data-summary-point="audience">AWS上の社内データを業務用AIに扱わせたい担当者が対象です。チャットAIで下書きや相談をするだけなら、今の使い方のままで構いません。</li>
+<li data-summary-point="answer">対応する環境では、社員のログイン情報（パスワードなど、本人としてサービスに入るための情報）を渡さず、特定のAIに支払い記録の読み取りだけを許せます。</li>
+</ul>
+</Summary30>
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">端末の「AI-001」は説明用のIDです。誰が操作するかを社員のアカウントと分けて示せます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-aws-ai-id-forbes-japan/slide01.webp"><img src="/images/articles/202612-aws-ai-id-forbes-japan/slide01.webp" alt="経理の設定席で、ひまりとらぼまるが端末に表示されたAIのIDと読み取りの許可を確かめる。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図1　AWSでAIに専用のIDを付ける</figcaption>
+  </figure>
+</section>
+
+## 社内データをAIに扱わせる予定があるなら
+
+<p data-reader-scope="relevant">AWSに保管している経費や支払いの記録を業務用AIに読ませる計画があるなら、まず今使っているサービスが対応しているかを確認します。読み取りだけで目的を果たせるか、誰が許可を設定し、誰が操作の履歴を確認するかも、試す前に決めておくと範囲を絞れます。</p>
+
+<p data-reader-scope="unaffected">チャットAIを文章の下書きや相談、貼り付けた文章の要約に使い、AIに社内システムを開かせていないなら、今回の発表を受けて設定を変える必要はありません。</p>
+
+## 同じ設定を使うAIを、個別のIDで見分ける
+
+AWS IAM（AWS上で誰にどの操作を許すかを管理する仕組み）では、これまでもIAMロール（AWS上で許す操作をまとめた設定）を使って、プログラムにできることを定めていました。
+
+今回加わったのは **Agent and workload identity**（AIや自動処理に、操作元を確かめられるIDを付ける機能）です。同じIAMロールを使うAIが複数いても、管理者は個別のIDを条件にして、そのAIに与えるアクセス権（どのデータを読めるか、どんな操作ができるかを決める許可）を絞れます。 [AWSの技術解説](https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/)
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">同じ設定で動く二つのAIのうち、AI Aにだけこの記録の読み取りを許した例です。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-aws-ai-id-forbes-japan/slide02.webp"><img src="/images/articles/202612-aws-ai-id-forbes-japan/slide02.webp" alt="同じIAMロールのAI AとAI Bを並べ、AI Aにだけ「この記録を読む」と示した図。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図2　同じIAMロールを使うAIに別々の許可を付ける例</figcaption>
+  </figure>
+</section>
+
+AWSは、対応する実行環境（AIやプログラムを動かす場所と仕組み）から届いた情報を、組織が登録した条件と照らし合わせます。条件に合うと、短時間だけ使える認証情報（操作する相手を確かめ、利用を認めるための情報）を発行します。AIはその情報を使って、許可された操作を行います。 [AWS IAMユーザーガイド](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html)
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">AWSが実行環境の情報を照合し、条件を満たしたAIが許可された操作に進みます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-aws-ai-id-forbes-japan/slide03.webp"><img src="/images/articles/202612-aws-ai-id-forbes-japan/slide03.webp" alt="AWSが登録条件を照合し、条件に合ったAIに短時間だけ使える認証情報を発行する図。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図3　条件の照合から認証情報の発行まで</figcaption>
+  </figure>
+</section>
+
+## 支払い記録の読み取りは、あとからどこまで確かめられる？
+
+AWSの技術解説では、特定のAIにだけ、保管してある支払い記録の読み取りを許す設定が紹介されています。たとえば月次確認なら、記録の読み取りまでをAIに任せ、金額の修正や支払いの承認は担当者が行う運用にできます。 [AWSの支払い記録の構成例](https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/)
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">月次確認の例では、読む作業をAI、支払いを承認する判断を人が担当します。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-aws-ai-id-forbes-japan/slide04.webp"><img src="/images/articles/202612-aws-ai-id-forbes-japan/slide04.webp" alt="ひまりとらぼまるの前に、AIが読む支払い台帳と担当者が扱う承認用の控えを並べた図。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図4　支払い記録の読み取りと承認の分担</figcaption>
+  </figure>
+</section>
+
+対象の操作を記録するように設定しておけば、CloudTrail（AWS上の操作を記録し、あとから調べられるサービス）で、どのAIが読み取りを求めたかをたどれます。 [AWS IAMユーザーガイド](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html)
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">照合の手がかりは、対象操作とそれに結び付くAIのIDです。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-aws-ai-id-forbes-japan/slide05.webp"><img src="/images/articles/202612-aws-ai-id-forbes-japan/slide05.webp" alt="ひまりとらぼまるが、読み取りを求めたAIをCloudTrailの操作履歴で確かめる図。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図5　操作履歴で読み取りを求めたAIを確認する</figcaption>
+  </figure>
+</section>
+
+<CharacterBubble speaker="himari" mood="curious">
+  読み取りの記録があれば、AIが出した合計額も合っていると分かる？
+</CharacterBubble>
+
+<CharacterBubble speaker="labo" mood="point">
+  合計額は、支払い記録や請求書の金額と照らし合わせよう。
+</CharacterBubble>
+
+## 取引先のサービスにつなぐには、接続先の対応も必要
+
+AWSの外にある請求サービスなどにつなぐには、接続先がAIの身元を示す証明を確認できることが条件です。そのうえで、接続先でも、そのAIに必要な操作を許可する設定が要ります。 [AWSの外部サービス接続例](https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/#:~:text=Connect%20to%20a%20third-party%20SaaS%20API)
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">請求サービスにつなぐ例では、接続先にもAIの証明を確認する役割があります。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-aws-ai-id-forbes-japan/slide06.webp"><img src="/images/articles/202612-aws-ai-id-forbes-japan/slide06.webp" alt="端末にAIの証明と請求サービスを並べ、接続先が身元を確認して必要な操作を許可すると示した図。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図6　外部サービス側でAIの身元と操作の許可を確認する</figcaption>
+  </figure>
+</section>
+
+## 東京・大阪で試せるサービスと費用
+
+**東京**では、次の3つが対応しています。
+
+- **Amazon EKS**（アプリや自動処理をまとめて動かすAWSサービス）
+- **AgentCore Runtime**（AIエージェントを動かすAWSの機能）
+- **AgentCore Gateway**（AIエージェントを業務用の道具やサービスにつなぐAWSの機能）
+
+**大阪**ではAmazon EKSの対応を確認できます。AgentCore RuntimeとGatewayの接続先一覧には大阪の掲載がありません。 [AWS IAMの提供範囲](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html#workload-identity-availability)・[Amazon EKSの地域一覧](https://docs.aws.amazon.com/general/latest/gr/eks.html)・[AgentCoreのリージョン別接続先](https://docs.aws.amazon.com/general/latest/gr/bedrock_agentcore.html)
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">地域を同じ条件で比較するときは、実行に使うAWSサービス名まで確かめます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-aws-ai-id-forbes-japan/slide07.webp"><img src="/images/articles/202612-aws-ai-id-forbes-japan/slide07.webp" alt="試験提供の対応一覧。東京はAmazon EKS、AgentCore Runtime、AgentCore Gateway。大阪はAmazon EKS。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図7　東京・大阪で試験提供を利用できるサービス</figcaption>
+  </figure>
+</section>
+
+試験提供中にAgentCore RuntimeやAgentCore Gatewayで使う場合は、新しく作成するときに有効にする必要があります。 [AgentCoreで有効にする条件](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-agentcore.html)
+
+試験提供中は、IDを付ける機能に追加料金はかかりません。実行環境やAIモデル（文章を作ったり、入力をもとに判断したりする仕組み）の利用には、使い方に応じて料金がかかります。有料のAWSサービスで電子証明書を発行する構成にも別途費用がかかります。 [ID付与機能の料金](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html#workload-identity-pricing)・[AgentCoreの料金](https://aws.amazon.com/bedrock/agentcore/pricing/)・[電子証明書を発行するサービスの料金](https://aws.amazon.com/private-ca/pricing/)
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">試験提供で追加料金がないのはIDを付ける機能です。実行環境やモデルの利用は構成ごとに確認します。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-aws-ai-id-forbes-japan/slide08.webp"><img src="/images/articles/202612-aws-ai-id-forbes-japan/slide08.webp" alt="試験提供中はID付与機能に追加料金がかからず、AIの実行費用は別であることを示した図。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図8　ID付与機能と実行にかかる費用</figcaption>
+  </figure>
+</section>
+
+正式提供日と正式提供後の価格は、確認したAWS資料に記載されていません。 [AWSの公式発表](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/)・[AWS IAMユーザーガイド](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html#workload-identity-pricing)
+
+対応する環境で試すなら、支払い記録の読み取りをAIに任せ、読み取りを許したAIのIDが操作記録に残るところまで確認すると、あとから担当者が操作をたどる手順も試せます。
+
+提供条件は2026年12月7日（日本時間）に確認したAWSの公表資料に基づきます。実機での動作は未確認です。
