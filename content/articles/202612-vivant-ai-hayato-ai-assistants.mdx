@@ -1,0 +1,224 @@
+---
+title: "VIVANTの「AIハヤト」はもう現実に？ 3つのAI秘書に任せられること"
+slug: "202612-vivant-ai-hayato-ai-assistants"
+type: "news"
+category: "ニュースをかみくだく"
+description: "VIVANTのAIハヤトをきっかけに、Dots・Muse・Claude Duetに任せられる仕事と日本での利用条件を、図解と依頼例で紹介します。映画・ドラマのネタバレはありません。"
+thumbnail: "/images/thumbnails/202612-vivant-ai-hayato-ai-assistants.webp"
+thumbnailAlt: "閉じたノートPCのそばで、ひまりとらぼまるがAI秘書からスマホに届いた報告を確認するイラスト。"
+thumbnailFit: "contain"
+draft: false
+status: "published"
+priority: 1
+characterUse:
+  recommended: true
+  count: 2
+  primary: "himari_question_icon.webp"
+  secondary: "labomaru_chart_icon.webp"
+related: []
+tags: ["VIVANT", "AIハヤト", "AI秘書", "Dots", "Muse", "Claude Duet"]
+updated: "2026-12-07"
+pubDate: "2026-12-07"
+publishAt: "2026-12-07T15:26:52+09:00"
+hasAffiliate: false
+---
+
+import Summary30 from "../../src/components/article/Summary30.astro";
+import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
+import Note from "../../src/components/article/Note.astro";
+
+『VIVANT』の「AIハヤト」という名前を聞くと、現実のAIにはどこまで仕事を任せられるのか気になります。新製品の発表を追う、週末のイベントを探す、調べた情報を資料にする。こうした仕事は、AIに目的を伝え、画面を閉じたあとも進めてもらえるようになってきました。
+
+ChatGPTのDots、MetaのMuse、AnthropicのClaude Duetに何を頼めるか、日本で使い始める条件とあわせて公式情報をもとに紹介します。すまラボでの実機検証はこれからです。各章の依頼例は、頼み方の見本です。
+
+<Summary30 title="30秒で分かる">
+  <ol>
+    <li data-summary-point="subject">AI秘書は、調べものや資料作りを引き受け、アプリを閉じたあとも作業を続けられるサービスです。</li>
+    <li data-summary-point="context">Dotsは12月2日からChatGPT Plusにも順次提供。Museは日本で基本機能に無料の範囲があります。Claude Duetは日本も試験提供の対象で、対象プランと招待が必要です。</li>
+    <li data-summary-point="audience">同じサイトを何度も見直したり、複数のページから情報をまとめたりする人は、その作業から試せます。</li>
+    <li data-summary-point="answer">「調べて、必要なときに知らせる」仕事は、現実のAI秘書でも試せます。最初は確認するページを1つに絞ると、結果を確かめやすくなります。</li>
+  </ol>
+</Summary30>
+
+<p data-reader-scope="relevant">公式サイトを何度も見に行く人は、ページを指定して、更新があったときだけ知らせるように頼めます。</p>
+<p data-reader-scope="unaffected">その場での質問や短い下書きが中心なら、使い慣れたチャットで十分です。</p>
+
+## AIに仕事を頼んで、いったん席を離れられる
+
+「大阪で週末に行けるイベントは？」と質問すれば、その場で候補をもらえます。AI秘書には「主催者の公式ページを見て、開催日時と申込方法を調べ、終わったら知らせて」と、調査から報告までをまとめて頼めます。作業はクラウド（サービス提供元のコンピューター）で進みます。手元のアプリを閉じても作業を続けられます。 [OpenAIの利用ガイド](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) [Metaの日本向け発表](https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/) [Claude Duetの公式ヘルプ](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">仕事を頼んでから、結果を確認するまでの流れです。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-vivant-ai-hayato-ai-assistants/slide01.webp" alt="ノートPCを閉じて席を立つひまり、クラウドでの作業開始を確かめるらぼまると、あとで届く報告を示した図。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図1　チャットを閉じたあとの作業</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>作業はサービス提供元のコンピューターで進みます。</li>
+      <li>結果や判断が必要なことは、使っているサービスの画面などで確認します。</li>
+    </ul>
+  </div>
+</section>
+
+<CharacterBubble speaker="himari" mood="curious">
+  イベントを探すだけでも、私の予定表をつなぐの？
+</CharacterBubble>
+<CharacterBubble speaker="labo" mood="point">
+  開催日と会場を調べるなら公開ページで足りるよ。自分の予定と重なっていないかまで見てほしいときは、予定を読む許可が必要だよ。
+</CharacterBubble>
+
+以下では、仕事の頼み方をイメージしやすいように、サービスごとに違う依頼例を1つずつ紹介します。
+
+## Dotsに気になる発表の確認を頼む例
+
+DotsはChatGPTの中にあるAI秘書です。ChatGPTが会話から覚えた情報や、利用者がつないだアプリを使って、調べものや定期的な確認を進めます。進行中と完了済みの仕事を見られる「Activity」画面も順次提供されています。 [ChatGPTの更新情報](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) [Dotsの利用ガイド](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+
+> **依頼例**　気になるAIの公式発表ページを1週間確認して。日本での提供開始が発表されたら、発表日と公式URLを添えて知らせて。確認する頻度と止め方も教えて。
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">何度も見に行くページがあるなら、見る場所と知らせる条件を先に伝えます。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-vivant-ai-hayato-ai-assistants/slide02.webp" alt="ひまりが公式発表を眺め、らぼまるが新しい更新の通知を確認するイラスト。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図2　Dotsに新しい発表の確認を頼む</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>公式ページを指定し、見つけた新発表の出典を添えるように頼みます。</li>
+      <li>対応するアカウントでは、継続確認の頻度や止め方も確かめます。</li>
+    </ul>
+  </div>
+</section>
+
+12月2日から、日本を含む対応地域のChatGPT Plus利用者にも順次提供が始まりました。個人向けの対象は対応地域の18歳以上で、PlusとProで使えます。Plusの全対象アカウントへの配布完了日は確認できていません。 [OpenAIの提供拡大の発表](https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/) [国内での順次提供を伝えるITmedia NEWS](https://www.itmedia.co.jp/news/article/2612/03/2000003674/)
+
+最初の設定は、パソコンのブラウザーかChatGPTのデスクトップアプリでできます。最新版のiPhone・Androidアプリでも、DotタブやサイドバーのDotsを開き、案内に沿って設定できます。スマホのブラウザーは対応外です。 [Dotsの入口](https://chatgpt.com/dots) [OpenAIの設定ガイド](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+
+PlusではDotsがプランに含まれます。1日に任せられる作業量には上限があり、OpenAIは現在その枠を一時的に広げています。今後、上限が下がる場合もあります。 [Plusでの利用枠](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+
+## Museに週末のお出かけ先を探してもらう例
+
+MetaのMuseは、目的を伝えると計画を立てて作業を進めます。Metaによると、時間のかかる作業はアプリを閉じたあとも続き、状況が変わったときや承認が必要なときに通知します。日本では10月23日からiPhone、Android、Webで提供され、基本機能に無料で使える範囲があります。ブラウザーからも始められます。 [Museを開く](https://muse.ai/) [Metaの日本向け発表](https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/)
+
+> **依頼例**　今週末に大阪で開かれるテクノロジー関連のイベントを探して。開催日時、参加費、申込方法、主催者の公式URLをまとめて。候補を調べるところまでお願いします。
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">イベント探しでは、参加できるかを判断するための情報もまとめて頼みます。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-vivant-ai-hayato-ai-assistants/slide03.webp" alt="ひまりが週末の予定を思い浮かべ、らぼまるがイベントの日時・参加費・公式URLを整理する図。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図3　Museに週末の候補を探してもらう</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>会場やイベントの候補は、主催者の公式ページで確認します。</li>
+      <li>日時・参加費・申込方法がそろうと、行ける候補を絞れます。</li>
+    </ul>
+  </div>
+</section>
+
+高度な音声機能と、会話に合わせて表情が変わるアバターは、11月に米国から順次提供が始まりました。日本のアカウントで使える範囲は、使い始める際にアプリで確認してください。 [Metaの音声・アバター提供の発表](https://about.fb.com/news/2026/11/introducing-muse-ai-voice-expressive-avatars/)
+
+## Claude Duetに調べた情報を資料にまとめてもらう例
+
+AnthropicのClaude Duetは、Claudeに保存した記憶や、つないだアプリを使って作業を進めます。調査メモやスライドなど、あとで人が編集できるファイルを作ることもできます。メールの送信や署名など、重要な操作をする前には本人に確認する設計です。 [Claude Duetの公式ヘルプ](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)
+
+> **依頼例**　3つのAI秘書を日本で使える条件について、各社の公式サイトを調べて。確認日と出典を添え、動画で使える比較資料にまとめて。
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">あとで編集したいときは、欲しいファイルの形と出典の残し方を伝えます。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-vivant-ai-hayato-ai-assistants/slide04.webp" alt="ひまりとらぼまるが資料を眺め、調査から資料作成、人による確認までの流れを示す図。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図4　Claude Duetに調査から資料づくりまで頼む</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>スライドや調査メモなど、必要な形式を依頼に含めます。</li>
+      <li>日本は試験提供の対象で、対象プランと招待が必要です。</li>
+    </ul>
+  </div>
+</section>
+
+日本も研究プレビュー（試験提供）の対象です。Claude Pro・Max・Ultraの利用者で、待機リスト経由または既存利用者からの招待が必要です。試験提供中は対象プランに含まれ、裏で進める作業もそのプランの利用枠を使います。 [Claude Duetの利用条件と利用枠](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)
+
+待機リストに申し込む場合は、Claude Duetの公式ページで「Join the waitlist」を選びます。Claudeを使っている人は、そのアカウントと同じメールアドレスを入力します。 [Claude Duetの待機リスト](https://claude.com/product/claude-duet) [申し込み手順](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)
+
+## 日本で始めるときに見るところ
+
+<CharacterBubble speaker="himari" mood="curious">
+  とりあえず試すだけでも、お金はかかるの？
+</CharacterBubble>
+<CharacterBubble speaker="labo" mood="point">
+  Museは無料で始められる範囲があるよ。DotsはChatGPTの有料プラン、Claude Duetは対象の有料プランと招待が必要だよ。
+</CharacterBubble>
+
+<table class="hayato-access-table">
+  <thead>
+    <tr><th scope="col">サービス</th><th scope="col">日本で使い始める条件</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Dots</th><td>個人向けはChatGPT Plus・Pro、18歳以上。Plusへは順次提供</td></tr>
+    <tr><th scope="row">Muse</th><td>iPhone・Android・Webで提供。基本機能に無料の範囲</td></tr>
+    <tr><th scope="row">Claude Duet</th><td>Claude Pro・Max・Ultraの利用者で招待が必要。試験提供中</td></tr>
+  </tbody>
+</table>
+
+<style>{`
+  .article-content table.hayato-access-table,
+  .article-content table.hayato-access-table :is(thead, tbody, tr, th, td) {
+    color: var(--article-table-ink);
+    background: transparent;
+  }
+  .article-content table.hayato-access-table {
+    box-shadow: none;
+  }
+`}</style>
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">同じAI秘書でも、すぐ使い始められるかはサービスごとに違います。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-vivant-ai-hayato-ai-assistants/slide05.webp" alt="ひまりとらぼまるが、Dotsの年齢とプラン、Museの無料で使える範囲、Claude Duetの招待の有無を確認する図。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図5　利用を始める前に確認する項目</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>申し込む前に、自分のアカウントで機能が表示されるかと、契約画面に出る料金を確かめます。</li>
+    </ul>
+  </div>
+</section>
+
+## 最初は、公式ページを1つ追うところから
+
+現実のAI秘書には、調べる途中を自分で見に行かなくても、結果や判断が必要なことを知らせてもらえます。最初に頼むなら「この公式ページを1週間確認して、受付日が決まったら日付とURLを知らせて」のように、対象と期限を絞ると結果を確かめやすくなります。
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">始める前に、AIが迷いやすいところを3つだけ決めます。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-vivant-ai-hayato-ai-assistants/slide06.webp" alt="ひまりとらぼまるが、情報を見る場所・報告条件・終了日をチェックする図。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図6　最初の定期確認で決める3つのこと</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>通知を受け取る場所と、期限が来たら作業を止める方法も確認します。</li>
+    </ul>
+  </div>
+</section>
+
+届いた報告は、主催者の公式ページに載っている日付や条件と照らし合わせます。
+
+<Note>
+  公式情報の確認日は2026年12月5日です。
+</Note>
+
+## 関連記事
+
+- 定期チェックの頼み方や止め方を知りたい方へ。[AI秘書とは？ 定期チェックの始め方](/articles/always-on-ai-assistant-guide/)
+- 予定の重複確認を任せる例はこちら。[ChatGPT PlusのDotsで何を任せられる？](/articles/202612-openai-ai-dots-chatgpt-plus-gigazine/)
+- 次の記事はドラマ続編の初回の具体的な描写を含みます。[VIVANTの「AIハヤト」は現実に作れる？](/articles/202607-vivant-ai-hayato-reality-check/)
+
+## 参考情報
+
+- [OpenAIのDots提供拡大](https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/)
+- [ChatGPTのDots設定・利用条件](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+- [MetaのMuse日本提供](https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/)
+- [MetaのMuse音声・アバター提供](https://about.fb.com/news/2026/11/introducing-muse-ai-voice-expressive-avatars/)
+- [Claude Duetの利用条件と機能](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)
