@@ -99,7 +99,12 @@ if ($auditExit -eq 0 -and $auditJson.outcome -eq 'success') {
   $warningReasons = [System.Collections.Generic.List[string]]::new()
   if ($xStatus -ne 'success') {
     $reason = if ($auditJson.secondaryContract) { [string]$auditJson.secondaryContract.reason } else { 'secondary_contract_missing' }
-    $warningReasons.Add("X=$xStatus($reason)")
+    $reasonLabel = if ($reason -eq 'x_browser_host_unavailable') { 'Chrome操作ホストに接続できない' } else { $reason }
+    $warningReasons.Add("X=$xStatus($reasonLabel)")
+    if ($auditJson.secondaryContract.pendingBundle) {
+      $pending = $auditJson.secondaryContract.pendingBundle
+      $warningReasons.Add($(if ($pending.ok) { 'X再開データ保存済み' } else { "X再開データを確認できない($($pending.reason))" }))
+    }
   }
   if ($notifyStatus -ne 'success') {
     $notifyReason = if ($notifyEvidence -and $notifyEvidence.reason) { [string]$notifyEvidence.reason } else { 'notify_result_missing' }
@@ -119,7 +124,7 @@ if ($auditExit -eq 0 -and $auditJson.outcome -eq 'success') {
     }
   }
   if ($warningReasons.Count -gt 0 -and -not $DryRun) {
-    $titlePrefix = if ($xStatus -ne 'success') { '[night-watchdog] 本体成功／X失敗' } elseif ($notifyStatus -ne 'success') { '[night-watchdog] 本体成功／notify失敗' } else { '[night-watchdog] 本体成功／social失敗' }
+    $titlePrefix = if ($xStatus -eq 'skipped') { '[night-watchdog] 記事公開済み／X保留' } elseif ($xStatus -ne 'success') { '[night-watchdog] 記事公開済み／X失敗' } elseif ($notifyStatus -ne 'success') { '[night-watchdog] 本体成功／notify失敗' } else { '[night-watchdog] 本体成功／social失敗' }
     $watchNotify = node -e "import('./scripts/automation/autonomy-notify.mjs').then(async m=>{const r=await m.notifyAutonomyEvent({slug:process.argv[1],status:'warning',title:process.argv[2]});console.log(JSON.stringify(r))})" "night-watchdog-$DateStr" "$titlePrefix / $notifyLine / $socialLine / X=$xStatus : $($warningReasons -join '; ')" 2>&1
     $warningNotified = (($watchNotify | Out-String) -match '"ok"\s*:\s*true')
   }

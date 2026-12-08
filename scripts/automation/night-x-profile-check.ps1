@@ -27,7 +27,6 @@ $Environment = Get-Content -LiteralPath $EnvironmentFile -Raw -Encoding utf8 | C
 $ChromeProfileDirectory = [string]$Environment.chrome.profileDirectory
 $ChromeUserDataDirectory = [string]$Environment.chrome.userDataDirectory
 $ChromeProfileRoot = Join-Path $ChromeUserDataDirectory $ChromeProfileDirectory
-$ExpectedHandle = '@' + [string]$Environment.account.expectedHandle
 $ChromeExe = @($Environment.chrome.executableCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1)
 if (-not $ChromeExe) { Write-ProfileResult $false 'x_chrome_executable_missing' 20 }
 if (-not (Test-Path -LiteralPath $ChromeProfileRoot)) { Write-ProfileResult $false 'x_chrome_profile_directory_missing' 20 }
@@ -95,8 +94,8 @@ $evaluationExit = $LASTEXITCODE
 $evaluationJson = $null
 try { $evaluationJson = ($evaluation | Out-String | ConvertFrom-Json) } catch {}
 if ($evaluationExit -ne 0 -or -not $evaluationJson -or -not $evaluationJson.ok) {
-  $failed = if ($evaluationJson -and $evaluationJson.failedChecks) { @($evaluationJson.failedChecks) -join ',' } else { 'dom_evidence_invalid' }
-  Write-ProfileResult $false "x_profile_mismatch:$failed;expected=$ExpectedHandle" 20 $evaluationJson
+  $reason = if ($evaluationJson -and $evaluationJson.reason) { [string]$evaluationJson.reason } else { 'x_profile_dom_evidence_invalid' }
+  Write-ProfileResult $false $reason 20 $evaluationJson
 }
 
 Write-ProfileResult $true 'x_profile_confirmed' 0 $evaluationJson

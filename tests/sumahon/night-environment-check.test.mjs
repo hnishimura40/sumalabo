@@ -124,7 +124,19 @@ test("X-local profile gate is fatal to posting but independent from the main con
   });
   assert.equal(mismatch.ok, false);
   assert.equal(mismatch.classification, "x_fatal");
+  assert.equal(mismatch.reason, "x_account_unverified");
   assert.deepEqual(mismatch.failedChecks, ["x_login_href"]);
+});
+
+test("Chrome host failure is distinct from a readable page with an unverified X account", () => {
+  const evidence = { profileMatched: true, domRead: false, url: null, hrefCount: 0 };
+  const unavailable = evaluateXProfileEvidence({ ...evidence, browserStatus: "unavailable" });
+  assert.equal(unavailable.ok, false);
+  assert.equal(unavailable.reason, "x_browser_host_unavailable");
+  assert.equal(evaluateXProfileEvidence(evidence).reason, "x_dom_unverified");
+  assert.equal(evaluateXProfileEvidence(null).reason, "x_profile_dom_evidence_missing");
+  const redirected = evaluateXProfileEvidence({ ...evidence, domRead: true, url: "https://x.com/i/flow/login" });
+  assert.equal(redirected.reason, "x_home_not_reached");
 });
 
 test("cold-start account href may appear late but still passes inside the 90-second policy", () => {
