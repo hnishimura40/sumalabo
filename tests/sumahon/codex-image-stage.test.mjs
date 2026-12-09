@@ -95,6 +95,9 @@ test("prompt-only retry keeps the original illustration styling and both referen
   assert.match(jobs[0].prompt, /くすんだ青のニットベスト/);
   assert.match(jobs[0].prompt, /日中の経理室/);
   assert.match(jobs[0].prompt, /ひまり本人の左側。正面から見て画面右側/);
+  assert.match(jobs[0].prompt, /キャラクター正本2枚だけを参照し、新しい構図で描き直す/);
+  assert.match(jobs[0].prompt, /今回指定された向き・ポーズ・物の配置を、元の図解設計の構図より優先する/);
+  assert.match(jobs[0].prompt, /顔を正面に向け、サイドテールの根元・リボン・ヘアピンを画面右にそろえる/);
   assert.match(jobs[0].prompt, /比例しない棒を数値表に替える/);
   assert.match(jobs[0].prompt, /各モデルの処理時間/);
   assert.doesNotMatch(jobs[0].prompt, /評価の順位/);
