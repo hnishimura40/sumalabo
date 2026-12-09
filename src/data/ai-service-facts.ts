@@ -1,6 +1,6 @@
 // Primary-source checks: 2026-11-15. App plans are distinct from API billing.
 // Country describes the provider's corporate location, not inference/data residency.
-import { chatgptChatModelsUrl, chatgptJapanPricingUrl, chatgptLunaNote } from './ai-featured-guide';
+import { chatgptChatModelsUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, copilotRegionalCreditsUrl, musePhoneHelpUrl } from './ai-featured-guide';
 export type ServiceFact = {
   country: string;
   countryNote: string;
@@ -14,6 +14,7 @@ const s = (label: string, url: string) => ({ label, url });
 const openaiCountry = s('提供法人・米国', 'https://openai.com/policies/row-terms-of-use/');
 const openaiPlans = s('Proの現行料金', 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers');
 const openaiJapan = s('ChatGPT対応国', 'https://help.openai.com/en/articles/7947663-chatgpt-supported-countries');
+const openaiBusinessLimits = s('Businessの席種・利用枠・期間限定条件', 'https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits');
 const openaiApiCredits = s('ProのAPIクレジット・対象・期限', 'https://developers.openai.com/api/docs/guides/chatgpt-api-credits');
 const openaiSpace = s('SpaceのPlus展開・共有条件', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes');
 const openaiCreditNote = ' Pro $100/$200/$500は月$100/$200/$500のAPIクレジット付き。有料契約7日以上・同じメール・所有するAPI組織の連携が必要。初回日割り、請求期間末失効・繰越なし。APIキー経由のCodexは対象外で、ChatGPT・ログイン済みCodexの通常枠も増えない。';
@@ -40,7 +41,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
     country: '米国', countryNote: openaiNote,
     price: 'ChatGPT内の機能。Free $0、Go参考$8/月（米国）、Plus $20/月、Pro $100・$200・$500/月。Codexと枠を共有。追加クレジットとAPIの請求は別枠。税・現地通貨は購入画面。' + openaiCreditNote,
     japan: 'ChatGPT対応国に日本。Workの利用面・機能・段階提供はプラン別。Free/Goの制限付き提供と、有料の拡大枠を区別。', japanStatus: 'conditional',
-    sources: [openaiCountry, openaiJapan, openaiPlans, openaiApiCredits, s('WorkとCodexの料金共有', 'https://learn.chatgpt.com/docs/pricing'), s('WorkとCodexの提供条件', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex')],
+    sources: [openaiCountry, openaiJapan, openaiPlans, openaiApiCredits, openaiBusinessLimits, s('GPT-5.6系の提供終了予定', chatgptModelReleaseNotesUrl), s('WorkとCodexの料金共有', 'https://learn.chatgpt.com/docs/pricing'), s('WorkとCodexの提供条件', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex')],
   },
   'perplexity-computer': {
     country: '米国', countryNote: 'Perplexity AIの米国拠点はSan Francisco。使う外部モデルの開発国・処理場所とは別。',
@@ -58,7 +59,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
     country: '米国', countryNote: openaiNote,
     price: 'Free $0、Go参考$8/月（米国）、Plus $20/月、Pro $100・$200・$500/月。Pro200の新規受付は再開済み。Pro500はUltrafast対象。Pro200もCodexのGPT-6.2 SolのみUltrafast対象（段階提供・利用量の倍率あり）。APIは別枠。税・現地通貨は購入画面。' + openaiCreditNote,
     japan: '日本は公式対応国。通常Chatは対象の有料プランでGPT-6.2のInstant・Thinkingを順次提供。Pro推論はGPT-6 Pro。' + chatgptLunaNote + ' Spaceは2026/11/20から18歳以上のPlusへ世界順次展開。共有ページはSpace対応のPlus・Pro等と閲覧権限が必要で、Freeは開けず、一般公開リンクもない。個別のモデル・新機能はプランと段階提供による。', japanStatus: 'available',
-    sources: [openaiCountry, openaiJapan, openaiPlans, openaiApiCredits, openaiSpace, s('通常Chatのモデル・推論設定', chatgptChatModelsUrl), s('日本向け料金・機能表', chatgptJapanPricingUrl), s('Work・Codexの現行モデルとUltrafast', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'), s('Plus月払い・API別課金', 'https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus'), s('Go参考価格・世界展開', 'https://openai.com/index/introducing-chatgpt-go/')],
+    sources: [openaiCountry, openaiJapan, openaiPlans, openaiApiCredits, openaiSpace, openaiBusinessLimits, s('通常Chatのモデル・推論設定', chatgptChatModelsUrl), s('GPT-5.6系の提供終了予定', chatgptModelReleaseNotesUrl), s('日本向け料金・機能表', chatgptJapanPricingUrl), s('Work・Codexの現行モデルとUltrafast', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'), s('Plus月払い・API別課金', 'https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus'), s('Go参考価格・世界展開', 'https://openai.com/index/introducing-chatgpt-go/')],
   },
   gemini: {
     country: '米国', countryNote: googleNote,
@@ -80,9 +81,9 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   copilot: {
     country: '米国', countryNote: 'Microsoftの世界本社は米国Redmond。日本法人・日本での契約と、保存・推論場所は別。',
-    price: '無料入口あり。日本の個人向けMicrosoft 365 Premium通常¥3,200/月・¥32,000/年（税込）。初月¥2,880／初年¥28,800の期間限定表示は通常価格と区別。個人CoworkのプレビューはPremium・Proが対象で、Personal・Familyでは実行不可。法人向けは別。',
+    price: '無料入口あり。日本の個人向けMicrosoft 365 Premium通常¥3,200/月・¥32,000/年（税込）。初月¥2,880／初年¥28,800の期間限定表示は通常価格と区別。個人CoworkのプレビューはPremium・Proが対象で、Personal・Familyでは実行不可。法人向けは別。12月1日から米国・カナダのPremium・Proは個人Cowork等に週次上限があり、追加クレジットの購入案内は米国限定。',
     japan: '日本ストアで提供。Premiumは1〜6人向けでもAI機能は契約者本人のみ、共有不可。旧Tasksの会話・ファイルは移行対象でも記憶は移らず、予約は停止状態になるため再有効化が必要。公式案内は対象チャット・コンテンツの保持に2026/12/31までの更新版アプリへのサインインを求め、未移行分はその後削除すると説明。終了した機能のコンテンツは別扱い。端末・言語・段階提供の条件あり。', japanStatus: 'available',
-    sources: [s('世界本社・米国', 'https://www.microsoft.com/en-us/about/office-locations'), s('日本Premium料金・税込・AI共有条件', 'https://www.microsoft.com/ja-jp/microsoft-365/p/microsoft-365-premium/cfq7ttc11z3q'), s('アプリ移行・Cowork契約・予約・コンテンツ保持', 'https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app')],
+    sources: [s('世界本社・米国', 'https://www.microsoft.com/en-us/about/office-locations'), s('日本Premium料金・税込・AI共有条件', 'https://www.microsoft.com/ja-jp/microsoft-365/p/microsoft-365-premium/cfq7ttc11z3q'), s('アプリ移行・Cowork契約・予約・コンテンツ保持', 'https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app'), s('米国・カナダの週次上限と追加クレジット', copilotRegionalCreditsUrl)],
   },
   notebook: {
     country: '米国', countryNote: googleNote,
@@ -92,15 +93,15 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   dots: {
     country: '米国', countryNote: openaiNote,
-    price: '個人のPlus（月$20の公式米ドル表示例）・Proに含まれます。DotsからWorkやCodexに任せた作業は各利用枠を消費します。Business Standard・Premiumは席種やワークスペースの条件があります。',
+    price: '個人のPlus（月$20の公式米ドル表示例）・Proに含まれます。DotsからWorkやCodexに任せた作業は各利用枠を消費します。Business Standard・Premiumは席種やワークスペースの条件があります。' + ' ' + chatgptDotsModelNote,
     japan: '日本などChatGPTの対応地域の18歳以上が対象。Plusは順次提供。EEA・英国・スイスにも拡大。Enterprise等の組織利用はワークスペース資格や管理者設定を確認。', japanStatus: 'conditional',
-    sources: [openaiCountry, openaiJapan, openaiPlans, s('Dotsの年齢・対象プラン・組織条件', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'), s('Plusと提供地域の拡大', 'https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/')],
+    sources: [openaiCountry, openaiJapan, openaiPlans, s('Dotsの年齢・対象プラン・組織条件', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'), s('Plusと提供地域の拡大', 'https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/'), s('PlusのDotsを支えるモデル', chatgptDotsSystemCardUrl)],
   },
   muse: {
     country: '米国', countryNote: 'Meta Platformsの本社は米国Menlo Park。常時稼働する専用VMの所在地を示す表示ではない。',
-    price: '無料上限あり。公式USDはPower $20/月（週500Mトークン）、Maximum $100/月（週3B）。対応地域・アカウントの電話枠はPower日10回、Maximum日20回。高度音声の日本提供とは別。日本円額は公式ヘルプに未掲載。地域・アカウント・購入経路別の最終額を確認。',
+    price: '無料上限あり。公式USDはPower $20/月（週500Mトークン）、Maximum $100/月（週3B）。米国の事業者への電話代行は、米国のPower日10回・Maximum日20回、早期利用対象の一部Free日5回（同じ事業者は日2回まで）。日本の高度音声とは別の機能。日本円額は公式ヘルプに未掲載。地域・アカウント・購入経路別の最終額を確認。',
     japan: '2026/10/23日本提供開始。iOS・Android・Web。11/6のSpacesはMuse提供地域へ展開し、自分用の予定表や管理画面を作れる。契約は18歳または成年・Metaアカウント。高度音声・Avatar・専用メール等の日本提供とは別。', japanStatus: 'available',
-    sources: [metaCountry, s('Spacesの展開地域・専用画面', 'https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/'), s('日本での提供開始・機能の地域差', 'https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/'), s('公式料金・週次枠・年齢条件', 'https://www.meta.com/help/subscriptions/1021145227643680/'), s('マネーフォワードMEの参照専用連携', 'https://prtimes.jp/main/html/rd/p/000001705.000008962.html')],
+    sources: [metaCountry, s('Spacesの展開地域・専用画面', 'https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/'), s('日本での提供開始・機能の地域差', 'https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/'), s('公式料金・週次枠・年齢条件', 'https://www.meta.com/help/subscriptions/1021145227643680/'), s('電話代行の対象地域と枠', musePhoneHelpUrl), s('マネーフォワードMEの参照専用連携', 'https://prtimes.jp/main/html/rd/p/000001705.000008962.html')],
   },
   duet: {
     country: '米国', countryNote: claudeNote,
