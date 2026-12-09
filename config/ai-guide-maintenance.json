@@ -164,7 +164,8 @@
     "www.scbench.ai",
     "developers.openai.com",
     "deploymentsafety.openai.com",
-    "research.meta.ai"
+    "research.meta.ai",
+    "dev.meta.ai"
   ],
   "excludedPathPattern": "\\.(png|webp|jpg|svg|mp4|zip|gguf|safetensors)$|/global-location$|/Archives/edgar/|/policies/row-terms-of-use/|/terms/row-consumer-terms/",
   "concurrency": 4,

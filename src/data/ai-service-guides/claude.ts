@@ -1,4 +1,5 @@
 import type { ServiceGuide } from './types';
+import { claudeSonnetTransitionNote, claudeSonnetTransitionUrl } from '../ai-featured-guide';
 
 const plans = ['Anthropicの公式プラン比較', 'https://claude.com/ja/pricing'] as const;
 const cowork = ['Claudeでタスクを委任する', 'https://claude.com/product/cowork'] as const;
@@ -18,7 +19,7 @@ export default {
     { name: 'チャットで資料を読み、編集できるファイルにする', access: 'Claudeのチャットとファイル作成', description: '文書の要点や矛盾点を整理し、文書、表、スライドなどのファイルにまとめられます。前処理として資料の版をそろえ、ページや見出し単位で根拠を求めると確認しやすくなります。ファイルを出力したら、使うアプリで開いて確認します。', example: '二つの架空の手順書を渡し、異なる箇所をページ番号付きで示してから、解説文書を作る。', sources: [plans] },
     { name: 'Artifacts・Docs・Slidesで作りながら修正する', access: 'チャット横のArtifacts、対象のDocs・Slides', description: 'Artifactsでは下書きやインタラクティブな成果物をチャットと並べて見られます。文書やスライドは作業面を開いて、文章や該当スライドを指示しながら修正します。使える機能と書き出し方法はプランや入口で違います。', example: 'スライドの結論とグラフだけを直す。書き出したファイルで文字や図を個別に選択できるか確かめる。', sources: [plans] },
     { name: 'Claude Designとダッシュボードで見せ方を詰める', access: '対象のClaude Design・ダッシュボード', description: 'レイアウトの案や画面の試作をキャンバスで確認し、指示で構成を変えられます。データを見せるなら、チャットのファイル出力、Artifactsの可視化、対象のダッシュボードを使い分けます。過去の画面にある設定や機能名は現在の表示と異なることがあります。', example: '見積比較の画面を試作し、スマホで先に見るべき条件とグラフの計算根拠を確認する。', sources: [['Claude Designの公式紹介', 'https://claude.com/product/design'], plans] },
-    { name: 'タスクの委任とClaude Codeを使い分ける', access: 'Claudeのタスク委任・Claude Code', description: '資料の取りまとめやフォルダーを使う事務作業は委任の入口から。Anthropicは従来Coworkと呼んでいた作業機能をClaudeに統合しています。既存のコードを読み、ファイル変更やテストまで進める仕事にはClaude Codeが向きます。', example: '資料の整理は指定フォルダーだけを共有。コードの修正では対象範囲と確認したいテストを先に伝える。', sources: [cowork, code] },
+    { name: 'タスクの委任とClaude Codeを使い分ける', access: 'Claudeのタスク委任・Claude Code', description: '資料の取りまとめやフォルダーを使う事務作業は委任の入口から。Anthropicは従来Coworkと呼んでいた作業機能をClaudeに統合しています。既存のコードを読み、ファイル変更やテストまで進める仕事にはClaude Codeが向きます。' + claudeSonnetTransitionNote + ' 既存のチャットは残ります。一部のチャットや予約タスクは自動で切り替わらないため、使い続けるものはモデルを確認してください。', example: '資料の整理は指定フォルダーだけを共有。コードの修正では対象範囲と確認したいテストを先に伝える。', sources: [cowork, code, ['AnthropicのSonnet 4.6切り替え案内', claudeSonnetTransitionUrl]] },
     { name: 'スマホから相談し、必要なアプリだけつなぐ', access: 'Claudeモバイル・Apple Watch・対応する連携先', description: '外出中の調べものや音声相談に使えます。Apple Watchの音声会話はFreeから使え、watchOS 26以降と、最新のClaude for iOSを入れたペアリング済みiPhoneが必要です。組織アカウントは管理者の設定などに従います。マイク、メール、カレンダーの権限は必要なものだけ設定します。', example: '会議の予定と公開情報から当日の確認事項を作り、メールは送信前に自分で読み返す。', sources: [plans, ['Apple Watchの利用条件', 'https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch'], ['Claudeのコネクター一覧', 'https://claude.com/connectors']] },
   ],
   plans: [

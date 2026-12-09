@@ -1,7 +1,7 @@
 ---
 import AiServiceLogo from './AiServiceLogo.astro';
 import CharacterBubble from './article/CharacterBubble.astro';
-import { chatgptDotsSystemCardUrl, chatgptModelReleaseNotesUrl, serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
+import { chatgptDotsSystemCardUrl, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, museEmberReleaseUrl, serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
 import snapshot from '../../public/data/ai-benchmarks/current.json';
 
 interface Props { mode?: 'all' | 'benchmarks'; }
@@ -54,6 +54,8 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
                       {row.extraSource && <a href={row.extraSource} target="_blank" rel="noopener noreferrer">{row.id === 'chatgpt' ? '日本向けの公式料金・機能表' : 'プラン・提供面の追加資料'} ↗</a>}
                       {row.id === 'chatgpt' && <a href={chatgptDotsSystemCardUrl} target="_blank" rel="noopener noreferrer">Plus向けDotsのモデル資料 ↗</a>}
                       {row.id === 'chatgpt' && <a href={chatgptModelReleaseNotesUrl} target="_blank" rel="noopener noreferrer">旧モデルの提供終了予定 ↗</a>}
+                      {row.id === 'claude' && <a href={claudeSonnetTransitionUrl} target="_blank" rel="noopener noreferrer">Sonnet 4.6の切り替え条件 ↗</a>}
+                      {row.id === 'muse' && <a href={museEmberReleaseUrl} target="_blank" rel="noopener noreferrer">Muse Ember 1.1の提供条件 ↗</a>}
                       {row.id === 'muse' && <a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse" target="_blank" rel="noopener noreferrer">Spark 1.3の公開設計 ↗</a>}
                     </div>
                   </div>

@@ -1,6 +1,6 @@
 // Primary-source checks: 2026-11-15. App plans are distinct from API billing.
 // Country describes the provider's corporate location, not inference/data residency.
-import { chatgptChatModelsUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, copilotRegionalCreditsUrl, musePhoneHelpUrl } from './ai-featured-guide';
+import { chatgptChatModelsUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, copilotRegionalCreditsUrl, museEmberApiPricing, museEmberDeveloperUrl, musePhoneHelpUrl } from './ai-featured-guide';
 export type ServiceFact = {
   country: string;
   countryNote: string;
@@ -71,7 +71,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
     country: '米国', countryNote: claudeNote,
     price: 'Free $0、Pro $20/月または年$200一括（公式表示は月相当$17）、Max $100/月、Ultra $200/月。税別。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。Maxは月$100、Ultraは月$200のAPIクレジット付き（Console組織の連携・新規契約は7日経過後に申請、繰越なし）。アプリ・Claude Codeの追加使用量には使えない。',
     japan: '日本は公式対応国。Apple Watchの音声会話はFreeから利用できます。watchOS 26以降と最新のClaude for iOSを入れたペアリング済みiPhoneが必要。Coworkのクラウド・予約実行はPro以上。', japanStatus: 'available',
-    sources: [claudeCountry, claudePlans, claudeJapan, s('Apple Watchの利用条件', 'https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch'), s('APIクレジットの対象・申請・期限', 'https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers')],
+    sources: [claudeCountry, claudePlans, claudeJapan, s('Sonnet 4.6の切り替え条件', claudeSonnetTransitionUrl), s('Apple Watchの利用条件', 'https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch'), s('APIクレジットの対象・申請・期限', 'https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers')],
   },
   perplexity: {
     country: '米国', countryNote: 'Perplexity AIの米国拠点はSan Francisco。外部モデルの開発国と、サービス提供元の所在地を区別。',
@@ -99,9 +99,9 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   muse: {
     country: '米国', countryNote: 'Meta Platformsの本社は米国Menlo Park。常時稼働する専用VMの所在地を示す表示ではない。',
-    price: '無料上限あり。公式USDはPower $20/月（週500Mトークン）、Maximum $100/月（週3B）。米国の事業者への電話代行は、米国のPower日10回・Maximum日20回、早期利用対象の一部Free日5回（同じ事業者は日2回まで）。日本の高度音声とは別の機能。日本円額は公式ヘルプに未掲載。地域・アカウント・購入経路別の最終額を確認。',
+    price: '無料上限あり。公式USDはPower $20/月（週500Mトークン）、Maximum $100/月（週3B）。米国の事業者への電話代行は、米国のPower日10回・Maximum日20回、早期利用対象の一部Free日5回（同じ事業者は日2回まで）。日本の高度音声とは別の機能。日本円額は公式ヘルプに未掲載。地域・アカウント・購入経路別の最終額を確認。' + museEmberApiPricing,
     japan: '2026/10/23日本提供開始。iOS・Android・Web。11/6のSpacesはMuse提供地域へ展開し、自分用の予定表や管理画面を作れる。契約は18歳または成年・Metaアカウント。高度音声・Avatar・専用メール等の日本提供とは別。', japanStatus: 'available',
-    sources: [metaCountry, s('Spacesの展開地域・専用画面', 'https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/'), s('日本での提供開始・機能の地域差', 'https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/'), s('公式料金・週次枠・年齢条件', 'https://www.meta.com/help/subscriptions/1021145227643680/'), s('電話代行の対象地域と枠', musePhoneHelpUrl), s('マネーフォワードMEの参照専用連携', 'https://prtimes.jp/main/html/rd/p/000001705.000008962.html')],
+    sources: [metaCountry, s('Spacesの展開地域・専用画面', 'https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/'), s('日本での提供開始・機能の地域差', 'https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/'), s('公式料金・週次枠・年齢条件', 'https://www.meta.com/help/subscriptions/1021145227643680/'), s('電話代行の対象地域と枠', musePhoneHelpUrl), s('Muse Ember 1.1の提供とAPI単価', museEmberDeveloperUrl), s('マネーフォワードMEの参照専用連携', 'https://prtimes.jp/main/html/rd/p/000001705.000008962.html')],
   },
   duet: {
     country: '米国', countryNote: claudeNote,
