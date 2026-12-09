@@ -1,6 +1,8 @@
 import type { ServiceGuide } from './types';
+import { museEmberApiPricing, museEmberDeveloperUrl, musePhoneHelpUrl } from '../ai-featured-guide';
 
 const product = ['MetaのMuse公式紹介', 'https://muse.ai/'] as const;
+const phone = ['Metaの電話代行ヘルプと利用枠', musePhoneHelpUrl] as const;
 const pricing = ['MetaのMuseサブスクリプション案内', 'https://www.meta.com/help/subscriptions/1021145227643680/'] as const;
 const help = ['Museの日本語ヘルプ', 'https://www.meta.com/ja-jp/help/superintelligence/1303670544995562/'] as const;
 const japan = ['Metaによる日本での提供開始の発表', 'https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/'] as const;
@@ -20,15 +22,15 @@ export default {
     { name: '予約・定期実行・変化に応じた通知を選ぶ', access: 'Museのタスク・対応コネクター', description: '決まった時間に実行、一定条件になったら通知、連携アプリのイベントで実行する方法があります。最初に、対象サイト、頻度、期限、通知条件と通知先を指定して、初回の結果を確認します。', example: '公開ページを朝だけ7日間確認し、対象商品の総額が予算に収まった場合だけ知らせてもらう。', sources: [help] },
     { name: 'Spaces・Skills・Artifactsで用事を管理する', access: 'MuseのSpaces・Skills・Artifacts', description: 'Spacesは自分用の管理画面、Skillsは繰り返す手順、Artifactsは作った資料などを扱う入口です。アクセスを許可したコネクターと組み合わせて使います。記憶を取り込むときは個人情報を確認し、取り込んだ後に内容を見直せます。', example: '旅行の候補・予算・未確認事項をSpaceにまとめ、候補の探し方を次回も使える手順にする。', sources: [['Muse公式ブログ・機能紹介', 'https://muse.ai/blog'], help] },
     { name: 'メール、カレンダー、旅行先のサービスをつなぐ', access: '日本のアカウントで表示される連携先', description: 'メールの整理や予定の確認を任せられます。専用メールアドレスを利用する方法と、既存のメールを接続する方法があります。国内で発表された連携先も、発表と提供開始を確認し、実際に自分の画面で選択できる範囲から始めます。', example: '最初は公開情報の調査だけを依頼。接続する場合は、メールやカレンダーで読み取りと変更の範囲を個別に確認する。', sources: [product, help] },
-    { name: '外部操作の承認と履歴を確認する', access: 'Museの承認設定・操作履歴', description: '予約、購入、メール送信は相手や費用に影響する操作です。調査だけを頼む場合は、購入・予約・送信をしないよう明示し、連携の権限も絞ります。承認画面に表示された相手・日時・金額と、実行済みの履歴を確認してください。', example: '宿の候補の調査まで任せ、実際の予約は明細を見てから自分で決める。', sources: [product, help] },
+    { name: '外部操作の承認と履歴を確認する', access: 'Museの承認設定・操作履歴', description: '予約、購入、メール送信は相手や費用に影響する操作です。調査だけを頼む場合は、購入・予約・送信をしないよう明示し、連携の権限も絞ります。承認画面に表示された相手・日時・金額と、実行済みの履歴を確認してください。電話代行は米国の事業者宛てで、米国のPower・Maximumと早期提供を申し込んだ一部Freeが対象です。無料の対象者は1日5回（同じ事業者は2回）、Powerは10回、Maximumは20回です。', example: '宿の候補の調査まで任せ、実際の予約は明細を見てから自分で決める。', sources: [product, help, phone] },
   ],
   plans: [
     { name: '無料', price: '0円', use: '利用枠内で調査・資料作成・予約タスクを試す。' },
     { name: 'Power', price: '$20 / 月', use: '毎週頼む仕事が増え、無料枠の回復待ちが支障になったとき。' },
     { name: 'Maximum', price: '$100 / 月', use: '複数件の仕事を並行し、Powerでも枠が足りない場合。' },
   ],
-  pricingNote: 'Metaの公式案内の米ドル表示です。国内の請求額はWeb・アプリの購入画面で確認してください。利用枠は週次で回復し、必要に応じて単発の追加購入も検討できます。止まっていた用事は回復後に履歴で状態を確認してください。',
-  pricingSources: [pricing, japan],
+  pricingNote: 'Metaの公式案内の米ドル表示です。国内の請求額はWeb・アプリの購入画面で確認してください。利用枠は週次で回復し、必要に応じて単発の追加購入も検討できます。止まっていた用事は回復後に履歴で状態を確認してください。開発者向けの利用料も別に案内されています。' + museEmberApiPricing,
+  pricingSources: [pricing, japan, ['MetaのMuse Ember 1.1とAPI料金の案内', museEmberDeveloperUrl]],
   trial: {
     intro: 'まず公開情報のチェックを1件だけ、短い期間で試します。メールや決済をつなぐ必要はありません。',
     prompt: 'この商品の公式ページを、今後7日間、毎朝9時に確認してください。送料込みの価格が指定の予算以下の場合だけ、金額・確認時刻・商品のURLを知らせてください。購入・予約・投稿・外部への送信は行わないでください。',

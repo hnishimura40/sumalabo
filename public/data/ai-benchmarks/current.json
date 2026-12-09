@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-25",
+  "checkedAt": "2026-12-09",
   "benchmark": "Artificial Analysis Intelligence Index",
   "version": "5.0.2",
   "dateMeaning": "Source check date, not a shared model evaluation date",
@@ -85,6 +85,15 @@
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/muse-wonder-full",
       "access": "上位のMuse Code向け。無料AI秘書Museの点数として読まない。"
+    },
+    {
+      "serviceId": "muse",
+      "model": "Muse Ember 1.1",
+      "effort": "Max",
+      "score": 41,
+      "context": "1M",
+      "source": "https://artificialanalysis.ai/models/muse-ember-1-1",
+      "access": "Muse Code・Meta Model API向け。Artificial AnalysisのAPI評価で、Museアプリの無料・有料プランの得点とは別です。"
     }
   ],
   "comparisonSource": "https://artificialanalysis.ai/leaderboards/models"
