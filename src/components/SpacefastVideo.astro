@@ -1,0 +1,128 @@
+---
+const videoId = "_DVgFD1jxE0";
+const title = "Spacefastを使ってみた";
+---
+
+<figure class="spacefast-video" data-pagefind-ignore="all">
+  <figcaption>
+    <strong>{title}</strong>
+    <span>この動画には広告リンクが含まれます</span>
+  </figcaption>
+  <spacefast-video-player class="video-player">
+    <a href={`https://www.youtube.com/watch?v=${videoId}`} aria-label="Spacefastの検証動画を再生">
+      <img
+        src="/images/partners/spacefast-video-poster.webp"
+        alt=""
+        width="1280"
+        height="720"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="play-icon" aria-hidden="true"></span>
+    </a>
+    <template>
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1`}
+        title={title}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </template>
+  </spacefast-video-player>
+</figure>
+
+<script>
+  class SpacefastVideoPlayer extends HTMLElement {
+    connectedCallback() {
+      const preview = this.querySelector("a");
+      const template = this.querySelector("template");
+      const player = template?.content.querySelector("iframe");
+      if (!preview || !player) return;
+
+      preview.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const frame = player.cloneNode(true) as HTMLIFrameElement;
+        preview.replaceWith(frame);
+        frame.focus();
+      });
+    }
+  }
+
+  customElements.define("spacefast-video-player", SpacefastVideoPlayer);
+</script>
+
+<style>
+  .spacefast-video {
+    max-width: 760px;
+    margin: 0 0 var(--home-gap, 24px);
+    padding: clamp(.625rem, 2vw, 1rem);
+    border: 1px solid var(--line);
+    border-radius: var(--home-radius, 8px);
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  figcaption {
+    display: grid;
+    gap: .2rem;
+    margin-bottom: .625rem;
+  }
+
+  figcaption span {
+    font-size: .875rem;
+    color: var(--fg-mid);
+  }
+
+  .video-player {
+    display: block;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-player :is(a, iframe, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 6px;
+  }
+
+  a {
+    position: relative;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+
+  iframe {
+    background: #111;
+  }
+
+  .play-icon {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 2.625rem;
+    transform: translate(-50%, -50%);
+    border-radius: .625rem;
+    background: #191919;
+    color: #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / .3);
+  }
+
+  a:is(:hover, :focus-visible) .play-icon {
+    background: #b4232b;
+  }
+
+  .play-icon::before {
+    content: "";
+    margin-left: .16rem;
+    border-block: .46rem solid transparent;
+    border-left: .72rem solid currentColor;
+  }
+</style>
