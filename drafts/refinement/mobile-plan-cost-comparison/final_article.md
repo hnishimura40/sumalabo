@@ -24,7 +24,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 </div>
 
 {/* mobile-campaigns:start */}
-<section class="mobile-campaigns" aria-labelledby="mobile-campaigns" data-campaign-version="7b7ceefd148cc35dc3c63604">
+<section class="mobile-campaigns" aria-labelledby="mobile-campaigns" data-campaign-version="a30d7d04073b13d952c584ac">
 <h2 id="mobile-campaigns">携帯キャンペーンの早見表</h2>
 <p>自分の契約方法を選び、特典と必要な条件を比べてください。MNPは、電話番号を変えずに携帯会社を乗り換える手続きです。ポイントの有効期限や受取操作は「条件・受取方法」で確認できます。</p>
 <div class="campaign-filters" hidden>
@@ -65,7 +65,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <tr data-carrier="au" data-audiences="mnp"><th scope="row"><span class="campaign-company">au</span><span class="campaign-row-label">オンライン端末割引・移行元別</span><a href="#offer-au-online-otokuwari-iphone-20261202">条件・受取方法へ</a></th><td data-label="特典"><strong>iPhone 17e／18 Proは対象経路で44,000円引き</strong></td><td data-label="対象"><span>他社から乗り換え</span></td><td data-label="申込期限">終了日未定・在庫限り</td><td data-label="先に確認する条件">17e・17の256GBはUQからの移行。18 Pro 256GBは他社・povo2.0からの乗り換え</td></tr>
 <tr data-carrier="iijmio" data-audiences="mnp"><th scope="row"><span class="campaign-company">IIJmio</span><span class="campaign-row-label">期限付き端末セール</span><a href="#offer-iijmio-device-sale-20261201">条件・受取方法へ</a> <a href="#sim-plan-iijmio">通常料金へ</a></th><td data-label="特典"><strong>OPPO Reno16 5G 一括59,800円</strong></td><td data-label="対象"><span>他社から乗り換え</span></td><td data-label="申込期限">1月4日21:59まで</td><td data-label="先に確認する条件">他社MNP・音声SIMと端末の同時購入。過去の特価利用歴に条件</td></tr>
 <tr data-carrier="softbank" data-audiences=""><th scope="row"><span class="campaign-company">ソフトバンク</span><span class="campaign-row-label">既存回線向けNetflixセット</span><a href="#offer-softbank-netflix-set-winter-20261201">条件・受取方法へ</a></th><td data-label="特典"><strong>セット料金を最大2カ月、月最大890円引き</strong></td><td data-label="対象"><span>詳細の対象条件を確認</span></td><td data-label="申込期限">1月31日まで</td><td data-label="先に確認する条件">個人回線で新規加入。各月末まで継続、初月日割り</td></tr>
-<tr data-carrier="ymobile" data-audiences="mnp new"><th scope="row"><span class="campaign-company">Y!mobile</span><span class="campaign-row-label">PayPayカード割増額特典（子ども・家族）</span><a href="#offer-ymobile-paypaycard-family-20261118">条件・受取方法へ</a> <a href="#sim-plan-ymobile">通常料金へ</a></th><td data-label="特典"><strong>月220円割引・最大13カ月</strong></td><td data-label="対象"><span>他社から乗り換え・新しい番号</span></td><td data-label="申込期限">終了日未定</td><td data-label="先に確認する条件">シンプル3 S/M/L。5〜18歳または同一家族割引グループの家族。通常PayPayカード払いと申込が必要。</td></tr>
+<tr data-carrier="ymobile" data-audiences="mnp new"><th scope="row"><span class="campaign-company">Y!mobile</span><span class="campaign-row-label">PayPayカード割増額特典（子ども・家族）</span><a href="#offer-ymobile-paypaycard-family-20261118">条件・受取方法へ</a> <a href="#sim-plan-ymobile">通常料金へ</a></th><td data-label="特典"><strong>月220円割引・最大13カ月</strong></td><td data-label="対象"><span>他社から乗り換え・新しい番号</span></td><td data-label="申込期限">終了日未定</td><td data-label="先に確認する条件">シンプル3 S/M/L。5〜18歳、または子ども向け特典の適用回線と同一家族割引グループの家族。通常PayPayカード払い・申込が必要。</td></tr>
 <tr data-carrier="rakuten" data-audiences=""><th scope="row"><span class="campaign-company">楽天モバイル</span><span class="campaign-row-label">クリスマスのX抽選（回線契約不要）</span><a href="#offer-rakuten-x-christmas-3484-20261209">条件・受取方法へ</a> <a href="#sim-plan-rakuten">通常料金へ</a></th><td data-label="特典"><strong>抽選100人に楽天5,000ポイント</strong></td><td data-label="対象"><span>詳細の対象条件を確認</span></td><td data-label="申込期限">12月23日13:59まで</td><td data-label="先に確認する条件">公開Xで公式をフォロー。料金試算の結果画像と回答を添え、対象投稿を引用。</td></tr></tbody></table>
 <p class="campaign-empty" hidden>この組み合わせの掲載特典はありません。契約方法か携帯会社を変えてください。</p>
 <h3 id="campaign-details">キャンペーンごとの詳しい条件</h3>
@@ -752,9 +752,9 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <dl>
 <div><dt>向いている人</dt><dd>5〜18歳の子どもと同じ家族割引グループで、対象回線の支払いを通常のPayPayカードにまとめられる家庭。</dd></div>
 <div><dt>特典</dt><dd>シンプル3 S/M/Lの基本使用料を1回線あたり月220円、適用月から最大13カ月割引します。</dd></div>
-<div><dt>対象者</dt><dd>申込時に登録された使用者が5〜18歳の個人回線と、所定の手続きをした同じ家族割引グループの個人回線。</dd></div>
-<div><dt>必須条件</dt><dd>子ども回線は受付期間内に対象プランへ新規・他社乗り換え・ソフトバンク等からの番号移行・プラン変更のいずれかで加入して特典を申し込みます。家族回線は子どもの特典申込後、家族割引サービスの同じグループで別途申し込み、主回線の同意が必要です。毎月の請求締日時点で対象プランの支払いに通常のPayPayカード（家族カードを含む）を設定します。</dd></div>
-<div><dt>対象外・併用条件</dt><dd>PayPayカード ゴールド、法人契約、過去にこの増額特典を受けた回線は対象外です。通常カードのPayPayカード割は別枠です。</dd></div>
+<div><dt>対象者</dt><dd>申込時に登録された使用者が5〜18歳の個人回線と、子ども向け特典が適用される回線と受付終了までに同じ家族割引グループに加入する個人回線。</dd></div>
+<div><dt>必須条件</dt><dd>子ども回線は受付期間内に対象プランへ新規・他社乗り換え・ソフトバンク等からの番号移行・プラン変更のいずれかで加入して特典を申し込みます。家族の申込みは子ども回線の申込完了後です。適用には、子ども回線の特典適用、受付終了までに同じ家族割引グループへの加入、主回線の同意が必要です。毎月の請求締日時点で対象プランの支払いに通常のPayPayカード（家族カードを含む）を設定します。</dd></div>
+<div><dt>対象外・併用条件</dt><dd>PayPayカード ゴールド、法人契約、過去にこの増額特典を受けた回線は対象外です。通常カードのPayPayカード割は別枠です。 対象プランで条件を満たす場合はワイモバ親子割と併用できます。</dd></div>
 <div><dt>申込経路・エントリー</dt><dd>子どもの新規・乗り換えは店頭またはオンラインストア。機種変更を伴うプラン変更は店頭で申し込みます。My Y!mobileでプラン変更するときは先に特典の申込手続きを行い、必要な場合は完了SMSを待ちます。家族の新規・乗り換えや対象外からのプラン変更時の同時申込は店頭。対象プラン利用中の家族は店頭またはMy Y!mobileで申込可能です。</dd></div>
 <div><dt>受取時期・方法</dt><dd>条件をすべて満たした月を1カ月目に月額請求から割引。請求締日時点の条件を満たさない月も期間には含まれます。</dd></div>
 <div><dt>申込期限</dt><dd>2026年11月18日から・終了日未定</dd></div>
@@ -775,7 +775,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <div><dt>特典</dt><dd>抽選で100人に、楽天の期間限定ポイント5,000ポイント。</dd></div>
 <div><dt>対象者</dt><dd>楽天会員で、公開設定のXアカウントを持つ人。楽天モバイルの回線契約は応募条件に含まれません。</dd></div>
 <div><dt>必須条件</dt><dd>楽天モバイル公式Xをフォローして12月25日時点まで維持し、当選連絡のDMを受け取れるようにします。</dd></div>
-<div><dt>対象外・併用条件</dt><dd>非公開アカウント、期限までにフォローを解除した場合、対象の画像や回答がない場合などは抽選対象外。応募は1人1回です。</dd></div>
+<div><dt>対象外・併用条件</dt><dd>非公開アカウント、期限までにフォローを解除した場合、対象の画像や回答がない場合などは抽選対象外。応募は1人1回です。 公式条件に併用不可のキャンペーンはありません。</dd></div>
 <div><dt>申込経路・エントリー</dt><dd>公式の料金シミュレーションでサンタが出た結果画面を保存。公式Xの対象投稿を、保存画像とクリスマスに欲しいものを添えて、応募期間中に引用投稿します。</dd></div>
 <div><dt>受取時期・方法</dt><dd>12月下旬ごろ、当選者のXにDM。ポイントギフトの受取操作は2027年3月31日23:59まで。受け取ったポイントは進呈日を含め6カ月有効です。</dd></div>
 <div><dt>申込期限</dt><dd>2026年12月23日13:59まで</dd></div>
