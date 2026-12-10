@@ -355,7 +355,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     }
 
     {/* サイト内検索の索引対象は h1 とこの本文だけ（data-pagefind-body）。それ以外は自動的に除外される */}
-    <div class="article-content" data-pagefind-body>
+    <div class="article-content" data-article-slug={article.slug} data-pagefind-body>
       <span hidden data-pagefind-meta={`title:${article.title}`}></span>
       <span hidden data-pagefind-meta={`updated:${article.updated}`}></span>
       <slot />
@@ -1533,7 +1533,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
    * article-wide-block / table-card / decision-guide-* / summary-box / info-box / check-box) は
    * 行長制約から外し、shell 全幅を使う */
   .article-shell--news .article-content :global(.article-wide-block),
-  .article-shell--news .article-content :global(.article-slide-figure),
+  .article-shell--news .article-content :global(.article-slide-figure:not(.article-portrait-layout .article-slide-figure)),
   .article-shell--news .article-content :global(.article-slide-section),
   .article-shell--news .article-content :global(.slide-reading-note),
   .article-shell--news .article-content :global(.slide-transcript),
