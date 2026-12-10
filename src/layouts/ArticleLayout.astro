@@ -2,6 +2,7 @@
 import { inlineJson } from "../lib/inline-json.mjs";
 import "../styles/comparison-editorial.css";
 import "../styles/article-feature.css";
+import "../styles/article-portrait-layout.css";
 import BaseLayout from "./BaseLayout.astro";
 import { isGooglebotNoindexArticle } from "../lib/google-noindex";
 import ArticleNavigation from "../components/ArticleNavigation.astro";
@@ -484,6 +485,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
 </script>
 
 <script>
+  import { initArticlePortraitLayout } from "../lib/article-portrait-layout";
+  const articleContent = document.querySelector<HTMLElement>(".article-content");
+  if (articleContent?.querySelector(".article-slide-figure")) initArticlePortraitLayout(articleContent);
+
   // 画像ライトボックス: 記事本文内のスライド画像(.article-slide-figure img)をタップで拡大。
   // 依存ライブラリなし。オーバーレイはページ内の同じWebP srcを再利用（追加リクエストなし）。
   (() => {
@@ -540,7 +545,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       img.classList.add("lightbox-target");
       img.setAttribute("role", "button");
       img.setAttribute("tabindex", "0");
-      img.addEventListener("click", () => open(i));
+      img.addEventListener("click", (event) => {
+        event.preventDefault();
+        open(i);
+      });
       img.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
