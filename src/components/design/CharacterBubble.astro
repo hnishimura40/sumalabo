@@ -21,6 +21,7 @@ interface Props {
   /** 表示名。省略時は speaker から既定（ひまり / らぼまる） */
   name?: string;
   avatarSrc?: string;
+  loading?: "eager" | "lazy";
 }
 
 const MOODS: Record<Speaker, readonly string[]> = {
@@ -42,7 +43,7 @@ const DEFAULT_NAME: Record<Speaker, string> = {
   labo: "らぼまる",
 };
 
-const { speaker, mood, name, avatarSrc } = Astro.props;
+const { speaker, mood, name, avatarSrc, loading = "lazy" } = Astro.props;
 const displayName = name ?? DEFAULT_NAME[speaker];
 const initial = speaker === "himari" ? "ひ" : "ら";
 const resolvedMood = typeof mood === "string" ? (MOOD_ALIASES[speaker]?.[mood] ?? mood) : null;
@@ -53,7 +54,7 @@ const faceSrc = avatarSrc ?? (hasFace ? `/images/characters/faces/${speaker}-${r
 <div class:list={["talk", speaker]}>
   {
     faceSrc ? (
-      <img class="face" src={faceSrc} alt={displayName} width="46" height="46" loading="lazy" decoding="async" />
+      <img class="face" src={faceSrc} alt={displayName} width="46" height="46" loading={loading} decoding="async" />
     ) : (
       <span class="face face--fallback" aria-hidden="true">{initial}</span>
     )
