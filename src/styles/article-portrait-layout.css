@@ -12,11 +12,11 @@
     min-width: 0;
   }
 
-  .article-portrait-copy > :first-child {
+  .article-content .article-portrait-layout .article-portrait-copy > :first-child {
     margin-block-start: 0;
   }
 
-  .article-portrait-copy > :last-child {
+  .article-content .article-portrait-layout .article-portrait-copy > :last-child {
     margin-block-end: 0;
   }
 
@@ -46,6 +46,11 @@
     width: 100%;
     max-width: 400px;
     margin: 0;
+  }
+
+  .article-content[data-article-slug="power-bank-recall-check"] .article-portrait-layout .article-slide-figure img {
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
   }
 
   .article-content .article-portrait-layout .article-portrait-more > .article-slide-figure {

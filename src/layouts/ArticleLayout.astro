@@ -355,7 +355,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     }
 
     {/* サイト内検索の索引対象は h1 とこの本文だけ（data-pagefind-body）。それ以外は自動的に除外される */}
-    <div class="article-content" data-pagefind-body>
+    <div class="article-content" data-article-slug={article.slug} data-pagefind-body>
       <span hidden data-pagefind-meta={`title:${article.title}`}></span>
       <span hidden data-pagefind-meta={`updated:${article.updated}`}></span>
       <slot />

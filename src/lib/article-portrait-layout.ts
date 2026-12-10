@@ -5,13 +5,27 @@ const fullWidth = [
   ".table-card", ".feature-pair", ".feature-conversation", ".character-bubble", ".talk",
 ].join(", ");
 
+// These six articles used the same wide wrapper for ordinary slides and raster tables.
+// Keep the checked comparison images wide without classifying images by their captions.
+const comparisonSlides = new Map<string, ReadonlySet<string>>([
+  ["202612-google-ai-yahoo", new Set(["slide07.webp"])],
+  ["202612-ai-idc-aws", new Set(["slide07.webp"])],
+  ["202612-aws-ai-id-forbes-japan", new Set(["slide07.webp", "slide08.webp"])],
+  ["202612-vivant-ai-hayato-ai-assistants", new Set()],
+  ["202612-openai-ai-dots-chatgpt-plus-gigazine", new Set()],
+  ["power-bank-recall-check", new Set()],
+]);
+
 function isPortrait(figure: Element) {
   if (!figure.matches(slideSelector) || figure.matches(fullWidth) || figure.querySelector("table")) return false;
   const image = figure.querySelector("img");
   if (!image) return false;
   const width = Number(image.getAttribute("width"));
   const height = Number(image.getAttribute("height"));
-  return width && height ? height > width : figure.classList.contains("article-slide-figure--portrait");
+  if (width && height) return height > width;
+  // These legacy images are 1280×1600 but the markup omits their dimensions.
+  const knownRecallPortrait = /^\/images\/articles\/power-bank-recall-check\/slide0[1-8]-recall-check\.webp$/.test(image.getAttribute("src") ?? "");
+  return figure.classList.contains("article-slide-figure--portrait") || knownRecallPortrait;
 }
 
 function createBlock(className: string) {
@@ -20,24 +34,34 @@ function createBlock(className: string) {
   return element;
 }
 
-function splitSlideSection(element: Element) {
-  if (!element.matches(".article-slide-section") || element.matches(fullWidth)) return null;
+function splitSlideSection(element: Element, keepWide?: ReadonlySet<string>) {
+  if (!element.matches(".article-slide-section")) return null;
+  if (element.matches(fullWidth) && (!keepWide || !element.matches(".article-wide-block"))) return null;
+  if (element.querySelector("table, .wide-comparison, .feature-conversation, .talk")) return null;
+
   const children = Array.from(element.children);
-  const figure = children.find(isPortrait);
-  if (!figure || !children.every(child => child === figure || child.matches(".slide-intro, .slide-reading-note, .slide-transcript"))) {
+  const nextHeading = keepWide && element.matches(".article-wide-block")
+    ? children.findIndex(child => child.matches("h2"))
+    : -1;
+  const slideChildren = nextHeading < 0 ? children : children.slice(0, nextHeading);
+  const figure = slideChildren.find(isPortrait);
+  const source = figure?.querySelector("img")?.getAttribute("src");
+  if (element.matches(".article-wide-block") && (!source || keepWide?.has(source.slice(source.lastIndexOf("/") + 1)))) return null;
+  if (!figure || !slideChildren.every(child => child === figure || child.matches(".slide-intro, .slide-reading-note, .slide-transcript"))) {
     return null;
   }
-  return { figure, copy: children.filter(child => child !== figure) };
+  return { figure, copy: slideChildren.filter(child => child !== figure), hasTrailingSection: nextHeading >= 0 };
 }
 
 export function initArticlePortraitLayout(article: HTMLElement) {
   const desktop = window.matchMedia("(min-width: 1024px)");
+  const keepWide = comparisonSlides.get(article.dataset.articleSlug ?? "");
   const restore: Array<() => void> = [];
 
   function arrange(nodes: Element[]) {
     const entries = nodes.map(node => ({
       node,
-      slide: isPortrait(node) ? { figure: node, copy: [] } : splitSlideSection(node),
+      slide: isPortrait(node) ? { figure: node, copy: [], hasTrailingSection: false } : splitSlideSection(node, keepWide),
     }));
     const figures = entries.flatMap(({ slide }) => slide ? [slide.figure] : []);
     const copy = entries.flatMap(entry => entry.slide?.copy ?? [entry.node]);
@@ -52,15 +76,14 @@ export function initArticlePortraitLayout(article: HTMLElement) {
       node.before(placeholder);
       return placeholder;
     });
-    const originalChildren = new Map(entries
-      .filter(({ node, slide }) => slide && node !== slide.figure)
-      .map(({ node }) => [node, Array.from(node.childNodes)]));
+    const slideSections = entries.filter(({ node, slide }) => slide && node !== slide.figure);
+    const originalChildren = new Map(slideSections.map(({ node }) => [node, Array.from(node.childNodes)]));
 
     positions[0].before(grid);
     grid.append(prose, rail, more);
     prose.append(...copy);
     rail.append(...figures);
-    for (const node of originalChildren.keys()) node.remove();
+    for (const { node, slide } of slideSections) if (!slide?.hasTrailingSection) node.remove();
 
     const gap = 16;
     const update = () => {
@@ -94,12 +117,18 @@ export function initArticlePortraitLayout(article: HTMLElement) {
       let hasHeading = false;
       let run: Element[] = [];
       for (const element of Array.from(parent.children)) {
+        const slideSection = splitSlideSection(element, keepWide);
         if (element.matches("h2")) {
           arrange(run);
           run = [];
           hasHeading = true;
-        } else if (hasHeading && (isPortrait(element) || splitSlideSection(element))) {
-          run.push(element);
+        } else if (slideSection?.hasTrailingSection) {
+          // The next heading stays in its original full-width wrapper.
+          arrange([...run, element]);
+          run = [];
+        } else if (isPortrait(element) || slideSection) {
+          if (hasHeading) run.push(element);
+          else if (keepWide && element.matches(".article-slide-section.article-wide-block")) arrange([element]);
         } else if (element.matches(fullWidth) || element.matches("figure, section") || element.querySelector(fullWidth)) {
           arrange(run);
           run = [];
