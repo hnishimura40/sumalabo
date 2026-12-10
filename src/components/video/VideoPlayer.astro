@@ -1,0 +1,112 @@
+---
+// 押すまでYouTubeを読み込まない動画プレーヤー（2026-12-10）。
+// 最初はサムネイル画像とYouTubeへのリンクだけを出し、押した時にその場で iframe に差し替えて再生する。
+// 修飾キー付きのクリック（新しいタブで開く等）はそのままYouTubeへ行く。
+import type { SumalaboVideo } from "../../data/videos";
+import { youtubeEmbedUrl, youtubeWatchUrl } from "../../data/videos";
+
+interface Props {
+  video: SumalaboVideo;
+  /** 画像の srcset（無ければ thumbnail だけ） */
+  srcset?: string;
+  sizes?: string;
+}
+
+const { video, srcset, sizes } = Astro.props;
+---
+
+<sumalabo-video-player class="video-player">
+  <a href={youtubeWatchUrl(video)} aria-label={`動画「${video.title}」を再生`}>
+    <img src={video.thumbnail} srcset={srcset} sizes={sizes} alt="" width="640" height="360" loading="lazy" decoding="async" />
+    <span class="video-player-icon" aria-hidden="true"></span>
+  </a>
+  <template>
+    <iframe
+      src={youtubeEmbedUrl(video)}
+      title={video.title}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </template>
+</sumalabo-video-player>
+
+<script>
+  class SumalaboVideoPlayer extends HTMLElement {
+    connectedCallback() {
+      const preview = this.querySelector("a");
+      const player = this.querySelector("template")?.content.querySelector("iframe");
+      if (!preview || !player) return;
+
+      preview.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const frame = player.cloneNode(true) as HTMLIFrameElement;
+        preview.replaceWith(frame);
+        frame.focus();
+      });
+    }
+  }
+
+  if (!customElements.get("sumalabo-video-player")) {
+    customElements.define("sumalabo-video-player", SumalaboVideoPlayer);
+  }
+</script>
+
+<style>
+  .video-player {
+    display: block;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-player :is(a, iframe, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 6px;
+  }
+
+  .video-player img {
+    object-fit: cover;
+    background: var(--bg-sunk, #eee);
+  }
+
+  .video-player a {
+    position: relative;
+  }
+
+  .video-player a:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+
+  .video-player iframe {
+    background: #111;
+  }
+
+  .video-player-icon {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 2.25rem;
+    transform: translate(-50%, -50%);
+    border-radius: .55rem;
+    background: #191919;
+    color: #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / .3);
+  }
+
+  .video-player a:is(:hover, :focus-visible) .video-player-icon {
+    background: #b4232b;
+  }
+
+  .video-player-icon::before {
+    content: "";
+    margin-left: .16rem;
+    border-block: .42rem solid transparent;
+    border-left: .66rem solid currentColor;
+  }
+</style>

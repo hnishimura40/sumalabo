@@ -12,7 +12,8 @@ import AiIntroSeries from "../components/AiIntroSeries.astro";
 import SameCategoryLatest from "../components/SameCategoryLatest.astro";
 import MobileCampaignPresentation from "../components/article/MobileCampaignPresentation.astro";
 import ArticleReadingFlow from "../components/article/ArticleReadingFlow.astro";
-import SpacefastVideo from "../components/SpacefastVideo.astro";
+import ArticleVideo from "../components/video/ArticleVideo.astro";
+import { videoForArticle } from "../data/videos";
 
 import { siteConfig } from "../config/site";
 import { getCategoryByName } from "../lib/categories";
@@ -67,8 +68,8 @@ const isAgentEditorial = article.slug === "ai-agent-guide";
 const isGithubEditorial = article.slug === "github-ai-guide";
 const isAssistantEditorial = article.slug === "always-on-ai-assistant-guide";
 const isGuideEditorial = isAgentEditorial || isGithubEditorial || isAssistantEditorial;
-const hasSpacefastVideo = article.slug === "202611-automattic-spacefast-chatgpt-claude"
-  || article.slug === "202611-spacefast-cli-hands-on";
+// 記事に埋め込む動画は src/data/videos.ts の articles で決める。
+const articleVideo = videoForArticle(article.slug);
 const guideTitle = isGuideEditorial ? article.title.match(/^(.+？)\s*(.+)$/u) : null;
 const assistantTitle = isAssistantEditorial ? article.title.match(/^(.+？)\s*(アプリを閉じても働くAI)の(.+)$/u) : null;
 const guideSourceChecked = "2026-11-29";
@@ -271,7 +272,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       </aside>
     )}
 
-    {hasSpacefastVideo && !renewal && <SpacefastVideo />}
+    {articleVideo && !renewal && <ArticleVideo video={articleVideo} />}
 
     {isAssistantEditorial && <nav class="assistant-jumps" aria-label="記事の目次" data-pagefind-ignore="all">
       <span class="assistant-jumps-label" aria-hidden="true">目次</span>
