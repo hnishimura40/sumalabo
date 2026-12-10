@@ -1,4 +1,4 @@
-import {chatgptDotsUrl,geminiLiveModelsUrl,claudeAppleWatchUrl,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
+import {chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,claudeAppleWatchUrl,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
 
 // Individual accounts in Japan. No trials, API credits, external plugins or student offers.
 // Shared product negatives retain their scope/evidence in ai-featured-guide.ts.
@@ -28,7 +28,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
   gemini:{...capabilityFacts.gemini,
    files:yes('文章・資料の読解、Canvas。無料枠内',google),
    research:yes('検索・Deep Research。無料枠内',google),
-   image:yes('画像生成・編集。無料枠内',google),
+   image:yes('Nano Banana 3で画像生成・編集。無料枠に順次提供',geminiNanoBanana3Url),
    video:no('Geminiアプリの動画生成はAI Plus以上',google),
    music:yes('Lyriaで音楽生成。無料枠内・18歳以上',google),
    voice:yes('Gemini Liveは無料枠あり。Gemini 4 Liveは順次提供',geminiLiveModelsUrl),
@@ -74,7 +74,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
   gemini:{...capabilityFacts.gemini,
    files:yes('AI PlusはHydrogen、ProはNeon、UltraはCarbon等。利用量も拡大','https://gemini.google/jp/subscriptions/?hl=ja'),
    research:yes('AI Plus以上：調査の利用量を拡大',google),
-   image:yes('AI Plus以上：画像の利用量・モデルを拡大',google),
+   image:yes('Nano Banana 3を順次提供。AI Plus以上は画像の利用枠を拡大',geminiNanoBanana3Url),
    video:yes('AI Plus以上：動画生成。18歳以上',google),
    music:yes('AI Plus以上：音楽生成の利用量を拡大。18歳以上',google),
    voice:yes('Gemini Liveは有料でも利用可。Gemini 4 Liveは順次提供',geminiLiveModelsUrl),
@@ -85,7 +85,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    research:yes('Plus以上：Deep Researchの枠を拡大',chat),
    image:yes('Plus以上：画像生成の利用枠を拡大',chat),
    voice:yes('Go・Plus以上：音声会話の枠を拡大',chat),
-   automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。Plusは順次提供',chatgptDotsUrl),
+   automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。専用メールはPro・Businessに順次提供',chatgptDotsEmailUrl),
   },
   claude:{...capabilityFacts.claude,
    files:yes('Pro以上：使用量を拡大。Sheets・Whiteboardsも利用可（ベータ）',claude),

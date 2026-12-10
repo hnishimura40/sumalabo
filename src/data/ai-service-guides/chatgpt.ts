@@ -1,9 +1,10 @@
 import type { ServiceGuide } from './types';
-import { chatgptChatModelsUrl, chatgptJapanPricingUrl, chatgptLunaNote } from '../ai-featured-guide';
+import { chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLegacyModelNote, chatgptLunaNote, chatgptModelReleaseNotesUrl } from '../ai-featured-guide';
 
 const work = ['ChatGPT WorkとCodexの利用条件', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'] as const;
 const dots = ['Dotsの利用条件と設定', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'] as const;
 const tasks = ['予約タスクの上限・通知', 'https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt'] as const;
+const business = ['ChatGPT Businessのモデル・利用枠・年末特典', 'https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits'] as const;
 const data = ['ChatGPTのデータ管理', 'https://help.openai.com/ja-jp/articles/7730893-data-controls-in-chatgpt'] as const;
 
 export default {
@@ -19,8 +20,8 @@ export default {
   features: [
     { name: 'ChatとDeep Research', access: 'ChatGPTの通常チャット・ツールメニュー', description: '短い質問、画像の読み取り、添付ファイルの要約は通常Chatから。情報源を集めて比較したいときはDeep Researchを使い、リンクを開いて料金や提供条件が根拠と一致するか読みます。画像生成や音声会話にはそれぞれ利用条件があります。', example: '携帯の料金を調べるなら、現行の公式ページと適用条件を一組ずつ出してもらう。', sources: [['Deep Researchの使い方', 'https://help.openai.com/ja-jp/articles/10500283-deep-research-in-chatgpt']] },
     { name: 'Workで資料・表・スライドを作る', access: 'ChatGPT Work・対象のローカル／クラウド環境', description: '調べて終わる依頼から、文書・表計算・プレゼンを作る依頼まで進められます。ローカルのフォルダーやアプリを使う仕事は、PCが稼働し接続できることが条件。クラウド側で完結する仕事は対象プランから委任できます。', example: '架空の売上CSVを読み、分類別の集計表と会議向けの要点を作る。出力後に数式、文字化け、編集できる範囲を確認する。', sources: [work, ['Workでのファイル作成・編集', 'https://help.openai.com/ja-jp/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work']] },
-    { name: 'Codexでコードを直して検証する', access: 'Codex・対象のローカル／クラウド環境', description: 'コードの読解、変更、テスト、差分の確認まで進める開発向けの入口です。Chatでコード例を受け取る場合と比べ、実際のファイルや実行環境へのアクセスを伴います。実行場所、許可範囲、利用枠はアカウントと設定で変わります。', example: '変更してほしいファイルと合格条件を示し、実行したテストと変更差分を確認する。', sources: [work, ['Codexの料金と利用枠', 'https://developers.openai.com/codex/pricing/']] },
-    { name: '予約タスクとDotsで時間をまたぐ', access: 'ChatGPTのタスク・Dotsが表示される対象アカウント', description: '決まった日時の通知は予約タスク。目標や文脈を覚え、許可したアプリと専用クラウドを使って継続的に進める入口がDotsです。日本などの対応地域の18歳以上のPlus・Proが対象です。Plusへの追加は順次進むため、サイドバーのDotsを確認してください。WorkやCodexに任せた作業は、それぞれの利用枠を使います。', example: '翌日の持ち物確認は予約タスクへ。公開情報を継続して調べてもらう場合は、対象・期限・通知条件を明示し、履歴を確認する。', sources: [tasks, dots, ['Plusへの提供拡大', 'https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/']] },
+    { name: 'Codexでコードを直して検証する', access: 'Codex・対象のローカル／クラウド環境', description: 'コードの読解、変更、テスト、差分の確認まで進める開発向けの入口です。Chatでコード例を受け取る場合と比べ、実際のファイルや実行環境へのアクセスを伴います。実行場所、許可範囲、利用枠はアカウントと設定で変わります。' + ' ' + chatgptLegacyModelNote, example: '変更してほしいファイルと合格条件を示し、実行したテストと変更差分を確認する。', sources: [work, ['旧モデルの提供終了予定', chatgptModelReleaseNotesUrl], ['Codexの料金と利用枠', 'https://developers.openai.com/codex/pricing/']] },
+    { name: '予約タスクとDotsで時間をまたぐ', access: 'ChatGPTのタスク・Dotsが表示される対象アカウント', description: '決まった日時の通知は予約タスク。目標や文脈を覚え、許可したアプリと専用クラウドを使って継続的に進める入口がDotsです。日本などの対応地域の18歳以上のPlus・Proが対象です。Plusへの追加は順次進むため、サイドバーのDotsを確認してください。WorkやCodexに任せた作業は、それぞれの利用枠を使います。' + ' ' + chatgptDotsModelNote + ' ' + chatgptDotsEmailNote + ' 下書きを自分だけで確認したい場合は、専用アドレスだけに転送します。', example: '翌日の持ち物確認は予約タスクへ。公開情報を継続して調べてもらう場合は、対象・期限・通知条件を明示し、履歴を確認する。', sources: [tasks, dots, ['PlusのDotsを支えるモデル', chatgptDotsSystemCardUrl], ['Dots専用メールの利用条件と返信先', chatgptDotsEmailUrl], ['Plusへの提供拡大', 'https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/']] },
     { name: 'OfficeやSpaceで直接編集する', access: '対象のアドイン・ChatGPT Space', description: 'チャットからExcelやPowerPointファイルを受け取る方法のほか、ExcelやGoogle Sheetsの編集画面内で使う入口があります。Spaceでスライドを編集・共有する場合は、対象プランとSpaceの閲覧権限が必要です。', example: '納品先がPowerPointなら、共有リンクの閲覧可否と .pptx の編集性をそれぞれ確かめる。', sources: [['ChatGPTのリリースノート', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'], ['ChatGPTのプラン比較', 'https://chatgpt.com/ja-JP/pricing/']] },
   ],
   plans: [
@@ -29,8 +30,8 @@ export default {
     { name: 'Plus', price: '¥3,000', use: 'クラウドのWork・Codex、調査枠の拡大、18歳以上向けのDotsを確認。Dotsは順次提供。' },
     { name: 'Pro 100 / 200 / 500', price: '¥16,800 / ¥30,000 / ¥84,000', use: '推論・エージェント作業を頻繁に使う。階層によって使用量や高速実行の対象が変わる。' },
   ],
-  pricingNote: '円額は日本のApp Storeに掲載されたアプリ内購入額の例です。Web、Android、購入周期の条件は各購入画面で確認してください。Webの公式案内ではPlus月$20。通常Chat、Work・Codex、APIの利用条件はそれぞれ確認してください。',
-  pricingSources: [['日本のApp Store', 'https://apps.apple.com/jp/app/chatgpt/id6448311069'], ['公式プラン比較', 'https://chatgpt.com/ja-JP/pricing/'], ['Proの利用条件', 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers']],
+  pricingNote: '円額は日本のApp Storeに掲載されたアプリ内購入額の例です。Web、Android、購入周期の条件は各購入画面で確認してください。Webの公式案内ではPlus月$20。通常Chat、Work・Codex、APIの利用条件はそれぞれ確認してください。法人向けBusinessでは、2026年11月23日から12月7日までに新設したワークスペースの対象Standard・Premium席で、12月31日までWork・Codexの週次枠が2倍になります。Standard席の5時間上限は適用されます。対応モデルの高速モードは、新規・既存・再開の対象席で12月31日まで標準速度と同じ消費率です。',
+  pricingSources: [business, ['日本のApp Store', 'https://apps.apple.com/jp/app/chatgpt/id6448311069'], ['公式プラン比較', 'https://chatgpt.com/ja-JP/pricing/'], ['Proの利用条件', 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers']],
   trial: {
     intro: '会話だけで終わらず、後から更新できる表を作れるか試します。架空データを使い、同じファイルを他のAIにも渡せます。',
     prompt: '添付したCSVを読み込み、単価×数量で各行の売上を計算してください。元データと分類別・全体の集計を別シートにしたExcelファイルを作り、数量を変えると数式で再集計できるようにしてください。',

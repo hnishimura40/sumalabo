@@ -1,4 +1,5 @@
 import type { ServiceGuide } from './types';
+import { geminiNanoBanana3Url, geminiWorkspaceAgentNote, geminiWorkspaceAgentUrl } from '../ai-featured-guide';
 
 const plans = ['Googleの日本向けプラン比較', 'https://gemini.google/jp/subscriptions/?hl=ja'] as const;
 const limits = ['Geminiアプリの利用上限', 'https://support.google.com/gemini/answer/16275805?hl=ja'] as const;
@@ -7,18 +8,18 @@ export default {
   headline: '画像・動画・音楽を作り、Googleの資料も使う',
   summary: '画像の修正、短い動画やBGMづくり、スマホのカメラを使った音声相談まで、目的ごとに入口を選べます。Gmailやドキュメントの中にAIを置きたい場合は、Geminiアプリ自体の利用枠とあわせて確認しましょう。',
   fit: 'Googleのサービスを日常的に使い、調べものから画像・動画・音楽の制作まで試したい人。',
-  free: 'Googleアカウントで、画像の生成・編集、Deep Research、Live、Canvasなどを利用枠内で試せます。短い音楽や資料を基にした調査にも入口があります。',
+  free: 'Googleアカウントで、画像の生成・編集、Deep Research、Live、Canvasなどを利用枠内で試せます。Nano Banana 3は無料枠を含む対象に順次提供されます。短い音楽や資料を基にした調査にも入口があります。',
   upgrade: 'Geminiアプリで動画を作りたいならAI Plusから。Gmail・ドキュメントなどの幅広いアプリ内AIや上位モデルを使うならAI Pro、制作量が多いならFlowのクレジットも確認。',
   conversation: {
     question: '写真を動かして、BGMもつけたい。Geminiのどこから頼むの？',
     answer: '写真を整えるなら画像生成、短い映像は動画生成、曲を作るなら音楽生成。まず1カットを作ってみて、場面をつなぐ仕事が増えたらFlowも見てみよう。',
   },
   features: [
-    { name: 'Nano Bananaで画像を作って直す', access: 'Geminiアプリの画像生成・編集', description: '文章から画像を生成し、添付した画像の一部も指示で変更できます。Nano Bananaには複数のモデルがあり、使えるモデルや利用量は入口・プランで変わります。', example: 'イベント案内の背景だけを夕方に変更し、人物の服・文字の位置は維持する。日本語の文字や形が保たれたか拡大して見る。', sources: [['Google公式の画像生成紹介', 'https://gemini.google/jp/overview/image-generation/'], limits] },
+    { name: 'Nano Banana 3で画像を作って直す', access: 'Geminiアプリの画像生成・編集', description: '文章から画像を生成し、添付した画像の一部も指示で変更できます。Nano Banana 3は日本語の公式案内でも順次提供とされています。画像の一部だけの編集や透過背景に対応。使えるツールや利用量はGeminiアプリ・Flowなどの入口とプランで変わります。', example: 'イベント案内の背景だけを夕方に変更し、人物の服・文字の位置は維持する。日本語の文字や形が保たれたか拡大して見る。', sources: [['Google公式の画像生成紹介', 'https://gemini.google/jp/overview/image-generation/'], ['Nano Banana 3の公式案内', geminiNanoBanana3Url], limits] },
     { name: 'Gemini Omniで短い映像を作る', access: 'Geminiアプリの動画生成・別の制作入口はGoogle Flow', description: 'GeminiアプリではOmni 1.2 Flashで、文章や参照素材をもとに短い動画を作ったり編集したりできます。Flowでは複数カットを扱う制作に取り組めます。Flowの利用量は独自のクレジットやモデルの条件で確認します。', example: '商品写真を参照に、形を保ったままカメラをゆっくり横へ動かす短いカットを作る。', sources: [['Google公式の動画生成紹介', 'https://gemini.google/jp/overview/video-generation/'], plans] },
     { name: 'Lyria 3.5で音楽を作る', access: 'Geminiアプリの音楽生成・対象の18歳以上アカウント', description: 'ジャンル、楽器、歌声の有無を指定して作曲できます。短い曲とフル尺では使うモデルなどの条件が変わります。保存形式や利用可能な尺は使用端末で確かめ、公開に使う場合は素材や歌詞も確認してください。', example: '話し声の邪魔をしない、歌なしの落ち着いたBGMを作る。', sources: [['Google公式の音楽生成紹介', 'https://gemini.google/jp/overview/music-generation/'], limits] },
     { name: 'Gemini Liveで見せながら相談する', access: '対応スマホのGemini Live', description: '音声で会話しながら、対応環境ではカメラや画面の内容を共有できます。会話用のGemini 4 Liveはアプリで順次提供。会話を別の言語で聞くGemini 4 Live Translateは、Android・iOSのGoogle翻訳や、対象プランのGoogle Meetなどに展開されています。画面共有前に通知や個人情報が映らないか確認してください。', example: '設定画面を見せて、今開いている項目の意味と次に確認する場所を聞く。', sources: [['Google公式のGemini Live紹介', 'https://gemini.google/jp/overview/gemini-live/'], ['新しい2つの音声モデルと提供先', 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/'], ['モデルカード', 'https://deepmind.google/models/model-cards/gemini-4-audio/']] },
-    { name: 'Googleアプリ内AIとGemini Notebookを使う', access: 'Gmail・ドキュメントなどのサイドパネル／Gemini Notebook', description: 'Geminiから連携したデータを調べる使い方と、Gmailやドキュメントの画面内で直接AIを使う方法があります。AI Plusは対象アプリが限られ、Pro以上はより広い対応。Notebookは自分が追加した資料を根拠に理解・整理する入口です。個人と組織のアカウントで利用条件が変わります。', example: '複数の説明資料をNotebookにまとめて、出典付きの質問集にする。メール下書きはGmail側の入口を確認する。', sources: [plans] },
+    { name: 'Googleアプリ内AIとGemini Notebookを使う', access: 'Gmail・ドキュメントなどのサイドパネル／Gemini Notebook', description: 'Geminiから連携したデータを調べる使い方と、Gmailやドキュメントの画面内で直接AIを使う方法があります。AI Plusは対象アプリが限られ、Pro以上はより広い対応。Notebookは自分が追加した資料を根拠に理解・整理する入口です。個人と組織のアカウントで利用条件が変わります。' + geminiWorkspaceAgentNote, example: '複数の説明資料をNotebookにまとめて、出典付きの質問集にする。メール下書きはGmail側の入口を確認する。', sources: [plans, ['法人向けGeminiエージェントの提供条件', geminiWorkspaceAgentUrl]] },
     { name: 'スキルとTaskで手順を再利用する', access: 'Geminiのスキル・Task', description: '毎回使う指示はスキルに保存。旧Gemから移った指示や添付資料は内容を見直します。決まった日時の実行、単発の作業引き継ぎ、変化を監視して通知する機能では、使えるプランと上限が異なります。', example: '毎週の予定の要約を登録し、初回の実行履歴と通知を確かめる。', sources: [['Gemからスキルへの移行', 'https://support.google.com/gemini/answer/18560919?hl=ja'], limits] },
   ],
   plans: [
