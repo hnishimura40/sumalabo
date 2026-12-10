@@ -26,7 +26,7 @@
 | ChatGPT | ウェブ版の有料プラン、ChatGPT Pro |
 | Nano Banana 2 | 開発者向けの有料の窓口（Gemini API、gemini-3.1-flash-image）、1K出力 |
 
-検証画面に「Nano Banana 3」の名前は出ませんでした。名称は、この画像機能への提供を発表したGoogleの12月8日付の案内に基づきます。[Googleの発表](https://blog.google/intl/ja-jp/company-news/technology/nano-banana-3-gemini-app/)
+検証画面に「Nano Banana 3」の名前は出ませんでした。この画像機能の名称は、Googleの12月8日付の案内に基づきます。[Googleの発表](https://blog.google/intl/ja-jp/company-news/technology/nano-banana-3-gemini-app/)
 
 ## お題1　年賀状に縦書きと横書きで文字を入れる
 
@@ -56,7 +56,7 @@ ChatGPTは向きが変わり、見た目はほぼ同じでした。計算する�
 
 <ExplainedFigure src="/images/articles/202612-nano-banana-3-new-year-card-comparison/map-chatgpt-2-1.webp" alt="ChatGPTのひつじの向きの修正前後と違いの地図。周囲の文字や飾りの輪郭にも赤が出ている" caption="ChatGPT。ひつじの外の輪郭にも赤が出ています。" width={1440} height={775} portrait={false} />
 
-指示した範囲の外で、画像を作る小さな点の赤・緑・青のうち、どれかの値が16以上変わった割合を数えました。向きや色の変化を目で確かめた上で、対象の外の変化が1%未満なら○、1〜5%なら△、5%を超えたら×としました。
+画像は小さな点の集まりです。指示した範囲の外で、赤・緑・青のどれかの値が16以上変わった点の割合を数えました。向きや色の変化は目で確認しました。対象の外の変化が1%未満なら○、1〜5%なら△、5%を超えたら×です。
 
 <details>
 <summary>ひつじの向きの違いの地図をあと2枚見る</summary>
@@ -86,7 +86,7 @@ ChatGPTは向きが変わり、見た目はほぼ同じでした。計算する�
 
 ### おまけ　画面で直したい範囲を指定
 
-お題1の画像で「向きを左右反対に」と各1回頼みました。Nano Banana 3の「選択」では、左右がほぼ同じ絵で変化を確認できませんでした。ChatGPTの「マークアップ」では、顔の傾きと花飾りの位置が反対になりました。採点外の結果です。
+お題1の画像で「向きを左右反対に」と各1回頼みました。Nano Banana 3では、画面の「選択」を使いました。左右がほぼ同じ絵で変化を確認できませんでした。ChatGPTでは「マークアップ」でひつじを囲みました。顔の傾きと花飾りの位置が反対になりました。採点外の結果です。
 
 <ExplainedFigure src="/images/articles/202612-nano-banana-3-new-year-card-comparison/selection-edit.webp" alt="範囲を選んだ編集の結果。左のひつじは正面向き、右のひつじは顔が傾き、向かって左に花飾りがある" caption="左はNano Banana 3の「選択」、右はChatGPTの「マークアップ」で編集した結果。" width={1120} height={786} portrait={false} />
 
