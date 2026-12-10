@@ -8,7 +8,7 @@ import aiGuidePublication from "./src/data/ai-guide-publication.json" with { typ
 import { siteConfig } from "./src/config/site.ts";
 
 // サイト内検索の索引（Pagefind）を astro build の直後に dist/pagefind/ へ生成する。
-// package.json の build（astro build）を変えずに済むので、夜間runや
+// package.json の build コマンドで実行するため、夜間runや
 // deploy:production の build 手順はそのまま通る。
 // 索引の対象は記事ページの data-pagefind-body（タイトルh1と本文）だけ。
 // siteConfig.siteSearch=false なら何もしない。

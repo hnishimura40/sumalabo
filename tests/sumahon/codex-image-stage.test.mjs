@@ -4,6 +4,7 @@ import { mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync } from "nod
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import sharp from "sharp";
 
 import {
@@ -20,7 +21,7 @@ import {
   newState, STEPS, assistedInstruction,
 } from "../../scripts/automation/phase-a-orchestrator.mjs";
 
-test("parent ImageGen action stays pending without launching a nested carrier or claiming success", () => {
+test("parent ImageGen action stays pending and allows three replacements per failed image", async () => {
   const slug = "image-carrier-regression-not-real";
   const root = path.resolve(import.meta.dirname, "../..");
   const stateFile = path.join(root, "logs/article", `${slug}.state.json`);
@@ -54,16 +55,52 @@ test("parent ImageGen action stays pending without launching a nested carrier or
     state.steps.generate_images.status = "done";
     writeFileSync(stateFile, JSON.stringify(state));
     const factcheck = path.join(root, "logs/article", `${slug}.factcheck.json`);
-    writeFileSync(factcheck, JSON.stringify({ pass: false, regenerate: [{ which: "slide01", reason: "余分な手がある身体構造の破綻" }] }));
+    const drafts = path.join(root, "drafts/refinement", slug);
+    const manifestFile = path.join(root, "logs/article", `${slug}.codex-images.json`);
+    const fallback = path.join(root, "logs/article", `${slug}.image-fallback.json`);
+    const images = mkdtempSync(path.join(tmpdir(), "sumalabo-image-retry-"));
+    const png = async (id, revision) => {
+      const file = path.join(images, `${id}-${revision}.png`);
+      const width = 24, height = 24;
+      await sharp(randomBytes(width * height * 3), { raw: { width, height, channels: 3 } }).png().toFile(file);
+      return { id, path: file, width, height, sha256: sha256(file) };
+    };
     try {
-      const retry = invoke(["--advance", "factcheck_images", "--result", factcheck]);
-      assert.equal(retry.status, 1, retry.stderr);
-      assert.match(retry.stderr, /builtin_targeted_retry_required/);
-      const saved = JSON.parse(readFileSync(stateFile, "utf8"));
-      assert.equal(saved.steps.factcheck_images.status, "pending");
-      assert.deepEqual(saved.steps.factcheck_images.data.builtinRetryTargets, ["slide01"]);
-      assert.equal(saved.steps.factcheck_images.data.codexTargetedRetries, 1);
-    } finally { rmSync(factcheck, { force: true }); }
+      mkdirSync(drafts, { recursive: true });
+      writeFileSync(path.join(drafts, "slide_plan.md"), "## slide01\n- 主題: A\n## slide02\n- 主題: B\n");
+      let first = await png("slide01", 0);
+      const second = await png("slide02", 0);
+      const inspect = (failed, expected) => {
+        writeFileSync(manifestFile, JSON.stringify({ slug, transport: "codex_builtin_imagegen", outputs: [first, second] }));
+        writeFileSync(factcheck, JSON.stringify({
+          pass: false,
+          regenerate: failed.map(which => ({ which, reason: "余分な手がある身体構造の破綻" })),
+        }));
+        const retry = invoke(["--advance", "factcheck_images", "--result", factcheck]);
+        assert.equal(retry.status, Object.keys(expected).length ? 1 : 10, retry.stderr);
+        const saved = JSON.parse(readFileSync(stateFile, "utf8")).steps.factcheck_images;
+        assert.equal(saved.status, "pending");
+        for (const [id, count] of Object.entries(expected)) {
+          assert.match(retry.stderr, new RegExp(`${id}（${count}/3回目）`));
+          assert.equal(saved.data.targetedRetryRequestsByImage[id].length, count);
+        }
+        if (failed.length) assert.match(retry.stderr, /builtin_targeted_retry_required|targeted_retry_exhausted/);
+        return { error: retry.stderr, saved: saved.data };
+      };
+      assert.deepEqual(inspect(["slide01"], { slide01: 1 }).saved.builtinRetryTargets, ["slide01"]);
+      assert.deepEqual(inspect(["slide01"], { slide01: 1 }).saved.targetedRetryRequestsByImage, { slide01: [first.sha256] });
+      first = await png("slide01", 1);
+      inspect(["slide01"], { slide01: 2 });
+      first = await png("slide01", 2);
+      inspect(["slide01"], { slide01: 3 });
+      first = await png("slide01", 3);
+      assert.deepEqual(inspect(["slide01", "slide02"], { slide02: 1 }).saved.builtinRetryTargets, ["slide02"]);
+      assert.match(inspect(["slide01"], {}).error, /targeted_retry_exhausted/);
+    } finally {
+      for (const file of [factcheck, manifestFile, fallback]) rmSync(file, { force: true });
+      rmSync(drafts, { recursive: true, force: true });
+      rmSync(images, { recursive: true, force: true });
+    }
   } finally { rmSync(stateFile, { force: true }); }
 });
 
