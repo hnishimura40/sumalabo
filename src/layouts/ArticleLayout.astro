@@ -1533,7 +1533,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
    * article-wide-block / table-card / decision-guide-* / summary-box / info-box / check-box) は
    * 行長制約から外し、shell 全幅を使う */
   .article-shell--news .article-content :global(.article-wide-block),
-  .article-shell--news .article-content :global(.article-slide-figure),
+  .article-shell--news .article-content :global(.article-slide-figure:not(.article-portrait-layout .article-slide-figure)),
   .article-shell--news .article-content :global(.article-slide-section),
   .article-shell--news .article-content :global(.slide-reading-note),
   .article-shell--news .article-content :global(.slide-transcript),
