@@ -75,6 +75,7 @@
   ],
   "allowedHosts": [
     "gemini.google",
+    "workspace.google.com",
     "support.google.com",
     "blog.google",
     "ai.google.dev",

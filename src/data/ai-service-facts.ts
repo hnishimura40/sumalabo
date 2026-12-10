@@ -1,6 +1,6 @@
 // Primary-source checks: 2026-11-15. App plans are distinct from API billing.
 // Country describes the provider's corporate location, not inference/data residency.
-import { chatgptChatModelsUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, copilotRegionalCreditsUrl, museEmberApiPricing, museEmberDeveloperUrl, musePhoneHelpUrl } from './ai-featured-guide';
+import { chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, musePhoneHelpUrl } from './ai-featured-guide';
 export type ServiceFact = {
   country: string;
   countryNote: string;
@@ -65,7 +65,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
     country: '米国', countryNote: googleNote,
     price: '日本公式月額：Free ¥0、AI Plus ¥725、Pro ¥2,900、Ultra ¥14,500（Proの5倍枠）・¥32,000（20倍枠）。API別。掲載ページに税区分の明示なし、購入時に確認。',
     japan: '日本向けの料金・提供ページあり。画像は無料枠、動画はAI Plus以上・18歳以上、音楽は18歳以上。Tasksは日本で無料枠から利用可（2026/11/18確認）。18歳以上・個人アカウント・履歴オンが条件。学校・仕事用アカウントは別条件。', japanStatus: 'available',
-    sources: [googleCountry, googlePlans, s('Tasksの対象・無料提供地域', 'https://support.google.com/gemini/answer/17094507?hl=en'), s('画像生成', 'https://gemini.google/overview/image-generation/'), s('動画生成', 'https://gemini.google/overview/video-generation/'), s('音楽生成', 'https://gemini.google/overview/music-generation/'), s('Gemini 4 Live・Live Translateの提供先', 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/'), s('Gemini 4 Audioのモデルカード', 'https://deepmind.google/models/model-cards/gemini-4-audio/')],
+    sources: [googleCountry, googlePlans, s('Tasksの対象・無料提供地域', 'https://support.google.com/gemini/answer/17094507?hl=en'), s('Nano Banana 3の展開先', geminiNanoBanana3Url), s('法人向けGeminiエージェントの契約条件', geminiWorkspaceAgentUrl), s('動画生成', 'https://gemini.google/overview/video-generation/'), s('音楽生成', 'https://gemini.google/overview/music-generation/'), s('Gemini 4 Live・Live Translateの提供先', 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/'), s('Gemini 4 Audioのモデルカード', 'https://deepmind.google/models/model-cards/gemini-4-audio/')],
   },
   claude: {
     country: '米国', countryNote: claudeNote,
@@ -93,9 +93,9 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   dots: {
     country: '米国', countryNote: openaiNote,
-    price: '個人のPlus（月$20の公式米ドル表示例）・Proに含まれます。DotsからWorkやCodexに任せた作業は各利用枠を消費します。Business Standard・Premiumは席種やワークスペースの条件があります。' + ' ' + chatgptDotsModelNote,
+    price: '個人のPlus（月$20の公式米ドル表示例）・Proに含まれます。DotsからWorkやCodexに任せた作業は各利用枠を消費します。Business Standard・Premiumは席種やワークスペースの条件があります。' + ' ' + chatgptDotsModelNote + ' ' + chatgptDotsEmailNote,
     japan: '日本などChatGPTの対応地域の18歳以上が対象。Plusは順次提供。EEA・英国・スイスにも拡大。Enterprise等の組織利用はワークスペース資格や管理者設定を確認。', japanStatus: 'conditional',
-    sources: [openaiCountry, openaiJapan, openaiPlans, s('Dotsの年齢・対象プラン・組織条件', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'), s('Plusと提供地域の拡大', 'https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/'), s('PlusのDotsを支えるモデル', chatgptDotsSystemCardUrl)],
+    sources: [openaiCountry, openaiJapan, openaiPlans, s('Dotsの年齢・対象プラン・組織条件', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'), s('Plusと提供地域の拡大', 'https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/'), s('PlusのDotsを支えるモデル', chatgptDotsSystemCardUrl), s('Dotsの専用メールと返信先', chatgptDotsEmailUrl)],
   },
   muse: {
     country: '米国', countryNote: 'Meta Platformsの本社は米国Menlo Park。常時稼働する専用VMの所在地を示す表示ではない。',

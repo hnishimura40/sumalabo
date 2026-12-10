@@ -1,4 +1,4 @@
-import {chatgptDotsUrl,geminiLiveModelsUrl,claudeAppleWatchUrl,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
+import {chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,claudeAppleWatchUrl,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
 
 // Individual accounts in Japan. No trials, API credits, external plugins or student offers.
 // Shared product negatives retain their scope/evidence in ai-featured-guide.ts.
@@ -85,7 +85,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    research:yes('Plus以上：Deep Researchの枠を拡大',chat),
    image:yes('Plus以上：画像生成の利用枠を拡大',chat),
    voice:yes('Go・Plus以上：音声会話の枠を拡大',chat),
-   automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。Plusは順次提供',chatgptDotsUrl),
+   automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。専用メールはProなどに順次提供',chatgptDotsEmailUrl),
   },
   claude:{...capabilityFacts.claude,
    files:yes('Pro以上：使用量を拡大。Sheets・Whiteboardsも利用可（ベータ）',claude),
