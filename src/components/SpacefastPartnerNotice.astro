@@ -3,18 +3,20 @@
 // 下の「携帯キャンペーンを比較」の帯（.campaign-entry、src/styles/homepage.css）と同じ作り・同じ幅にそろえる。
 // 枠全体のリンク先はサイト内の案内記事。トップページには広告リンクを置かない（広告ボタンは記事側の SpacefastCTA）。
 // 写真は帯の右側に、日本語ページの見出し「AIで作ったものを ネットに公開。」を横長に切り出して出す。
-// スマホ幅は写真の枠が縦長になるため、ロゴと見出しが入る切り出し版（-pc-crop）に替える。
+// 帯の写真は見出しだけを切り出し、右側は背景色をのばしてある（右端で文字が切れないように）。
+// スマホ幅は写真の枠の形が幅ごとに変わるため、見出しのまわりを無地の背景にぼかした版（-band-sm）を
+// 枠いっぱいに縮めて（contain）出し、余白は同じ背景色で埋める。どの幅でも見出しが欠けない。
 const articleHref = "/articles/202611-automattic-spacefast-chatgpt-claude/";
 ---
 <a class="campaign-entry partner-band" href={articleHref} aria-labelledby="partner-band-title">
   <span class="campaign-entry-copy">
     <strong id="partner-band-title">Spacefastに、<wbr />すまラボ読者向け<wbr />ページが登場</strong>
-    <small><span class="partner-band-label">提携のお知らせ</span>AIで作ったページやアプリを公開できる、日本語の案内ページです</small>
+    <small><span class="partner-band-label">提携のお知らせ</span>AIで作ったページやアプリを公開できるサービスの案内</small>
   </span>
   <span class="campaign-entry-action">料金と使い方を見る <span aria-hidden="true">→</span></span>
   <span class="campaign-entry-art partner-band-art" aria-hidden="true">
     <picture>
-      <source media="(max-width: 720px)" srcset="/images/partners/spacefast-sumalabo-ja-pc-crop.webp" width="1080" height="714" />
+      <source media="(max-width: 720px)" srcset="/images/partners/spacefast-sumalabo-ja-band-sm.webp" width="430" height="232" />
       <img src="/images/partners/spacefast-sumalabo-ja-band.webp" alt="" width="560" height="112" loading="lazy" decoding="async" />
     </picture>
   </span>
@@ -51,8 +53,13 @@ const articleHref = "/articles/202611-automattic-spacefast-chatgpt-claude/";
   }
 
   @media (max-width: 720px) {
+    .partner-band-art {
+      background: #403e4d;
+    }
+
     .partner-band-art img {
-      object-position: left top;
+      object-fit: contain;
+      object-position: center;
     }
   }
 </style>
