@@ -9,6 +9,7 @@ interface Props {
   mood?: string;
   name?: string;
   avatarSrc?: string;
+  loading?: "eager" | "lazy";
 }
 
 const props = Astro.props;
