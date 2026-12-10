@@ -1,8 +1,10 @@
 ---
 // トップの「すまラボの動画」の棚（2026-12-10）。動画は src/data/videos.ts の一覧から新しい順に最大3本。
-// 3本に満たないときは、残りの枠に「チャンネルを見る」の札を置き、横幅を使い切る。
+// 3本に満たないときは、残りの枠にチャンネルの札（ChannelPromo）を置き、横幅を使い切る。
+// 3本以上で札が棚に入らないときは、同じ内容を棚の下に細い帯で出す。
 // PC・タブレットは横に3列。スマホ幅は横スクロールにして、次の札が少し見えるようにする。
 import { sumalaboChannel, videos } from "../../data/videos";
+import ChannelPromo from "./ChannelPromo.astro";
 import VideoPlayer from "./VideoPlayer.astro";
 
 const MAX = 3;
@@ -29,17 +31,11 @@ const channelSpan = Math.max(1, MAX - shown.length);
       ))}
       {shown.length < MAX && (
         <li class="video-card video-card--channel" style={`--span:${channelSpan}`}>
-          <a href={sumalaboChannel.url} rel="noopener" target="_blank">
-            <span class="video-channel-mark" aria-hidden="true"></span>
-            <span class="video-channel-copy">
-              <strong>すまラボのYouTubeチャンネル</strong>
-              <span>スマホ・AI・ガジェットを実際に試した動画を、順に公開しています。</span>
-            </span>
-            <span class="video-channel-action">チャンネルを見る <span aria-hidden="true">→</span></span>
-          </a>
+          <ChannelPromo variant="card" />
         </li>
       )}
     </ul>
+    {shown.length >= MAX && <ChannelPromo variant="band" />}
   </section>
 )}
 
@@ -63,8 +59,7 @@ const channelSpan = Math.max(1, MAX - shown.length);
     line-height: 1.25;
   }
 
-  .video-shelf-more,
-  .video-channel-action {
+  .video-shelf-more {
     color: var(--home-accent, #00665c);
     font-size: .875rem;
     font-weight: 750;
@@ -72,8 +67,7 @@ const channelSpan = Math.max(1, MAX - shown.length);
     text-decoration: none;
   }
 
-  .video-shelf-more:hover,
-  .video-card--channel a:hover .video-channel-action {
+  .video-shelf-more:hover {
     text-decoration: underline;
   }
 
@@ -120,67 +114,6 @@ const channelSpan = Math.max(1, MAX - shown.length);
     grid-column: span var(--span, 1);
   }
 
-  .video-card--channel a {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: "mark copy" "mark action";
-    align-content: center;
-    gap: .35rem 1rem;
-    height: 100%;
-    min-height: 100%;
-    padding: clamp(14px, 2vw, 28px);
-    border-radius: var(--home-radius, 8px);
-    background: var(--home-band, #e5f1ed);
-    color: var(--fg);
-    text-decoration: none;
-    box-sizing: border-box;
-  }
-
-  .video-card--channel a:focus-visible {
-    outline: 2px solid var(--fg);
-    outline-offset: 3px;
-  }
-
-  .video-channel-mark {
-    grid-area: mark;
-    display: grid;
-    place-items: center;
-    align-self: center;
-    width: 3.25rem;
-    height: 2.25rem;
-    border-radius: .55rem;
-    background: #b4232b;
-  }
-
-  .video-channel-mark::before {
-    content: "";
-    margin-left: .16rem;
-    border-block: .42rem solid transparent;
-    border-left: .66rem solid #fff;
-  }
-
-  .video-channel-copy {
-    grid-area: copy;
-    display: grid;
-    gap: .2rem;
-  }
-
-  .video-channel-copy strong {
-    font-size: clamp(1rem, 1.6vw, 1.25rem);
-    font-weight: 800;
-    line-height: 1.35;
-  }
-
-  .video-channel-copy span {
-    color: var(--fg-mid);
-    font-size: .875rem;
-    line-height: 1.55;
-  }
-
-  .video-channel-action {
-    grid-area: action;
-  }
-
   @media (max-width: 720px) {
     .video-shelf-list {
       display: flex;
@@ -199,13 +132,6 @@ const channelSpan = Math.max(1, MAX - shown.length);
     .video-card {
       flex: 0 0 78%;
       scroll-snap-align: start;
-    }
-
-    .video-card--channel a {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "mark" "copy" "action";
-      align-content: center;
-      justify-items: start;
     }
   }
 </style>

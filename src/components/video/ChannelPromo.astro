@@ -1,0 +1,297 @@
+---
+// すまラボのYouTubeチャンネルの案内（2026-12-10）。
+// variant="card" … 動画の棚で、動画が3本に満たないときに残りの枠へ置く札。
+// variant="band" … 動画が3本以上で札が棚から消えたとき、棚の下に出す細い帯。
+// どちらもチャンネルのバナーを背景に敷き、暗い膜を重ねて文字を読めるようにする。
+// 札は常に暗い地なので、ボタンや文字の色は明るい表示・暗い表示で変えない。
+import { nextUpcoming, sumalaboChannel } from "../../data/videos";
+
+interface Props {
+  variant?: "card" | "band";
+}
+
+const { variant = "card" } = Astro.props;
+// 「すまラボ」と【…】の間でだけ折り返す
+const [nameMain, nameSub = ""] = sumalaboChannel.name.split(/(?=【)/);
+---
+
+<div class:list={["channel-promo", `channel-promo--${variant}`]}>
+  <div class="channel-promo-media">
+  <img
+    class="channel-promo-banner"
+    src={sumalaboChannel.banner}
+    srcset={`${sumalaboChannel.bannerSmall} 640w, ${sumalaboChannel.banner} 1280w`}
+    sizes={variant === "band" ? "1280px" : "(max-width: 720px) 78vw, 760px"}
+    width="1280"
+    height="212"
+    alt=""
+    loading="lazy"
+    decoding="async"
+  />
+  </div>
+  <div class="channel-promo-body">
+    <img class="channel-promo-avatar" src={sumalaboChannel.avatar} width="96" height="96" alt="" loading="lazy" decoding="async" />
+    <div class="channel-promo-copy">
+      <p class="channel-promo-name">{nameMain}<wbr /><span>{nameSub}</span></p>
+      <p class="channel-promo-tagline">{sumalaboChannel.tagline}</p>
+      {nextUpcoming && <p class="channel-promo-next">次回：{nextUpcoming.title}</p>}
+    </div>
+    <div class="channel-promo-actions">
+      <a class="channel-promo-subscribe" href={sumalaboChannel.subscribeUrl} rel="noopener" target="_blank">チャンネル登録</a>
+      <a class="channel-promo-view" href={sumalaboChannel.url} rel="noopener" target="_blank">チャンネルを見る <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .channel-promo {
+    --promo-bg: #0c3845;
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--home-radius, 8px);
+    background: var(--promo-bg);
+    color: #fff;
+    isolation: isolate;
+  }
+
+  .channel-promo-media {
+    position: relative;
+  }
+
+  .channel-promo-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  /* バナーの上に暗い膜。下側は地の色へなじませ、その上に文字を置く */
+  .channel-promo-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(4 22 28 / .18) 0%, rgb(4 22 28 / .3) 55%, var(--promo-bg) 100%);
+    pointer-events: none;
+  }
+
+  .channel-promo-body {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "avatar copy actions";
+    align-items: center;
+    align-self: center;
+    gap: .55rem 1rem;
+    margin-top: -1rem;
+    padding: 0 clamp(14px, 2vw, 24px) clamp(14px, 2vw, 22px);
+  }
+
+  .channel-promo-avatar {
+    grid-area: avatar;
+    align-self: start;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0;
+    border: 2px solid rgb(255 255 255 / .9);
+    border-radius: 50%;
+    background: #eaf6f3;
+  }
+
+  .channel-promo-copy {
+    grid-area: copy;
+    display: grid;
+    gap: .25rem;
+    min-width: 0;
+  }
+
+  .channel-promo-copy p {
+    margin: 0;
+  }
+
+  .channel-promo-name {
+    font-size: clamp(1rem, 1.45vw, 1.15rem);
+    font-weight: 850;
+    line-height: 1.35;
+  }
+
+  .channel-promo-name span {
+    white-space: nowrap;
+  }
+
+  .channel-promo-tagline {
+    color: rgb(255 255 255 / .9);
+    font-size: .875rem;
+    line-height: 1.6;
+  }
+
+  .channel-promo-next {
+    justify-self: start;
+    max-width: 100%;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / .12);
+    color: #fff;
+    font-size: .8125rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .channel-promo-actions {
+    grid-area: actions;
+    display: grid;
+    justify-items: center;
+    gap: .45rem;
+  }
+
+  .channel-promo-subscribe {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 1.15rem;
+    border-radius: 999px;
+    background: #cc0000;
+    color: #fff;
+    font-size: .9375rem;
+    font-weight: 800;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .channel-promo-subscribe:hover {
+    background: #a80000;
+  }
+
+  .channel-promo-view {
+    color: #c9f0e8;
+    font-size: .8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .channel-promo-view:hover {
+    text-decoration: underline;
+  }
+
+  .channel-promo a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  /* 細い帯：バナーは左側の模様だけを敷く（中央のロゴは文字と重なるので見せない） */
+  .channel-promo--band {
+    height: auto;
+    margin-top: 12px;
+  }
+
+  .channel-promo--band .channel-promo-banner {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: auto;
+    min-width: 340%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+  }
+
+  .channel-promo--band {
+    grid-template-rows: auto;
+  }
+
+  .channel-promo--band .channel-promo-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .channel-promo--band .channel-promo-media::after {
+    background: linear-gradient(90deg, rgb(4 22 28 / .55), rgb(4 22 28 / .35));
+  }
+
+  .channel-promo--band .channel-promo-body {
+    margin-top: 0;
+    padding: 12px clamp(14px, 2vw, 22px);
+  }
+
+  .channel-promo--band .channel-promo-avatar {
+    align-self: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .channel-promo--band .channel-promo-copy {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: .15rem 1rem;
+  }
+
+  .channel-promo--band .channel-promo-tagline {
+    grid-column: 1;
+  }
+
+  .channel-promo--band .channel-promo-next {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: start;
+  }
+
+  .channel-promo--band .channel-promo-actions {
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (max-width: 720px) {
+    .channel-promo-body {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "avatar" "copy" "actions";
+      align-items: start;
+      align-self: start;
+      margin-top: -1.6rem;
+    }
+
+    .channel-promo-avatar {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .channel-promo-name {
+      font-size: .9375rem;
+    }
+
+    .channel-promo-tagline {
+      font-size: .8125rem;
+    }
+
+    .channel-promo-actions {
+      grid-template-columns: auto auto;
+      justify-content: start;
+      align-items: center;
+      gap: .9rem;
+    }
+
+    .channel-promo--band .channel-promo-body {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: "avatar copy" "actions actions";
+      margin-top: 0;
+    }
+
+    .channel-promo--band .channel-promo-avatar {
+      align-self: start;
+    }
+
+    .channel-promo--band .channel-promo-copy {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .channel-promo--band .channel-promo-next {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+</style>
