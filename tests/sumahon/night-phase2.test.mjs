@@ -320,14 +320,33 @@ test("night refinement binds the topic to this run and publishing requires eight
   const images = path.join(root, "public", "images", "articles", slug);
   mkdirSync(articles, { recursive: true });
   mkdirSync(images, { recursive: true });
-  const mdx = path.join(articles, `${slug}.mdx`);
+  const mdx = path.join(articles, slug + ".mdx");
+  const plan = path.join(root, "drafts", "refinement", slug, "slide_plan.md");
+  mkdirSync(path.dirname(plan), { recursive: true });
+  const wideClass = " article-wide-block";
   const sections = Array.from({ length: 8 }, (_, index) => {
-    const image = `slide0${index + 1}-caption.webp`;
+    const image = "slide0" + (index + 1) + "-caption.webp";
     writeFileSync(path.join(images, image), "fixture");
-    return `<section class="article-slide-section article-wide-block"><figure><img src="/images/articles/${slug}/${image}" /></figure></section>`;
+    return '<section class="article-slide-section' + (index === 2 ? wideClass : "") + '">' +
+      '<p class="slide-intro">導入</p><figure class="article-slide-figure"><img width="1280" height="1600" src="/images/articles/' + slug + '/' + image + '" /></figure>' +
+      '<div class="slide-reading-note">補足</div></section>';
   });
-  writeFileSync(mdx, sections.join("\n"));
+  const layoutPlan = sections.map((_, index) => "## slide0" + (index + 1) + "\n- 表示: " + (index === 2 ? "比較表" : "通常")).join("\n");
+  const heading = "## 本文\n";
+  writeFileSync(plan, layoutPlan);
+  writeFileSync(mdx, heading + sections.join("\n"));
   assert.doesNotThrow(() => verifyEightBodyFigures(slug, root));
+  writeFileSync(mdx, heading + sections.join("\n").replace(wideClass, ""));
+  assert.throws(() => verifyEightBodyFigures(slug, root), /body_figure_layout_mismatch:slide03/);
+  writeFileSync(mdx, heading + sections.join("\n").replace('class="article-slide-section"', 'class="article-slide-section article-wide-block"'));
+  assert.throws(() => verifyEightBodyFigures(slug, root), /body_figure_layout_mismatch:slide01/);
+  writeFileSync(mdx, heading + sections.join("\n").replace('height="1600"', 'height="900"'));
+  assert.throws(() => verifyEightBodyFigures(slug, root), /body_figure_layout_markup:slide01/);
+  writeFileSync(mdx, sections.join("\n"));
+  assert.throws(() => verifyEightBodyFigures(slug, root), /body_figure_layout_heading_missing:slide01/);
+  writeFileSync(mdx, heading + sections.join("\n"));
+  writeFileSync(plan, layoutPlan.replace("- 表示: 通常", ""));
+  assert.throws(() => verifyEightBodyFigures(slug, root), /body_figure_layout_plan_invalid:slide01/);
   writeFileSync(mdx, sections.slice(0, 7).join("\n"));
   assert.throws(() => verifyEightBodyFigures(slug, root), /eight_numbered_body_figures_required/);
   writeFileSync(mdx, [...sections.slice(0, 7), sections[6]].join("\n"));

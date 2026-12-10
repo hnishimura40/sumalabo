@@ -41,6 +41,7 @@ X本投稿と記事URLリプライの二段階記録は外側の副契約です�
 
 1. 外側ラッパーは `data/automation/scout-picked.json` の今回の選定1件について、公式調査、論点選定、下書き、最低2回のレビュー、最終稿、図解設計を独立したCodex実行で順に完了済みです。渡されたslugの `logs/article/<slug>.state.json` と `drafts/refinement/<slug>/` の6成果物を確認し、`node scripts/automation/phase-a-orchestrator.mjs --slug <slug>` で `save_drafts` から再開する。スカウト・本文工程をやり直したり、別のslugを作ったりしない。一次情報の不足・本文と図解設計の矛盾があれば失敗handoffに記録して停止する。
 2. 夜間記事は従来のv3を使う。30秒欄4項目と本文の番号付き図解8枚を配置し、サムネイルは別に1枚使う。本文には `article-slide-section` を図解ごとに1つ置き、その図解と短い読者向け説明を対応させる。
+   - `slide_plan.md` の各本文図の `- 表示: 通常` または `- 表示: 比較表` に合わせて配置する。通常の縦長図はh2の下で `<section class="article-slide-section">`、比較表を描いた画像は `<section class="article-slide-section article-wide-block">` を使う。比較写真・手順・対比イラストは通常扱い。画像の実寸を `width` と `height` に入れ、captionと読み取りの補足を保つ。スマホ用に画像を複製しない。表示区分は記事組み立て用の記録として扱い、画像には描かない。画像検品では実画像が行・列を読む比較表かも確かめ、設計と異なる場合は表示区分を実画像に合わせる。
 3. 画像工程は、この親Codex自身のbuilt-in ImageGenで直接実行する。画像生成用Codexは入れ子起動しない。読み取り専用の `node scripts/automation/codex-image-stage.mjs --slug <slug> --prompt-only --only <図ID>` で取得した各jobの `prompt` と `referenced_image_paths` をセットでImageGenに渡す。`generate_images`のNEXT ACTIONは、親への作業依頼であって失敗・人待ちではない。正本、実寸、SHA、生成元と時刻をcodex-images.jsonに記録し、`--advance generate_images`で実画像を再照合する。使用量が返らない場合は理由だけ記録する。過去の入れ子タイムアウトは直接ツールを飛ばす理由にしない。直接ツールが実際に失敗した場合だけ定義済みfallback条件で工房退避し、発動条件を報告する。
 4. 本文図は1枚につき一つの問い・比較・手順を見せる。道具は机上や傍らに置き、人物の視線や姿勢で意味が通る構図を優先する。操作が必要なときは片手で軽く添える。難しい握り、両手の別動作、指を組む・数えるポーズ、手のクローズアップを避ける。
 5. 五層検品と身体構造検品では、表紙・本文図の人物ごとに左右の肩から各手首まで見える輪郭を別々にたどる。腕や袖が融合していれば、手指が自然でも構造破綻とする。手が見える画像は、元画像と手元の拡大を用いた別セッションの二段検品も実行する。明確な異常は `needs_revision` とする。画像ごとに、初回の独立検品と必要な手元クロップ検品の指摘をそろえた後、不合格になった画像だけを、初回生成とは別に1枚につき最大3回描き直す。合格済みの画像は維持し、描き直すごとに独立再検品する。合格でその画像の描き直しを終える。
@@ -48,7 +49,7 @@ X本投稿と記事URLリプライの二段階記録は外側の副契約です�
    - 誤字や事実との矛盾を直す場合は、確認済みの数値・条件・因果を使い、説明に不要な文字と矢印を減らす。文字の修正でも不要なジェスチャーを足さない。図番号、見出しに対応する要点、演出ブロックの衣装・背景を保つ。サムネイルは体験図の要件を適用し、周囲の人物の腕と手も再検品する。
    - 再生成も同じコマンドに `--correction "<その図の指摘と直す構図>"` を付け、図ごとに返った `prompt` と `referenced_image_paths` をセットでImageGenに渡す。原因の除去に必要な構図・ポーズの変更を、元の図解設計の構図・ポーズより優先する。
    - 修正した図の番号・指摘・直した構図・生成元・SHAを検品記録と画像manifestに反映する。差し替えた画像とWebPを再確認し、事実・文字・キャラクター・クロップの既存検品を同じ条件で通す。各版のSHAと検品結果を画像ごとに残す。同じ版の再検品は描き直し回数に含めない。不合格が続く場合は最新の指摘をもとに構図や動作を変えて残りの回数で描き直し、3回目の描き直し後も不合格なら該当箇所をhandoffに残して公開へ進まない。
-6. ビルド後、`npm run sumalabo:gate -- --slug <slug> --stage workspace`、事実確認、Markdown残存検査、秘密情報検査をすべて通す。workspace段階は本文・画像・OGPを検査する。Gitへのコミット保全は外側ラッパーがコミット後、push前に`--stage full`で必ず検査する。
+6. ビルド前に `node scripts/automation/phase-a-outer-publish.mjs --slug <slug> --check-eight-body-figures` を実行し、図解設計の表示欄とMDXの表示クラスを照合し、指摘があれば該当箇所を修正する。ビルド後、`npm run sumalabo:gate -- --slug <slug> --stage workspace`、事実確認、Markdown残存検査、秘密情報検査をすべて通す。workspace段階は本文・画像・OGPを検査する。Gitへのコミット保全は外側ラッパーがコミット後、push前に`--stage full`で必ず検査する。
 7. 記事・図解・サムネイルの表や帳票には、題材に合い読みやすい配色を使える。Phase Aでは表の事実・表記・可読性を検品し、塗りつぶし、色帯、黒以外の文字色だけを理由に再生成や公開停止をしない。外側ラッパーは、ビルド済み記事のHTML表を専用runner上のヘッドレスChromiumで `docs/table-theme-qa.md` に従って検査する。子Codexから対話ブラウザへの接続は求めない。
 8. `phase-a-orchestrator.mjs`を最後まで進め、公開アセット候補と記事本文をworkspaceへ置き、`logs/article/<slug>.publish-handoff.json`を生成する。Git操作はしない。
 

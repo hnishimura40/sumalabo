@@ -48,7 +48,7 @@ import CharacterBubble from "../../src/components/article/CharacterBubble.astro"
 
 ## 既存ルールとの関係
 
-- 図解スライド（`article-slide-section` + `slide-reading-note`）の書式は **従来どおり**（CLAUDE.md 準拠）。v3 コンポーネントはそれを置き換えない（併用する）
+- 図解スライド（`article-slide-section` + `slide-reading-note`）は CLAUDE.md の「図解スライドを記事に入れる場合のルール」に従う。通常の縦長図はPCで2列、比較表の画像は全幅で表示する
 - 確度の 3 区分（facts / claims / uncertain）は editorial_selection.md の区分と一致させ、Callout kind と 1:1 で対応させる
 - 参考情報セクション（`## 参考情報`・URL 2 件以上）は従来どおり必須（finalize の preview verify が要求）
 - 禁則チェック・gate・build の通過条件は変更なし
