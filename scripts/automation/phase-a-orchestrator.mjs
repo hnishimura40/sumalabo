@@ -43,6 +43,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "..");
 const STUB = process.env.ORCH_STUB === "1"; // テスト: script ステップを no-op 化
 const MAX_ATTEMPTS = 2;
+const MAX_TARGETED_IMAGE_RETRIES = 3;
 const FRESHNESS_DAYS = 7;
 
 export function hasIdentityAnchorMismatch(issueText = "") {
@@ -349,7 +350,7 @@ export function assistedInstruction(state, step, { nightRefinement = false } = {
     generate_images: NIGHT_ENVIRONMENT.codex.imageTransport === "codex_builtin_imagegen"
       ? `この親Codex自身のbuilt-in ImageGenを直接使う。imagegenスキルを読み、node scripts/automation/codex-image-stage.mjs --slug ${slug} --prompt-only --only <図ID> で図ごとの指示を取得する。各jobのpromptとreferenced_image_pathsを組でそのまま渡す。--prompt-onlyは読み取り専用。画像生成CLIや別のCodexを入れ子起動しない。assets/characters/himari-canonical.pngとlabomaru-canonical.pngを実見して参照し、本文slide01〜slide08と別thumbnailを各1枚生成する。画像内の日本語も一枚絵で生成し、文字の後乗せは禁止。既存の生成済み画像はハッシュ照合して維持し、未生成・要修正分だけを作る。PNGをD:/downloads/sumalabo-codex/${slug}/へ原本保全して保存する。実際の出力寸法を記録し、比率は引き伸ばさず後段のWebP変換で整える。logs/article/${slug}.codex-images.jsonへslug、transport=codex_builtin_imagegen、outputs（各id/path/width/height/sha256/bytes）、実際の生成元と時刻を記録する。使用量をツールが返さない場合は未取得理由を記し、数値を推測しない。--advance generate_imagesは全画像の実体とハッシュを再検査する。独立検品・身体構造・別セッション手クロップ検品は後段で必ず実行し、自己検品を独立合格扱いしない。直接ツールの実エラー時だけrecordFallbackで定義済み条件を記録し工房退避を試みる。過去の入れ子timeoutだけを理由に直接ImageGenを飛ばさない。`
       : `Codex execの退避条件をlogs/article/${slug}.image-fallback.jsonで確認し、正本2枚と演出ブロックを維持して未生成・要修正分だけを工房で生成する。衣装・小道具・ポーズ・背景の変化をキャラ不一致の理由にしない。実画像とハッシュをcodex-images.jsonへ記録してから--advance generate_imagesで続行する。`,
-    factcheck_images: `logs/article/${slug}.codex-images.json に記録された画像を1枚ずつ Read し、slide_plan と突き合わせて数値・固有名詞・誤字・ブランド表記を検査。**キャラ破綻は認識アンカー（ひまり=金髪サイドテール・顔立ち・頭身／らぼまる=白い卵型ボディ・黄緑アンテナ1本・胸のハートボタン・青い首輪バンド・左右の青い耳ビレ）だけで判定**。耳ビレが正本より短い・丸い傾向は warning として監視し、別キャラ化していなければ pass のまま。服・小道具・ポーズ・背景の違いは破綻ではない。**演出ブロックと照合し、衣装・小道具・ポーズ・背景が記事テーマを体験として表しているかを warning 観察項目にする。弱くても公開停止はしないが改善点を記録する。** 結果を logs/article/${slug}.factcheck.json に保存:\n  { "pass": true|false, "regenerate": [{"which":"slide06","reason":"..."}], "slides": [{"src":"D:/downloads/xxx.png","name":"slide01-xxx.webp"}...], "thumbnail": {"src":"D:/downloads/yyy.png"}, "performanceFit": "themed" | "weak_warning" }\n日本語誤字または認識アンカー不一致は、--advance 時に Codex の対象1回修正を自動実行する。修正後も不合格なら工房チャットへ自動退避する。演出が弱いだけなら warning とし、Hiroの実物レビューへ回す。不合格は該当のみ最大2回。pass 時は slides/thumbnail のマッピングが logs/article/${slug}.images.json にコピーされる。`,
+    factcheck_images: `logs/article/${slug}.codex-images.json に記録された画像を1枚ずつ Read し、slide_plan と突き合わせて数値・固有名詞・誤字・ブランド表記を検査。**キャラ破綻は認識アンカー（ひまり=金髪サイドテール・顔立ち・頭身／らぼまる=白い卵型ボディ・黄緑アンテナ1本・胸のハートボタン・青い首輪バンド・左右の青い耳ビレ）だけで判定**。耳ビレが正本より短い・丸い傾向は warning として監視し、別キャラ化していなければ pass のまま。服・小道具・ポーズ・背景の違いは破綻ではない。**演出ブロックと照合し、衣装・小道具・ポーズ・背景が記事テーマを体験として表しているかを warning 観察項目にする。弱くても公開停止はしないが改善点を記録する。** 結果を logs/article/${slug}.factcheck.json に保存:\n  { "pass": true|false, "regenerate": [{"which":"slide06","reason":"..."}], "slides": [{"src":"D:/downloads/xxx.png","name":"slide01-xxx.webp"}...], "thumbnail": {"src":"D:/downloads/yyy.png"}, "performanceFit": "themed" | "weak_warning" }\n--advance では不合格画像だけを画像ごとに初回とは別に最大3回修正し、各版を独立再検品する。3回後も不合格なら工房チャットへ退避する。演出が弱いだけなら warning とし、Hiroの実物レビューへ回す。pass 時は slides/thumbnail のマッピングが logs/article/${slug}.images.json にコピーされる。`,
     write_mdx: `final_article を MDX 化（frontmatter 12キー / lead-first / 禁則語なし）→ content/articles/${slug}.mdx。**docs/general_reader_explainer_policy.md を維持し、MDX化で専門語の初出説明や30秒欄4項目を削らない。editorial_selectionの『読者翻訳設計』は検査には使うが、公開MDXへ貼らない。スカウト元、コピー可能、生成・自動公開・veto・内部用prompt等の工程文言は一切出さない。** category は「${state.category?.name || "ニュースをかみくだく"}」。当サイトの実体験・検証を軸にした記事は「やってみた・検証」（hands-on）に分類する。前記事への内部リンクがテーマ上自然なら本文に入れる。**収益記事(モバイルバッテリー比較 /articles/power-bank-comparison/・USB-C充電器比較 /articles/usb-c-charger-comparison/・リコール確認 /articles/power-bank-recall-check/)への文脈リンクは、本文が実際にそのトピックに触れたときだけ自然な一文で1本まで（言及が無ければ入れない・宣伝臭NG）。記事末尾の関連ガイドカードは自動表示されるので本文の手動リンクは重複させない。定義: data/related-guides.json。**
   **publishAt は実公開見込み時刻を入れる（2026-07-14・一覧順ずれ防止）**: 固定の朝時刻（08:00 等）をデフォルトにしない。完走型なら「今」に近い時刻、後で公開予定なら公開予定時刻。未来にすると build から除外され、他記事より古いと一覧で最上位に来ない。**公開直前（Phase B deploy 前）に \`npm run normalize:publish-at -- --slug ${slug}\` を実行して実公開時刻へ自動補正し、その変更を build→commit に含めて deploy する。**
   **タイトルは「感情に刺す主タイトル＋やさしく整理するサブ」で組む（2026-07-14 バズ強化・第一候補）:**
@@ -374,7 +375,7 @@ export function assistedInstruction(state, step, { nightRefinement = false } = {
     map.chatgpt_turn6_slideplan=`${dir}/slide_plan.md を作る。本文図は0〜1枚とサムネ1枚。図が不要ならサムネのみ。見出しは ## thumbnail と任意の ## slide01 を使い、slide02以降は作らない。## 演出ブロック に衣装・小道具・ポーズ・背景・表情・演出根拠・日付型判定・主要モチーフ・直近10記事類型チェックを具体化する。サムネ節には感情・行動・場面・手の動作を独立して記し、キャラクター正本と文字の一枚絵生成を維持する。`;
   }
   map.chatgpt_turn6_slideplan += `\n**演出ブロックの追加必須欄**: \`手・小道具\` は「壊れにくい手を自然に描く」を既定にする。自然な構図を優先し、手を隠すことを既定にしない。開いた手・軽く添える手を優先し、手は小さめ・遠め、動作する手は片手だけ、もう片方は体側で自然に休ませる。物を強く握る、両手で別々の動作をする、指を複雑に組む・数える、手のクローズアップは避ける。小道具が不可欠な場合だけ片手で軽く持つ。手を消すためだけの後ろ手・机の陰・フレームアウトは使わない。テーマ衣装・小道具・姿勢・視線・背景を削らず、標準衣装・棒立ちへ退避しない。\`表情\` も記事の感情トーンから自動導出する。身体構造は、ひまり=腕/手/脚各2、らぼまる=腕・手・脚・足が左右各1つ（追加突起はアンテナ1本と左右の耳ビレのみ、腕は短く・太く・丸い）を前提にする。`;
-  map.factcheck_images += `\n**身体構造は認識アンカーとは別の公開ブロック項目**: 手がある画像は手の本数と指を最初に確認し、形・比率・付け根も見る。ひまりは腕/手/脚各2、らぼまるは腕・手・脚・足が左右各1つで、追加突起はアンテナ1本と左右の耳ビレだけ。余分な手・腕、重複、顔の破綻、物体との融合、腕・脚の不自然な長さ/細さ、触手状・ホース状・急なS字、付け根や関節の破綻は needs_revision。日本語誤字・アンカー不一致と同様に、対象画像だけCodexで1回再生成して再検品する。`;
+  map.factcheck_images += `\n**身体構造は認識アンカーとは別の公開ブロック項目**: 手がある画像は手の本数と指を最初に確認し、形・比率・付け根も見る。ひまりは腕/手/脚各2、らぼまるは腕・手・脚・足が左右各1つで、追加突起はアンテナ1本と左右の耳ビレだけ。余分な手・腕、重複、顔の破綻、物体との融合、腕・脚の不自然な長さ/細さ、触手状・ホース状・急なS字、付け根や関節の破綻は needs_revision。日本語誤字・アンカー不一致と同様に、不合格の画像だけCodexで最大3回再生成し、各版を再検品する。`;
   const label=isAiV2(state)&&step.name==='chatgpt_turn6_slideplan'?'Turn6: slide_plan（本文図0〜1枚とサムネ）':step.label;
   if (nightRefinement) {
     return map[step.name].replace(/^ChatGPT「すまラボ台本」プロジェクトで新規チャットを開き、|^同チャットで /, "");
@@ -416,41 +417,63 @@ function onAdvance(state, stepName, resultPath) {
       const japaneseMismatch = /文字化け|誤字|脱字|表記|漢字|目.?自|未.?末|微.?徴|\$記号/i.test(issueText);
       const anchorMismatch = hasIdentityAnchorMismatch(issueText);
       const bodyStructureMismatch = /身体構造|四肢|手指|手の(?:左右|向き)|手が\d+本|腕が\d+本|余分な手|余分な腕|謎の手|重複.*(?:手|腕)|(?:手|腕).*重複|融合|触手|ホース状|にょき|S字|(?:腕|脚).*(?:長すぎ|細すぎ|不自然.*(?:長|細))|(?:付け根|関節).*(?:破綻|不自然)|不快.*シルエット|(?:同一キャラ|らぼまる|ひまり).*(?:複製|分身|2体|2人)/i.test(issueText);
-      if (japaneseMismatch || anchorMismatch || bodyStructureMismatch) {
-        const retryCount = state.steps.factcheck_images.data?.codexTargetedRetries || 0;
-        if (retryCount < 1) {
-          const targets = (fc.regenerate || []).map((entry) => entry.which || entry.id).filter(Boolean);
-          if (targets.length) {
-            const correction = (fc.regenerate || []).map((entry) => `${entry.which || entry.id}: ${entry.reason || "検品指摘を修正"}`).join(" / ");
-            if (NIGHT_ENVIRONMENT.codex.imageTransport === "codex_builtin_imagegen" && !STUB) {
-              state.steps.factcheck_images.data = {
-                ...(state.steps.factcheck_images.data || {}),
-                codexTargetedRetries: 1,
-                lastRetryAt: new Date().toISOString(),
-                builtinRetryTargets: targets,
-              };
-              saveState(state);
-              return { ok: false, reason: `builtin_targeted_retry_required: 親CodexのImageGenで対象だけ1回修正する。各対象に node scripts/automation/codex-image-stage.mjs --slug ${state.slug} --prompt-only --only <図ID> --correction "<該当図の指摘と直す構図>" を使い、返ったpromptとreferenced_image_pathsを組で渡す。manifestの実体・SHAを再検査した後に独立検品を再実行する。${correction}` };
-            }
-            const retry = spawnSync(process.execPath, [
-              path.join(ROOT, "scripts", "automation", "codex-image-stage.mjs"),
-              "--slug", state.slug,
-              "--only", targets.join(","),
-              "--correction", correction,
-            ], { cwd: ROOT, stdio: "inherit", env: process.env });
-            state.steps.factcheck_images.data = {
-              ...(state.steps.factcheck_images.data || {}),
-              codexTargetedRetries: 1,
-              lastRetryAt: new Date().toISOString(),
-            };
-            saveState(state);
-            if (retry.status === 0) {
-              return { ok: false, reason: "codex_targeted_retry_completed（独立した画像検品を再実行してから advance）" };
-            }
+      const findings = [...new Map((fc.regenerate || []).map(entry => [entry.which || entry.id, entry.reason])).entries()];
+      if (findings.some(([id]) => id)) {
+        const verified = verifyGeneratedManifest({
+          slug: state.slug,
+          planPath: path.join(ROOT, "drafts", "refinement", state.slug, "slide_plan.md"),
+          manifestFile: path.join(ROOT, "logs", "article", `${state.slug}.codex-images.json`),
+        });
+        if (!verified.ok) return verified;
+        const outputById = new Map(verified.manifest.outputs.map(output => [output.id, output]));
+        const step = state.steps.factcheck_images;
+        const previous = step.data || {};
+        const requestsByImage = { ...previous.targetedRetryRequestsByImage };
+        const targets = [];
+        const corrections = [];
+        for (const [id, reason] of findings) {
+          const output = outputById.get(id);
+          if (!output) return { ok: false, reason: `targeted_retry_unknown_image:${id || "missing"}` };
+          // A recheck of the same source returns the outstanding request.
+          // It does not consume another attempt until the replacement is present.
+          const legacyCount = previous.builtinRetryTargets?.length
+            ? Number(previous.builtinRetryTargets.includes(id))
+            : previous.codexTargetedRetries || 0;
+          const requests = requestsByImage[id] || Array(legacyCount).fill(null);
+          if (requests.at(-1) !== output.sha256) {
+            if (requests.length >= MAX_TARGETED_IMAGE_RETRIES) continue;
+            requestsByImage[id] = [...requests, output.sha256];
           }
+          const attempt = requestsByImage[id].length;
+          targets.push(id);
+          corrections.push(`${id}（${attempt}/${MAX_TARGETED_IMAGE_RETRIES}回目）: ${reason || "検品指摘を修正"}`);
         }
-        const condition = retryCount >= 1 || bodyStructureMismatch
-          ? "targeted_retry_exhausted"
+        if (!targets.length) {
+          const fallbackManifest = recordFallback(state.slug, "targeted_retry_exhausted", { source: resultPath });
+          return { ok: false, fallback: true, reason: "workshop_fallback_required:targeted_retry_exhausted", fallbackManifest };
+        }
+        const correction = corrections.join(" / ");
+        const builtin = NIGHT_ENVIRONMENT.codex.imageTransport === "codex_builtin_imagegen" && !STUB;
+        step.data = { ...previous, targetedRetryRequestsByImage: requestsByImage, lastRetryAt: new Date().toISOString() };
+        if (builtin) step.data.builtinRetryTargets = targets;
+        saveState(state);
+        if (builtin) {
+          return { ok: false, reason: `builtin_targeted_retry_required: 指定図だけ親CodexのImageGenで修正する。node scripts/automation/codex-image-stage.mjs --slug ${state.slug} --prompt-only --only <図ID> --correction "<指摘と直す構図>" で返るpromptとreferenced_image_pathsを組で渡す。実体・SHAを確認し独立再検品する。${correction}` };
+        }
+        const retry = spawnSync(process.execPath, [
+          path.join(ROOT, "scripts", "automation", "codex-image-stage.mjs"),
+          "--slug", state.slug,
+          "--only", targets.join(","),
+          "--correction", correction,
+        ], { cwd: ROOT, stdio: "inherit", env: process.env });
+        if (retry.status === 0) {
+          return { ok: false, reason: "codex_targeted_retry_completed（独立した画像検品を再実行してから advance）" };
+        }
+        const fallbackManifest = recordFallback(state.slug, "cli_abnormal_exit", { source: resultPath });
+        return { ok: false, fallback: true, reason: "workshop_fallback_required:cli_abnormal_exit", fallbackManifest };
+      }
+      if (japaneseMismatch || anchorMismatch || bodyStructureMismatch) {
+        const condition = bodyStructureMismatch ? "targeted_retry_exhausted"
           : (anchorMismatch ? "character_anchor_mismatch" : "japanese_text_mismatch");
         const fallbackManifest = recordFallback(state.slug, condition, { source: resultPath });
         return { ok: false, fallback: true, reason: `workshop_fallback_required:${condition}`, fallbackManifest };

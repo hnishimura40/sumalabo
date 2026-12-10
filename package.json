@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
-    "build": "astro build",
+    "build": "node scripts/automation/build-astro.mjs",
     "postbuild": "node scripts/ai-comparison-verify.mjs",
     "qa:table-theme": "node scripts/sumahon/table-theme-browser-qa.mjs",
     "test:table-theme": "node --test tests/sumahon/table-theme-browser-qa.test.mjs",

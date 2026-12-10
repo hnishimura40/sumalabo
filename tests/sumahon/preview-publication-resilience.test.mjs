@@ -1,3 +1,4 @@
+import { isAstroContentCacheRenameFailure } from "../../scripts/automation/build-astro.mjs";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync } from "node:fs";
 import os from "node:os";
@@ -120,4 +121,12 @@ test("night configuration declares the 10-minute HTTP budget and deployment poll
     httpMaxWaitSeconds: 600,
   });
   assert.equal(environment.pendingPublish.pathTemplate, "%USERPROFILE%\\.sumalabo\\state\\pending-publish.json");
+});
+
+test("only Astro's content-modules cache rename EPERM is eligible for a build retry", () => {
+  const error = String.raw`EPERM: operation not permitted, rename 'D:\work\runner\.astro\content-modules.mjs.tmp' -> 'D:\work\runner\.astro\content-modules.mjs'`;
+  assert.equal(isAstroContentCacheRenameFailure(error), true);
+  assert.equal(isAstroContentCacheRenameFailure(error.replace("EPERM", "ENOENT")), false);
+  assert.equal(isAstroContentCacheRenameFailure(error.replaceAll("content-modules", "other-file")), false);
+  assert.equal(isAstroContentCacheRenameFailure("Astro build: MDX compilation failed"), false);
 });
