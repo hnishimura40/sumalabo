@@ -1,0 +1,49 @@
+---
+// 記事の中の動画埋め込み（旧 SpacefastVideo）。動画は src/data/videos.ts の一覧から選ぶ。
+// 使い方: <ArticleVideo id="spacefast" /> か <ArticleVideo video={videoForArticle(slug)} />
+import type { SumalaboVideo } from "../../data/videos";
+import { getVideo } from "../../data/videos";
+import VideoPlayer from "./VideoPlayer.astro";
+
+interface Props {
+  id?: string;
+  video?: SumalaboVideo;
+}
+
+const video = Astro.props.video ?? (Astro.props.id ? getVideo(Astro.props.id) : undefined);
+if (Astro.props.id && !video) throw new Error(`ArticleVideo: 動画一覧に id="${Astro.props.id}" がありません`);
+const srcset = video?.poster ? `${video.thumbnail} 640w, ${video.poster} 1280w` : undefined;
+---
+
+{video && (
+  <figure class="article-video" data-pagefind-ignore="all">
+    <figcaption>
+      <strong>【動画】{video.title}</strong>
+      {video.hasAdLinks && <span>この動画には広告リンクが含まれます</span>}
+    </figcaption>
+    <VideoPlayer video={video} srcset={srcset} sizes="(min-width: 800px) 760px, 100vw" />
+  </figure>
+)}
+
+<style>
+  .article-video {
+    max-width: 760px;
+    margin: 0 0 var(--home-gap, 24px);
+    padding: clamp(.625rem, 2vw, 1rem);
+    border: 1px solid var(--line);
+    border-radius: var(--home-radius, 8px);
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .article-video figcaption {
+    display: grid;
+    gap: .2rem;
+    margin-bottom: .625rem;
+  }
+
+  .article-video figcaption span {
+    font-size: .875rem;
+    color: var(--fg-mid);
+  }
+</style>

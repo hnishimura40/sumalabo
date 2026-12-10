@@ -1,0 +1,211 @@
+---
+// トップの「すまラボの動画」の棚（2026-12-10）。動画は src/data/videos.ts の一覧から新しい順に最大3本。
+// 3本に満たないときは、残りの枠に「チャンネルを見る」の札を置き、横幅を使い切る。
+// PC・タブレットは横に3列。スマホ幅は横スクロールにして、次の札が少し見えるようにする。
+import { sumalaboChannel, videos } from "../../data/videos";
+import VideoPlayer from "./VideoPlayer.astro";
+
+const MAX = 3;
+const shown = videos.slice(0, MAX);
+const channelSpan = Math.max(1, MAX - shown.length);
+---
+
+{shown.length > 0 && (
+  <section class="video-shelf" aria-labelledby="video-shelf-title" data-pagefind-ignore="all">
+    <div class="video-shelf-head">
+      <h2 id="video-shelf-title">すまラボの動画</h2>
+      <a class="video-shelf-more" href={sumalaboChannel.url} rel="noopener" target="_blank">YouTubeで見る <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="video-shelf-list">
+      {shown.map((video) => (
+        <li class="video-card">
+          <VideoPlayer video={video} sizes="(max-width: 720px) 78vw, 420px" />
+          <div class="video-card-body">
+            <h3>{video.title}</h3>
+            <p>{video.blurb}</p>
+            {video.hasAdLinks && <small>広告リンクを含みます</small>}
+          </div>
+        </li>
+      ))}
+      {shown.length < MAX && (
+        <li class="video-card video-card--channel" style={`--span:${channelSpan}`}>
+          <a href={sumalaboChannel.url} rel="noopener" target="_blank">
+            <span class="video-channel-mark" aria-hidden="true"></span>
+            <span class="video-channel-copy">
+              <strong>すまラボのYouTubeチャンネル</strong>
+              <span>スマホ・AI・ガジェットを実際に試した動画を、順に公開しています。</span>
+            </span>
+            <span class="video-channel-action">チャンネルを見る <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      )}
+    </ul>
+  </section>
+)}
+
+<style>
+  .video-shelf {
+    margin: 0 0 var(--home-gap, 24px);
+  }
+
+  .video-shelf-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .75rem;
+  }
+
+  .video-shelf-head h2 {
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    font-weight: 850;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+  }
+
+  .video-shelf-more,
+  .video-channel-action {
+    color: var(--home-accent, #00665c);
+    font-size: .875rem;
+    font-weight: 750;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .video-shelf-more:hover,
+  .video-card--channel a:hover .video-channel-action {
+    text-decoration: underline;
+  }
+
+  .video-shelf-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--home-gap, 24px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .video-card {
+    min-width: 0;
+  }
+
+  .video-card-body {
+    display: grid;
+    gap: .2rem;
+    margin-top: .55rem;
+  }
+
+  .video-card h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+
+  .video-card p {
+    margin: 0;
+    color: var(--fg-mid);
+    font-size: .875rem;
+    line-height: 1.55;
+  }
+
+  .video-card small {
+    justify-self: start;
+    color: var(--fg-faint, var(--fg-mid));
+    font-size: .75rem;
+    line-height: 1.5;
+  }
+
+  .video-card--channel {
+    grid-column: span var(--span, 1);
+  }
+
+  .video-card--channel a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "mark copy" "mark action";
+    align-content: center;
+    gap: .35rem 1rem;
+    height: 100%;
+    min-height: 100%;
+    padding: clamp(14px, 2vw, 28px);
+    border-radius: var(--home-radius, 8px);
+    background: var(--home-band, #e5f1ed);
+    color: var(--fg);
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .video-card--channel a:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+
+  .video-channel-mark {
+    grid-area: mark;
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: 3.25rem;
+    height: 2.25rem;
+    border-radius: .55rem;
+    background: #b4232b;
+  }
+
+  .video-channel-mark::before {
+    content: "";
+    margin-left: .16rem;
+    border-block: .42rem solid transparent;
+    border-left: .66rem solid #fff;
+  }
+
+  .video-channel-copy {
+    grid-area: copy;
+    display: grid;
+    gap: .2rem;
+  }
+
+  .video-channel-copy strong {
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .video-channel-copy span {
+    color: var(--fg-mid);
+    font-size: .875rem;
+    line-height: 1.55;
+  }
+
+  .video-channel-action {
+    grid-area: action;
+  }
+
+  @media (max-width: 720px) {
+    .video-shelf-list {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .video-shelf-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .video-card {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+    }
+
+    .video-card--channel a {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "mark" "copy" "action";
+      align-content: center;
+      justify-items: start;
+    }
+  }
+</style>
