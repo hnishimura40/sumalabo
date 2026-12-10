@@ -531,16 +531,15 @@ npm run worktree:remove -- <worktree-path> --dry-run   # 判定だけ見る
 ### 必須構成（各図解 1 ブロック）
 
 ```mdx
-<section class="article-slide-section article-wide-block">
+<section class="article-slide-section">
   <p class="slide-intro">短い導入文 1 文（何を見る図か）</p>
   <figure class="article-slide-figure">
-    <img src="/images/articles/{slug}/figNN-name.png"
+    <img src="/images/articles/{slug}/slide01.webp"
          alt="図の内容を 1〜2 文で説明（スクリーンリーダー向け）"
-         loading="lazy" decoding="async" />
+         width="1280" height="1600" loading="lazy" decoding="async" />
     <figcaption>図解：図のタイトル</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
     <ul>
       <li><strong>項目1</strong>：画像内の重要テキストを HTML でも読める形で（短く）</li>
       <li><strong>項目2</strong>：1 行は短く、bullet は 2〜5 個まで</li>
@@ -553,7 +552,7 @@ npm run worktree:remove -- <worktree-path> --dry-run   # 判定だけ見る
 
 ### ルール
 
-1. **画像と HTML 要約は同じ wide-block 幅で揃える**（PC では 1080px シェル全幅）。`article-wide-block` クラスは必須。
+1. 通常の縦長図解は `<section class="article-slide-section">` とし、対応する本文のh2の下に置く。PCの1024px以上では左に本文、右に図を表示し、1024px未満では従来の順に縦に並べる。画像の実寸を `width` と `height` に入れる。比較項目と値を行・列で読み取る表を画像に描いた場合だけ、図解のsectionに `article-wide-block` を追加して全幅にする。HTMLの比較表は図解sectionの外に置く。
 2. `alt` 属性は必ず入れる（スクリーンリーダー / 画像が表示されない環境のフォールバック）。
 3. `figcaption` も必ず入れる（画像が表示される環境で何の図かを示す）。
 4. `slide-reading-note` の bullet は **2〜5 個**、各 bullet は **1 行で読める長さ** に抑える。
@@ -563,7 +562,7 @@ npm run worktree:remove -- <worktree-path> --dry-run   # 判定だけ見る
 
 ### 使うクラス（既存）
 
-- `article-slide-section` — 導入文・図・読み取りポイントを wide-block でまとめるラッパー
+- `article-slide-section` — 導入文・図・読み取りポイントをまとめるラッパー
 - `slide-intro` — 短い導入文
 - `article-slide-figure` — 画像 + figcaption
 - `slide-reading-note` — コピー可能な読み取りポイント（teal の上ボーダー + ミントの BG）
@@ -625,11 +624,10 @@ npm run worktree:remove -- <worktree-path> --dry-run   # 判定だけ見る
 
 （必要なら）2〜4 行の導入段落 1〜2 個
 
-<section class="article-slide-section article-wide-block">
+<section class="article-slide-section">
   <p class="slide-intro">何を見る図か 1 文</p>
   <figure class="article-slide-figure">…</figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
     <ul>
       <li><strong>キーワード</strong>：短い解説</li>
       <li>2〜5 個まで、各行は短く</li>

@@ -9,7 +9,9 @@ import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { probeGitHubToken } from "./github-token-probe.mjs";
 import { markPendingPublishResolved } from "../sumahon/preview-publication.mjs";
+import { parseFragment } from "parse5";
 import { checkBuiltArticleTables } from "../sumahon/table-theme-browser-qa.mjs";
+import { parseSlidePlan } from "./codex-image-stage.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SLUG_RE = /^20\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -130,6 +132,39 @@ export function verifyEightBodyFigures(slug, root = ROOT) {
     const file = statSync(path.join(root, "public", src), { throwIfNoEntry: false });
     return !file?.isFile() || file.size === 0;
   })) throw new Error("image_quality_gate_failed:eight_numbered_body_figures_required");
+
+  const planPath = path.join(root, "drafts", "refinement", slug, "slide_plan.md");
+  if (!existsSync(planPath)) throw new Error("image_quality_gate_failed:body_figure_layout_plan_missing");
+  const plans = new Map(parseSlidePlan(readFileSync(planPath, "utf8")).map(item => [item.id, item.section]));
+  for (const [index, match] of sections.entries()) {
+    const id = "slide0" + (index + 1);
+    const labels = [...(plans.get(id) || "").matchAll(/^[ \t]*-[ \t]+表示[ \t]*[:：][ \t]*(通常|比較表)[ \t]*$/gm)];
+    if (labels.length !== 1) throw new Error("image_quality_gate_failed:body_figure_layout_plan_invalid:" + id);
+
+    const section = parseFragment(match[0]).childNodes[0];
+    const attr = (node, key) => node?.attrs?.find(item => item.name === key)?.value || "";
+    const hasClass = (node, className) => attr(node, "class").split(/\s+/).includes(className);
+    const findChild = className => section.childNodes?.find(child => hasClass(child, className));
+    const wide = hasClass(section, "article-wide-block");
+    if (wide !== (labels[0][1] === "比較表")) {
+      throw new Error("image_quality_gate_failed:body_figure_layout_mismatch:" + id);
+    }
+    const figure = findChild("article-slide-figure");
+    const image = figure?.childNodes?.find(node => node.tagName === "img")
+      || figure?.childNodes?.find(node => node.tagName === "a")?.childNodes?.find(node => node.tagName === "img");
+    const width = Number(attr(image, "width").replace(/^\{(\d+)\}$/, "$1"));
+    const height = Number(attr(image, "height").replace(/^\{(\d+)\}$/, "$1"));
+    const allowedChildren = ["slide-intro", "article-slide-figure", "slide-reading-note", "slide-transcript"];
+    const childrenMatch = section.childNodes.filter(child => child.tagName)
+      .every(child => allowedChildren.some(className => hasClass(child, className)));
+    if (!image || figure.tagName !== "figure" || !findChild("slide-intro") || !findChild("slide-reading-note")
+      || !childrenMatch || (!wide && hasClass(figure, "article-wide-block")) || !(height > width && width > 0)) {
+      throw new Error("image_quality_gate_failed:body_figure_layout_markup:" + id);
+    }
+    if (!wide && !/^(?:##[ \t]+|[ \t]*<h2\b)/m.test(mdx.slice(0, match.index))) {
+      throw new Error("image_quality_gate_failed:body_figure_layout_heading_missing:" + id);
+    }
+  }
 }
 
 export async function verifyNightTableTheme(slug, root = ROOT) {
@@ -274,7 +309,12 @@ async function main() {
     process.exitCode = 0;
     return;
   }
-  if (!slug) throw new Error("usage: --slug <slug> [--dry-run|--resume-pending]");
+  if (!slug) throw new Error("usage: --slug <slug> [--dry-run|--resume-pending|--check-eight-body-figures]");
+  if (argv.includes("--check-eight-body-figures")) {
+    verifyEightBodyFigures(slug);
+    console.log(JSON.stringify({ ok: true, slug, mode: "body-figures-check" }));
+    return;
+  }
   const result = argv.includes("--dry-run") ? dryRun(slug) : argv.includes("--resume-pending") ? await resumePending(slug)
     : await publish(slug, { requireEightBodyFigures: argv.includes("--require-eight-body-figures") });
   console.log(JSON.stringify(result));
