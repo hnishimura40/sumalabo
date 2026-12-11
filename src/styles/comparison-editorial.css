@@ -471,9 +471,9 @@ html.dark .article-shell.article-shell--comparison {
 }
 
 
-/* MNP端末の価格表：768px未満は前の縦の札のまま（768px以上の7列の表は MnpDevicePrices.astro 側で色を持つ） */
+/* MNP端末の価格表：768px未満の札（金額の色と768px以上の7列の表の色は MnpDevicePrices.astro 側で持つ） */
 @media (max-width: 767px) {
-  .article-shell.article-shell--mnp .article-content .mnp-table :is(.mnp-buy, .mnp-return) strong.mnp-yen {
+  .article-shell.article-shell--mnp .article-content .mnp-table .mnp-return strong.mnp-yen {
     color: var(--article-table-ink);
     font-variant-numeric: tabular-nums;
   }
