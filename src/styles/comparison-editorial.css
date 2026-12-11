@@ -470,17 +470,27 @@ html.dark .article-shell.article-shell--comparison {
   border-inline: 0;
 }
 
-.article-shell.article-shell--mnp .mnp-table thead { border-block: 1px solid var(--guide-rule); }
-.article-shell.article-shell--mnp .article-content .mnp-table :is(.mnp-buy, .mnp-return) strong.mnp-yen {
-  color: var(--article-table-ink);
-  font-variant-numeric: tabular-nums;
+
+/* MNP端末の価格表：768px未満は前の縦の札のまま（768px以上の7列の表は MnpDevicePrices.astro 側で色を持つ） */
+@media (max-width: 767px) {
+  .article-shell.article-shell--mnp .article-content .mnp-table :is(.mnp-buy, .mnp-return) strong.mnp-yen {
+    color: var(--article-table-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .article-shell.article-shell--editorial-guide .article-content .mnp-table {
+    box-shadow: none;
+    background: transparent;
+  }
+  .article-shell.article-shell--editorial-guide .article-content .mnp-table :is(thead, tbody, tr, th, td) {
+    background: transparent;
+  }
 }
 
-.article-shell.article-shell--editorial-guide .article-content :is(.campaign-table, .mnp-table, .cmp-wrap table) {
+.article-shell.article-shell--editorial-guide .article-content :is(.campaign-table, .cmp-wrap table) {
   box-shadow: none;
   background: transparent;
 }
-.article-shell.article-shell--editorial-guide .article-content :is(.campaign-table, .mnp-table, .cmp-wrap table) :is(thead, tbody, tr, th, td),
+.article-shell.article-shell--editorial-guide .article-content :is(.campaign-table, .cmp-wrap table) :is(thead, tbody, tr, th, td),
 .article-shell.article-shell--editorial-guide .article-content .cmp-wrap .cmp-card {
   background: transparent;
 }

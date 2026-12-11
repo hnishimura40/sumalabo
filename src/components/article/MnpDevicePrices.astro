@@ -16,6 +16,9 @@ const rows = validateCatalog(catalog).rows.slice().sort((a, b) => a.mnpYen - b.m
   stale: isDeviceOfferStale(row, now),
 }));
 const activeRows = rows.filter(row => !row.ended);
+// 「確認中」「確認から2日以上経過」が掲載中の全行に当てはまるときは、表の上に1回だけ出す
+const allChecking = activeRows.length > 0 && activeRows.every(row => row.status === "checking");
+const allStale = activeRows.length > 0 && activeRows.every(row => row.stale);
 const lastChecked = activeRows.map(row => row.checkedAt).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
 const yen = (value: number) => new Intl.NumberFormat("ja-JP").format(value) + "円";
 const time = (value: string) => new Intl.DateTimeFormat("ja-JP", {
@@ -53,6 +56,12 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
     <p data-mnp-scatter-link hidden><a href="#mnp-scatter-title">価格と性能の散布図へ</a></p>
   </div>
   <div class="mnp-toolbar">
+    <div class="mnp-views" role="group" aria-label="早見表の絞り込みと並べ替え" data-mnp-views hidden>
+      <button type="button" aria-pressed="true" data-mnp-mode="all">すべて</button>
+      <button type="button" aria-pressed="false" data-mnp-mode="keep">買い切り</button>
+      <button type="button" aria-pressed="false" data-mnp-mode="return">返却あり</button>
+      <button type="button" aria-pressed="false" data-mnp-sort title="乗り換え一括と返却時の負担のうち、安い方の金額で並べます">安い順</button>
+    </div>
     <div class="mnp-filters" data-mnp-filters hidden>
       <label>携帯会社
         <select data-mnp-carrier>
@@ -73,55 +82,69 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
     </div>
     {lastChecked && <p class="mnp-checked-at">価格確認 <time datetime={lastChecked}>{time(lastChecked)}</time>（日本時間）</p>}
   </div>
+  <p class="mnp-common-flags" data-mnp-common-flags hidden={!allChecking && !allStale}>
+    <span class="mnp-flag" data-mnp-all-checking hidden={!allChecking}>確認中・前回の価格</span>
+    <span class="mnp-flag" data-mnp-all-stale hidden={!allStale}>確認から2日以上経過</span>
+    <span class="mnp-common-flags-note">表のすべての機種に当てはまります。</span>
+  </p>
+  <div class="mnp-table-frame" data-mnp-frame>
+  <div class="mnp-table-scroll" tabindex="0" role="region" aria-label="端末価格の早見表（横に動かせます）" data-mnp-scroll>
   <table class="mnp-table" role="table">
     <caption class="mnp-sr">公式オンラインショップのMNP端末価格（税込）</caption>
+    <colgroup>
+      <col class="mnp-col-device" /><col class="mnp-col-normal" /><col class="mnp-col-buy" /><col class="mnp-col-return" />
+      <col class="mnp-col-target" /><col class="mnp-col-plan" /><col class="mnp-col-period" />
+    </colgroup>
     <thead role="rowgroup"><tr role="row">
-      <th scope="col" role="columnheader">機種・写真・主要スペック</th>
-      <th scope="col" role="columnheader"><span>乗り換え</span><wbr/><span>値引き前</span></th>
-      <th scope="col" role="columnheader">乗り換え一括</th>
-      <th scope="col" role="columnheader">返却時の端末負担額</th>
-      <th scope="col" role="columnheader">申込条件・出典</th>
+      <th scope="col" role="columnheader">機種・スペック</th>
+      <th scope="col" role="columnheader" class="mnp-num">値引き前</th>
+      <th scope="col" role="columnheader" class="mnp-num">乗り換え一括</th>
+      <th scope="col" role="columnheader" class="mnp-num">返却時の負担</th>
+      <th scope="col" role="columnheader">対象</th>
+      <th scope="col" role="columnheader">プラン・<wbr />オプション</th>
+      <th scope="col" role="columnheader">期間・確認日</th>
     </tr></thead>
     <tbody role="rowgroup">
       {activeRows.map(row => <tr role="row" data-mnp-id={row.id} data-carrier={row.carrier} data-price={row.mnpYen}
+          data-pay={row.real ? Math.min(row.mnpYen, row.real.yen) : row.mnpYen} data-return={row.real ? "1" : "0"}
           data-checked={row.checkedAt} data-mnp-ends={row.endsAt} data-state={row.status}
           data-mnp-point={JSON.stringify(scatterPoint(row))}>
-          <th scope="row" role="rowheader">
+          <th scope="row" role="rowheader" class="mnp-device-cell">
             <div class:list={["mnp-device", { "mnp-device--photo": "photo" in row && row.photo }]}>
               {"photo" in row && row.photo && <figure class="mnp-photo">
                 <img src={row.photo.src} alt={row.photo.alt} width="112" height="136" loading="lazy" decoding="async" />
                 <figcaption>
                   <a href={row.photo.source} title={"title" in row.photo ? row.photo.title : undefined}>{"title" in row.photo ? "映像出典" : "写真出典"}</a>
                   {" · "}<a href={row.photo.license}>{row.photo.licenseLabel ?? "CC BY-SA 4.0"}</a>
-                  <span>{row.photo.credit}（{row.photo.edits ?? "WebP化"}）</span>
+                  {" "}<span>{row.photo.credit}（{row.photo.edits ?? "WebP化"}）</span>
                 </figcaption>
               </figure>}
               <div class="mnp-device-info">
                 <span class="mnp-carrier">{mobileCarrierLinks[row.carrier as MobileCarrierKey].label}</span>
                 <strong class="mnp-model">{row.model}</strong>
                 <dl class="mnp-specs">
-                  <dt>画面</dt><dd>{row.specs.display}</dd>
-                  <dt>容量</dt><dd>{row.storage}</dd>
-                  <dt>重さ</dt><dd>{row.specs.weight}</dd>
-                  {"battery" in row.specs && <><dt>電池</dt><dd>{row.specs.battery}</dd></>}
-                  {(row.benchmark?.chip || ("processor" in row.specs && row.specs.processor)) && <><dt>CPU</dt><dd>{row.benchmark?.chip || ("processor" in row.specs && row.specs.processor)}</dd></>}
-                  {"esim" in row.specs && row.specs.esim === true && <><dt>eSIM</dt><dd>対応</dd></>}
+                  <div><dt>画面</dt><dd>{row.specs.display}</dd></div>
+                  <div><dt>容量</dt><dd>{row.storage}</dd></div>
+                  <div><dt>重さ</dt><dd>{row.specs.weight}</dd></div>
+                  {"battery" in row.specs && <div><dt>電池</dt><dd>{row.specs.battery}</dd></div>}
+                  {(row.benchmark?.chip || ("processor" in row.specs && row.specs.processor)) && <div><dt>CPU</dt><dd>{row.benchmark?.chip || ("processor" in row.specs && row.specs.processor)}</dd></div>}
+                  {"esim" in row.specs && row.specs.esim === true && <div><dt>eSIM</dt><dd>対応</dd></div>}
                 </dl>
                 <p class="mnp-feature">{row.specs.feature}</p>
-                {row.benchmark?.score ? <p class="mnp-feature">
-                  <a href={row.benchmark.score.url}>Geekbench 7</a><br/>
+                {row.benchmark?.score ? <p class="mnp-feature mnp-bench">
+                  <a href={row.benchmark.score.url}>Geekbench 7</a>{" "}
                   シングル {row.benchmark.score.single.toLocaleString("ja-JP")} ／ マルチ {row.benchmark.score.multi.toLocaleString("ja-JP")}
-                  <span class="mnp-small">{row.benchmark.score.method}</span>
+                  {" "}<span class="mnp-small">{row.benchmark.score.method}</span>
                 </p> : <span class="mnp-small">Geekbench 7の点数は未確認</span>}
                 <a class="mnp-device-link" href={row.specUrl}>{"photo" in row && row.photo ? "公式仕様を見る" : "公式の外観写真・仕様を見る"} <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </th>
-          <td role="cell" class="mnp-normal">
+          <td role="cell" class="mnp-normal mnp-num">
             <span class="mnp-mobile-label" aria-hidden="true">乗り換え値引き前</span>
             <span class="mnp-yen">{yen(row.normalYen)}</span>
           </td>
-          <td role="cell" class="mnp-buy">
+          <td role="cell" class="mnp-buy mnp-num">
             <span class="mnp-mobile-label" aria-hidden="true">乗り換え一括</span>
             <strong class="mnp-yen">{yen(row.mnpYen)}</strong>
           </td>
@@ -134,15 +157,23 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
                 <div><dt>返却・費用の内訳</dt><dd>{row.real.return}</dd></div>
               </dl>
               {"url" in row.real && <a href={row.real.url}>返却時の追加費用</a>}
-            </div> : <span>{"returnNote" in row ? row.returnNote : "この条件での返却額は未確認"}</span>}
+            </div> : <span class="mnp-return-note">{"returnNote" in row ? row.returnNote : "この条件での返却額は未確認"}</span>}
           </td>
-          <td role="cell" class="mnp-terms">
-            <span class="mnp-flag" data-mnp-checking hidden={row.status !== "checking" || row.ended}>確認中・前回の価格</span>
-            <span class="mnp-flag" data-mnp-stale hidden={!row.stale}>確認から2日以上経過</span>
+          <td role="cell" class="mnp-target">
             <dl class="mnp-application-conditions">
               <div><dt>対象</dt><dd>{row.eligibility}</dd></div>
+            </dl>
+          </td>
+          <td role="cell" class="mnp-plan">
+            <dl class="mnp-application-conditions">
               <div><dt>プラン</dt><dd>{row.plan}</dd></div>
               <div><dt>オプション</dt><dd>{row.option}</dd></div>
+            </dl>
+          </td>
+          <td role="cell" class="mnp-terms">
+            <span class="mnp-flag" data-mnp-checking hidden={row.status !== "checking" || row.ended || allChecking}>確認中・前回の価格</span>
+            <span class="mnp-flag" data-mnp-stale hidden={!row.stale || allStale}>確認から2日以上経過</span>
+            <dl class="mnp-application-conditions">
               <div><dt>期間</dt><dd>{row.period}</dd></div>
               <div><dt>確認日時</dt><dd><time datetime={row.checkedAt}>{time(row.checkedAt)}</time></dd></div>
             </dl>
@@ -151,6 +182,8 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
         </tr>)}
     </tbody>
   </table>
+  </div>
+  </div>
   <p data-mnp-empty hidden={activeRows.length > 0}>該当する機種がありません。会社や価格帯を変えてください。</p>
   <MnpPriceScatter>
     {references.length > 1 && <div class="mnp-reference" data-mnp-references>
@@ -193,45 +226,108 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
 
   for (const section of document.querySelectorAll<HTMLElement>("[data-mnp-prices]")) {
     const filters = section.querySelector<HTMLElement>("[data-mnp-filters]")!;
+    const views = section.querySelector<HTMLElement>("[data-mnp-views]")!;
+    const modeButtons = [...views.querySelectorAll<HTMLButtonElement>("[data-mnp-mode]")];
+    const sortButton = views.querySelector<HTMLButtonElement>("[data-mnp-sort]")!;
     const carrier = section.querySelector<HTMLSelectElement>("[data-mnp-carrier]")!;
     const max = section.querySelector<HTMLSelectElement>("[data-mnp-max]")!;
     const status = section.querySelector<HTMLElement>("[data-mnp-count]")!;
     const empty = section.querySelector<HTMLElement>("[data-mnp-empty]")!;
     const scatterLink = section.querySelector<HTMLElement>("[data-mnp-scatter-link]")!;
+    const commonFlags = section.querySelector<HTMLElement>("[data-mnp-common-flags]")!;
+    const allCheckingFlag = commonFlags.querySelector<HTMLElement>("[data-mnp-all-checking]")!;
+    const allStaleFlag = commonFlags.querySelector<HTMLElement>("[data-mnp-all-stale]")!;
+    const frame = section.querySelector<HTMLElement>("[data-mnp-frame]")!;
+    const scroller = section.querySelector<HTMLElement>("[data-mnp-scroll]")!;
+    const tbody = section.querySelector<HTMLElement>(".mnp-table tbody")!;
     const rows = [...section.querySelectorAll<HTMLElement>("[data-mnp-id]")];
     const references = new Map([...section.querySelectorAll<HTMLElement>("[data-mnp-reference-id]")]
       .map(card => [card.dataset.mnpReferenceId, card]));
     const referenceGroup = section.querySelector<HTMLElement>("[data-mnp-references]");
     let expiryTimer: number | undefined;
+    let mode = "all";
+    let cheapest = false;
     filters.hidden = false;
+    views.hidden = false;
     scatterLink.hidden = false;
+
+    function arrange() {
+      const order = cheapest
+        ? [...rows].sort((a, b) => Number(a.dataset.pay) - Number(b.dataset.pay))
+        : rows;
+      for (const row of order) tbody.append(row);
+    }
+
     function refresh() {
       const now = Date.now();
       window.clearTimeout(expiryTimer);
       let shown = 0;
       let nextExpiry = Infinity;
+      const live = rows.filter(row => !isDeviceOfferEnded({ status: row.dataset.state, endsAt: row.dataset.mnpEnds }, now));
+      const allChecking = live.length > 0 && live.every(row => row.dataset.state === "checking");
+      const allStale = live.length > 0 && live.every(row => isDeviceOfferStale({ checkedAt: row.dataset.checked }, now));
+      allCheckingFlag.hidden = !allChecking;
+      allStaleFlag.hidden = !allStale;
+      commonFlags.hidden = !allChecking && !allStale;
       for (const row of rows) {
         const price = Number(row.dataset.price);
-        const ended = isDeviceOfferEnded({ status: row.dataset.state, endsAt: row.dataset.mnpEnds }, now);
+        const ended = !live.includes(row);
         const stale = isDeviceOfferStale({ checkedAt: row.dataset.checked }, now);
         const deadline = Date.parse(row.dataset.mnpEnds ?? "");
         if (!ended && deadline > now) nextExpiry = Math.min(nextExpiry, deadline);
         const reference = references.get(row.dataset.mnpId);
         if (reference) reference.hidden = ended;
-        row.querySelector<HTMLElement>("[data-mnp-checking]")!.hidden = ended || row.dataset.state !== "checking";
-        row.querySelector<HTMLElement>("[data-mnp-stale]")!.hidden = !stale;
+        row.querySelector<HTMLElement>("[data-mnp-checking]")!.hidden = ended || allChecking || row.dataset.state !== "checking";
+        row.querySelector<HTMLElement>("[data-mnp-stale]")!.hidden = allStale || !stale;
         const inBudget = !max.value || (max.value === "over" ? price > 100000 : price <= Number(max.value));
-        row.hidden = ended || Boolean((carrier.value && row.dataset.carrier !== carrier.value) || !inBudget);
+        const inMode = mode === "all" || (mode === "return") === (row.dataset.return === "1");
+        row.hidden = ended || !inMode || Boolean((carrier.value && row.dataset.carrier !== carrier.value) || !inBudget);
         if (!row.hidden) shown++;
+      }
+      // 1行おきの色は、表示中の行だけで数える
+      let index = 0;
+      for (const row of tbody.querySelectorAll<HTMLElement>("[data-mnp-id]")) {
+        if (!row.hidden) row.toggleAttribute("data-mnp-alt", index++ % 2 === 1);
       }
       if (referenceGroup) referenceGroup.hidden = [...references.values()].every(card => card.hidden);
       if (nextExpiry - now < 2_147_483_647) expiryTimer = window.setTimeout(refresh, nextExpiry - now);
       status.textContent = `${shown}件`;
       empty.hidden = shown !== 0;
+      updateShadows();
       section.dispatchEvent(new Event("mnp-catalog-refresh"));
     }
+
+    // 横に流れるときの影と、見出しを止める位置（サイトの上部バーの高さ）
+    function updateShadows() {
+      const room = scroller.scrollWidth - scroller.clientWidth;
+      frame.toggleAttribute("data-mnp-more-left", scroller.scrollLeft > 2);
+      frame.toggleAttribute("data-mnp-more-right", room - scroller.scrollLeft > 2);
+    }
+    function updateStickyTop() {
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const sticky = header && ["sticky", "fixed"].includes(getComputedStyle(header).position);
+      section.style.setProperty("--mnp-sticky-top", `${sticky ? Math.round(header!.getBoundingClientRect().height) : 0}px`);
+      updateShadows();
+    }
+
+    views.addEventListener("click", event => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button");
+      if (!button) return;
+      if (button === sortButton) {
+        cheapest = !cheapest;
+        sortButton.setAttribute("aria-pressed", String(cheapest));
+        arrange();
+      } else {
+        mode = button.dataset.mnpMode ?? "all";
+        for (const item of modeButtons) item.setAttribute("aria-pressed", String(item === button));
+      }
+      refresh();
+    });
     filters.addEventListener("change", refresh);
+    scroller.addEventListener("scroll", updateShadows, { passive: true });
+    window.addEventListener("resize", updateStickyTop);
     window.addEventListener("pageshow", refresh);
+    updateStickyTop();
     refresh();
     window.setInterval(refresh, 60_000);
   }
@@ -271,78 +367,211 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
     font-weight: 750;
   }
   .mnp-toolbar [data-mnp-count] { align-self: center; margin-inline-start: auto; font: 800 1.22rem/1.3 var(--guide-display); }
-  .mnp-prices table.mnp-table { width: 100%; margin: .65rem 0 0; border-collapse: collapse; table-layout: fixed; color: var(--fg); background: transparent; }
-  .mnp-prices table.mnp-table :is(th,td) { border: 0; border-bottom: 1px solid var(--line); padding: .8rem .55rem; background: transparent; color: var(--article-table-ink); vertical-align: top; text-align: left; overflow-wrap: anywhere; }
-  .mnp-table thead { border-bottom: 2px solid var(--article-table-ink); }
-  .mnp-table thead th { font-size: .94rem; line-height: 1.45; }
-  .mnp-table thead th > span { white-space: nowrap; }
-  .mnp-table thead th:first-child { width: 28%; }
-  .mnp-table thead th:nth-child(2) { width: 10.5%; }
-  .mnp-table thead th:nth-child(3) { width: 11.5%; }
-  .mnp-table thead th:nth-child(4) { width: 22%; }
-  .mnp-table a { color: var(--article-table-ink); font-size: .83rem; text-decoration: underline; text-underline-offset: .2em; }
-  .mnp-model, .mnp-carrier, .mnp-small, .mnp-flag { display: block; }
-  .mnp-device--photo { display: grid; grid-template-columns: clamp(80px, 8.3vw, 120px) minmax(0, 1fr); align-items: start; gap: clamp(.55rem, 1.1vw, 1rem); }
-  .mnp-device-info { min-width: 0; }
-  .mnp-device-link { display: inline-block; margin-top: .4rem; font-weight: 650; }
-  .mnp-photo { margin: 0; min-width: 0; }
-  .mnp-prices table.mnp-table .mnp-photo img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; margin: 0 0 .3rem; }
-  .mnp-photo figcaption, .mnp-photo a { color: var(--article-table-ink); font-size: .72rem; font-weight: 400; }
-  .mnp-photo figcaption span { display: block; }
-  .mnp-specs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15rem .45rem; margin: 0; font-size: .82rem; line-height: 1.5; }
-  .mnp-specs dd { margin: 0; font-weight: 400; }
-  .mnp-specs dt { font-weight: 650; }
-  .mnp-feature { margin: .35rem 0 .1rem; font-size: .82rem; font-weight: 400; line-height: 1.5; }
-  .mnp-carrier, .mnp-small { font-size: .82rem; line-height: 1.55; font-weight: 400; }
-  .mnp-carrier { font-weight: 650; }
-  .mnp-small + .mnp-small { margin-top: .25rem; }
-  .mnp-model { margin: .15rem 0 .25rem; line-height: 1.35; }
-  .mnp-yen { white-space: nowrap; font-variant-numeric: tabular-nums; display: block; font-size: 1.075rem; }
-  .mnp-buy .mnp-yen, .mnp-return .mnp-yen { font-size: 1.25rem; }
-  .mnp-return-conditions, .mnp-application-conditions { margin: .42rem 0; font-size: .88rem; line-height: 1.55; }
-  :is(.mnp-return-conditions, .mnp-application-conditions) > div { padding-block: .32rem; border-top: 1px solid var(--guide-rule); }
-  .mnp-application-conditions > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: .45rem; }
-  .mnp-application-conditions > :first-child { border-top: 0; padding-top: 0; }
-  :is(.mnp-return-conditions, .mnp-application-conditions) dt { font-weight: 750; }
-  :is(.mnp-return-conditions, .mnp-application-conditions) dd { margin: 0; }
-  .mnp-official-links { display: flex; gap: .85rem; flex-wrap: wrap; border-top: 1px solid var(--guide-rule); padding-top: .45rem; }
-  .mnp-official-links a { font-weight: 700; }
-  @media (max-width: 600px) { .mnp-reference ul { grid-template-columns: minmax(0, 1fr); } }
-  .mnp-mobile-label { display: none; }
-  .mnp-flag { font-weight: 750; border-inline-start: 2px solid currentColor; padding-inline-start: .35rem; font-size: .83rem; margin-bottom: .4rem; }
-  .mnp-prices [hidden] { display: none !important; }
   .mnp-sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  .mnp-prices [hidden] { display: none !important; }
+  @media (max-width: 600px) { .mnp-reference ul { grid-template-columns: minmax(0, 1fr); } }
+
+  /* 絞り込みと並べ替えのボタン */
+  .mnp-views { display: flex; flex-wrap: wrap; gap: .5rem; flex-basis: 100%; }
+  .mnp-views button {
+    min-height: 40px; padding: 0 1.1rem; border: 1.5px solid var(--guide-accent); border-radius: 999px;
+    background: transparent; color: var(--guide-accent); font: 750 .94rem/1 inherit; cursor: pointer;
+  }
+  .mnp-views button[aria-pressed="true"] { background: var(--guide-accent); color: var(--bg); }
+  .mnp-views button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .mnp-views [data-mnp-sort] { margin-inline-start: .35rem; }
+
+  /* 全行に共通の注記（表の上に1回だけ） */
+  .mnp-common-flags { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin: .2rem 0 .6rem; font-size: .875rem; color: var(--fg); }
+  .mnp-common-flags .mnp-flag { margin: 0; }
+  .mnp-flag { display: inline-block; font-weight: 750; border-inline-start: 2px solid currentColor; padding-inline-start: .35rem; font-size: .74rem; line-height: 1.4; margin: 0 0 .3rem; }
+
+  .mnp-mobile-label { display: none; }
+
+  /* 768px以上：横に広い7列の表 */
+  @media (min-width: 768px) {
+    /* 表：本文の幅からはみ出して画面いっぱい（上限1,800px）に広げる */
+    .mnp-table-frame {
+      --mnp-wide: max(100%, min(1800px, calc(100vw - 48px)));
+      --mnp-head-bg: var(--guide-accent);
+      --mnp-head-ink: var(--bg);
+      --mnp-row: var(--bg);
+      --mnp-row-alt: color-mix(in srgb, var(--guide-accent) 5%, var(--bg));
+      --mnp-line: color-mix(in srgb, var(--fg) 22%, var(--bg));
+      --mnp-device-w: 25.5%;
+      position: relative;
+      width: var(--mnp-wide);
+      margin-inline: calc((100% - var(--mnp-wide)) / 2);
+    }
+    .mnp-table-scroll { position: relative; overflow: visible; border-radius: 10px; }
+    .mnp-table-scroll:focus-visible { outline: 2px solid var(--guide-accent); outline-offset: 3px; }
+    .mnp-prices table.mnp-table {
+      width: 100%; min-width: 1180px; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+      border-collapse: separate; border-spacing: 0; table-layout: fixed; background: var(--mnp-row); color: var(--fg);
+      font-size: .875rem; line-height: 1.55;
+    }
+    .mnp-col-device { width: var(--mnp-device-w); }
+    .mnp-col-normal { width: 7%; }
+    .mnp-col-buy { width: 8.5%; }
+    .mnp-col-return { width: 20.5%; }
+    .mnp-col-target { width: 19.5%; }
+    .mnp-col-plan { width: 10%; }
+    .mnp-col-period { width: 9%; }
+    .mnp-prices table.mnp-table :is(th, td) {
+      border: 0; border-bottom: 1px solid var(--mnp-line); padding: .55rem .7rem; background: var(--mnp-row);
+      color: var(--fg); vertical-align: top; text-align: left; overflow-wrap: anywhere; word-break: normal;
+    }
+    .mnp-prices table.mnp-table :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--mnp-line); }
+    .mnp-prices table.mnp-table tbody tr[data-mnp-alt] > * { background: var(--mnp-row-alt); }
+    .mnp-prices table.mnp-table thead th {
+      position: sticky; top: var(--mnp-sticky-top, 0px); z-index: 3;
+      padding: .8rem .75rem; background: var(--mnp-head-bg); color: var(--mnp-head-ink);
+      font: 800 .86rem/1.35 var(--guide-display); letter-spacing: -.03em; text-align: center; padding-inline: .45rem; vertical-align: middle; border-bottom: 0;
+      border-inline-start-color: color-mix(in srgb, var(--mnp-head-ink) 28%, var(--mnp-head-bg));
+    }
+    .mnp-prices table.mnp-table thead th.mnp-num { white-space: nowrap; }
+    .mnp-prices table.mnp-table thead th:first-child { border-start-start-radius: 10px; }
+    .mnp-prices table.mnp-table thead th:last-child { border-start-end-radius: 10px; }
+    .mnp-table a { color: var(--guide-accent); font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+
+    /* 機種・スペック */
+    .mnp-device { display: grid; gap: .25rem .6rem; }
+    .mnp-device--photo { grid-template-columns: 2.9rem minmax(0, 1fr); align-items: start; }
+    .mnp-photo { display: contents; }
+    .mnp-prices table.mnp-table .mnp-photo img { grid-column: 1; grid-row: 1; display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; margin: 0; }
+    .mnp-photo figcaption { grid-column: 1 / -1; grid-row: 2; font-size: .66rem; font-weight: 400; line-height: 1.45; color: var(--fg-mid); }
+    .mnp-prices table.mnp-table .mnp-photo figcaption a { font-size: inherit; font-weight: 400; color: var(--fg-mid); }
+    .mnp-device-info { grid-column: -2; grid-row: 1; min-width: 0; display: grid; justify-items: start; align-content: start; gap: .22rem; }
+    .mnp-prices .mnp-device-info :is(p, dl) { margin: 0; line-height: 1.45; }
+    /* 会社名の行の右端に「公式仕様」へのリンクを置いて1行詰める */
+    .mnp-device-info { grid-template-columns: minmax(0, 1fr) auto; column-gap: .6rem; }
+    .mnp-device-info > * { grid-column: 1 / -1; }
+    .mnp-device-info > .mnp-carrier { grid-column: 1; grid-row: 1; }
+    .mnp-device-info > .mnp-device-link { grid-column: 2; grid-row: 1; justify-self: end; white-space: nowrap; font-size: .74rem; }
+    .mnp-carrier { font-size: .78rem; font-weight: 650; color: var(--fg-mid); line-height: 1.3; }
+    .mnp-model { font: 800 1.2rem/1.2 var(--guide-display); }
+    .mnp-specs { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .mnp-specs > div { display: inline-flex; gap: .3rem; align-items: baseline; padding: .05rem .4rem; border-radius: 5px; background: color-mix(in srgb, var(--fg) 7%, transparent); font-size: .74rem; line-height: 1.45; }
+    .mnp-specs dt { font-weight: 500; color: var(--fg-mid); }
+    .mnp-specs dd { margin: 0; font-weight: 700; }
+    .mnp-feature { margin: 0; font-size: .78rem; font-weight: 400; line-height: 1.5; }
+    .mnp-small { font-size: .74rem; font-weight: 400; color: var(--fg-mid); line-height: 1.45; }
+    .mnp-bench .mnp-small { display: inline; }
+    .mnp-device-link { font-size: .8rem; }
+
+    /* 金額：数字は右にそろえ、乗り換え一括だけ大きく太く */
+    .mnp-prices table.mnp-table .mnp-num { text-align: right; }
+    .mnp-prices table.mnp-table :is(.mnp-normal, .mnp-buy) { vertical-align: middle; }
+    .mnp-yen { display: block; white-space: nowrap; font: 650 1.02rem/1.3 var(--guide-display); font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+    .mnp-buy .mnp-yen { color: var(--guide-accent); font-size: clamp(1.35rem, 1.75vw, 1.75rem); font-weight: 900; letter-spacing: -.01em; }
+    .mnp-return-detail > .mnp-yen { margin-bottom: .35rem; }
+    .mnp-return-note { display: block; font-size: .82rem; }
+
+    /* 条件の文 */
+    .mnp-prices :is(.mnp-return-conditions, .mnp-application-conditions) { margin: 0; font-size: .78rem; line-height: 1.48; }
+    :is(.mnp-return-conditions, .mnp-application-conditions) > div + div { margin-top: .25rem; padding-top: .25rem; border-top: 1px dashed var(--mnp-line); }
+    :is(.mnp-return-conditions, .mnp-application-conditions) dt { font-size: .72rem; font-weight: 750; color: var(--fg-mid); }
+    :is(.mnp-return-conditions, .mnp-application-conditions) dd { margin: 0; }
+    /* 項目名は本文と同じ行に置いて1行詰める */
+    :is(.mnp-return-conditions, .mnp-application-conditions) :is(dt, dd) { display: inline; }
+    :is(.mnp-return-conditions, .mnp-application-conditions) dt::after { content: "："; }
+    .mnp-return-detail > a { display: inline-block; margin-top: .3rem; }
+    .mnp-official-links { display: flex; gap: .2rem .5rem; flex-wrap: wrap; margin-top: .35rem; }
+    .mnp-official-links a { white-space: nowrap; font-size: .74rem; }
+
+    /* 画面に入りきらない幅：横に流す。機種の列は固定し、右に続きがあれば影を出す */
+    @media (max-width: 1259px) {
+      .mnp-table-frame { --mnp-device-w: 250px; }
+      .mnp-table-scroll {
+        overflow: auto; overscroll-behavior-x: contain;
+        max-height: calc(100svh - var(--mnp-sticky-top, 0px) - 12px);
+        border: 1px solid var(--mnp-line);
+      }
+      .mnp-prices table.mnp-table thead th { top: 0; }
+      .mnp-prices table.mnp-table thead th:first-child { left: 0; z-index: 4; }
+      .mnp-prices table.mnp-table tbody th { position: sticky; left: 0; z-index: 2; }
+      .mnp-prices table.mnp-table thead th:first-child,
+      .mnp-prices table.mnp-table thead th:last-child { border-radius: 0; }
+      .mnp-table-frame[data-mnp-more-left] table.mnp-table :is(thead th:first-child, tbody th) { box-shadow: 6px 0 10px -6px color-mix(in srgb, var(--fg) 45%, transparent); }
+      .mnp-table-frame::after {
+        content: ""; position: absolute; inset: 1px 1px 1px auto; width: 22px; pointer-events: none; border-radius: 0 10px 10px 0;
+        background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg) 28%, transparent)); opacity: 0; transition: opacity .15s;
+      }
+      .mnp-table-frame[data-mnp-more-right]::after { opacity: 1; }
+    }
+  }
+
+  @media (max-width: 767px) {
+    .mnp-filters { display: grid; grid-template-columns: 1fr 1fr; align-items: start; flex-basis: 100%; }
+    .mnp-toolbar [data-mnp-count] { grid-column: 1 / -1; margin-inline-start: 0; font-size: 1rem; }
+    .mnp-views button { min-height: 44px; padding: 0 .95rem; }
+  }
+
+  /* 768px未満：今までの縦の札（2026-12-11 編集長判断。横スクロール版は使わない）。
+     HTMLは7列の表と同じものを使い、見た目だけ前の札に戻す。条件の3列は display: contents で
+     札の中の1つの並びにほどき、order で「状態 → 対象 → プラン → オプション → 期間 → 確認日時 → 公式リンク」の順に並べる。 */
+  @media (max-width: 767px) {
+    .mnp-prices table.mnp-table { display: block; width: 100%; margin: .65rem 0 0; border-collapse: collapse; table-layout: fixed; color: var(--fg); background: transparent; }
+    .mnp-table colgroup { display: none; }
+    .mnp-table tbody { display: block; }
+    .mnp-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+    .mnp-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 1.15rem; border-block: 1px solid var(--guide-rule); padding: 0 .2rem; }
+    .mnp-prices table.mnp-table :is(th, td) { border: 0; border-bottom: 1px solid var(--line); padding: .65rem .2rem; background: transparent; color: var(--article-table-ink); vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+    .mnp-table tbody :is(th, .mnp-return) { grid-column: 1 / -1; }
+    .mnp-prices table.mnp-table .mnp-normal { border-inline-end: 1px solid var(--guide-rule); }
+    .mnp-prices table.mnp-table .mnp-buy { padding-inline-start: .8rem; }
+    .mnp-table a { color: var(--article-table-ink); font-size: .83rem; text-decoration: underline; text-underline-offset: .2em; }
+    .mnp-mobile-label { display: block; font-size: .86rem; font-weight: 700; }
+
+    /* 機種・スペック */
+    .mnp-model, .mnp-carrier, .mnp-small { display: block; }
+    .mnp-device--photo { display: grid; grid-template-columns: clamp(80px, 8.3vw, 120px) minmax(0, 1fr); align-items: start; gap: clamp(.55rem, 1.1vw, 1rem); }
+    .mnp-device-info { min-width: 0; }
+    .mnp-device-link { display: inline-block; margin-top: .4rem; font-weight: 650; }
+    .mnp-photo { margin: 0; min-width: 0; }
+    .mnp-prices table.mnp-table .mnp-photo img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; margin: 0 0 .3rem; }
+    .mnp-photo figcaption, .mnp-photo a { color: var(--article-table-ink); font-size: .72rem; font-weight: 400; }
+    .mnp-photo figcaption span { display: block; }
+    .mnp-specs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15rem .45rem; margin: 0; font-size: .82rem; line-height: 1.5; }
+    .mnp-specs > div { display: contents; }
+    .mnp-specs dd { margin: 0; font-weight: 400; }
+    .mnp-specs dt { font-weight: 650; }
+    .mnp-feature { margin: .35rem 0 .1rem; font-size: .82rem; font-weight: 400; line-height: 1.5; }
+    .mnp-bench > a { display: block; }
+    .mnp-carrier, .mnp-small { font-size: .82rem; line-height: 1.55; font-weight: 400; }
+    .mnp-carrier { font-weight: 650; }
+    .mnp-model { margin: .15rem 0 .25rem; font: 800 1.25rem/1.35 var(--guide-display); }
+
+    /* 金額 */
+    .mnp-yen { white-space: nowrap; font-variant-numeric: tabular-nums; display: block; font-size: 1.075rem; }
+    .mnp-buy .mnp-yen, .mnp-return .mnp-yen { font-size: 1.25rem; }
+
+    /* 条件 */
+    .mnp-return-conditions { margin: .42rem 0; font-size: .88rem; line-height: 1.55; }
+    .mnp-application-conditions { margin: 0; font-size: .88rem; line-height: 1.55; }
+    :is(.mnp-return-conditions, .mnp-application-conditions) > div { padding-block: .32rem; border-top: 1px solid var(--guide-rule); }
+    .mnp-application-conditions > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: .45rem; }
+    .mnp-target .mnp-application-conditions > :first-child { border-top: 0; padding-top: 0; }
+    :is(.mnp-return-conditions, .mnp-application-conditions) dt { font-weight: 750; }
+    :is(.mnp-return-conditions, .mnp-application-conditions) dd { margin: 0; }
+    .mnp-prices table.mnp-table :is(.mnp-target, .mnp-plan, .mnp-terms) { display: contents; }
+    :is(.mnp-target, .mnp-plan, .mnp-terms) > * { grid-column: 1 / -1; margin-inline: .2rem; }
+    .mnp-terms > .mnp-flag { order: 1; display: block; font-size: .83rem; line-height: inherit; margin-block: 0 .4rem; }
+    .mnp-terms > [data-mnp-checking]:not([hidden]),
+    .mnp-terms > [data-mnp-checking][hidden] + [data-mnp-stale] { margin-top: .65rem; }
+    .mnp-target > dl { order: 2; margin-top: calc(.65rem + .42rem); }
+    /* 前の札では状態の下の余白（.4rem）と条件の上の余白（.42rem）が重なって .42rem だった。grid では重ならないので差分だけ空ける */
+    .mnp-table tr:has(.mnp-terms > .mnp-flag:not([hidden])) .mnp-target > dl { margin-top: .02rem; }
+    .mnp-plan > dl { order: 3; }
+    .mnp-terms > dl { order: 4; margin-bottom: .42rem; }
+    .mnp-official-links { order: 5; display: flex; gap: .85rem; flex-wrap: wrap; border-top: 1px solid var(--guide-rule); padding-top: .45rem; margin-bottom: .65rem; }
+    .mnp-official-links a { font-weight: 700; }
+  }
+
   @media (min-width: 980px) {
     .mnp-prices { margin-top: 0; }
     .mnp-filters { gap: 1.4rem; }
     .mnp-filters label { grid-template-columns: auto minmax(120px, 1fr); align-items: center; gap: .6rem; }
     .mnp-toolbar :is(.mnp-checked-at, [data-mnp-count]) { border-inline-start: 1px solid var(--guide-rule); padding-inline-start: 1rem; }
-    .mnp-prices table.mnp-table :is(th,td) { padding: .8rem clamp(.42rem, 1vw, .8rem); }
-    .mnp-prices table.mnp-table :is(th,td) + :is(th,td) { border-inline-start: 1px solid var(--guide-rule); }
-    .mnp-prices table.mnp-table thead th { font: 800 clamp(.88rem, 1.35vw, 1.12rem)/1.4 var(--guide-display); }
-    .mnp-prices table.mnp-table thead th:nth-child(n+2):nth-child(-n+4) { text-align: center; }
-    .mnp-prices table.mnp-table :is(.mnp-normal,.mnp-buy,.mnp-return) { vertical-align: middle; }
-    .mnp-prices table.mnp-table :is(.mnp-normal,.mnp-buy), .mnp-return > span:not(.mnp-mobile-label) { text-align: center; }
-    .mnp-return > span:not(.mnp-mobile-label) { display: block; font-size: .88rem; }
-    .mnp-return-detail > .mnp-yen { text-align: center; margin-bottom: .5rem; }
-    .mnp-application-conditions { margin-top: 0; }
-    .mnp-model { font: 800 clamp(1.02rem, 1.58vw, 1.4rem)/1.25 var(--guide-display); margin-bottom: .45rem; }
-    .mnp-yen { font: 750 clamp(1rem, 1.7vw, 1.52rem)/1.3 var(--guide-display); font-variant-numeric: lining-nums tabular-nums; }
-    .mnp-buy .mnp-yen, .mnp-return .mnp-yen { font-size: clamp(1.1rem, 1.92vw, 1.75rem); }
-  }
-  @media (max-width: 979px) {
-    .mnp-filters { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
-    .mnp-filters { flex-basis: 100%; }
-    .mnp-toolbar [data-mnp-count] { grid-column: 1 / -1; margin-inline-start: 0; font-size: 1rem; }
-    .mnp-prices table.mnp-table, .mnp-table tbody { display: block; }
-    .mnp-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
-    .mnp-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 1.15rem; border-block: 1px solid var(--guide-rule); padding: 0 .2rem; }
-    .mnp-model { font: 800 1.25rem/1.35 var(--guide-display); }
-    .mnp-prices table.mnp-table .mnp-normal { border-inline-end: 1px solid var(--guide-rule); }
-    .mnp-prices table.mnp-table .mnp-buy { padding-inline-start: .8rem; }
-    .mnp-table tbody :is(th,.mnp-return,.mnp-terms) { grid-column: 1 / -1; }
-    .mnp-prices table.mnp-table :is(th,td) { padding: .65rem .2rem; }
-    .mnp-table .mnp-terms { border-bottom: 0 !important; }
-    .mnp-mobile-label { display: block; font-size: .86rem; font-weight: 700; }
   }
 </style>
