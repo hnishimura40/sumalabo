@@ -379,6 +379,7 @@ try {
   # this exact slug. Phase C stays forbidden until PR merge and production HTTP 200.
   $phaseBVerified = $false
   $XStepPending = $false
+  $XStepReason = $null
   $XStepWarnings = [System.Collections.Generic.List[string]]::new()
   if ($publishSlug) {
     Log "Phase B: review-item反映を30秒間隔・最大10回待って $publishSlug を公開する。"
@@ -462,6 +463,11 @@ try {
     Log (($xStep | Out-String).Trim())
     if ($xStepExit -ne 0) {
       $XStepPending = $true
+      $xStepResult = $null
+      try { $xStepResult = ($xStep | Out-String).Trim() | ConvertFrom-Json } catch {}
+      if ($xStepResult -and $xStepResult.runId -eq $RunId -and $xStepResult.slug -eq $publishSlug -and $xStepResult.reason -match '^(x_[a-z0-9_]+|codex_phase_c_failed)(?=[:;]|$)') {
+        $XStepReason = $Matches[1]
+      }
       $XStepWarnings.Add("x_step_exit_$xStepExit")
       Log "Phase C WARNING: X独立工程がexit=$xStepExit。主契約は成功のまま継続する。"
     }
@@ -480,6 +486,7 @@ try {
   if ($publishSlug) { $contractArgs += @('--slug', [string]$publishSlug) }
   $allXWarnings = @($XStepWarnings) | Where-Object { $_ } | Select-Object -Unique
   if ($XStepPending) { $contractArgs += '--x-pending' }
+  if ($XStepReason) { $contractArgs += @('--x-step-reason', $XStepReason) }
   if ($allXWarnings.Count) { $contractArgs += @('--x-warnings', ($allXWarnings -join ',')) }
   $contract = & node @contractArgs 2>&1
   $contractExit = $LASTEXITCODE
@@ -487,7 +494,7 @@ try {
   $contractJson = $null
   try { $contractJson = ($contract | Out-String | ConvertFrom-Json) } catch {}
   if ($contractExit -eq 0 -and $contractJson -and $contractJson.secondaryContract.status -ne 'success') {
-    Log "CONTRACT: 本体成功／X失敗（$($contractJson.secondaryContract.reason)）"
+    Log "CONTRACT: 本体成功／X=$($contractJson.secondaryContract.status)（$($contractJson.secondaryContract.reason)）"
     node -e "import('./scripts/automation/autonomy-notify.mjs').then(m=>m.notifyAutonomyEvent({slug:process.argv[1],status:'warning',title:'[夜間run] 本体成功／X失敗: '+process.argv[2]}))" $publishSlug $contractJson.secondaryContract.reason 2>&1 | Out-Null
   }
   exit $contractExit
