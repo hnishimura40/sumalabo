@@ -141,12 +141,15 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
             </div>
           </th>
           <td role="cell" class="mnp-normal mnp-num">
+            <span class="mnp-mobile-label" aria-hidden="true">乗り換え値引き前</span>
             <span class="mnp-yen">{yen(row.normalYen)}</span>
           </td>
           <td role="cell" class="mnp-buy mnp-num">
+            <span class="mnp-mobile-label" aria-hidden="true">乗り換え一括</span>
             <strong class="mnp-yen">{yen(row.mnpYen)}</strong>
           </td>
           <td role="cell" class="mnp-return">
+            <span class="mnp-mobile-label" aria-hidden="true">返却時の端末負担額</span>
             {row.real ? <div class="mnp-return-detail">
               <strong class="mnp-yen">{yen(row.real.yen)}</strong>
               <dl class="mnp-return-conditions">
@@ -383,133 +386,188 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
   .mnp-common-flags .mnp-flag { margin: 0; }
   .mnp-flag { display: inline-block; font-weight: 750; border-inline-start: 2px solid currentColor; padding-inline-start: .35rem; font-size: .74rem; line-height: 1.4; margin: 0 0 .3rem; }
 
-  /* 表：本文の幅からはみ出して画面いっぱい（上限1,800px）に広げる */
-  .mnp-table-frame {
-    --mnp-wide: max(100%, min(1800px, calc(100vw - 48px)));
-    --mnp-head-bg: var(--guide-accent);
-    --mnp-head-ink: var(--bg);
-    --mnp-row: var(--bg);
-    --mnp-row-alt: color-mix(in srgb, var(--guide-accent) 5%, var(--bg));
-    --mnp-line: color-mix(in srgb, var(--fg) 22%, var(--bg));
-    --mnp-device-w: 25.5%;
-    position: relative;
-    width: var(--mnp-wide);
-    margin-inline: calc((100% - var(--mnp-wide)) / 2);
-  }
-  .mnp-table-scroll { position: relative; overflow: visible; border-radius: 10px; }
-  .mnp-table-scroll:focus-visible { outline: 2px solid var(--guide-accent); outline-offset: 3px; }
-  .mnp-prices table.mnp-table {
-    width: 100%; min-width: 1180px; margin: 0; border: 0; border-radius: 0; box-shadow: none;
-    border-collapse: separate; border-spacing: 0; table-layout: fixed; background: var(--mnp-row); color: var(--fg);
-    font-size: .875rem; line-height: 1.55;
-  }
-  .mnp-col-device { width: var(--mnp-device-w); }
-  .mnp-col-normal { width: 7%; }
-  .mnp-col-buy { width: 8.5%; }
-  .mnp-col-return { width: 20.5%; }
-  .mnp-col-target { width: 19.5%; }
-  .mnp-col-plan { width: 10%; }
-  .mnp-col-period { width: 9%; }
-  .mnp-prices table.mnp-table :is(th, td) {
-    border: 0; border-bottom: 1px solid var(--mnp-line); padding: .55rem .7rem; background: var(--mnp-row);
-    color: var(--fg); vertical-align: top; text-align: left; overflow-wrap: anywhere; word-break: normal;
-  }
-  .mnp-prices table.mnp-table :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--mnp-line); }
-  .mnp-prices table.mnp-table tbody tr[data-mnp-alt] > * { background: var(--mnp-row-alt); }
-  .mnp-prices table.mnp-table thead th {
-    position: sticky; top: var(--mnp-sticky-top, 0px); z-index: 3;
-    padding: .8rem .75rem; background: var(--mnp-head-bg); color: var(--mnp-head-ink);
-    font: 800 .86rem/1.35 var(--guide-display); letter-spacing: -.03em; text-align: center; padding-inline: .45rem; vertical-align: middle; border-bottom: 0;
-    border-inline-start-color: color-mix(in srgb, var(--mnp-head-ink) 28%, var(--mnp-head-bg));
-  }
-  .mnp-prices table.mnp-table thead th.mnp-num { white-space: nowrap; }
-  .mnp-prices table.mnp-table thead th:first-child { border-start-start-radius: 10px; }
-  .mnp-prices table.mnp-table thead th:last-child { border-start-end-radius: 10px; }
-  .mnp-table a { color: var(--guide-accent); font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+  .mnp-mobile-label { display: none; }
 
-  /* 機種・スペック */
-  .mnp-device { display: grid; gap: .25rem .6rem; }
-  .mnp-device--photo { grid-template-columns: 2.9rem minmax(0, 1fr); align-items: start; }
-  .mnp-photo { display: contents; }
-  .mnp-prices table.mnp-table .mnp-photo img { grid-column: 1; grid-row: 1; display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; margin: 0; }
-  .mnp-photo figcaption { grid-column: 1 / -1; grid-row: 2; font-size: .66rem; font-weight: 400; line-height: 1.45; color: var(--fg-mid); }
-  .mnp-prices table.mnp-table .mnp-photo figcaption a { font-size: inherit; font-weight: 400; color: var(--fg-mid); }
-  .mnp-device-info { grid-column: -2; grid-row: 1; min-width: 0; display: grid; justify-items: start; align-content: start; gap: .22rem; }
-  .mnp-prices .mnp-device-info :is(p, dl) { margin: 0; line-height: 1.45; }
-  /* 会社名の行の右端に「公式仕様」へのリンクを置いて1行詰める */
-  .mnp-device-info { grid-template-columns: minmax(0, 1fr) auto; column-gap: .6rem; }
-  .mnp-device-info > * { grid-column: 1 / -1; }
-  .mnp-device-info > .mnp-carrier { grid-column: 1; grid-row: 1; }
-  .mnp-device-info > .mnp-device-link { grid-column: 2; grid-row: 1; justify-self: end; white-space: nowrap; font-size: .74rem; }
-  .mnp-carrier { font-size: .78rem; font-weight: 650; color: var(--fg-mid); line-height: 1.3; }
-  .mnp-model { font: 800 1.2rem/1.2 var(--guide-display); }
-  .mnp-specs { display: flex; flex-wrap: wrap; gap: .25rem; }
-  .mnp-specs > div { display: inline-flex; gap: .3rem; align-items: baseline; padding: .05rem .4rem; border-radius: 5px; background: color-mix(in srgb, var(--fg) 7%, transparent); font-size: .74rem; line-height: 1.45; }
-  .mnp-specs dt { font-weight: 500; color: var(--fg-mid); }
-  .mnp-specs dd { margin: 0; font-weight: 700; }
-  .mnp-feature { margin: 0; font-size: .78rem; font-weight: 400; line-height: 1.5; }
-  .mnp-small { font-size: .74rem; font-weight: 400; color: var(--fg-mid); line-height: 1.45; }
-  .mnp-bench .mnp-small { display: inline; }
-  .mnp-device-link { font-size: .8rem; }
-
-  /* 金額：数字は右にそろえ、乗り換え一括だけ大きく太く */
-  .mnp-prices table.mnp-table .mnp-num { text-align: right; }
-  .mnp-prices table.mnp-table :is(.mnp-normal, .mnp-buy) { vertical-align: middle; }
-  .mnp-yen { display: block; white-space: nowrap; font: 650 1.02rem/1.3 var(--guide-display); font-variant-numeric: lining-nums tabular-nums; text-align: right; }
-  .mnp-buy .mnp-yen { color: var(--guide-accent); font-size: clamp(1.35rem, 1.75vw, 1.75rem); font-weight: 900; letter-spacing: -.01em; }
-  .mnp-return-detail > .mnp-yen { margin-bottom: .35rem; }
-  .mnp-return-note { display: block; font-size: .82rem; }
-
-  /* 条件の文 */
-  .mnp-prices :is(.mnp-return-conditions, .mnp-application-conditions) { margin: 0; font-size: .78rem; line-height: 1.48; }
-  :is(.mnp-return-conditions, .mnp-application-conditions) > div + div { margin-top: .25rem; padding-top: .25rem; border-top: 1px dashed var(--mnp-line); }
-  :is(.mnp-return-conditions, .mnp-application-conditions) dt { font-size: .72rem; font-weight: 750; color: var(--fg-mid); }
-  :is(.mnp-return-conditions, .mnp-application-conditions) dd { margin: 0; }
-  /* 項目名は本文と同じ行に置いて1行詰める */
-  :is(.mnp-return-conditions, .mnp-application-conditions) :is(dt, dd) { display: inline; }
-  :is(.mnp-return-conditions, .mnp-application-conditions) dt::after { content: "："; }
-  .mnp-return-detail > a { display: inline-block; margin-top: .3rem; }
-  .mnp-official-links { display: flex; gap: .2rem .5rem; flex-wrap: wrap; margin-top: .35rem; }
-  .mnp-official-links a { white-space: nowrap; font-size: .74rem; }
-
-  /* 画面に入りきらない幅：横に流す。機種の列は固定し、右に続きがあれば影を出す */
-  @media (max-width: 1259px) {
-    .mnp-table-frame { --mnp-device-w: 250px; }
-    .mnp-table-scroll {
-      overflow: auto; overscroll-behavior-x: contain;
-      max-height: calc(100svh - var(--mnp-sticky-top, 0px) - 12px);
-      border: 1px solid var(--mnp-line);
+  /* 768px以上：横に広い7列の表 */
+  @media (min-width: 768px) {
+    /* 表：本文の幅からはみ出して画面いっぱい（上限1,800px）に広げる */
+    .mnp-table-frame {
+      --mnp-wide: max(100%, min(1800px, calc(100vw - 48px)));
+      --mnp-head-bg: var(--guide-accent);
+      --mnp-head-ink: var(--bg);
+      --mnp-row: var(--bg);
+      --mnp-row-alt: color-mix(in srgb, var(--guide-accent) 5%, var(--bg));
+      --mnp-line: color-mix(in srgb, var(--fg) 22%, var(--bg));
+      --mnp-device-w: 25.5%;
+      position: relative;
+      width: var(--mnp-wide);
+      margin-inline: calc((100% - var(--mnp-wide)) / 2);
     }
-    .mnp-prices table.mnp-table thead th { top: 0; }
-    .mnp-prices table.mnp-table thead th:first-child { left: 0; z-index: 4; }
-    .mnp-prices table.mnp-table tbody th { position: sticky; left: 0; z-index: 2; }
-    .mnp-prices table.mnp-table thead th:first-child,
-    .mnp-prices table.mnp-table thead th:last-child { border-radius: 0; }
-    .mnp-table-frame[data-mnp-more-left] table.mnp-table :is(thead th:first-child, tbody th) { box-shadow: 6px 0 10px -6px color-mix(in srgb, var(--fg) 45%, transparent); }
-    .mnp-table-frame::after {
-      content: ""; position: absolute; inset: 1px 1px 1px auto; width: 22px; pointer-events: none; border-radius: 0 10px 10px 0;
-      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg) 28%, transparent)); opacity: 0; transition: opacity .15s;
+    .mnp-table-scroll { position: relative; overflow: visible; border-radius: 10px; }
+    .mnp-table-scroll:focus-visible { outline: 2px solid var(--guide-accent); outline-offset: 3px; }
+    .mnp-prices table.mnp-table {
+      width: 100%; min-width: 1180px; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+      border-collapse: separate; border-spacing: 0; table-layout: fixed; background: var(--mnp-row); color: var(--fg);
+      font-size: .875rem; line-height: 1.55;
     }
-    .mnp-table-frame[data-mnp-more-right]::after { opacity: 1; }
+    .mnp-col-device { width: var(--mnp-device-w); }
+    .mnp-col-normal { width: 7%; }
+    .mnp-col-buy { width: 8.5%; }
+    /* 返却時の負担は200pxに固定し、残りの幅は「対象」に回す（幅の指定なし＝残りを使う） */
+    .mnp-col-return { width: 200px; }
+    .mnp-col-plan { width: 10%; }
+    .mnp-col-period { width: 9%; }
+    .mnp-prices table.mnp-table :is(th, td) {
+      border: 0; border-bottom: 1px solid var(--mnp-line); padding: .55rem .7rem; background: var(--mnp-row);
+      color: var(--fg); vertical-align: top; text-align: left; overflow-wrap: anywhere; word-break: normal;
+    }
+    .mnp-prices table.mnp-table :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--mnp-line); }
+    .mnp-prices table.mnp-table tbody tr[data-mnp-alt] > * { background: var(--mnp-row-alt); }
+    .mnp-prices table.mnp-table thead th {
+      position: sticky; top: var(--mnp-sticky-top, 0px); z-index: 3;
+      padding: .8rem .75rem; background: var(--mnp-head-bg); color: var(--mnp-head-ink);
+      font: 800 .86rem/1.35 var(--guide-display); letter-spacing: -.03em; text-align: center; padding-inline: .45rem; vertical-align: middle; border-bottom: 0;
+      border-inline-start-color: color-mix(in srgb, var(--mnp-head-ink) 28%, var(--mnp-head-bg));
+    }
+    .mnp-prices table.mnp-table thead th.mnp-num { white-space: nowrap; }
+    .mnp-prices table.mnp-table thead th:first-child { border-start-start-radius: 10px; }
+    .mnp-prices table.mnp-table thead th:last-child { border-start-end-radius: 10px; }
+    .mnp-table a { color: var(--guide-accent); font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+
+    /* 機種・スペック */
+    .mnp-device { display: grid; gap: .25rem .6rem; }
+    .mnp-device--photo { grid-template-columns: 2.9rem minmax(0, 1fr); align-items: start; }
+    .mnp-photo { display: contents; }
+    .mnp-prices table.mnp-table .mnp-photo img { grid-column: 1; grid-row: 1; display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; margin: 0; }
+    .mnp-photo figcaption { grid-column: 1 / -1; grid-row: 2; font-size: .66rem; font-weight: 400; line-height: 1.45; color: var(--fg-mid); }
+    .mnp-prices table.mnp-table .mnp-photo figcaption a { font-size: inherit; font-weight: 400; color: var(--fg-mid); }
+    .mnp-device-info { grid-column: -2; grid-row: 1; min-width: 0; display: grid; justify-items: start; align-content: start; gap: .22rem; }
+    .mnp-prices .mnp-device-info :is(p, dl) { margin: 0; line-height: 1.45; }
+    /* 会社名の行の右端に「公式仕様」へのリンクを置いて1行詰める */
+    .mnp-device-info { grid-template-columns: minmax(0, 1fr) auto; column-gap: .6rem; }
+    .mnp-device-info > * { grid-column: 1 / -1; }
+    .mnp-device-info > .mnp-carrier { grid-column: 1; grid-row: 1; }
+    .mnp-device-info > .mnp-device-link { grid-column: 2; grid-row: 1; justify-self: end; white-space: nowrap; font-size: .74rem; }
+    .mnp-carrier { font-size: .78rem; font-weight: 650; color: var(--fg-mid); line-height: 1.3; }
+    .mnp-model { font: 800 1.2rem/1.2 var(--guide-display); }
+    .mnp-specs { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .mnp-specs > div { display: inline-flex; gap: .3rem; align-items: baseline; padding: .05rem .4rem; border-radius: 5px; background: color-mix(in srgb, var(--fg) 7%, transparent); font-size: .74rem; line-height: 1.45; }
+    .mnp-specs dt { font-weight: 500; color: var(--fg-mid); }
+    .mnp-specs dd { margin: 0; font-weight: 700; }
+    .mnp-feature { margin: 0; font-size: .78rem; font-weight: 400; line-height: 1.5; }
+    .mnp-small { font-size: .74rem; font-weight: 400; color: var(--fg-mid); line-height: 1.45; }
+    .mnp-bench .mnp-small { display: inline; }
+    .mnp-device-link { font-size: .8rem; }
+
+    /* 金額：数字は右にそろえ、乗り換え一括だけ大きく太く */
+    .mnp-prices table.mnp-table .mnp-num { text-align: right; }
+    .mnp-prices table.mnp-table :is(.mnp-normal, .mnp-buy) { vertical-align: middle; }
+    .mnp-yen { display: block; white-space: nowrap; font: 650 1.02rem/1.3 var(--guide-display); font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+    .mnp-buy .mnp-yen { color: var(--guide-accent); font-size: clamp(1.35rem, 1.75vw, 1.75rem); font-weight: 900; letter-spacing: -.01em; }
+    .mnp-return-detail > .mnp-yen { margin-bottom: .35rem; }
+    .mnp-return-note { display: block; font-size: .82rem; }
+
+    /* 条件の文 */
+    .mnp-prices :is(.mnp-return-conditions, .mnp-application-conditions) { margin: 0; font-size: .78rem; line-height: 1.48; }
+    :is(.mnp-return-conditions, .mnp-application-conditions) > div + div { margin-top: .25rem; padding-top: .25rem; border-top: 1px dashed var(--mnp-line); }
+    :is(.mnp-return-conditions, .mnp-application-conditions) dt { font-size: .72rem; font-weight: 750; color: var(--fg-mid); }
+    :is(.mnp-return-conditions, .mnp-application-conditions) dd { margin: 0; }
+    /* 項目名は本文と同じ行に置いて1行詰める */
+    :is(.mnp-return-conditions, .mnp-application-conditions) :is(dt, dd) { display: inline; }
+    :is(.mnp-return-conditions, .mnp-application-conditions) dt::after { content: "："; }
+    .mnp-return-detail > a { display: inline-block; margin-top: .3rem; }
+    .mnp-official-links { display: flex; gap: .2rem .5rem; flex-wrap: wrap; margin-top: .35rem; }
+    .mnp-official-links a { white-space: nowrap; font-size: .74rem; }
+
+    /* 画面に入りきらない幅：横に流す。機種の列は固定し、右に続きがあれば影を出す */
+    @media (max-width: 1259px) {
+      .mnp-table-frame { --mnp-device-w: 250px; }
+      .mnp-table-scroll {
+        overflow: auto; overscroll-behavior-x: contain;
+        max-height: calc(100svh - var(--mnp-sticky-top, 0px) - 12px);
+        border: 1px solid var(--mnp-line);
+      }
+      .mnp-prices table.mnp-table thead th { top: 0; }
+      .mnp-prices table.mnp-table thead th:first-child { left: 0; z-index: 4; }
+      .mnp-prices table.mnp-table tbody th { position: sticky; left: 0; z-index: 2; }
+      .mnp-prices table.mnp-table thead th:first-child,
+      .mnp-prices table.mnp-table thead th:last-child { border-radius: 0; }
+      .mnp-table-frame[data-mnp-more-left] table.mnp-table :is(thead th:first-child, tbody th) { box-shadow: 6px 0 10px -6px color-mix(in srgb, var(--fg) 45%, transparent); }
+      .mnp-table-frame::after {
+        content: ""; position: absolute; inset: 1px 1px 1px auto; width: 22px; pointer-events: none; border-radius: 0 10px 10px 0;
+        background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg) 28%, transparent)); opacity: 0; transition: opacity .15s;
+      }
+      .mnp-table-frame[data-mnp-more-right]::after { opacity: 1; }
+    }
   }
-  @media (max-width: 720px) {
-    .mnp-table-frame { --mnp-device-w: 172px; }
-    .mnp-prices table.mnp-table { min-width: 1120px; font-size: .84rem; }
-    .mnp-col-normal { width: 92px; }
-    .mnp-col-buy { width: 116px; }
-    .mnp-col-return { width: 220px; }
-    .mnp-col-target { width: 230px; }
-    .mnp-col-plan { width: 150px; }
-    .mnp-col-period { width: 150px; }
-    .mnp-prices table.mnp-table :is(th, td) { padding: .6rem .55rem; }
-    .mnp-prices table.mnp-table thead th { font-size: .9rem; }
-    .mnp-device--photo { grid-template-columns: 2.4rem minmax(0, 1fr); gap: .5rem; }
-    .mnp-model { font-size: 1.05rem; }
-    .mnp-device-info > :is(.mnp-carrier, .mnp-device-link) { grid-column: 1 / -1; grid-row: auto; justify-self: start; white-space: normal; }
+
+  @media (max-width: 767px) {
     .mnp-filters { display: grid; grid-template-columns: 1fr 1fr; align-items: start; flex-basis: 100%; }
     .mnp-toolbar [data-mnp-count] { grid-column: 1 / -1; margin-inline-start: 0; font-size: 1rem; }
     .mnp-views button { min-height: 44px; padding: 0 .95rem; }
   }
+
+  /* 768px未満：今までの縦の札（2026-12-11 編集長判断。横スクロール版は使わない）。
+     HTMLは7列の表と同じものを使い、見た目だけ前の札に戻す。条件の3列は display: contents で
+     札の中の1つの並びにほどき、order で「状態 → 対象 → プラン → オプション → 期間 → 確認日時 → 公式リンク」の順に並べる。 */
+  @media (max-width: 767px) {
+    .mnp-prices table.mnp-table { display: block; width: 100%; margin: .65rem 0 0; border-collapse: collapse; table-layout: fixed; color: var(--fg); background: transparent; }
+    .mnp-table colgroup { display: none; }
+    .mnp-table tbody { display: block; }
+    .mnp-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+    .mnp-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 1.15rem; border-block: 1px solid var(--guide-rule); padding: 0 .2rem; }
+    .mnp-prices table.mnp-table :is(th, td) { border: 0; border-bottom: 1px solid var(--line); padding: .65rem .2rem; background: transparent; color: var(--article-table-ink); vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+    .mnp-table tbody :is(th, .mnp-return) { grid-column: 1 / -1; }
+    .mnp-prices table.mnp-table .mnp-normal { border-inline-end: 1px solid var(--guide-rule); }
+    .mnp-prices table.mnp-table .mnp-buy { padding-inline-start: .8rem; }
+    .mnp-table a { color: var(--article-table-ink); font-size: .83rem; text-decoration: underline; text-underline-offset: .2em; }
+    .mnp-mobile-label { display: block; font-size: .86rem; font-weight: 700; }
+
+    /* 機種・スペック */
+    .mnp-model, .mnp-carrier, .mnp-small { display: block; }
+    .mnp-device--photo { display: grid; grid-template-columns: clamp(80px, 8.3vw, 120px) minmax(0, 1fr); align-items: start; gap: clamp(.55rem, 1.1vw, 1rem); }
+    .mnp-device-info { min-width: 0; }
+    .mnp-device-link { display: inline-block; margin-top: .4rem; font-weight: 650; }
+    .mnp-photo { margin: 0; min-width: 0; }
+    .mnp-prices table.mnp-table .mnp-photo img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; margin: 0 0 .3rem; }
+    .mnp-photo figcaption, .mnp-photo a { color: var(--article-table-ink); font-size: .72rem; font-weight: 400; }
+    .mnp-photo figcaption span { display: block; }
+    .mnp-specs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15rem .45rem; margin: 0; font-size: .82rem; line-height: 1.5; }
+    .mnp-specs > div { display: contents; }
+    .mnp-specs dd { margin: 0; font-weight: 400; }
+    .mnp-specs dt { font-weight: 650; }
+    .mnp-feature { margin: .35rem 0 .1rem; font-size: .82rem; font-weight: 400; line-height: 1.5; }
+    .mnp-bench > a { display: block; }
+    .mnp-carrier, .mnp-small { font-size: .82rem; line-height: 1.55; font-weight: 400; }
+    .mnp-carrier { font-weight: 650; }
+    .mnp-model { margin: .15rem 0 .25rem; font: 800 1.25rem/1.35 var(--guide-display); }
+
+    /* 金額 */
+    .mnp-yen { white-space: nowrap; font-variant-numeric: tabular-nums; display: block; font-size: 1.075rem; }
+    .mnp-buy .mnp-yen, .mnp-return .mnp-yen { font-size: 1.25rem; }
+
+    /* 条件 */
+    .mnp-return-conditions { margin: .42rem 0; font-size: .88rem; line-height: 1.55; }
+    .mnp-application-conditions { margin: 0; font-size: .88rem; line-height: 1.55; }
+    :is(.mnp-return-conditions, .mnp-application-conditions) > div { padding-block: .32rem; border-top: 1px solid var(--guide-rule); }
+    .mnp-application-conditions > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: .45rem; }
+    .mnp-target .mnp-application-conditions > :first-child { border-top: 0; padding-top: 0; }
+    :is(.mnp-return-conditions, .mnp-application-conditions) dt { font-weight: 750; }
+    :is(.mnp-return-conditions, .mnp-application-conditions) dd { margin: 0; }
+    .mnp-prices table.mnp-table :is(.mnp-target, .mnp-plan, .mnp-terms) { display: contents; }
+    :is(.mnp-target, .mnp-plan, .mnp-terms) > * { grid-column: 1 / -1; margin-inline: .2rem; }
+    .mnp-terms > .mnp-flag { order: 1; display: block; font-size: .83rem; line-height: inherit; margin-block: 0 .4rem; }
+    .mnp-terms > [data-mnp-checking]:not([hidden]),
+    .mnp-terms > [data-mnp-checking][hidden] + [data-mnp-stale] { margin-top: .65rem; }
+    .mnp-target > dl { order: 2; margin-top: calc(.65rem + .42rem); }
+    /* 前の札では状態の下の余白（.4rem）と条件の上の余白（.42rem）が重なって .42rem だった。grid では重ならないので差分だけ空ける */
+    .mnp-table tr:has(.mnp-terms > .mnp-flag:not([hidden])) .mnp-target > dl { margin-top: .02rem; }
+    .mnp-plan > dl { order: 3; }
+    .mnp-terms > dl { order: 4; margin-bottom: .42rem; }
+    .mnp-official-links { order: 5; display: flex; gap: .85rem; flex-wrap: wrap; border-top: 1px solid var(--guide-rule); padding-top: .45rem; margin-bottom: .65rem; }
+    .mnp-official-links a { font-weight: 700; }
+  }
+
   @media (min-width: 980px) {
     .mnp-prices { margin-top: 0; }
     .mnp-filters { gap: 1.4rem; }
