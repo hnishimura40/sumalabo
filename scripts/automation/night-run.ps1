@@ -188,13 +188,29 @@ try {
 
   }
 
+  $stockReason = $null
+  $stockHandoff = $null
+  $failedSlug = ""
+  $CodexLog = Join-Path $NightDir "$DateStr.$RunId.codex.log"
+  if (-not $RunnerSelfTest -and -not $ResumeSlug -and (Test-Path (Join-Path $NightDir "stock\$DateStr.json"))) {
+    $exitCode = Record-ContractOutcome "stop" "duplicate_run_guard" "stock already handed to publisher today"
+    exit $exitCode
+  }
+
+  # One generation attempt. A break unwinds the credential-isolation finally
+  # before we can inspect local stock. No retry or second publisher invocation.
+  :generation do {
   if (-not $RunnerSelfTest -and -not $ResumeSlug) {
     # 記事候補選定は記事公開の致命項目が合格した後に開始する。
     Log "preflight: outer scout --auto-pick"
     node scripts/automation/scout.mjs --auto-pick --json 2>&1 | Out-File -FilePath $LogFile -Encoding utf8 -Append
     $scoutExit = $LASTEXITCODE
     if ($scoutExit -eq 10) { $exitCode = Record-ContractOutcome "stop" "no_scout_target" "outer scout found no eligible target"; exit $exitCode }
-    if ($scoutExit -ne 0) { $exitCode = Record-ContractOutcome "fail" "outer_scout_failed" "outer scout exit=$scoutExit"; exit $exitCode }
+    if ($scoutExit -ne 0) {
+      $stockReason = "outer_scout_failed"
+      $detail = "outer scout exit=$scoutExit"
+      break generation
+    }
   }
 
   if ($RunnerSelfTest) {
@@ -250,7 +266,6 @@ try {
   # このラッパーが専用GH_TOKENで実行し、.gitやCLI資格情報をCodexへ渡さない。
   # Codex の出力は専用ファイルへ（runner 本体ログや tail との Add-Content ロック競合を避ける。
   # 2026-07-05 の初回実走で Add-Content が sharing violation で全損した対策）
-  $CodexLog = Join-Path $NightDir "$DateStr.$RunId.codex.log"
   $codexArgs = @("exec", "--ephemeral", "--sandbox", "workspace-write", "--add-dir", "D:\downloads\sumalabo-codex", "--skip-git-repo-check", "--color", "never", "--model", "gpt-6.2-sol", "-c", 'model_reasoning_effort="high"', "-C", $RepoRoot, "-")
   # GH_TOKENは外側publisher専用。Codex子プロセスへ継承させない。
   $publisherToken = $env:GH_TOKEN
@@ -300,8 +315,8 @@ try {
         $checks = @($refinement.failedChecks | Where-Object { $_ -match '^[a-z0-9_]+$' })
         if ($checks.Count) { $detail += " checks=$($checks -join ',')" }
       }
-      $exitCode = Record-ContractOutcome "fail" "outer_refinement_failed" $detail $failedSlug
-      exit $exitCode
+      $stockReason = "outer_refinement_failed"
+      break generation
     }
     $Prompt += "`n`n外側の本文工程の対象slug: $($refinement.slug)。このslugを --slug に指定し、$($refinement.nextStep)から再開する。doneの工程・画像・合格済み検品を維持し、再生成しない。"
     Log "launch: codex exec (ephemeral, workspace-write) -> $CodexLog"
@@ -329,16 +344,48 @@ try {
       Log (($audit | Out-String).Trim())
       exit $contractExit
     }
-    Log "runner最終失敗: 1回の一過性再試行後または恒久エラー（exit $codexExit）。追加再試行せず停止。"
-    node -e "import('./scripts/automation/autonomy-notify.mjs').then(m=>m.notifyAutonomyEvent({slug:'night-driver',status:'failed',title:'[夜間run] Codexが最終失敗（exit $codexExit）。一過性再試行は最大1回'}))" 2>&1 | Out-Null
-    $exitCode = Record-ContractOutcome "fail" "codex_final_failure" "codex exit=$codexExit"
-    exit $exitCode
+    $failedSlug = [string]$refinement.slug
+    $stockReason = "codex_final_failure"
+    $detail = "codex exit=$codexExit"
   }
+  } while ($false)
   # ---- 4. Codex外側で Git/PR/Preview を実行 ----
   try {
-    $handoffText = (node scripts/automation/phase-a-outer-publish.mjs --decide-json --slug $refinement.slug 2>$null | Out-String)
     $handoff = $null
-    try { $handoff = $handoffText | ConvertFrom-Json } catch { throw "outer_publish_decision_invalid_json: $handoffText" }
+    if (-not $stockReason) {
+      $handoffText = (node scripts/automation/phase-a-outer-publish.mjs --decide-json --slug $refinement.slug 2>$null | Out-String)
+      if ($LASTEXITCODE -ne 0) { throw "outer_publish_decision_failed" }
+      try { $handoff = $handoffText | ConvertFrom-Json } catch { throw "outer_publish_decision_invalid_json: $handoffText" }
+      if (-not $handoff -or -not ($handoff.PSObject.Properties.Name -contains "slug")) { throw "outer_publish_decision_invalid" }
+      if (-not $handoff.slug) {
+        $failedSlug = [string]$refinement.slug
+        $stockReason = "phase_a_output_missing"
+      }
+    }
+    if ($stockReason -and -not $ResumeSlug -and -not $RunnerSelfTest -and -not (Test-Path $ContractFile) -and -not (Test-Path $AcceptanceRequestFile)) {
+      Log "Phase A error: $stockReason $failedSlug $detail. Checking verified stock."
+      $stockArgs = @("scripts/automation/night-stock.mjs", "--prepare", $stockReason)
+      if ($failedSlug) { $stockArgs += @("--failed-slug", $failedSlug) }
+      $stockLog = Join-Path $NightDir "$DateStr.$RunId.stock.log"
+      $stockText = (& node @stockArgs 2> $stockLog | Out-String).Trim()
+      $stockExit = $LASTEXITCODE
+      Log "stock: exit=$stockExit $stockText"
+      if ($stockExit -eq 0) {
+        $stockHandoff = $stockText | ConvertFrom-Json -ErrorAction Stop
+        if (-not $stockHandoff.ok -or $stockHandoff.runId -ne $RunId -or $stockHandoff.slug -notmatch '^20\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*$') {
+          throw "stock_handoff_invalid"
+        }
+        $handoff = $stockHandoff
+        $refinement = $stockHandoff
+      }
+    }
+    if ($stockReason -and -not $stockHandoff -and $stockReason -ne "phase_a_output_missing") {
+      if ($stockReason -eq "codex_final_failure") {
+        node -e "import('./scripts/automation/autonomy-notify.mjs').then(m=>m.notifyAutonomyEvent({slug:'night-driver',status:'failed',title:'[夜間run] Codexが最終失敗（exit $codexExit）。一過性再試行は最大1回'}))" 2>&1 | Out-Null
+      }
+      $exitCode = Record-ContractOutcome "fail" $stockReason $detail $failedSlug
+      exit $exitCode
+    }
     $outerPublishExit = $null
     if ($handoff.slug) {
       $publishSlug = [string]$handoff.slug
@@ -476,7 +523,7 @@ try {
     exit $contractExit
   }
   $contractArgs = @($ContractScript, 'evaluate', '--run-id', $RunId, '--started-at', $RunStartedAt)
-  if ($ResumeSlug) { $contractArgs += @('--completion-kind', 'recovery') }
+  if ($ResumeSlug -or $stockHandoff) { $contractArgs += @('--completion-kind', 'recovery') }
   if ($publishSlug) { $contractArgs += @('--slug', [string]$publishSlug) }
   $allXWarnings = @($XStepWarnings) | Where-Object { $_ } | Select-Object -Unique
   if ($XStepPending) { $contractArgs += '--x-pending' }
@@ -547,6 +594,7 @@ try {
       notify=$script:NotifyResult
       socialStatus=if($script:SocialResult){$script:SocialResult}else{@{status='not_run'; summary='social: threads=not_run, bluesky=not_run'; platforms=@{threads=@{status='not_run';summaryStatus='not_run'};bluesky=@{status='not_run';summaryStatus='not_run'}}}}
       hygieneRecovery=$script:HygieneRecovery
+      stock=$stockHandoff
       primaryContract=if($outcome){$outcome.primaryContract}else{$null}
       secondaryContract=if($outcome){$outcome.secondaryContract}else{$null}
       nextPreflight=$script:NextPreflight
