@@ -1,6 +1,10 @@
 # dependencies
 node_modules/
 
+# Local unpublished night reserve, including inspection evidence
+/drafts/night-stock/
+/drafts/night-stock.md
+
 # build outputs
 dist/
 .astro/
