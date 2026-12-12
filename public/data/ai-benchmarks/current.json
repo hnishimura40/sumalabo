@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-12",
   "benchmark": "Artificial Analysis Intelligence Index",
   "version": "5.0.2",
   "dateMeaning": "Source check date, not a shared model evaluation date",
@@ -22,6 +22,15 @@
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/gemini-4-carbon",
       "access": "GeminiアプリではAI Ultraのモデル。無料プランの点数ではない。"
+    },
+    {
+      "serviceId": "chatgpt",
+      "model": "GPT-6.3 Astra",
+      "effort": "Max",
+      "score": 64,
+      "context": "1M",
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "access": "対象の有料Work・Codexへ順次提供。ここでの点数・推論設定・文脈長はAPI評価のもの。通常Chatや無料枠は別。"
     },
     {
       "serviceId": "chatgpt",

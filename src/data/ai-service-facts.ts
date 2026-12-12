@@ -1,6 +1,6 @@
 // Primary-source checks: 2026-11-15. App plans are distinct from API billing.
 // Country describes the provider's corporate location, not inference/data residency.
-import { chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, musePhoneHelpUrl } from './ai-featured-guide';
+import { chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, musePhoneHelpUrl } from './ai-featured-guide';
 export type ServiceFact = {
   country: string;
   countryNote: string;
@@ -57,9 +57,9 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   chatgpt: {
     country: '米国', countryNote: openaiNote,
-    price: 'Free $0、Go参考$8/月（米国）、Plus $20/月、Pro $100・$200・$500/月。Pro200の新規受付は再開済み。Pro500はUltrafast対象。Pro200もCodexのGPT-6.2 SolのみUltrafast対象（段階提供・利用量の倍率あり）。APIは別枠。税・現地通貨は購入画面。' + openaiCreditNote,
-    japan: '日本は公式対応国。通常Chatは対象の有料プランでGPT-6.2のInstant・Thinkingを順次提供。Pro推論はGPT-6 Pro。' + chatgptLunaNote + ' Spaceは2026/11/20から18歳以上のPlusへ世界順次展開。共有ページはSpace対応のPlus・Pro等と閲覧権限が必要で、Freeは開けず、一般公開リンクもない。個別のモデル・新機能はプランと段階提供による。', japanStatus: 'available',
-    sources: [openaiCountry, openaiJapan, openaiPlans, openaiApiCredits, openaiSpace, openaiBusinessLimits, s('通常Chatのモデル・推論設定', chatgptChatModelsUrl), s('GPT-5.6系の提供終了予定', chatgptModelReleaseNotesUrl), s('日本向け料金・機能表', chatgptJapanPricingUrl), s('Work・Codexの現行モデルとUltrafast', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'), s('Plus月払い・API別課金', 'https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus'), s('Go参考価格・世界展開', 'https://openai.com/index/introducing-chatgpt-go/')],
+    price: 'Free $0、Go参考$8/月（米国）、Plus $20/月、Pro $100・$200・$500/月。Pro200の新規受付は再開済み。Pro500はUltrafast対象。Pro200もCodexのGPT-6.2 SolのみUltrafast対象（段階提供・利用量の倍率あり）。APIは別枠。税・現地通貨は購入画面。' + openaiCreditNote + ' ' + chatgptAstraApiNote,
+    japan: '日本は公式対応国。通常Chatでは対象の有料プランに会話向けGPT-6.2 Solを提供。Pro推論はGPT-6 Pro。' + chatgptAstraWorkNote + ' ' + chatgptLunaNote + ' Spaceは2026/11/20から18歳以上のPlusへ世界順次展開。共有ページはSpace対応のPlus・Pro等と閲覧権限が必要で、Freeは開けず、一般公開リンクもない。個別のモデル・新機能はプランと段階提供による。', japanStatus: 'available',
+    sources: [openaiCountry, openaiJapan, openaiPlans, openaiApiCredits, openaiSpace, openaiBusinessLimits, s('通常Chatのモデル・推論設定', chatgptChatModelsUrl), s('GPT-6.3 Astraの提供開始', chatgptAstraUrl), s('GPT-6.3 AstraのAPI仕様と単価', chatgptAstraApiUrl), s('GPT-5.6系の提供終了予定', chatgptModelReleaseNotesUrl), s('日本向け料金・機能表', chatgptJapanPricingUrl), s('Work・Codexの現行モデルとUltrafast', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'), s('Plus月払い・API別課金', 'https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus'), s('Go参考価格・世界展開', 'https://openai.com/index/introducing-chatgpt-go/')],
   },
   gemini: {
     country: '米国', countryNote: googleNote,
@@ -70,8 +70,8 @@ export const serviceFacts: Record<string, ServiceFact> = {
   claude: {
     country: '米国', countryNote: claudeNote,
     price: 'Free $0、Pro $20/月または年$200一括（公式表示は月相当$17）、Max $100/月、Ultra $200/月。税別。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。Maxは月$100、Ultraは月$200のAPIクレジット付き（Console組織の連携・新規契約は7日経過後に申請、繰越なし）。アプリ・Claude Codeの追加使用量には使えない。',
-    japan: '日本は公式対応国。Apple Watchの音声会話はFreeから利用できます。watchOS 26以降と最新のClaude for iOSを入れたペアリング済みiPhoneが必要。Coworkのクラウド・予約実行はPro以上。', japanStatus: 'available',
-    sources: [claudeCountry, claudePlans, claudeJapan, s('Sonnet 4.6の切り替え条件', claudeSonnetTransitionUrl), s('Apple Watchの利用条件', 'https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch'), s('APIクレジットの対象・申請・期限', 'https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers')],
+    japan: '日本は公式対応国。Apple Watchの音声会話はFreeから利用できます。watchOS 26以降と最新のClaude for iOSを入れたペアリング済みiPhoneが必要。Coworkのクラウド・予約実行はPro以上。' + claudeDuetAccess, japanStatus: 'available',
+    sources: [claudeCountry, claudePlans, claudeJapan, s('Sonnet 4.6の切り替え条件', claudeSonnetTransitionUrl), s('Duetの対象契約と日本での提供', claudeDuetUrl), s('Apple Watchの利用条件', 'https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch'), s('APIクレジットの対象・申請・期限', 'https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers')],
   },
   perplexity: {
     country: '米国', countryNote: 'Perplexity AIの米国拠点はSan Francisco。外部モデルの開発国と、サービス提供元の所在地を区別。',
@@ -105,9 +105,9 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   duet: {
     country: '米国', countryNote: claudeNote,
-    price: '米国のPro $20/月・年$200、Max $100/月、Ultra $200/月（税別）の対象者向け。研究preview中はClaudeと枠を共有、背景確認も消費。',
-    japan: '米国のPro・Max・Ultra向け研究preview、待機リスト。日本は対象として案内されていない。Team・Enterpriseも対象外。', japanStatus: 'unavailable',
-    sources: [claudeCountry, claudePlans, s('Duetの現行地域・契約・枠共有', 'https://claude.com/product/claude-duet')],
+    price: '個人の対象プランに含まれる。Pro $20/月または年$200、Max $100/月、Ultra $200/月（税別・公式米ドル表示）。Claudeと枠を共有。',
+    japan: claudeDuetAccess + ' Teamは12月17日から順次有効化予定で、管理者は事前に有効化するか無効のままにできます。Enterpriseは申請制の非公開ベータ。', japanStatus: 'available',
+    sources: [claudeCountry, claudePlans, s('Duetの正式提供', claudeDuetReleaseUrl), s('Duetの対象契約・日本・利用枠', claudeDuetUrl)],
   },
   codex: {
     country: '米国', countryNote: openaiNote,
