@@ -1,4 +1,4 @@
-import {chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,claudeAppleWatchUrl,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
+import {claudeDuetUrl,chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,claudeAppleWatchUrl,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
 
 // Individual accounts in Japan. No trials, API credits, external plugins or student offers.
 // Shared product negatives retain their scope/evidence in ai-featured-guide.ts.
@@ -91,7 +91,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    files:yes('Pro以上：使用量を拡大。Sheets・Whiteboardsも利用可（ベータ）',claude),
    research:yes('Pro以上：Web検索に加えResearch',claude),
    voice:yes('Apple Watchでも音声会話。契約プランの使用量を消費',claudeAppleWatchUrl),
-   automation:yes('Pro以上：タスク委託・Coworkの予約実行',claude),
+   automation:yes('Pro以上：Coworkの予約。日本請求のPro・Max・Ultraは別アプリDuetも利用可',claudeDuetUrl),
   },
   grok:{...capabilityFacts.grok,
    files:yes('Plus以上：会話・ファイル分析の利用枠を拡大',grok),

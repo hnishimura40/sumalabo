@@ -88,7 +88,7 @@ for(const section of payload.sections){
 }
 assert.deepEqual([...covered].sort(),payload.entries.map(e=>e.id).sort());
 for(const e of payload.entries){assert.ok(e.country&&e.countryNote&&e.japanStatus&&e.cost&&e.availability,e.id);assert.ok(validDate(e.checkedAt));for(const s of e.sources)assert.equal(new URL(s.url).protocol,'https:');}
-assert.equal(payload.entries.find(e=>e.id==='duet').japanStatus,'unavailable');assert.equal(payload.entries.find(e=>e.id==='muse').japanStatus,'available');assert.ok(payload.entries.find(e=>e.id==='elevenlabs').features.video);
+assert.equal(payload.entries.find(e=>e.id==='duet').japanStatus,'available');assert.equal(payload.entries.find(e=>e.id==='muse').japanStatus,'available');assert.ok(payload.entries.find(e=>e.id==='elevenlabs').features.video);
 const models=read('/ai/models/'),bench=read('/ai/benchmarks/'),tests=read('/ai/tests/');pages.push(['/ai/benchmarks/',bench],['/ai/tests/',tests]);
 assert.equal((models.match(/data-model-country=/g)||[]).length,10);
 assert.equal((bench.match(/data-benchmark-group/g)||[]).length,6);
