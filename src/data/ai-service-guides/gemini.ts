@@ -1,4 +1,5 @@
 import type { ServiceGuide } from './types';
+import { geminiArgonApiNote, geminiArgonApiUrl, geminiTranscribeApiNote, geminiTranscribeApiUrl } from '../ai-featured-guide';
 import { geminiNanoBanana3Url, geminiWorkspaceAgentNote, geminiWorkspaceAgentUrl } from '../ai-featured-guide';
 
 const plans = ['Googleの日本向けプラン比較', 'https://gemini.google/jp/subscriptions/?hl=ja'] as const;
@@ -28,8 +29,8 @@ export default {
     { name: 'Google AI Pro', price: '¥2,900 / 月', use: '上位モデルや、対象のGoogleアプリ内AI・Flowを多く使う。' },
     { name: 'Google AI Ultra 5x / 20x', price: '¥14,500 / ¥32,000・月', use: '最上位のモデルや制作枠が必要な場合。対象の区分と特典も確認。' },
   ],
-  pricingNote: '日本向けWebの月額表示です。AI Ultraは料金区分と特典を公式ページで確認してください。iOS、初回割引、家族共有、ストレージや特典には個別条件があります。',
-  pricingSources: [plans, limits],
+  pricingNote: '日本向けWebの月額表示です。AI Ultraは料金区分と特典を公式ページで確認してください。iOS、初回割引、家族共有、ストレージや特典には個別条件があります。開発者向けAPIはアプリの月額と別です。' + geminiTranscribeApiNote + ' ' + geminiArgonApiNote,
+  pricingSources: [plans, limits, ['Gemini APIの文字起こし料金', geminiTranscribeApiUrl], ['APIのArgonの移行案内', geminiArgonApiUrl]],
   trial: {
     intro: '無料で画像を1枚作り、同じ画像の一部分だけを修正します。制作物は生成後の手直しも含めて評価できます。',
     prompt: '架空の駅前マルシェの告知画像を作ってください。中央に「土曜マルシェ」、下に「10時から」と入れ、後から日時を書き換えやすい余白を残してください。次の修正では背景の色だけを変更します。',
