@@ -1,0 +1,203 @@
+---
+title: "15分のゲーム制作で、AIのどんな力を比べる？ Wickfallの提案"
+slug: "202612-wickfall-ai-15-remio"
+type: "news"
+category: "ニュースをかみくだく"
+description: "Wickfallから生まれたAIのゲーム制作比較案を図解。制作例の約15分と上限案の違い、遊べるかどうかを比べる条件を整理します。"
+thumbnail: "/images/thumbnails/202612-wickfall-ai-15-remio.webp"
+thumbnailAlt: "ひまりが試遊台のキーに手を添え、らぼまるとホタルが浮かぶ投映画面を見る。"
+status: "ready"
+priority: 1
+updated: "2026-12-14"
+pubDate: "2026-12-14"
+publishAt: "2026-12-13T19:44:12.607Z"
+tags: ["Wickfall", "AI", "ゲーム制作", "ベンチマーク"]
+characterUse: {"recommended":true,"count":2,"primary":"himari_question_icon.webp","secondary":"labomaru_normal_icon.webp"}
+---
+
+import Summary30 from "../../src/components/article/Summary30.astro";
+import Callout from "../../src/components/article/Callout.astro";
+import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
+
+<Summary30 title="30秒で分かる">
+  <ul>
+    <li data-summary-point="subject">この提案は、AI（頼むと文章やプログラムを作る仕組み）にゲームを作らせ、操作してクリアまで進める形に仕上げられるかを比べるものです。</li>
+    <li data-summary-point="context">ゲーム「Wickfall」（キャラクターを動かすと画面が横に進むゲーム）の制作例をもとに、一度だけ指示を出し、制作時間の上限を例えば15分にする案が出ました。</li>
+    <li data-summary-point="audience">ゲームや小さなツールを試作したい人は、制作の速さとあわせて、頼んだ操作ができるかを確かめる手掛かりにできます。</li>
+    <li data-summary-point="answer">AI同士を比べるにはお題・道具・時間の測り方・採点方法をそろえる必要があり、2026年12月14日時点で、この提案と同じ条件で複数のAIを試した結果や共通の採点基準は確認できていません。</li>
+  </ul>
+</Summary30>
+
+## AIが、クリアまで遊べるゲームを作れるか
+
+<p class="lead">この比較案では、AIに同じお題を渡し、遊べるゲームに仕上げられるかを見ます。</p>
+
+<section class="article-slide-section">
+  <p class="slide-intro">試遊画面で、操作して最後まで進める形かを見ます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-wickfall-ai-15-remio/slide01.webp"><img src="/images/articles/202612-wickfall-ai-15-remio/slide01.webp" alt="試遊室に、AIが作るゲームのお題とほこらへ続く足場の模式図を置く。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図1　AIが指示を受けて遊べるゲームを作れるか（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>最初にAIに渡す指示は1回。</li>
+      <li>できたゲームを操作し、クリアまで進めるかを見る。</li>
+    </ul>
+  </div>
+</section>
+
+## ホタルを集めて、ほこらへ
+
+<Callout kind="facts" title="開発元が示したクリア条件">
+  <p>Wickfallは、横スクロールゲーム（キャラクターを動かすと画面が横に進むゲーム）です。ホタルを15匹集め、敵を7体倒し、ほこらに入るとクリアです。 <a href="https://github.com/acatovic/wickfall#readme">Wickfallの開発元による説明</a></p>
+</Callout>
+
+<p data-reader-scope="relevant">自分で考えたゲームや小さなツールをAIで形にしたい人は、完成例で、頼んだ操作ができるか、最後まで進めるかを見ると、自分の用途に合いそうか判断できます。</p>
+
+<p data-reader-scope="unaffected">AIを文章の要約や質問への回答に使い、制作を任せる予定がなければ、今の使い方や契約のままで十分です。</p>
+
+<section class="article-slide-section">
+  <p class="slide-intro">画面の先に進むためのクリア条件を見ます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-wickfall-ai-15-remio/slide02.webp"><img src="/images/articles/202612-wickfall-ai-15-remio/slide02.webp" alt="横スクロール画面に、ホタル15匹、敵7体、ほこらに入るという条件を示す。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図2　ホタル15匹と敵7体、最後にほこらへ（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>ホタルを15匹集める。</li>
+      <li>敵を7体倒して、ほこらに入る。</li>
+    </ul>
+  </div>
+</section>
+
+## 制作例の「約15分」と、提案にある「上限15分」
+
+2026年12月11日、OpenAIは「GPT-6.3 Astra」の提供開始を発表しました。文章やプログラムを作るAIモデル（AIの答え方や作れるものを左右する中身）です。 [OpenAIの発表](https://openai.com/index/introducing-gpt-6-3-astra/) · [ChatGPTの更新情報](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
+
+<Callout kind="claims" title="提案者が説明した制作時間">
+  <p>提案者は、GPT-6.3 Astraに一度だけ指示を出し、Wickfallを約15分で作ったと説明しています。途中で指示を足すことも、できたゲームを手直しすることもなかったといいます。 <a href="https://news.ycombinator.com/item?id=50864361">提案者の投稿と返信</a></p>
+</Callout>
+
+<section class="article-slide-section">
+  <p class="slide-intro">制作例と比較案に出てくる「15分」の意味を見比べます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-wickfall-ai-15-remio/slide03.webp"><img src="/images/articles/202612-wickfall-ai-15-remio/slide03.webp" alt="制作例の約15分は本人の話。比較案には、制作上限の例として15分が示されている。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図3　制作例の約15分と、上限の例の15分（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>制作例の約15分は、提案者が説明した所要時間。</li>
+      <li>比較案の15分は制作上限の例。採点時間は提案に記載がない。</li>
+    </ul>
+  </div>
+</section>
+
+## ゲーム作りに使う道具にも条件がある
+
+この制作例から、ゲーム作りをベンチマーク（同じ課題と物差しで性能を比べる試験）に使う案が出ました。制作時間の上限には15分を例に挙げています。既製の絵や音、画像を作るAI、ほかの人が作ったプログラム部品の利用を制限し、動作確認に必要な道具には例外を設ける案です。 [提案者の投稿](https://news.ycombinator.com/item?id=50864361)
+
+<section class="article-slide-section">
+  <p class="slide-intro">比較案で使える道具の範囲を整理します。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-wickfall-ai-15-remio/slide04.webp"><img src="/images/articles/202612-wickfall-ai-15-remio/slide04.webp" alt="絵や音の素材見本と試遊用端末を並べ、制限と例外を示す。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図4　素材の制限と動作確認の例外（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>既製素材、画像を作るAI、外部のプログラム部品の利用を制限する案。</li>
+      <li>動作確認に必要な道具には例外を設ける案。</li>
+    </ul>
+  </div>
+</section>
+
+## 公開コードでは、どこまで動くかを調べる
+
+Wickfallの公開コードには、キャラクターをどう動かすかなど、コンピューターへの指示が書かれています。テスト（ゲームが決めたとおりに動くかを確かめる試験）の記述もあります。開始地点から進んでクリアできるか、敗北後に再開しても集めたホタルが残るかを調べる内容です。ページを読み直した場合は、最初から始まります。 [Wickfallの公開テスト](https://raw.githubusercontent.com/acatovic/wickfall/main/tests/game.test.cjs) · [開発元の説明](https://github.com/acatovic/wickfall#readme)
+
+<section class="article-slide-section">
+  <p class="slide-intro">公開テストがどこまで調べるかを模式図で示します。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-wickfall-ai-15-remio/slide05.webp"><img src="/images/articles/202612-wickfall-ai-15-remio/slide05.webp" alt="開始地点からほこらまでの足場を、動作確認用の画面に示す。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図5　開始地点からクリアまでを調べるテスト（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>公開コードには、開始地点から進んでクリアできるかを調べるテストがある。</li>
+      <li>敗北後に再開しても集めたホタルが残るかを調べるテストもある。</li>
+    </ul>
+  </div>
+</section>
+
+## クリアできるゲームは、初めての人にも遊びやすい？
+
+<CharacterBubble speaker="himari" mood="curious">クリアできるゲームなら、初めての人も迷わず遊べるの？</CharacterBubble>
+
+<CharacterBubble speaker="labo" mood="smile">遊びやすさも知りたいなら、初めて遊ぶ人に渡して、次の行き先に自分で気づけるかを見てみよう。</CharacterBubble>
+
+<section class="article-slide-section">
+  <p class="slide-intro">初めての人が遊ぶときの視点で、次の足場を見ます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-wickfall-ai-15-remio/slide06.webp"><img src="/images/articles/202612-wickfall-ai-15-remio/slide06.webp" alt="試遊中のひまりが画面に目を向け、次の足場を探す。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図6　初めて遊ぶ人は次の行き先に気づくか（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>先に遊び方を説明せず、どこに行き先の手掛かりを見つけるかを見る。</li>
+      <li>迷う箇所が分かると、案内を足す場所を考えやすい。</li>
+    </ul>
+  </div>
+</section>
+
+## 「15分」を比べるには、時計を止める条件もそろえる
+
+<Callout kind="unc" title="2026年12月14日時点で確認できていない点">
+  <p>制作例で使った指示の全文や作業記録、計測を始めた時点と終えた時点は確認できていません。提案には、制作後の採点にかかる時間の記載もありません。 <a href="https://news.ycombinator.com/item?id=50864361">提案者の投稿と返信</a></p>
+</Callout>
+
+<section class="article-slide-section">
+  <p class="slide-intro">同じ15分でも、どこからどこまでを測るかで意味が変わります。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-wickfall-ai-15-remio/slide07.webp"><img src="/images/articles/202612-wickfall-ai-15-remio/slide07.webp" alt="依頼、試遊、修正の模式図を並べ、計る時間の範囲を考える。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図7　時間を測る範囲はどこまでか（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>指示を渡した時点から計るか。</li>
+      <li>動作確認と修正にかかる時間も含めるか。</li>
+    </ul>
+  </div>
+</section>
+
+## 比較結果を読むときの4つの条件
+
+今後、複数のAIで試した結果を読むときは、次の4点が判断材料になります。
+
+- **お題**　最初に渡す指示と、ゲームに入れる条件は同じか。
+- **道具**　使える素材や、動作確認に使える道具は同じか。
+- **時間の測り方**　指示を渡した時点から測るか。AIが動作を確認し、直す時間も含めるか。
+- **採点方法**　起動・操作・クリアができるか、遊びやすさや見た目をどう評価するか。
+
+<section class="article-slide-section">
+  <p class="slide-intro">複数のAIを試した結果が出たら、そろえた条件を確かめます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-wickfall-ai-15-remio/slide08.webp"><img src="/images/articles/202612-wickfall-ai-15-remio/slide08.webp" alt="机上の小道具を使って、お題、道具、時間の計り方、採点方法を示す。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図8　AIの比較結果を読むときの4条件（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>同じお題を渡し、使える道具をそろえたか。</li>
+      <li>計測範囲と、操作・クリア・遊びやすさなどの採点方法をそろえたか。</li>
+    </ul>
+  </div>
+</section>
+
+## Wickfallの遊び方と試遊版
+
+開発元の説明には、操作方法やクリア条件に加え、絵や効果音をゲームの起動中に作る仕組みが載っています。ブラウザで遊べる試遊版も案内されています。日本からの実機動作と日本語対応は未確認です。 [開発元の説明](https://github.com/acatovic/wickfall#readme) · [Wickfallの試遊版](https://acatovic.github.io/wickfall/)
+
+## 参考情報
+
+- [Wickfallを作った提案者の投稿と返信](https://news.ycombinator.com/item?id=50864361)
+- [Wickfallの開発元による説明](https://github.com/acatovic/wickfall#readme)
+- [Wickfallの公開テスト](https://raw.githubusercontent.com/acatovic/wickfall/main/tests/game.test.cjs)
+- [OpenAIによるGPT-6.3 Astraの発表](https://openai.com/index/introducing-gpt-6-3-astra/)
