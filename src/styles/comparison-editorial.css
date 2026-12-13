@@ -355,27 +355,6 @@ html.dark .article-shell.article-shell--comparison {
   }
 }
 @media (max-width: 610px) {
-  .article-shell.article-shell--price-watch .watch-table,
-  .article-shell.article-shell--price-watch .watch-table tbody { display: block; }
-  .article-shell.article-shell--price-watch .watch-table tbody tr {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: .55rem 0;
-    border-top: 1px solid var(--guide-rule);
-  }
-  .article-shell.article-shell--price-watch .watch-table tbody tr:last-child { border-bottom: 1px solid var(--guide-rule); }
-  .article-shell.article-shell--price-watch .watch-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
-    overflow: hidden;
-    white-space: nowrap;
-  }
-  .article-shell.article-shell--price-watch .watch-table tbody :is(th,td) { border: 0; padding: .3rem .28rem; text-align: start; }
-  .article-shell.article-shell--price-watch .watch-table tbody th { grid-column: 1 / -1; font-size: 1.13rem; }
-  .article-shell.article-shell--price-watch .watch-table td.watch-total { grid-area: 2 / 1; }
-  .article-shell.article-shell--price-watch .watch-mobile { display: block; font-size: .74rem; font-weight: 650; }
   .article-shell.article-shell--price-watch .watch-formula { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .article-shell.article-shell--price-watch .watch-formula > span { display: none; }
   .article-shell.article-shell--price-watch .watch-plan-costs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -471,7 +450,7 @@ html.dark .article-shell.article-shell--comparison {
 }
 
 
-/* MNP端末の価格表：768px未満の札（金額の色と768px以上の7列の表の色は MnpDevicePrices.astro 側で持つ） */
+/* MNP端末の価格表：768px未満の札（金額の色と768px以上の11列の表の色は MnpDevicePrices.astro 側で持つ） */
 @media (max-width: 767px) {
   .article-shell.article-shell--mnp .article-content .mnp-table .mnp-return strong.mnp-yen {
     color: var(--article-table-ink);
@@ -486,11 +465,11 @@ html.dark .article-shell.article-shell--comparison {
   }
 }
 
-.article-shell.article-shell--editorial-guide .article-content :is(.campaign-table, .cmp-wrap table) {
+.article-shell.article-shell--editorial-guide .article-content .cmp-wrap table {
   box-shadow: none;
   background: transparent;
 }
-.article-shell.article-shell--editorial-guide .article-content :is(.campaign-table, .cmp-wrap table) :is(thead, tbody, tr, th, td),
+.article-shell.article-shell--editorial-guide .article-content .cmp-wrap table :is(thead, tbody, tr, th, td),
 .article-shell.article-shell--editorial-guide .article-content .cmp-wrap .cmp-card {
   background: transparent;
 }
@@ -735,26 +714,6 @@ html.dark main .article-shell.article-shell--comparison {
 
 /* Campaign pages use the offer markup produced by daily maintenance. */
 .article-shell--campaign-guide .mobile-campaigns .campaign-filters { padding: .75rem .1rem; align-items: end; }
-.article-shell--campaign-guide .mobile-campaigns .campaign-table td:nth-child(2) {
-  font-weight: 760;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-.article-shell--campaign-guide .mobile-campaigns .campaign-table tbody th .campaign-company {
-  font: 800 clamp(1.07rem, 1.65vw, 1.38rem)/1.28 var(--guide-display);
-}
-.article-shell--campaign-guide .mobile-campaigns .campaign-table tbody th .campaign-row-label {
-  color: var(--article-table-ink);
-  font-size: .92rem;
-  font-weight: 650;
-}
-.article-shell--campaign-guide .mobile-campaigns .campaign-table tbody th a { font-size: .84rem; font-weight: 700; }
-.article-shell--campaign-guide .mobile-campaigns .campaign-table td:nth-child(4) { font-weight: 650; }
-.article-shell--campaign-guide .mobile-campaigns .campaign-table thead th { font: 800 1rem/1.45 var(--guide-display); }
-.article-shell--campaign-guide .mobile-campaigns .campaign-table thead th:nth-child(1) { width: 22%; }
-.article-shell--campaign-guide .mobile-campaigns .campaign-table thead th:nth-child(2) { width: 22%; }
-.article-shell--campaign-guide .mobile-campaigns .campaign-table thead th:nth-child(3) { width: 13%; }
-.article-shell--campaign-guide .mobile-campaigns .campaign-table thead th:nth-child(4) { width: 13%; }
-.article-shell--campaign-guide .mobile-campaigns .campaign-table thead th:nth-child(5) { width: 30%; }
 .article-shell--campaign-guide .campaign-offer { background: transparent; border-color: var(--guide-rule); }
 .article-shell--campaign-guide .campaign-offer > summary { border-inline-start: 3px solid var(--guide-mint); }
 .article-shell--campaign-guide .campaign-offer-title { font: 800 1.07rem/1.45 var(--guide-display); }
@@ -803,7 +762,6 @@ html.dark main .article-shell.article-shell--comparison {
   .article-shell.article-shell--price-watch .watch-table tbody td { text-align: center; font-weight: 720; }
   .article-shell.article-shell--campaign-guide .campaign-filters fieldset { flex: 0 1 auto; }
   .article-shell.article-shell--campaign-guide .mobile-campaigns .campaign-table :is(td,th) { font-size: .96rem; }
-  .article-shell.article-shell--campaign-guide .mobile-campaigns .campaign-table td:nth-child(2) { font-size: 1.035rem; }
   .article-shell.article-shell--price-watch .watch-assessment table td:first-child { font-weight: 750; }
 }
 @media (min-width: 1050px) {

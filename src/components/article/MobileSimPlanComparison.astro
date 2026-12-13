@@ -30,22 +30,25 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
   <h3 id="campaign-normal-fees">{carriers.length}社の通常料金と初期費用</h3>
   <p class="sim-basis">通話できるSIMを1回線契約する場合の税込料金です。期間限定の特典、家族・固定回線・カードによる割引、別料金の通話・補償などは含みません。povoは30日間で使える3・5・30GBの購入額を載せています。</p>
   <p class="sim-status" role="status" data-sim-status>{defaultUsage}GBを使う場合の比較・{carriers.length}社</p>
-  <ul class="sim-results" data-sim-results>
+  <div class="guide-scroll" tabindex="0" role="region" aria-label="通常料金と初期費用の比較表">
+  <table class="sim-results" data-sim-results>
+    <thead><tr>
+      <th scope="col">携帯会社</th><th scope="col" data-jump="容量">データ量</th><th scope="col" class="guide-focus" data-jump="料金">通常料金</th>
+      <th scope="col" data-jump="初期費用">初期費用</th><th scope="col" data-jump="窓口">サポート</th>
+      <th scope="col" data-jump="内訳">条件・料金の内訳</th><th scope="col" data-jump="公式">公式確認・出典</th>
+    </tr></thead>
+    <tbody>
     {carriers.map((carrier) => {
       const plan = carrier.plans.find(([capacity]) => capacity >= defaultUsage)!;
       const period = carrier.period ?? "月";
       return (
-        <li id={`sim-plan-${carrier.id}`} data-sim-carrier data-shop={carrier.contractSupport ? "true" : "false"}>
-          <strong>{carrier.name}</strong>
-          <p class="sim-checked">公式確認 <time datetime={carrier.checkedOn}>{displayDate(carrier.checkedOn)}</time></p>
-          <div class="sim-price">
-            <span data-sim-plan>{planText(plan)}</span>
-            <div class="sim-amount"><strong data-sim-price>{priceText(plan[1])}</strong><span>／{period}</span></div>
-          </div>
-          <dl>
-            <div><dt>初期費用</dt><dd>{carrier.initialFee}</dd></div>
-            <div><dt>サポート</dt><dd>{carrier.support}</dd></div>
-          </dl>
+        <tr id={`sim-plan-${carrier.id}`} data-sim-carrier data-shop={carrier.contractSupport ? "true" : "false"}>
+          <th scope="row">{carrier.name}</th>
+          <td><span data-sim-plan>{planText(plan)}</span></td>
+          <td class="guide-focus"><strong data-sim-price>{priceText(plan[1])}</strong>／{period}</td>
+          <td>{carrier.initialFee}</td>
+          <td>{carrier.support}</td>
+          <td>
           {carrier.note && <p class="sim-note">{carrier.note}</p>}
           <details>
             <summary>ほかの容量・料金の内訳</summary>
@@ -57,6 +60,9 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
               ))}
             </ul>
           </details>
+          </td>
+          <td>
+          <time datetime={carrier.checkedOn}>{displayDate(carrier.checkedOn)}</time>
           <div class="sim-sources">
             <a href={carrier.priceUrl} aria-label={`${carrier.name}の公式料金`}>公式料金</a>
             {carrier.feeUrl && <a href={carrier.feeUrl} aria-label={`${carrier.name}の初期費用・手数料`}>手数料</a>}
@@ -64,10 +70,13 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
             {carrier.supportUrl && <a href={carrier.supportUrl} aria-label={`${carrier.name}のサポート窓口`}>窓口</a>}
             {carrier.extraUrl && <a href={carrier.extraUrl}>{carrier.extraLabel}</a>}
           </div>
-        </li>
+          </td>
+        </tr>
       );
     })}
-  </ul>
+    </tbody>
+  </table>
+  </div>
   <p class="sim-basis">表示した容量・料金の範囲で比較しています。SIMだけで申し込む前に、対応端末の型番・SIMの種類と、通話・SMSの利用条件を各社のページで確認してください。</p>
 </section>
 
@@ -154,34 +163,15 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
   .sim-shop-filter input { inline-size: 1.15rem; block-size: 1.15rem; margin: 0 .3rem 0 0; flex: none; }
   .sim-basis, .sim-note { font-size: .9em; }
   .sim-status { font-weight: 700; }
-  .sim-guide .sim-results {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1.3rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .sim-guide .sim-results > li {
-    padding: .95rem 0 1.05rem;
-    border-top: 1px solid var(--guide-rule, var(--line));
-    margin: 0;
-    min-width: 0;
-    scroll-margin-top: var(--header-offset, 8rem);
-  }
-  .sim-results > li > strong { font-size: 1.15em; }
-  .sim-guide .sim-checked { font-size: .8em; margin-block: .1rem .35rem; }
-  .sim-price { margin-block: .3rem .65rem; }
-  .sim-amount strong { font-size: 1.55em; font-variant-numeric: tabular-nums; }
-  .sim-guide dl, .sim-guide dl dd { margin: 0; }
-  .sim-guide dl > div { display: grid; grid-template-columns: 5.2em 1fr; gap: .4rem; }
-  .sim-guide dl dt { font-weight: 700; }
+  .sim-results tr[hidden] { display: none; }
+  .sim-results [data-sim-price] { font-size: 1.25rem; white-space: nowrap; }
+  .sim-results tr { scroll-margin-block: 4rem; }
+  .sim-results tr:target > * { outline: 2px solid var(--guide-accent); outline-offset: -2px; }
   .sim-guide .sim-note { margin-block: .5rem; }
   .sim-guide summary { cursor: pointer; min-block-size: 2rem; }
   .sim-sources { display: flex; flex-wrap: wrap; gap: .25rem .8rem; font-size: .9em; }
   .sim-sources a { display: inline-flex; align-items: center; min-block-size: 1.75rem; }
   @media (max-width: 680px) {
-    .sim-guide .sim-results { grid-template-columns: minmax(0, 1fr); }
     .sim-controls { gap: .35rem 1rem; padding-inline: 0; }
   }
 </style>

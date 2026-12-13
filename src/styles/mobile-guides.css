@@ -1,0 +1,350 @@
+/* The three price guides and the two SIM primers share an illustrated comparison section. */
+main .article-shell.mobile-guide {
+  --guide-ink: #092956;
+  --guide-accent: #006e69;
+  --guide-paper: #fff;
+  --guide-wash: #e4faf5;
+  --guide-rule: #bdcfdc;
+  --guide-marker: #ffe344;
+  --guide-display: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  --article-accent: var(--guide-accent);
+  --article-table-ink: var(--guide-ink);
+  background: var(--guide-paper);
+}
+html.dark main .article-shell.mobile-guide {
+  --guide-paper: #171f2a;
+  --guide-wash: #123b3e;
+  --guide-ink: #e4f1ff;
+  --guide-accent: #82ede0;
+  --guide-rule: #4c687a;
+  --guide-marker: #836700;
+}
+main .article-shell.mobile-guide .article-content { background: transparent; }
+.mobile-guide .article-content > p { max-width: 52em; }
+.mobile-guide .article-content h2 { text-wrap: pretty; color: var(--guide-ink); }
+main .mobile-guide .article-section-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(10rem,1fr));
+  gap: 2px;
+  border: 0;
+  background: var(--guide-paper);
+}
+main .article-shell.mobile-guide .article-section-links a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4em;
+  background: var(--guide-wash);
+  color: var(--guide-accent);
+  border: 0;
+  font-size: clamp(.87rem,1.2vw,1rem);
+  padding: .85rem .25rem;
+  text-align: center;
+  line-height: 1.5;
+  white-space: normal;
+  text-decoration: none;
+  font-weight: 750;
+}
+main .article-shell.mobile-guide .article-section-links a span { display: inline; }
+main .article-shell.mobile-guide .article-section-links a:is(:hover,:focus-visible) { color: #fff; background: #007770; }
+main .mobile-guide .article-content .guide-lead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1rem,2vw,2rem) 32% clamp(1rem,2vw,2rem) clamp(.85rem,2.4vw,2.5rem);
+  margin: 2.5rem 0 0;
+  background: linear-gradient(108deg,var(--guide-paper) 48%,var(--guide-wash));
+  border-top: 1px solid var(--guide-rule);
+  min-height: clamp(10rem,14vw,15rem);
+  display: grid;
+  align-content: center;
+  gap: .75rem;
+}
+.guide-lead::before, .guide-lead::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 34%;
+  z-index: -1;
+}
+.guide-lead::before {
+  background: radial-gradient(circle,#21bcaf 2px,transparent 2.6px) 0 0/14px 14px;
+  opacity: .32;
+  mask-image: linear-gradient(235deg,black,transparent 75%);
+}
+.guide-lead::after {
+  background: url('/images/characters/mobile-guide-duo.webp') bottom center/contain no-repeat;
+  top: 5%;
+  bottom: -2%;
+}
+.guide-lead > span { font: 800 clamp(.87rem,1.25vw,1.2rem)/1.4 var(--guide-display); color: var(--guide-accent); }
+main .article-shell.mobile-guide .article-content .guide-lead h2 {
+  font: 900 clamp(1.7rem,3.35vw,3.65rem)/1.26 var(--guide-display);
+  color: var(--guide-ink);
+  width: fit-content;
+  text-wrap: balance;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  letter-spacing: -.03em;
+  background: linear-gradient(transparent 80%,var(--guide-marker) 80% 96%,transparent 96%);
+  scroll-margin-top: clamp(9.5rem, 13vw, 12rem);
+}
+main .mobile-guide .article-content .guide-lead p {
+  display: flex;
+  align-items: baseline;
+  gap: .6em;
+  margin: 0;
+  color: var(--guide-ink);
+  font-size: clamp(1rem,1.4vw,1.32rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+.guide-lead p::before {
+  content: "✓";
+  flex: none;
+  width: 1.4em;
+  line-height: 1.4;
+  color: #092956;
+  background: #ffe344;
+  border-radius: 50%;
+  text-align: center;
+}
+main .article-shell.mobile-guide .campaign-filters {
+  align-items: end;
+  gap: .75rem 1.35rem;
+  border: 0;
+  padding: .85rem 0;
+  margin: 0;
+}
+main .mobile-guide .mobile-campaigns .campaign-count { flex-basis: auto; color: var(--guide-accent); font-weight: 850; font-size: 1.1rem; line-height: 44px; }
+main .mobile-guide :is(.campaign-options,.mnp-views) button,
+main .mobile-guide .campaign-carrier-label select {
+  border: 1px solid var(--guide-accent);
+  border-radius: 2em;
+  font-family: inherit;
+  font-size: .93rem;
+  font-weight: 700;
+  color: var(--guide-ink);
+  min-height: 44px;
+  background: var(--guide-paper);
+  padding: .45rem 1rem;
+  box-shadow: none;
+}
+main .article-shell.mobile-guide :is(.campaign-options,.mnp-views) button:is(:hover,[aria-pressed=true]) { background: #00756f; color: white; box-shadow: none; }
+.mobile-guide .column-links:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem .65rem;
+  color: var(--fg-mid);
+  padding-block: .4rem;
+  font-size: .875rem;
+}
+.mobile-guide .column-links button {
+  font: inherit;
+  font-weight: 700;
+  color: var(--guide-accent);
+  padding: .35rem;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.mobile-guide .guide-scroll {
+  overflow: auto;
+  max-height: 72svh;
+  scroll-padding: 4rem 0 0 10rem;
+  border-radius: .8rem;
+  border: 1px solid var(--guide-rule);
+  margin: 0 0 1.5rem;
+  scrollbar-color: var(--guide-accent) var(--guide-wash);
+}
+.mobile-guide .guide-scroll:focus-visible { outline: 3px solid var(--guide-accent); outline-offset: 3px; }
+.mobile-guide .guide-scroll caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main .article-shell.mobile-guide .article-content :is(.guide-scroll > table,th,td) { font-variant-numeric: tabular-nums; }
+main .article-shell.mobile-guide .article-content :is(.guide-scroll > table, .watch-assessment table),
+main .article-shell.sim-intro .article-content > table {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  max-width: none;
+  border: 0;
+  border-spacing: 0;
+  border-collapse: separate;
+  box-shadow: none;
+  color: var(--guide-ink);
+  white-space: normal;
+}
+main .mobile-guide .article-content .guide-scroll table { margin: 0; }
+main .article-shell.mobile-guide .article-content table :is(td,th) {
+  background: var(--guide-paper);
+  color: var(--guide-ink);
+  border: 0;
+  border-bottom: 1px solid var(--guide-rule);
+  border-right: 1px solid var(--guide-rule);
+  padding: .95rem .85rem;
+  font-size: 1rem;
+  vertical-align: middle;
+  line-height: 1.55;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+main .article-shell.mobile-guide .article-content table thead th {
+  background: #0a305e;
+  color: #fff;
+  text-align: center;
+  font: 750 1.05rem/1.4 var(--guide-display);
+  padding: .86rem .4rem;
+}
+main .mobile-guide .article-content .guide-scroll thead th { position: sticky; top: 0; z-index: 2; }
+main .mobile-guide .article-content .guide-scroll tr > th:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 3px 0 6px -4px #0b374777; }
+main .mobile-guide .article-content .guide-scroll thead tr > th:first-child { z-index: 3; }
+main .article-shell.mobile-guide .article-content table tbody th { font-size: 1.1rem; font-weight: 800; }
+main .article-shell.mobile-guide .article-content table :is(th,td):last-child { border-right: 0; }
+main .article-shell.mobile-guide .article-content table tbody tr:last-child > * { border-bottom: 0; }
+main .mobile-guide .article-content .guide-scroll tr[hidden] { display: none; }
+main .mobile-guide .article-content .guide-scroll tr:focus-within td { box-shadow: inset 0 -2px var(--guide-accent); }
+main .article-shell.mobile-guide .article-content table thead th.guide-focus,
+main .sim-intro [data-article-slug="what-is-esim"] > table:first-of-type thead th:nth-child(2),
+main .sim-intro [data-article-slug="what-is-cheap-sim"] > table:first-of-type thead th:nth-child(3) { background: #007c75; }
+main .article-shell.mobile-guide .article-content table td.guide-focus,
+main .sim-intro [data-article-slug="what-is-esim"] > table:first-of-type td:nth-child(2),
+main .sim-intro [data-article-slug="what-is-cheap-sim"] > table:first-of-type td:nth-child(3) { background: var(--guide-wash); font-weight: 700; }
+main .article-shell.mobile-guide .article-content table td.guide-focus strong { color: var(--guide-accent); }
+.mobile-guide table a { color: var(--guide-accent); text-underline-offset: .2em; }
+.mobile-guide .guide-scroll tr:is(:hover,:focus-within) > * { background-image: linear-gradient(#00a6930c,#00a6930c); }
+.mobile-guide table.campaign-table { min-width: 81rem; }
+.mobile-guide table.campaign-table thead th:nth-child(1) { width: 12%; }
+.mobile-guide table.campaign-table thead th:nth-child(2) { width: 14%; }
+.mobile-guide table.campaign-table thead th:nth-child(3) { width: 21%; }
+.mobile-guide table.campaign-table thead th:nth-child(4) { width: 13%; }
+.mobile-guide table.campaign-table thead th:nth-child(5) { width: 11%; }
+.mobile-guide table.campaign-table thead th:nth-child(7) { width: 9%; }
+.mobile-guide .campaign-table .campaign-company { color: var(--guide-ink); font-size: 1.15rem; }
+.mobile-guide .campaign-table a.offer-link { display: block; text-align: center; line-height: 1.5; text-wrap: balance; }
+.mobile-guide .campaign-table a { font-size: .88rem; font-weight: 700; display: inline-block; padding: .4rem 0; }
+.mobile-guide .campaign-short-name { display: none; }
+.mobile-guide .campaign-row-label { font-weight: 700; }
+.mobile-guide .campaign-table .guide-focus strong { font-size: 1.09rem; }
+.mobile-guide .campaign-targets span { display: block; text-align: center; border-radius: .45rem; font-size: .83rem; padding: .23rem .05rem; font-weight: 700; }
+.mobile-guide .campaign-targets span + span { margin-top: .35rem; }
+.campaign-targets .target-mnp { background: #d6efff; color: #0a3d75; }
+.campaign-targets .target-new { background: #ffebce; color: #853906; }
+.campaign-targets .target-return { background: #e9e2ff; color: #4a318e; }
+.mobile-guide table.sim-results { min-width: 80rem; }
+.mobile-guide .sim-results th:nth-child(1) { width: 12%; }
+.mobile-guide .sim-results th:nth-child(2) { width: 9%; }
+.mobile-guide .sim-results th:nth-child(3) { width: 13%; }
+.mobile-guide .sim-results th:nth-child(6) { width: 20%; }
+.mobile-guide .sim-results summary { color: var(--guide-accent); font-weight: 700; }
+.mobile-guide table.watch-table { min-width: 69rem; }
+main .article-shell.mobile-guide .article-content .watch-table tbody td { text-align: right; font-size: 1.15rem; }
+main .article-shell.mobile-guide .article-content .watch-table tbody td:last-child { font-size: .94rem; }
+.mobile-guide .watch-table th:nth-child(1) { width: 15%; }
+.mobile-guide .watch-table th:nth-child(5), .mobile-guide .watch-table th:nth-child(6) { width: 11%; }
+.mobile-guide .watch-table th:last-child { width: 17%; }
+main .mobile-guide .watch-table td.watch-total strong { font-size: 1.4rem; }
+main .mobile-guide .guide-scroll .campaign-table thead th:not(.guide-focus) { background: #0a305e; }
+main .mobile-guide .guide-scroll .campaign-table tbody th { background: var(--guide-paper); }
+main .mobile-guide .guide-scroll .campaign-table td:last-child { text-align: center; padding-inline: .3rem; }
+main .mobile-guide .article-content .sim-results tr:target > * { outline: 2px solid var(--guide-accent); outline-offset: -2px; }
+main .mobile-guide .article-content .guide-lead { scroll-margin-top: 7rem; }
+main .mobile-guide .article-content > .guide-lead + table { margin-bottom: 1.65rem; }
+main .mobile-guide .article-content .editorial-opening h2 { line-height: 1.38; text-wrap: balance; font-size: clamp(1.5rem,2.5vw,2.25rem); }
+@media (min-width: 768px) {
+  main .mobile-guide .mnp-table-frame, main .mobile-guide .mobile-campaigns, main .mobile-guide .sim-guide {
+    width: min(1840px, 100vw - 56px);
+    margin-inline: calc(50% - min(920px, 50vw - 28px));
+  }
+  main .mobile-guide :is(.mobile-campaigns,.sim-guide) > :is(p,h3,.campaign-detail-list,.campaign-history) {
+    max-width: 82rem;
+    margin-inline: auto;
+  }
+  .mobile-guide .mnp-table-scroll { scroll-padding-left: 16rem; }
+  .mobile-guide table.mnp-table { min-width: 137rem; }
+  .mobile-guide table.mnp-table th:nth-child(1) { width: 16rem; }
+  .mobile-guide table.mnp-table th:nth-child(2) { width: 8.5rem; }
+  .mobile-guide table.mnp-table th:nth-child(3) { width: 10rem; }
+  .mobile-guide table.mnp-table th:nth-child(4) { width: 17rem; }
+  .mobile-guide table.mnp-table th:nth-child(5) { width: 16rem; }
+  .mobile-guide table.mnp-table th:nth-child(6), .mobile-guide table.mnp-table th:nth-child(7) { width: 10rem; }
+  .mobile-guide table.mnp-table th:nth-child(8) { width: 11rem; }
+  .mobile-guide table.mnp-table th:nth-child(9) { width: 12rem; }
+  .mobile-guide table.mnp-table th:nth-child(10) { width: 12rem; }
+  main .article-shell.mobile-guide .article-content .mnp-table .mnp-num { text-align: right; }
+}
+main .article-shell.sim-intro .article-content > table {
+  border: 1px solid var(--guide-rule);
+  overflow: hidden;
+  border-radius: .85rem;
+  margin-top: 0;
+}
+main .sim-intro .article-content > table:first-of-type th:first-child { width: 24%; }
+main .sim-intro .article-content > table:first-of-type td:first-child { font-weight: 750; }
+main .sim-intro .article-content > table:nth-of-type(2) thead th:first-child { background: #007c75; }
+main .sim-intro .article-content > :is(p, h2) { max-width: 48em; margin-inline: auto; }
+main .sim-intro .article-content > h2 { font-weight: 850; border-color: var(--guide-accent); }
+main .sim-intro .article-content :is(.summary-box,.check-box) { background: var(--guide-wash); border: 0; border-radius: .85rem; }
+main .sim-intro .article-content .point-grid > section { border: 1px solid var(--guide-rule); border-top: 4px solid var(--guide-accent); box-shadow: none; }
+@media (max-width: 767px) {
+  main .mobile-guide .article-section-links { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  main .mobile-guide .article-section-links a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  main .mobile-guide .article-content .guide-lead { min-height: 0; gap: .6rem; padding: .9rem 0 .7rem; }
+  .guide-lead::after { width: 30%; top: .75rem; bottom: auto; aspect-ratio: 2; }
+  main .article-shell.mobile-guide .article-content .guide-lead h2 { font-size: clamp(1.25rem,5.4vw,1.8rem); max-width: 69%; text-wrap: balance; }
+  main .mobile-guide .article-content .guide-lead p { font-size: .95rem; }
+  main .mobile-guide .article-content .guide-lead:has(#mobile-campaigns) h2 { font-size: clamp(1rem,5.05vw,1.8rem); }
+  main .mobile-guide .mobile-campaigns .campaign-filters fieldset { flex-basis: 100%; }
+  main .mobile-guide .article-content .guide-lead > span { font-size: .78rem; }
+  main .mobile-guide .article-content .campaign-options { display: grid; grid-template-columns: 1fr 1.3fr; gap: .4rem; }
+  main .mobile-guide .article-content .campaign-options button { font-size: .85rem; padding: .25rem .2rem; }
+  main .mobile-guide .mobile-campaigns .campaign-carrier-label { display: flex; align-items: center; }
+  main .mobile-guide .mobile-campaigns .campaign-carrier-label select { padding-inline: .5rem; font-size: .88rem; }
+  main .mobile-guide .mobile-campaigns .campaign-count { font-size: .91rem; }
+  main .mobile-guide .mobile-campaigns .campaign-filters { gap: .55rem; justify-content: space-between; }
+  .mobile-guide .column-links:not([hidden]) { gap: .2rem; font-size: .8rem; }
+  .mobile-guide .column-links button { padding: .25rem; }
+  main .mobile-guide .guide-scroll:not(.mnp-table-scroll) { scroll-padding-left: 7rem; }
+  main .article-shell.mobile-guide .article-content table:not(.mnp-table) :is(th,td) { font-size: .91rem; padding: .75rem .5rem; }
+  main .mobile-guide .guide-scroll table:not(.mnp-table) th:first-child { width: 7rem; }
+  main .mobile-guide .guide-scroll .sim-results thead th:nth-child(2) { width: 6.5rem; }
+  .mobile-guide .campaign-table .campaign-company { font-size: .95rem; }
+  main .mobile-guide .campaign-table .guide-focus strong { font-size: .96rem; }
+  main .mobile-guide .campaign-table tr > :nth-child(2) { display: none; }
+  main .mobile-guide .campaign-table .campaign-short-name { display: block; margin-top: .35rem; font-size: .8rem; line-height: 1.45; }
+  main .mobile-guide .campaign-table thead th:nth-child(7) { width: 7.5rem; }
+  main .mobile-guide .campaign-table thead th:nth-child(3) { width: min(14rem,100vw - 9.5rem); }
+  main .mobile-guide .campaign-table thead th:nth-child(6) { width: 13rem; }
+  main .mobile-guide table.campaign-table { min-width: calc(46.5rem + min(14rem,100vw - 9.5rem)); }
+  main .mobile-guide .campaign-table thead th:nth-child(4) { width: 10rem; }
+  main .mobile-guide .campaign-table thead th:nth-child(5) { width: 9rem; }
+  main .mobile-guide .watch-table td.watch-total strong { font-size: 1.15rem; }
+  main .mobile-guide .guide-scroll .watch-table th:nth-child(n+2) { width: 9.5rem; }
+  main .mobile-guide .guide-scroll .watch-table { min-width: 64rem; }
+  main .mobile-guide .guide-scroll .sim-results th:nth-child(3) { width: 9.5rem; }
+  main .article-shell.mobile-guide .article-content .mnp-table-scroll table.mnp-table { display: block; }
+  main .article-shell.mobile-guide .article-content .mnp-table-scroll table.mnp-table tr > :is(th,td) {
+    position: static;
+    text-align: left;
+    box-shadow: none;
+    border: none;
+    padding: .5rem .25rem;
+    font-size: .9rem;
+  }
+  main .article-shell.mobile-guide .article-content .mnp-table-scroll table.mnp-table tr > .mnp-buy {
+    padding-inline-start: .7rem; background: var(--guide-wash);
+  }
+  main .mobile-guide .mnp-table-scroll { max-height: none; overflow: visible; border: none; }
+  main .mobile-guide .mnp-table tbody tr { border-top: .25rem solid var(--guide-accent); }
+  main .mobile-guide .mnp-table tbody .mnp-model { color: var(--guide-ink); }
+  main .mobile-guide .mnp-views { gap: .35rem; }
+  main .mobile-guide .mnp-views button { font-size: .82rem; padding: .45rem .55rem; }
+  main .mobile-guide .mnp-views [data-mnp-sort] { margin-left: 0; }
+  main .sim-intro .article-content { padding-inline: .35rem; border: 0; }
+  main .sim-intro .article-content > table:first-of-type th:first-child { width: 26%; }
+  main .article-shell.sim-intro .article-content > table :is(th,td) { padding: .75rem .42rem; font-size: clamp(.82rem,3.8vw,.96rem); }
+}
