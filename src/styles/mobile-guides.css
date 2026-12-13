@@ -217,7 +217,7 @@ main .sim-intro [data-article-slug="what-is-cheap-sim"] > table:first-of-type td
 main .article-shell.mobile-guide .article-content table td.guide-focus strong { color: var(--guide-accent); }
 .mobile-guide table a { color: var(--guide-accent); text-underline-offset: .2em; }
 .mobile-guide .guide-scroll tr:is(:hover,:focus-within) > * { background-image: linear-gradient(#00a6930c,#00a6930c); }
-.mobile-guide table.campaign-table { min-width: 81rem; }
+.mobile-guide table.campaign-table { min-width: 76rem; }
 .mobile-guide table.campaign-table thead th:nth-child(1) { width: 12%; }
 .mobile-guide table.campaign-table thead th:nth-child(2) { width: 14%; }
 .mobile-guide table.campaign-table thead th:nth-child(3) { width: 21%; }
@@ -235,12 +235,6 @@ main .article-shell.mobile-guide .article-content table td.guide-focus strong { 
 .campaign-targets .target-mnp { background: #d6efff; color: #0a3d75; }
 .campaign-targets .target-new { background: #ffebce; color: #853906; }
 .campaign-targets .target-return { background: #e9e2ff; color: #4a318e; }
-.mobile-guide table.sim-results { min-width: 80rem; }
-.mobile-guide .sim-results th:nth-child(1) { width: 12%; }
-.mobile-guide .sim-results th:nth-child(2) { width: 9%; }
-.mobile-guide .sim-results th:nth-child(3) { width: 13%; }
-.mobile-guide .sim-results th:nth-child(6) { width: 20%; }
-.mobile-guide .sim-results summary { color: var(--guide-accent); font-weight: 700; }
 .mobile-guide table.watch-table { min-width: 69rem; }
 main .article-shell.mobile-guide .article-content .watch-table tbody td { text-align: right; font-size: 1.15rem; }
 main .article-shell.mobile-guide .article-content .watch-table tbody td:last-child { font-size: .94rem; }
@@ -251,18 +245,20 @@ main .mobile-guide .watch-table td.watch-total strong { font-size: 1.4rem; }
 main .mobile-guide .guide-scroll .campaign-table thead th:not(.guide-focus) { background: #0a305e; }
 main .mobile-guide .guide-scroll .campaign-table tbody th { background: var(--guide-paper); }
 main .mobile-guide .guide-scroll .campaign-table td:last-child { text-align: center; padding-inline: .3rem; }
-main .mobile-guide .article-content .sim-results tr:target > * { outline: 2px solid var(--guide-accent); outline-offset: -2px; }
 main .mobile-guide .article-content .guide-lead { scroll-margin-top: 7rem; }
 main .mobile-guide .article-content > .guide-lead + table { margin-bottom: 1.65rem; }
-main .mobile-guide .article-content .editorial-opening h2 { line-height: 1.38; text-wrap: balance; font-size: clamp(1.5rem,2.5vw,2.25rem); }
+main .article-shell.mobile-guide .article-content .editorial-opening > div:first-child h2 {
+  line-height: 1.38;
+  font-size: clamp(1.25rem, 2.48vw, 2.25rem);
+  max-inline-size: 14em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 @media (min-width: 768px) {
-  main .mobile-guide .mnp-table-frame, main .mobile-guide .mobile-campaigns, main .mobile-guide .sim-guide {
-    width: min(1840px, 100vw - 56px);
-    margin-inline: calc(50% - min(920px, 50vw - 28px));
-  }
-  main .mobile-guide :is(.mobile-campaigns,.sim-guide) > :is(p,h3,.campaign-detail-list,.campaign-history) {
-    max-width: 82rem;
-    margin-inline: auto;
+  /* Keep controls and panels on the same grid as the article, even on ultrawide displays. */
+  main .mobile-guide :is(.mnp-table-frame,.mobile-campaigns,.sim-guide) {
+    max-width: 100%;
+    margin-inline: 0;
   }
   .mobile-guide .mnp-table-scroll { scroll-padding-left: 16rem; }
   .mobile-guide table.mnp-table { min-width: 137rem; }
@@ -311,7 +307,6 @@ main .sim-intro .article-content .point-grid > section { border: 1px solid var(-
   main .mobile-guide .guide-scroll:not(.mnp-table-scroll) { scroll-padding-left: 7rem; }
   main .article-shell.mobile-guide .article-content table:not(.mnp-table) :is(th,td) { font-size: .91rem; padding: .75rem .5rem; }
   main .mobile-guide .guide-scroll table:not(.mnp-table) th:first-child { width: 7rem; }
-  main .mobile-guide .guide-scroll .sim-results thead th:nth-child(2) { width: 6.5rem; }
   .mobile-guide .campaign-table .campaign-company { font-size: .95rem; }
   main .mobile-guide .campaign-table .guide-focus strong { font-size: .96rem; }
   main .mobile-guide .campaign-table tr > :nth-child(2) { display: none; }
@@ -325,7 +320,6 @@ main .sim-intro .article-content .point-grid > section { border: 1px solid var(-
   main .mobile-guide .watch-table td.watch-total strong { font-size: 1.15rem; }
   main .mobile-guide .guide-scroll .watch-table th:nth-child(n+2) { width: 9.5rem; }
   main .mobile-guide .guide-scroll .watch-table { min-width: 64rem; }
-  main .mobile-guide .guide-scroll .sim-results th:nth-child(3) { width: 9.5rem; }
   main .article-shell.mobile-guide .article-content .mnp-table-scroll table.mnp-table { display: block; }
   main .article-shell.mobile-guide .article-content .mnp-table-scroll table.mnp-table tr > :is(th,td) {
     position: static;
