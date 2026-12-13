@@ -85,9 +85,7 @@ export function initArticlePortraitLayout(article: HTMLElement) {
 
     positions[0].before(grid);
     grid.append(prose, rail, more);
-    // Left column order on PC: conversation, then the text, then the slide notes, so the slide's top meets the
-    // first speech bubble. The phone layout keeps the order written in the article.
-    prose.append(...copy.filter(node => node.matches(dialogue)), ...copy.filter(node => !node.matches(dialogue)));
+    prose.append(...copy);
     rail.append(...figures);
     for (const { node, slide } of slideSections) if (!slide?.hasTrailingSection) node.remove();
 
