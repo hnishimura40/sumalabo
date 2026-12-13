@@ -24,7 +24,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 </div>
 
 {/* mobile-campaigns:start */}
-<section class="mobile-campaigns" aria-labelledby="mobile-campaigns" data-campaign-version="2f6c44a6eb09de961b017622">
+<section class="mobile-campaigns" aria-labelledby="mobile-campaigns" data-campaign-version="041577eab5d64fd1be537952">
 <div class="guide-lead">
 <span>すまラボ　｜　乗り換えガイド</span>
 <h2 id="mobile-campaigns">携帯キャンペーンの早見表</h2>
@@ -340,7 +340,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <dl>
 <div><dt>向いている人</dt><dd>今の番号を引き継いでiPhone 18 Proも買い替え、楽天ポイントを毎月使う人。端末を手元に残すか返すかは、ポイントを引く前の支払額で比べてください。</dd></div>
 <div><dt>特典</dt><dd>楽天モバイルのキャンペーン3419で、条件を満たすと期間限定の楽天ポイントが計20,000ポイント。紹介による上乗せや下取りは含めていません。端末代の支払いは別です。</dd></div>
-<div><dt>対象者</dt><dd>他社からの乗り換えで、楽天モバイル公式オンラインからRakuten最強プランまたはRakuten最強U-NEXTとiPhone 18 Pro（256GBを含む）を同時に申し込む楽天会員の例です。</dd></div>
+<div><dt>対象者</dt><dd>他社からの乗り換えで、楽天モバイル公式オンラインから音声通話付きの通常プランまたはU-NEXTとのセットプランとiPhone 18 Pro（256GBを含む）を同時に申し込む楽天会員の例です。</dd></div>
 <div><dt>必須条件</dt><dd>申込翌月末の23時59分までに回線の利用を開始し、その回線のRakuten Linkから対象の相手に10秒以上発信通話します。0570など一部の番号は対象外です。</dd></div>
 <div><dt>対象外・併用条件</dt><dd>1人1回。ほかのキャンペーンとは併用不可。データタイプ、料金の未払い、2020年4月8日以降に解約や譲渡などが累計3回線以上ある場合などは対象外です。</dd></div>
 <div><dt>申込経路・エントリー</dt><dd>公式のキャンペーンページで楽天IDを使って先にエントリーし、同じ月に回線の申し込みと対象端末の購入を同時に行います。申し込みや購入の後からのエントリーは対象外です。</dd></div>
