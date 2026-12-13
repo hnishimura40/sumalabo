@@ -146,6 +146,9 @@ test('早見表と契約方法の絞り込みを生成し、全文の条件を�
   Object.assign(data.campaigns[0],{audiences:['mnp'],comparison:{label:'SIMのみ',benefit:'1000ポイント',condition:'翌月末開通',deadline:'11月4日まで'}});
   const section=renderCampaignSection(data,cfg,Date.parse(now));
   assert.match(section,/<table class="campaign-table">/);
+  assert.equal(section.match(/<th scope="col"/g).length,7);
+  assert.match(section,/<td class="campaign-row-label">SIMのみ<\/td>/);
+  assert.match(section,/<span class="target-mnp">他社から乗り換え<\/span>/);
   assert.match(section,/data-audiences="mnp"/);
   assert.match(section,/data-audience-filter="return"/);
   assert.match(section,/<details class="campaign-offer" id="offer-sample-a"/);

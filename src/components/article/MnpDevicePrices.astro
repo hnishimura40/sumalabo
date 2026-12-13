@@ -48,11 +48,13 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
 <MnpDeviceFinder rows={activeRows.filter(row => row.status === "verified" && !row.stale)} />
 
 <section class="mnp-prices" aria-labelledby="mnp-prices-title" data-mnp-prices>
-  <div class="mnp-heading">
+  <div class="guide-lead">
+    <span>すまラボ　｜　スマホ購入ガイド</span>
     <h2 id="mnp-prices-title">端末価格の早見表</h2>
+    <p>手元に残すなら「乗り換え一括」、期限内に返すなら「返却時の負担」を見ます。</p>
   </div>
   <div class="mnp-notes">
-    <p class="mnp-price-guide">手元に残すなら「乗り換え一括」、期限内に返すなら「返却時の端末負担額」を見ます。返却額の記載がない機種は一括の列へ。終了した価格は一覧から外しています。</p>
+    <p class="mnp-price-guide">返却額の記載がない機種は一括の列へ。終了した価格は一覧から外しています。</p>
     <p data-mnp-scatter-link hidden><a href="#mnp-scatter-title">価格と性能の散布図へ</a></p>
   </div>
   <div class="mnp-toolbar">
@@ -88,21 +90,21 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
     <span class="mnp-common-flags-note">表のすべての機種に当てはまります。</span>
   </p>
   <div class="mnp-table-frame" data-mnp-frame>
-  <div class="mnp-table-scroll" tabindex="0" role="region" aria-label="端末価格の早見表（横に動かせます）" data-mnp-scroll>
+  <div class="mnp-table-scroll guide-scroll" tabindex="0" role="region" aria-label="端末価格の早見表（横に動かせます）" data-mnp-scroll>
   <table class="mnp-table" role="table">
     <caption class="mnp-sr">公式オンラインショップのMNP端末価格（税込）</caption>
-    <colgroup>
-      <col class="mnp-col-device" /><col class="mnp-col-normal" /><col class="mnp-col-buy" /><col class="mnp-col-return" />
-      <col class="mnp-col-target" /><col class="mnp-col-plan" /><col class="mnp-col-period" />
-    </colgroup>
     <thead role="rowgroup"><tr role="row">
-      <th scope="col" role="columnheader">機種・スペック</th>
-      <th scope="col" role="columnheader" class="mnp-num">値引き前</th>
-      <th scope="col" role="columnheader" class="mnp-num">乗り換え一括</th>
-      <th scope="col" role="columnheader" class="mnp-num">返却時の負担</th>
-      <th scope="col" role="columnheader">対象</th>
-      <th scope="col" role="columnheader">プラン・<wbr />オプション</th>
-      <th scope="col" role="columnheader">期間・確認日</th>
+      <th scope="col" role="columnheader">機種・携帯会社</th>
+      <th scope="col" role="columnheader" data-jump="価格">値引き前</th>
+      <th scope="col" role="columnheader" class="guide-focus">乗り換え一括</th>
+      <th scope="col" role="columnheader" data-jump="返却">返却時の負担</th>
+      <th scope="col" role="columnheader" data-jump="契約条件">対象</th>
+      <th scope="col" role="columnheader">プラン</th>
+      <th scope="col" role="columnheader">オプション</th>
+      <th scope="col" role="columnheader" data-jump="期間・出典">期間</th>
+      <th scope="col" role="columnheader">確認日時・公式情報</th>
+      <th scope="col" role="columnheader" data-jump="機種の仕様">主な仕様</th>
+      <th scope="col" role="columnheader">特徴・性能</th>
     </tr></thead>
     <tbody role="rowgroup">
       {activeRows.map(row => <tr role="row" data-mnp-id={row.id} data-carrier={row.carrier} data-price={row.mnpYen}
@@ -122,29 +124,17 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
               <div class="mnp-device-info">
                 <span class="mnp-carrier">{mobileCarrierLinks[row.carrier as MobileCarrierKey].label}</span>
                 <strong class="mnp-model">{row.model}</strong>
-                <dl class="mnp-specs">
-                  <div><dt>画面</dt><dd>{row.specs.display}</dd></div>
-                  <div><dt>容量</dt><dd>{row.storage}</dd></div>
-                  <div><dt>重さ</dt><dd>{row.specs.weight}</dd></div>
-                  {"battery" in row.specs && <div><dt>電池</dt><dd>{row.specs.battery}</dd></div>}
-                  {(row.benchmark?.chip || ("processor" in row.specs && row.specs.processor)) && <div><dt>CPU</dt><dd>{row.benchmark?.chip || ("processor" in row.specs && row.specs.processor)}</dd></div>}
-                  {"esim" in row.specs && row.specs.esim === true && <div><dt>eSIM</dt><dd>対応</dd></div>}
-                </dl>
-                <p class="mnp-feature">{row.specs.feature}</p>
-                {row.benchmark?.score ? <p class="mnp-feature mnp-bench">
-                  <a href={row.benchmark.score.url}>Geekbench 7</a>{" "}
-                  シングル {row.benchmark.score.single.toLocaleString("ja-JP")} ／ マルチ {row.benchmark.score.multi.toLocaleString("ja-JP")}
-                  {" "}<span class="mnp-small">{row.benchmark.score.method}</span>
-                </p> : <span class="mnp-small">Geekbench 7の点数は未確認</span>}
                 <a class="mnp-device-link" href={row.specUrl}>{"photo" in row && row.photo ? "公式仕様を見る" : "公式の外観写真・仕様を見る"} <span aria-hidden="true">↗</span></a>
               </div>
             </div>
+            <span class="mnp-flag" data-mnp-checking hidden={row.status !== "checking" || row.ended || allChecking}>確認中・前回の価格</span>
+            <span class="mnp-flag" data-mnp-stale hidden={!row.stale || allStale}>確認から2日以上経過</span>
           </th>
           <td role="cell" class="mnp-normal mnp-num">
             <span class="mnp-mobile-label" aria-hidden="true">乗り換え値引き前</span>
             <span class="mnp-yen">{yen(row.normalYen)}</span>
           </td>
-          <td role="cell" class="mnp-buy mnp-num">
+          <td role="cell" class="mnp-buy mnp-num guide-focus">
             <span class="mnp-mobile-label" aria-hidden="true">乗り換え一括</span>
             <strong class="mnp-yen">{yen(row.mnpYen)}</strong>
           </td>
@@ -167,17 +157,39 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
           <td role="cell" class="mnp-plan">
             <dl class="mnp-application-conditions">
               <div><dt>プラン</dt><dd>{row.plan}</dd></div>
+            </dl>
+          </td>
+          <td role="cell" class="mnp-plan">
+            <dl class="mnp-application-conditions">
               <div><dt>オプション</dt><dd>{row.option}</dd></div>
             </dl>
           </td>
           <td role="cell" class="mnp-terms">
-            <span class="mnp-flag" data-mnp-checking hidden={row.status !== "checking" || row.ended || allChecking}>確認中・前回の価格</span>
-            <span class="mnp-flag" data-mnp-stale hidden={!row.stale || allStale}>確認から2日以上経過</span>
+            <dl class="mnp-application-conditions"><div><dt>期間</dt><dd>{row.period}</dd></div></dl>
+          </td>
+          <td role="cell" class="mnp-terms">
             <dl class="mnp-application-conditions">
-              <div><dt>期間</dt><dd>{row.period}</dd></div>
               <div><dt>確認日時</dt><dd><time datetime={row.checkedAt}>{time(row.checkedAt)}</time></dd></div>
             </dl>
             <div class="mnp-official-links"><a href={row.officialUrl}>公式価格</a><a href={row.termsUrl}>公式条件</a></div>
+          </td>
+          <td role="cell" class="mnp-tech">
+                <dl class="mnp-specs">
+                  <div><dt>画面</dt><dd>{row.specs.display}</dd></div>
+                  <div><dt>容量</dt><dd>{row.storage}</dd></div>
+                  <div><dt>重さ</dt><dd>{row.specs.weight}</dd></div>
+                  {"battery" in row.specs && <div><dt>電池</dt><dd>{row.specs.battery}</dd></div>}
+                  {(row.benchmark?.chip || ("processor" in row.specs && row.specs.processor)) && <div><dt>CPU</dt><dd>{row.benchmark?.chip || ("processor" in row.specs && row.specs.processor)}</dd></div>}
+                  {"esim" in row.specs && row.specs.esim === true && <div><dt>eSIM</dt><dd>対応</dd></div>}
+                </dl>
+          </td>
+          <td role="cell" class="mnp-tech">
+                <p class="mnp-feature">{row.specs.feature}</p>
+                {row.benchmark?.score ? <p class="mnp-feature mnp-bench">
+                  <a href={row.benchmark.score.url}>Geekbench 7</a>{" "}
+                  シングル {row.benchmark.score.single.toLocaleString("ja-JP")} ／ マルチ {row.benchmark.score.multi.toLocaleString("ja-JP")}
+                  {" "}<span class="mnp-small">{row.benchmark.score.method}</span>
+                </p> : <span class="mnp-small">Geekbench 7の点数は未確認</span>}
           </td>
         </tr>)}
     </tbody>
@@ -237,8 +249,6 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
     const commonFlags = section.querySelector<HTMLElement>("[data-mnp-common-flags]")!;
     const allCheckingFlag = commonFlags.querySelector<HTMLElement>("[data-mnp-all-checking]")!;
     const allStaleFlag = commonFlags.querySelector<HTMLElement>("[data-mnp-all-stale]")!;
-    const frame = section.querySelector<HTMLElement>("[data-mnp-frame]")!;
-    const scroller = section.querySelector<HTMLElement>("[data-mnp-scroll]")!;
     const tbody = section.querySelector<HTMLElement>(".mnp-table tbody")!;
     const rows = [...section.querySelectorAll<HTMLElement>("[data-mnp-id]")];
     const references = new Map([...section.querySelectorAll<HTMLElement>("[data-mnp-reference-id]")]
@@ -293,21 +303,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
       if (nextExpiry - now < 2_147_483_647) expiryTimer = window.setTimeout(refresh, nextExpiry - now);
       status.textContent = `${shown}件`;
       empty.hidden = shown !== 0;
-      updateShadows();
       section.dispatchEvent(new Event("mnp-catalog-refresh"));
-    }
-
-    // 横に流れるときの影と、見出しを止める位置（サイトの上部バーの高さ）
-    function updateShadows() {
-      const room = scroller.scrollWidth - scroller.clientWidth;
-      frame.toggleAttribute("data-mnp-more-left", scroller.scrollLeft > 2);
-      frame.toggleAttribute("data-mnp-more-right", room - scroller.scrollLeft > 2);
-    }
-    function updateStickyTop() {
-      const header = document.querySelector<HTMLElement>(".site-header");
-      const sticky = header && ["sticky", "fixed"].includes(getComputedStyle(header).position);
-      section.style.setProperty("--mnp-sticky-top", `${sticky ? Math.round(header!.getBoundingClientRect().height) : 0}px`);
-      updateShadows();
     }
 
     views.addEventListener("click", event => {
@@ -324,10 +320,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
       refresh();
     });
     filters.addEventListener("change", refresh);
-    scroller.addEventListener("scroll", updateShadows, { passive: true });
-    window.addEventListener("resize", updateStickyTop);
     window.addEventListener("pageshow", refresh);
-    updateStickyTop();
     refresh();
     window.setInterval(refresh, 60_000);
   }
@@ -349,8 +342,6 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
   .mnp-reference-label { font-size: .8rem; font-weight: 700; }
   .mnp-reference-price { font-size: 1.2rem; font-weight: 750; font-variant-numeric: tabular-nums; }
   .mnp-prices { margin-block: .25rem 2rem; color: var(--fg); }
-  .mnp-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
-  .mnp-heading h2 { margin: 0; border-inline-start-color: var(--amber); scroll-margin-top: 116px; }
   .mnp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; border-block: 1px solid var(--guide-rule); margin: .8rem 0 .55rem; padding: .55rem 0; }
   .mnp-toolbar :is(.mnp-checked-at, [data-mnp-count]) { margin: 0; color: var(--fg); }
   .mnp-toolbar .mnp-checked-at { font-size: .86rem; }
@@ -375,7 +366,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
   .mnp-views { display: flex; flex-wrap: wrap; gap: .5rem; flex-basis: 100%; }
   .mnp-views button {
     min-height: 40px; padding: 0 1.1rem; border: 1.5px solid var(--guide-accent); border-radius: 999px;
-    background: transparent; color: var(--guide-accent); font: 750 .94rem/1 inherit; cursor: pointer;
+    background: transparent; color: var(--guide-accent); font-family: inherit; font-size: .94rem; font-weight: 750; cursor: pointer;
   }
   .mnp-views button[aria-pressed="true"] { background: var(--guide-accent); color: var(--bg); }
   .mnp-views button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
@@ -388,117 +379,25 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
 
   .mnp-mobile-label { display: none; }
 
-  /* 768px以上：横に広い7列の表 */
   @media (min-width: 768px) {
-    /* 表：本文の幅からはみ出して画面いっぱい（上限1,800px）に広げる */
-    .mnp-table-frame {
-      --mnp-wide: max(100%, min(1800px, calc(100vw - 48px)));
-      --mnp-head-bg: var(--guide-accent);
-      --mnp-head-ink: var(--bg);
-      --mnp-row: var(--bg);
-      --mnp-row-alt: color-mix(in srgb, var(--guide-accent) 5%, var(--bg));
-      --mnp-line: color-mix(in srgb, var(--fg) 22%, var(--bg));
-      --mnp-device-w: 25.5%;
-      position: relative;
-      width: var(--mnp-wide);
-      margin-inline: calc((100% - var(--mnp-wide)) / 2);
-    }
-    .mnp-table-scroll { position: relative; overflow: visible; border-radius: 10px; }
-    .mnp-table-scroll:focus-visible { outline: 2px solid var(--guide-accent); outline-offset: 3px; }
-    .mnp-prices table.mnp-table {
-      width: 100%; min-width: 1180px; margin: 0; border: 0; border-radius: 0; box-shadow: none;
-      border-collapse: separate; border-spacing: 0; table-layout: fixed; background: var(--mnp-row); color: var(--fg);
-      font-size: .875rem; line-height: 1.55;
-    }
-    .mnp-col-device { width: var(--mnp-device-w); }
-    .mnp-col-normal { width: 7%; }
-    .mnp-col-buy { width: 8.5%; }
-    .mnp-col-return { width: 20.5%; }
-    .mnp-col-target { width: 19.5%; }
-    .mnp-col-plan { width: 10%; }
-    .mnp-col-period { width: 9%; }
-    .mnp-prices table.mnp-table :is(th, td) {
-      border: 0; border-bottom: 1px solid var(--mnp-line); padding: .55rem .7rem; background: var(--mnp-row);
-      color: var(--fg); vertical-align: top; text-align: left; overflow-wrap: anywhere; word-break: normal;
-    }
-    .mnp-prices table.mnp-table :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--mnp-line); }
-    .mnp-prices table.mnp-table tbody tr[data-mnp-alt] > * { background: var(--mnp-row-alt); }
-    .mnp-prices table.mnp-table thead th {
-      position: sticky; top: var(--mnp-sticky-top, 0px); z-index: 3;
-      padding: .8rem .75rem; background: var(--mnp-head-bg); color: var(--mnp-head-ink);
-      font: 800 .86rem/1.35 var(--guide-display); letter-spacing: -.03em; text-align: center; padding-inline: .45rem; vertical-align: middle; border-bottom: 0;
-      border-inline-start-color: color-mix(in srgb, var(--mnp-head-ink) 28%, var(--mnp-head-bg));
-    }
-    .mnp-prices table.mnp-table thead th.mnp-num { white-space: nowrap; }
-    .mnp-prices table.mnp-table thead th:first-child { border-start-start-radius: 10px; }
-    .mnp-prices table.mnp-table thead th:last-child { border-start-end-radius: 10px; }
-    .mnp-table a { color: var(--guide-accent); font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-
-    /* 機種・スペック */
-    .mnp-device { display: grid; gap: .25rem .6rem; }
-    .mnp-device--photo { grid-template-columns: 2.9rem minmax(0, 1fr); align-items: start; }
-    .mnp-photo { display: contents; }
-    .mnp-prices table.mnp-table .mnp-photo img { grid-column: 1; grid-row: 1; display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: contain; margin: 0; }
-    .mnp-photo figcaption { grid-column: 1 / -1; grid-row: 2; font-size: .66rem; font-weight: 400; line-height: 1.45; color: var(--fg-mid); }
-    .mnp-prices table.mnp-table .mnp-photo figcaption a { font-size: inherit; font-weight: 400; color: var(--fg-mid); }
-    .mnp-device-info { grid-column: -2; grid-row: 1; min-width: 0; display: grid; justify-items: start; align-content: start; gap: .22rem; }
-    .mnp-prices .mnp-device-info :is(p, dl) { margin: 0; line-height: 1.45; }
-    /* 会社名の行の右端に「公式仕様」へのリンクを置いて1行詰める */
-    .mnp-device-info { grid-template-columns: minmax(0, 1fr) auto; column-gap: .6rem; }
-    .mnp-device-info > * { grid-column: 1 / -1; }
-    .mnp-device-info > .mnp-carrier { grid-column: 1; grid-row: 1; }
-    .mnp-device-info > .mnp-device-link { grid-column: 2; grid-row: 1; justify-self: end; white-space: nowrap; font-size: .74rem; }
-    .mnp-carrier { font-size: .78rem; font-weight: 650; color: var(--fg-mid); line-height: 1.3; }
-    .mnp-model { font: 800 1.2rem/1.2 var(--guide-display); }
-    .mnp-specs { display: flex; flex-wrap: wrap; gap: .25rem; }
-    .mnp-specs > div { display: inline-flex; gap: .3rem; align-items: baseline; padding: .05rem .4rem; border-radius: 5px; background: color-mix(in srgb, var(--fg) 7%, transparent); font-size: .74rem; line-height: 1.45; }
-    .mnp-specs dt { font-weight: 500; color: var(--fg-mid); }
-    .mnp-specs dd { margin: 0; font-weight: 700; }
-    .mnp-feature { margin: 0; font-size: .78rem; font-weight: 400; line-height: 1.5; }
-    .mnp-small { font-size: .74rem; font-weight: 400; color: var(--fg-mid); line-height: 1.45; }
-    .mnp-bench .mnp-small { display: inline; }
-    .mnp-device-link { font-size: .8rem; }
-
-    /* 金額：数字は右にそろえ、乗り換え一括だけ大きく太く */
-    .mnp-prices table.mnp-table .mnp-num { text-align: right; }
-    .mnp-prices table.mnp-table :is(.mnp-normal, .mnp-buy) { vertical-align: middle; }
-    .mnp-yen { display: block; white-space: nowrap; font: 650 1.02rem/1.3 var(--guide-display); font-variant-numeric: lining-nums tabular-nums; text-align: right; }
-    .mnp-buy .mnp-yen { color: var(--guide-accent); font-size: clamp(1.35rem, 1.75vw, 1.75rem); font-weight: 900; letter-spacing: -.01em; }
-    .mnp-return-detail > .mnp-yen { margin-bottom: .35rem; }
-    .mnp-return-note { display: block; font-size: .82rem; }
-
-    /* 条件の文 */
-    .mnp-prices :is(.mnp-return-conditions, .mnp-application-conditions) { margin: 0; font-size: .78rem; line-height: 1.48; }
-    :is(.mnp-return-conditions, .mnp-application-conditions) > div + div { margin-top: .25rem; padding-top: .25rem; border-top: 1px dashed var(--mnp-line); }
-    :is(.mnp-return-conditions, .mnp-application-conditions) dt { font-size: .72rem; font-weight: 750; color: var(--fg-mid); }
-    :is(.mnp-return-conditions, .mnp-application-conditions) dd { margin: 0; }
-    /* 項目名は本文と同じ行に置いて1行詰める */
-    :is(.mnp-return-conditions, .mnp-application-conditions) :is(dt, dd) { display: inline; }
-    :is(.mnp-return-conditions, .mnp-application-conditions) dt::after { content: "："; }
-    .mnp-return-detail > a { display: inline-block; margin-top: .3rem; }
-    .mnp-official-links { display: flex; gap: .2rem .5rem; flex-wrap: wrap; margin-top: .35rem; }
-    .mnp-official-links a { white-space: nowrap; font-size: .74rem; }
-
-    /* 画面に入りきらない幅：横に流す。機種の列は固定し、右に続きがあれば影を出す */
-    @media (max-width: 1259px) {
-      .mnp-table-frame { --mnp-device-w: 250px; }
-      .mnp-table-scroll {
-        overflow: auto; overscroll-behavior-x: contain;
-        max-height: calc(100svh - var(--mnp-sticky-top, 0px) - 12px);
-        border: 1px solid var(--mnp-line);
-      }
-      .mnp-prices table.mnp-table thead th { top: 0; }
-      .mnp-prices table.mnp-table thead th:first-child { left: 0; z-index: 4; }
-      .mnp-prices table.mnp-table tbody th { position: sticky; left: 0; z-index: 2; }
-      .mnp-prices table.mnp-table thead th:first-child,
-      .mnp-prices table.mnp-table thead th:last-child { border-radius: 0; }
-      .mnp-table-frame[data-mnp-more-left] table.mnp-table :is(thead th:first-child, tbody th) { box-shadow: 6px 0 10px -6px color-mix(in srgb, var(--fg) 45%, transparent); }
-      .mnp-table-frame::after {
-        content: ""; position: absolute; inset: 1px 1px 1px auto; width: 22px; pointer-events: none; border-radius: 0 10px 10px 0;
-        background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg) 28%, transparent)); opacity: 0; transition: opacity .15s;
-      }
-      .mnp-table-frame[data-mnp-more-right]::after { opacity: 1; }
-    }
+    .mnp-device-cell .mnp-flag { display: block; margin-top: .4rem; }
+    .mnp-device { display: grid; gap: .5rem; }
+    .mnp-device--photo { grid-template-columns: 56px 1fr; }
+    .mnp-photo { margin: 0; display: contents; }
+    .mnp-prices .mnp-photo img { width: 56px; height: 76px; object-fit: contain; margin: 0; }
+    .mnp-photo figcaption { grid-column: 1 / -1; grid-row: 2; font-size: .73rem; font-weight: 400; }
+    .mnp-device-info { display: grid; gap: .1rem; }
+    .mnp-carrier, .mnp-device-link { font-size: .85rem; }
+    .mnp-model { font-size: 1.05rem; line-height: 1.35; }
+    .mnp-yen { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 1.12rem; }
+    .mnp-buy .mnp-yen { font-size: 1.35rem; }
+    .mnp-num { text-align: end; }
+    .mnp-prices table.mnp-table :is(dl, dd, p) { margin: 0; }
+    .mnp-return-conditions dt { font-weight: 750; margin-top: .3rem; }
+    .mnp-application-conditions dt { display: none; }
+    .mnp-official-links { display: flex; gap: .65rem; margin-top: .4rem; }
+    .mnp-specs > div { display: grid; grid-template-columns: 3.5em 1fr; }
+    .mnp-specs dt { font-weight: 700; }
   }
 
   @media (max-width: 767px) {
@@ -507,9 +406,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
     .mnp-views button { min-height: 44px; padding: 0 .95rem; }
   }
 
-  /* 768px未満：今までの縦の札（2026-12-11 編集長判断。横スクロール版は使わない）。
-     HTMLは7列の表と同じものを使い、見た目だけ前の札に戻す。条件の3列は display: contents で
-     札の中の1つの並びにほどき、order で「状態 → 対象 → プラン → オプション → 期間 → 確認日時 → 公式リンク」の順に並べる。 */
+  /* 小画面では同じデータを機種ごとの縦型表示にする。 */
   @media (max-width: 767px) {
     .mnp-prices table.mnp-table { display: block; width: 100%; margin: .65rem 0 0; border-collapse: collapse; table-layout: fixed; color: var(--fg); background: transparent; }
     .mnp-table colgroup { display: none; }
@@ -556,12 +453,12 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
     :is(.mnp-return-conditions, .mnp-application-conditions) dd { margin: 0; }
     .mnp-prices table.mnp-table :is(.mnp-target, .mnp-plan, .mnp-terms) { display: contents; }
     :is(.mnp-target, .mnp-plan, .mnp-terms) > * { grid-column: 1 / -1; margin-inline: .2rem; }
-    .mnp-terms > .mnp-flag { order: 1; display: block; font-size: .83rem; line-height: inherit; margin-block: 0 .4rem; }
-    .mnp-terms > [data-mnp-checking]:not([hidden]),
-    .mnp-terms > [data-mnp-checking][hidden] + [data-mnp-stale] { margin-top: .65rem; }
+    .mnp-device-cell > .mnp-flag { order: -6; display: block; font-size: .83rem; line-height: inherit; margin-block: 0 .4rem; }
+    .mnp-device-cell > [data-mnp-checking]:not([hidden]),
+    .mnp-device-cell > [data-mnp-checking][hidden] + [data-mnp-stale] { margin-top: .65rem; }
     .mnp-target > dl { order: 2; margin-top: calc(.65rem + .42rem); }
     /* 前の札では状態の下の余白（.4rem）と条件の上の余白（.42rem）が重なって .42rem だった。grid では重ならないので差分だけ空ける */
-    .mnp-table tr:has(.mnp-terms > .mnp-flag:not([hidden])) .mnp-target > dl { margin-top: .02rem; }
+    .mnp-table tr:has(.mnp-device-cell > .mnp-flag:not([hidden])) .mnp-target > dl { margin-top: .02rem; }
     .mnp-plan > dl { order: 3; }
     .mnp-terms > dl { order: 4; margin-bottom: .42rem; }
     .mnp-official-links { order: 5; display: flex; gap: .85rem; flex-wrap: wrap; border-top: 1px solid var(--guide-rule); padding-top: .45rem; margin-bottom: .65rem; }
@@ -596,18 +493,19 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
     :global(.article-shell) .mnp-table .mnp-buy strong.mnp-yen { font-size: 1.5rem; font-weight: 900; line-height: 1.25; color: var(--guide-accent); }
 
     /* 3. スペック：小さな札を横に並べて折り返す。特徴・Geekbench・写真の出典もここ */
-    .mnp-device-info > :is(.mnp-specs, .mnp-feature, .mnp-small) { order: -4; }
+    .mnp-prices table.mnp-table .mnp-tech { display: contents; }
+    .mnp-tech > * { order: -4; grid-column: 1 / -1; margin-inline: .2rem; }
     .mnp-photo figcaption { order: -3; }
     .mnp-specs { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .55rem; }
     .mnp-specs > div { display: inline-flex; gap: .25rem; align-items: baseline; padding: .05rem .38rem; border-radius: 5px; background: color-mix(in srgb, var(--fg) 7%, transparent); font-size: .74rem; line-height: 1.45; }
     .mnp-specs dt { font-weight: 500; color: var(--fg-mid); }
     .mnp-specs dd { font-weight: 700; }
-    .mnp-device-info > :is(.mnp-feature, .mnp-small) { margin-top: .25rem; font-size: .76rem; line-height: 1.45; }
+    .mnp-tech > :is(.mnp-feature, .mnp-small) { margin-top: .25rem; font-size: .76rem; line-height: 1.45; }
     .mnp-bench > a { display: inline; }
     .mnp-bench .mnp-small { display: inline; margin: 0; }
     .mnp-photo figcaption { margin-top: .2rem; margin-bottom: .45rem; font-size: .64rem; line-height: 1.35; }
     .mnp-photo figcaption span { display: inline; }
-    .mnp-table tbody tr:not(:has(.mnp-photo)) .mnp-device-info > :is(.mnp-feature, .mnp-small):last-of-type { margin-bottom: .45rem; }
+    .mnp-table tbody tr:not(:has(.mnp-photo)) .mnp-tech > :is(.mnp-feature, .mnp-small):last-of-type { margin-bottom: .45rem; }
 
     /* 4. 条件：返却時の負担 → 状態 → 対象 → プラン → 期間 → 公式リンク */
     .mnp-prices table.mnp-table .mnp-return { padding-block: .5rem; font-size: .84rem; line-height: 1.5; border-top: 1px solid var(--guide-rule); }
@@ -625,13 +523,13 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
     .mnp-return-conditions > div { display: inline; padding: 0; border: 0; }
     .mnp-return-conditions > div + div::before { content: "／"; color: var(--fg-mid); }
     .mnp-target > dl { margin-top: .45rem; }
-    .mnp-table tr:has(.mnp-terms > .mnp-flag:not([hidden])) .mnp-target > dl { margin-top: 0; }
-    .mnp-terms > .mnp-flag { display: inline-block; justify-self: start; font-size: .78rem; margin-bottom: .3rem; }
-    .mnp-terms > .mnp-flag:not([hidden]) { margin-top: .45rem; }
+    .mnp-table tr:has(.mnp-device-cell > .mnp-flag:not([hidden])) .mnp-target > dl { margin-top: 0; }
+    .mnp-device-cell > .mnp-flag { display: inline-block; justify-self: start; font-size: .78rem; margin-bottom: .3rem; }
+    .mnp-device-cell > .mnp-flag:not([hidden]) { margin-top: .45rem; }
     /* 状態の注記は2つ出るときは横に並べる */
-    .mnp-terms > [data-mnp-checking] { grid-column: 1 / 3; }
-    .mnp-terms > [data-mnp-stale]:not([hidden]) { grid-column: 3 / 5; }
-    .mnp-terms > [data-mnp-checking][hidden] + [data-mnp-stale] { grid-column: 1 / -1; }
+    .mnp-device-cell > [data-mnp-checking] { grid-column: 1 / 3; }
+    .mnp-device-cell > [data-mnp-stale]:not([hidden]) { grid-column: 3 / 5; }
+    .mnp-device-cell > [data-mnp-checking][hidden] + [data-mnp-stale] { grid-column: 1 / -1; }
     .mnp-plan > dl, .mnp-terms > dl { padding-block: .22rem; border-top: 1px dashed var(--guide-rule); }
     .mnp-terms > dl { margin-bottom: .2rem; }
     :is(.mnp-plan, .mnp-terms) > dl > div { display: inline; padding: 0; border: 0; }

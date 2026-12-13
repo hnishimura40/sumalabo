@@ -58,30 +58,37 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
     <slot name="summary" />
   </div>
 
-  <h2 id="return-comparison">全国オンラインの価格比較</h2>
+  <div class="guide-lead">
+    <span>すまラボ　｜　2年返却ガイド</span>
+    <h2 id="return-comparison">全国オンラインの価格比較</h2>
+    <p>次も同じ会社で買うか、他社に移るかで総額が変わります。</p>
+  </div>
   <p data-watch-current>「返却までの端末代」は、返すまでに払い終える分です。返却料や契約料、補償、条件付きポイントは端末代と分けています。</p>
-  {current.length > 0 && <table class="watch-table" role="table" data-watch-current>
+  {current.length > 0 && <div class="guide-scroll" role="region" aria-label="返却費用の比較表" tabindex="0" data-watch-current><table class="watch-table" role="table" data-watch-current>
     <caption class="watch-sr">確認済みのオンライン価格を次回他社への乗り換え時の総額順に表示</caption>
     <thead role="rowgroup"><tr role="row">
       <th scope="col" role="columnheader">販売先</th>
-      <th scope="col" role="columnheader">返却までの端末代</th>
-      <th scope="col" role="columnheader">指定の買い替えあり</th>
-      <th class="watch-total" scope="col" role="columnheader">次は他社へ</th>
-      <th scope="col" role="columnheader">返却料／契約料</th>
+      <th scope="col" role="columnheader" data-jump="端末代">返却までの端末代</th>
+      <th scope="col" role="columnheader" data-jump="買い替え">指定の買い替えあり</th>
+      <th class="watch-total guide-focus" scope="col" role="columnheader" data-jump="他社へ">次は他社へ</th>
+      <th scope="col" role="columnheader" data-jump="手数料">返却料</th>
+      <th scope="col" role="columnheader">契約料</th>
+      <th scope="col" role="columnheader" data-jump="確認日">価格確認</th>
     </tr></thead>
     <tbody role="rowgroup">
       {current.map(row => <tr role="row" data-watch-offer={row.offerId} data-watch-date={row.priceCheckedAt} data-watch-deadline={row.deadline}>
         <th scope="row" role="rowheader"><a href={row.sources[0].url}>{row.carrier}</a>
-          <small>価格確認 <time datetime={row.priceCheckedAt}>{date(row.priceCheckedAt ?? row.observedAt, true)}</time></small>
           <small data-watch-stale hidden>確認から2日以上経過（前回価格）</small>
         </th>
-        <td role="cell"><span class="watch-mobile" aria-hidden="true">返却までの端末代</span>{yen(row.total!.retainedInstallmentsYen)}</td>
-        <td role="cell"><span class="watch-mobile" aria-hidden="true">指定の買い替えあり</span>{yen(row.total!.sameYen)}</td>
-        <td class="watch-total" role="cell"><span class="watch-mobile" aria-hidden="true">次は他社へ</span><strong>{yen(row.total!.switchYen)}</strong></td>
-        <td role="cell"><span class="watch-mobile" aria-hidden="true">返却料／契約料</span><span class="watch-fee">{yen(row.prices!.returnFeeYen)}</span> ／ <wbr/><span class="watch-fee">{yen(row.prices!.adminYen)}</span></td>
+        <td role="cell">{yen(row.total!.retainedInstallmentsYen)}</td>
+        <td role="cell">{yen(row.total!.sameYen)}</td>
+        <td class="watch-total guide-focus" role="cell"><strong>{yen(row.total!.switchYen)}</strong></td>
+        <td role="cell">{yen(row.prices!.returnFeeYen)}</td>
+        <td role="cell">{yen(row.prices!.adminYen)}</td>
+        <td role="cell"><time datetime={row.priceCheckedAt}>{date(row.priceCheckedAt ?? row.observedAt, true)}</time></td>
       </tr>)}
     </tbody>
-  </table>}
+  </table></div>}
   {pending.length > 0 && <ul class="watch-pending">
     {pending.map(row => <li data-watch-pending={row.offerId}><strong>{row.carrier}</strong> {row.expired ? "掲載期間終了。" : row.stock === "sold-out" ? "在庫なし。" : "確認中。"}
       {!row.expired && row.previousTotal && <> 前回の総額 {yen(row.previousTotal.switchYen)}。</>}
