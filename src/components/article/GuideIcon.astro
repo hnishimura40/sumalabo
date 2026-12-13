@@ -1,0 +1,16 @@
+---
+const paths = {
+  signal:"M12 21V10m-3 11 3-11 3 11M8 6a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M5 3a10 10 0 0 0 0 14M19 3a10 10 0 0 1 0 14M11 10a1 1 0 1 0 2 0 1 1 0 1 0-2 0",
+  wallet:"M20 9V7H5a2 2 0 0 1 0-4h12v4M3 5v14a2 2 0 0 0 2 2h15v-5M21 11h-5a2.5 2.5 0 0 0 0 5h5Z",
+  gift:"M2 8h20v4H2zM4 12v9h16v-9M12 8v13m0-13C1 9 5-3 12 8c7-11 11 1 0 0",
+  list:"M7 4H5v18h15V4h-3M9 2h6v4H9zM8 11l1 1 2-3m2 2h4m-9 6 1 1 2-3m2 2h4",
+  phone:"M6 2h12v20H6zM11 19h2",
+  coins:"M3 6c0-5 18-5 18 0S3 11 3 6v12c0 5 18 5 18 0V6M3 10c0 5 18 5 18 0M3 14c0 5 18 5 18 0",
+  house:"M2 11 12 2l10 9m-17-2v12h14V9m-9 12v-7h4v7",
+  person:"M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-2c0-7 16-7 16 0v2",
+  family:"M3 8a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 8a3 3 0 1 0 6 0 3 3 0 1 0-6 0M1 20v-2q0-5 6-5m16 7v-2q0-5-6-5M10 14a2 2 0 1 0 4 0 2 2 0 1 0-4 0M8 21q4-7 8 0",
+  calendar:"M3 5h18v16H3zM7 2v5m10-5v5M3 10h18"
+};
+const { icon } = Astro.props;
+---
+<svg class="guide-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="26" height="26" aria-hidden="true"><path d={paths[icon as keyof typeof paths]} /></svg>

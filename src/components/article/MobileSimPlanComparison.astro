@@ -49,7 +49,7 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
       return (
         <section id={`sim-plan-${carrier.id}`} class="sim-carrier" aria-labelledby={nameId}
           data-sim-carrier data-shop={carrier.contractSupport ? "true" : "false"}>
-          <h4 id={nameId} class="sim-name">{carrier.name}</h4>
+          <h4 id={nameId} class="sim-name"><span>{carrier.name}</span></h4>
           <div class="sim-cost"><span class="sim-key">通常料金</span>
             <span><strong data-sim-price>{priceText(plan[1])}</strong>／{period}</span>
           </div>
@@ -141,6 +141,7 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
       const selected = usage.selectedOptions[0].text;
       const usageDescription = usage.value === "unlimited" ? "120GB超" : selected;
       question.textContent = usageDescription;
+      guide.dispatchEvent(new Event("plans-updated"));
       status.textContent = count
         ? `${usageDescription}で比較　${count}社の通常料金と初期費用`
         : `${selected}と店舗の条件に合う回線はありません。データ量や店舗の条件を変更してください。`;
@@ -150,21 +151,6 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
     updateResults();
     controls.hidden = false;
 
-    function revealLinkedPlan(hash: string) {
-      const target = rows.find(({ row }) => hash === "#" + row.id)?.row;
-      if (!target?.hidden) return;
-      usage.value = Array.from(usage.options).find(option => option.defaultSelected)!.value;
-      shop.checked = false;
-      updateResults();
-      target.scrollIntoView({ block: "start" });
-    }
-    window.addEventListener("hashchange", () => revealLinkedPlan(location.hash));
-    document.addEventListener("click", event => {
-      if (!(event.target instanceof Element) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const link = event.target.closest<HTMLAnchorElement>('a[href^="#sim-plan-"]');
-      if (link) revealLinkedPlan(link.hash);
-    });
-    revealLinkedPlan(location.hash);
   }
 </script>
 
@@ -347,12 +333,11 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
     .sim-shop-filter { padding: 0; border: 0; }
   }
   @media (max-width: 959px) {
-    .sim-guide .sim-carrier { display: grid; grid-template-columns: auto 1fr; border-top: 2px solid var(--guide-rule); }
+    .sim-guide .sim-carrier { display: grid; grid-template-columns: minmax(0,1fr); border-top: 2px solid var(--guide-rule); }
     .sim-guide .sim-carrier > * { padding: .85rem .22rem; grid-column: 1/-1; align-items: baseline; }
     .sim-guide .sim-carrier .sim-name { grid-column: 1; align-items: center; font-size: clamp(1rem,5.25vw,1.6rem); }
-    .sim-guide .sim-carrier .sim-cost { grid-column: 2; justify-content: end; align-items: center; font-size: .86rem; }
+    .sim-guide .sim-carrier .sim-cost { grid-column: 1; justify-content: start; align-items: center; font-size: .86rem; }
     .sim-cost [data-sim-price] { font-size: clamp(1.35rem,7.2vw,2.25rem); }
-    .sim-cost .sim-key { position: absolute; clip-path: inset(50%); }
     .sim-key { flex: 0 0 5.35rem; }
     .sim-guide .sim-carrier .sim-details { flex-direction: column; gap: .4rem; }
     .sim-details .sim-key { flex: none; }
