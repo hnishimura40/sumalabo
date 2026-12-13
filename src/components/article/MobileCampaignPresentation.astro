@@ -10,6 +10,38 @@
     const empty = section.querySelector<HTMLElement>(".campaign-empty");
     let audience = "all";
 
+    // Keep the published title as the fallback and derive both figures from it.
+    for (const offer of offers) {
+      const title = offer.querySelector<HTMLElement>(".campaign-offer-title");
+      if (!title) continue;
+      const parts = title.textContent.split("：");
+      if (parts.length !== 2) continue;
+      const [name, benefit] = parts;
+      const pair = offer.dataset.carrier === "linemo" &&
+        benefit.match(/^他社MNPはV([\d,]+)／ベスト([\d,]+)円相当$/);
+      const highlight = document.createElement("span");
+      highlight.className = "campaign-benefit";
+      if (pair) {
+        highlight.textContent = "他社から乗り換え";
+        const plans = document.createElement("span");
+        plans.className = "campaign-plans";
+        for (const [index, label] of ["ベストプランV", "ベストプラン"].entries()) {
+          const plan = document.createElement("span");
+          const amount = document.createElement("b");
+          amount.textContent = pair[index + 1];
+          plan.append(label, document.createElement("br"), amount, "円相当");
+          plans.append(plan);
+        }
+        highlight.append(plans);
+      } else {
+        highlight.textContent = benefit;
+      }
+      const heading = document.createElement("span");
+      heading.className = "campaign-heading";
+      heading.textContent = name;
+      title.after(heading, highlight);
+    }
+
     const update = () => {
       for (const item of [...rows, ...offers]) {
         const audiences = item.dataset.audiences?.split(" ").filter(Boolean) || [];
@@ -78,23 +110,61 @@
   .article-content .mobile-campaigns .campaign-count { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--fg-mid); }
   .article-content .mobile-campaigns .campaign-filter-note { margin: 12px 0 20px; font-size: 14px; color: var(--fg-mid); }
   .campaign-company { display: block; font-weight: 800; font-size: 16px; color: var(--fg); }
-  .campaign-detail-list { display: grid; gap: 12px; margin: 20px 0 32px; }
-  .campaign-offer { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-elev); }
-  .campaign-offer > summary { display: grid; grid-template-columns: 140px 1fr; gap: 6px 20px; padding: 18px 20px; cursor: pointer; list-style: none; }
+  .campaign-detail-list { display: grid; gap: 0; margin: 20px 0 32px; }
+  .mobile-campaigns .campaign-offer {
+    --divider: color-mix(in srgb, var(--guide-rule) 70%, var(--guide-paper));
+    min-width: 0;
+    border-top: 1px solid var(--divider);
+    background: var(--guide-paper);
+    color: var(--fg);
+  }
+  .campaign-offer > summary {
+    display: grid;
+    grid-template-columns: 10rem minmax(0,1fr) auto;
+    align-items: center;
+    gap: .4rem 1rem;
+    padding: 1.25rem .6rem;
+    cursor: pointer;
+    list-style: none;
+  }
   .campaign-offer > summary::-webkit-details-marker { display: none; }
-  .campaign-offer-title { font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--fg); }
-  .campaign-status { font-size: 12px; color: var(--fg-mid); }
-  .campaign-expand { color: var(--teal-deep); font-size: 13px; font-weight: 700; }
-  .campaign-expand::before { content: "+ "; }
-  .campaign-offer[open] > summary { border-bottom: 1px solid var(--line); }
-  .campaign-offer[open] > summary .campaign-expand::before { content: "− "; }
-  .campaign-offer-body { padding: 20px; }
-  .article-content .mobile-campaigns .campaign-verified { margin: 0 0 16px; font-size: 13px; color: var(--fg-mid); }
+  .campaign-offer-title { font-size: 1.05rem; font-weight: 700; line-height: 1.5; }
+  .campaign-status { font-size: .85rem; color: var(--fg-mid); grid-column: 1; }
+  .campaign-expand { color: var(--guide-accent); font-size: .98rem; font-weight: 750; grid-area: 1/3/3/4; }
+  .campaign-expand::after {
+    content: ""; display: inline-block; width: .55em; height: .55em; margin: 0 .3em .2em .75em;
+    border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  .campaign-offer:not([open]) .campaign-offer-title { grid-area: 1/2/3/3; }
+  .campaign-offer:not([open]) :is(.campaign-benefit,.campaign-heading),
+  .campaign-offer[open] .campaign-offer-title:has(+ .campaign-heading) { display: none; }
+  .campaign-offer[open] { padding: 1rem clamp(.2rem,3vw,3rem) 2rem; border-top: 2px solid var(--guide-accent); }
+  .campaign-offer[open] > summary { display: block; padding: .7rem 0 1rem; border-bottom: 1px solid var(--divider); }
+  .campaign-offer[open] :is(.campaign-company,.campaign-heading,.campaign-offer-title) {
+    display: inline; font: 850 clamp(1.4rem,2.6vw,2.2rem)/1.45 var(--guide-display); margin-right: .5em;
+  }
+  .campaign-offer[open] .campaign-benefit {
+    display: block; color: var(--guide-accent); font-size: clamp(1.25rem,2.35vw,1.9rem); margin-top: .6rem;
+  }
+  .campaign-offer[open] .campaign-benefit:has(.campaign-plans) { color: var(--fg); font-size: 1rem; font-weight: 550; }
+  .campaign-offer[open] .campaign-plans { display: grid; grid-template-columns: repeat(2,1fr); margin: 1.2rem 0; max-width: 52rem; }
+  .campaign-offer[open] .campaign-plans > span { color: var(--guide-accent); font-weight: 800; }
+  .campaign-offer[open] .campaign-plans > span::first-line { color: var(--fg); }
+  .campaign-offer[open] .campaign-plans > span + span { border-left: 1px solid var(--divider); padding-left: 7%; }
+  .campaign-offer[open] .campaign-plans b { font-size: clamp(1.55rem,4vw,3.6rem); line-height: 1.3; margin-right: .1em; }
+  .campaign-offer[open] .campaign-status { display: block; margin-top: .7em; }
+  .campaign-offer[open] .campaign-expand { display: block; margin-top: 1rem; font-size: 1.2rem; }
+  .campaign-offer[open] .campaign-expand::after { transform: rotate(225deg); margin-bottom: 0; }
+  .article-content .mobile-campaigns .campaign-verified { margin: .8rem 0; font-size: .9rem; color: var(--fg-mid); }
   .campaign-offer-body dl { margin: 0; }
-  .campaign-offer-body dl > div { display: grid; grid-template-columns: 145px minmax(0, 1fr); border-top: 1px solid var(--line); }
-  .campaign-offer-body dt { margin: 0; padding: 14px 12px; background: var(--bg); font-size: 13px; font-weight: 700; }
-  .campaign-offer-body dd { margin: 0; padding: 14px 16px; font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
-  .article-content .mobile-campaigns .campaign-sources { margin: 20px 0 0; font-size: 13px; }
+  .campaign-offer-body dl > div { display: grid; grid-template-columns: 15rem minmax(0,1fr); border-top: 1px solid var(--divider); }
+  .campaign-offer-body dt { margin: 0; padding: 1rem .5rem; font-size: 1rem; font-weight: 750; align-self: center; }
+  .campaign-offer-body dl > :is(:nth-child(5),:last-child) dt::before {
+    content: ""; display: inline-block; width: .75em; height: .75em; border-radius: 50%; margin-right: .6em; background: #e6a415;
+  }
+  .campaign-offer-body dd { margin: 0; padding: 1rem 1.4rem; font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; border-left: 1px solid var(--divider); }
+  .article-content .mobile-campaigns .campaign-sources { border-top: 1px solid var(--divider); margin: 0; padding-top: 1.25rem; font-size: .96rem; }
+  .campaign-sources a { color: var(--guide-accent); font-weight: 700; }
   .campaign-history { border-top: 1px solid var(--line); padding-top: 20px; }
   .campaign-history > summary { padding: 12px 0; cursor: pointer; font-weight: 700; }
   .campaign-history .campaign-offer { margin: 12px 0; }
@@ -109,11 +179,16 @@
     .campaign-carrier-label { width: auto; }
     .campaign-options { display: grid; grid-template-columns: 1fr 1fr; }
     .campaign-options button { padding: 9px 8px; font-size: 13px; }
-    .campaign-offer > summary { grid-template-columns: 1fr; padding: 16px; }
-    .campaign-offer-title { grid-row: 2; }
-    .campaign-offer-body { padding: 16px; }
+    .campaign-offer > summary { grid-template-columns: 1fr auto; padding: 1rem .2rem; gap: .5rem; }
+    .campaign-offer:not([open]) .campaign-offer-title { grid-area: 2/1/3/-1; }
+    .campaign-status { grid-area: 1/2; font-size: .8rem; }
+    .campaign-expand { grid-area: 3/1/4/-1; }
     .campaign-offer-body dl > div { grid-template-columns: 1fr; }
-    .campaign-offer-body :is(dt, dd) { padding: 10px 12px; }
+    .campaign-offer-body dt { padding: .9rem 0 .25rem; }
+    .campaign-offer-body dd { padding: 0 0 .9rem; border: 0; }
+    .campaign-offer[open] .campaign-plans { font-size: clamp(.75rem,3.4vw,1rem); }
   }
-
+  @media (max-width: 360px) {
+    .campaign-offer[open] .campaign-plans b { font-size: 1.25rem; }
+  }
 </style>

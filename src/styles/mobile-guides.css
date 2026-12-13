@@ -247,7 +247,8 @@ main .mobile-guide .guide-scroll .campaign-table tbody th { background: var(--gu
 main .mobile-guide .guide-scroll .campaign-table td:last-child { text-align: center; padding-inline: .3rem; }
 main .mobile-guide .article-content .guide-lead { scroll-margin-top: 7rem; }
 main .mobile-guide .article-content > .guide-lead + table { margin-bottom: 1.65rem; }
-main .article-shell.mobile-guide .article-content .editorial-opening > div:first-child h2 {
+main .mobile-guide .article-content .editorial-opening h2 { line-height: 1.38; text-wrap: balance; font-size: clamp(1.5rem,2.5vw,2.25rem); }
+main .article-shell.article-shell--campaign-guide .article-content .editorial-opening > div:first-child h2 {
   line-height: 1.38;
   font-size: clamp(1.25rem, 2.48vw, 2.25rem);
   max-inline-size: 14em;
@@ -256,10 +257,11 @@ main .article-shell.mobile-guide .article-content .editorial-opening > div:first
 }
 @media (min-width: 768px) {
   /* Keep controls and panels on the same grid as the article, even on ultrawide displays. */
-  main .mobile-guide :is(.mnp-table-frame,.mobile-campaigns,.sim-guide) {
+  main .mobile-guide :is(.mobile-campaigns,.sim-guide) {
     max-width: 100%;
     margin-inline: 0;
   }
+  main .mobile-guide .mnp-table-frame { width: min(1840px, 100vw - 56px); margin-inline: calc(50% - min(920px, 50vw - 28px)); }
   .mobile-guide .mnp-table-scroll { scroll-padding-left: 16rem; }
   .mobile-guide table.mnp-table { min-width: 137rem; }
   .mobile-guide table.mnp-table th:nth-child(1) { width: 16rem; }
@@ -307,16 +309,6 @@ main .sim-intro .article-content .point-grid > section { border: 1px solid var(-
   main .mobile-guide .guide-scroll:not(.mnp-table-scroll) { scroll-padding-left: 7rem; }
   main .article-shell.mobile-guide .article-content table:not(.mnp-table) :is(th,td) { font-size: .91rem; padding: .75rem .5rem; }
   main .mobile-guide .guide-scroll table:not(.mnp-table) th:first-child { width: 7rem; }
-  .mobile-guide .campaign-table .campaign-company { font-size: .95rem; }
-  main .mobile-guide .campaign-table .guide-focus strong { font-size: .96rem; }
-  main .mobile-guide .campaign-table tr > :nth-child(2) { display: none; }
-  main .mobile-guide .campaign-table .campaign-short-name { display: block; margin-top: .35rem; font-size: .8rem; line-height: 1.45; }
-  main .mobile-guide .campaign-table thead th:nth-child(7) { width: 7.5rem; }
-  main .mobile-guide .campaign-table thead th:nth-child(3) { width: min(14rem,100vw - 9.5rem); }
-  main .mobile-guide .campaign-table thead th:nth-child(6) { width: 13rem; }
-  main .mobile-guide table.campaign-table { min-width: calc(46.5rem + min(14rem,100vw - 9.5rem)); }
-  main .mobile-guide .campaign-table thead th:nth-child(4) { width: 10rem; }
-  main .mobile-guide .campaign-table thead th:nth-child(5) { width: 9rem; }
   main .mobile-guide .watch-table td.watch-total strong { font-size: 1.15rem; }
   main .mobile-guide .guide-scroll .watch-table th:nth-child(n+2) { width: 9.5rem; }
   main .mobile-guide .guide-scroll .watch-table { min-width: 64rem; }
@@ -341,4 +333,38 @@ main .sim-intro .article-content .point-grid > section { border: 1px solid var(-
   main .sim-intro .article-content { padding-inline: .35rem; border: 0; }
   main .sim-intro .article-content > table:first-of-type th:first-child { width: 26%; }
   main .article-shell.sim-intro .article-content > table :is(th,td) { padding: .75rem .42rem; font-size: clamp(.82rem,3.8vw,.96rem); }
+}
+
+/* Keep each offer and its conditions together on narrow screens. */
+@media (max-width: 1299px) {
+  main .mobile-guide .mobile-campaigns .guide-scroll { border: 0; border-radius: 0; scroll-padding: 0; }
+  main .article-shell.mobile-guide .mobile-campaigns table.campaign-table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .mobile-campaigns .campaign-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .mobile-campaigns .campaign-table tbody { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,28rem),1fr)); gap: 1.5rem; }
+  .mobile-campaigns .campaign-table tr {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto 1fr auto;
+    border-top: 2px solid var(--guide-rule);
+    min-width: 0;
+  }
+  main .article-shell.mobile-guide .article-content .campaign-table tbody tr > :is(th,td) {
+    position: static;
+    box-shadow: none;
+    display: block;
+    padding: .7rem .25rem;
+    width: auto;
+    border-right: 0;
+    font-size: .96rem;
+  }
+  main .article-shell.mobile-guide .article-content .campaign-table tbody .campaign-row-label { display: none; }
+  .mobile-guide .campaign-table .campaign-company { display: inline; margin-right: .6rem; }
+  .mobile-guide .campaign-table .campaign-short-name { display: inline; font-weight: 700; margin-right: .6rem; }
+  main .mobile-guide .campaign-table .campaign-targets span { display: inline-block; margin: .15rem .3rem .15rem 0; padding: .2em .5em; }
+  .campaign-table tbody td:nth-child(5)::before { content: "申込期限　"; font-weight: 700; }
+  .campaign-table tbody td:nth-child(6)::before { content: "先に確認する条件　"; font-weight: 700; }
 }
