@@ -1,5 +1,5 @@
 import type { ServiceGuide } from './types';
-import { chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLegacyModelNote, chatgptLunaNote, chatgptModelReleaseNotesUrl } from '../ai-featured-guide';
+import { chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraUsageNote, chatgptAstraWorkNote, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLegacyModelNote, chatgptLunaNote, chatgptModelReleaseNotesUrl } from '../ai-featured-guide';
 
 const work = ['ChatGPT WorkとCodexの利用条件', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'] as const;
 const dots = ['Dotsの利用条件と設定', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'] as const;
@@ -30,8 +30,8 @@ export default {
     { name: 'Plus', price: '¥3,000', use: 'クラウドのWork・Codex、調査枠を拡大。GPT-6.3 Astraと18歳以上向けのDotsは順次提供。' },
     { name: 'Pro 100 / 200 / 500', price: '¥16,800 / ¥30,000 / ¥84,000', use: '推論・エージェント作業を頻繁に使う。階層によって使用量や高速実行の対象が変わる。' },
   ],
-  pricingNote: '円額は日本のApp Storeに掲載されたアプリ内購入額の例です。Web、Android、購入周期の条件は各購入画面で確認してください。Webの公式案内ではPlus月$20。通常Chat、Work・Codex、APIの利用条件はそれぞれ確認してください。' + chatgptAstraApiNote + ' 法人向けBusinessでは、2026年11月23日から12月7日までに新設したワークスペースの対象Standard・Premium席で、12月31日までWork・Codexの週次枠が2倍になります。Standard席の5時間上限は適用されます。対応モデルの高速モードは、新規・既存・再開の対象席で12月31日まで標準速度と同じ消費率です。',
-  pricingSources: [business, ['GPT-6.3 AstraのAPI仕様・単価', chatgptAstraApiUrl], ['日本のApp Store', 'https://apps.apple.com/jp/app/chatgpt/id6448311069'], ['公式プラン比較', 'https://chatgpt.com/ja-JP/pricing/'], ['Proの利用条件', 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers']],
+  pricingNote: '円額は日本のApp Storeに掲載されたアプリ内購入額の例です。Web、Android、購入周期の条件は各購入画面で確認してください。Webの公式案内ではPlus月$20。通常Chat、Work・Codex、APIの利用条件はそれぞれ確認してください。' + chatgptAstraUsageNote + ' ' + chatgptAstraApiNote + ' 法人向けBusinessでは、2026年11月23日から12月7日までに新設したワークスペースの対象Standard・Premium席で、12月31日までWork・Codexの週次枠が2倍になります。Standard席の5時間上限は適用されます。対応モデルの高速モードは、新規・既存・再開の対象席で12月31日まで標準速度と同じ消費率です。',
+  pricingSources: [business, work, ['GPT-6.3 AstraのAPI仕様・単価', chatgptAstraApiUrl], ['日本のApp Store', 'https://apps.apple.com/jp/app/chatgpt/id6448311069'], ['公式プラン比較', 'https://chatgpt.com/ja-JP/pricing/'], ['Proの利用条件', 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers']],
   trial: {
     intro: '会話だけで終わらず、後から更新できる表を作れるか試します。架空データを使い、同じファイルを他のAIにも渡せます。',
     prompt: '添付したCSVを読み込み、単価×数量で各行の売上を計算してください。元データと分類別・全体の集計を別シートにしたExcelファイルを作り、数量を変えると数式で再集計できるようにしてください。',

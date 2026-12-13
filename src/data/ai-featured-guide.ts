@@ -43,6 +43,8 @@ export const chatgptDotsModelNote='OpenAIによると、Plusへの提供開始�
 export const copilotRegionalCreditsUrl='https://support.microsoft.com/ja-jp/microsoft-365-copilot/understand-copilot-credits-microsoft-365';
 export const geminiArgonApiUrl='https://aistudio.google.com/docs/deprecations#gemini-4-models';
 export const geminiArgonApiNote='Googleの案内では12月15日からAI StudioでGemini 4 Argonの選択を終了し、APIのArgon宛てのリクエストはCarbonへ転送してCarbonの単価を適用します。';
+export const geminiCachePricingUrl='https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes';
+export const geminiCachePricingNote='Googleは2027年1月12日からGemini 4 APIのキャッシュ書き込みを通常入力単価の1.25倍に変更予定。読み出しは従来どおり95%割引で、既定の保持時間は5分。リクエスト単位で書き込みを停止でき、Batch APIは今回の変更対象外です。';
 export const geminiTranscribeApiUrl='https://aistudio.google.com/docs/pricing#gemini-transcribe-1';
 export const geminiTranscribeApiNote='APIに録音用のGemini Transcribe 1とリアルタイム用のGemini Transcribe Live 1が登場。どちらもAPI無料枠があり、有料の公式試算はそれぞれ約$0.0032/分と約$0.0064/分です。';
 export const geminiLiveModelsUrl='https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/';
@@ -54,6 +56,7 @@ export const claudeDuetAccess='日本請求のPro・Max・Ultraで待機リス�
 export const chatgptAstraUrl='https://openai.com/index/introducing-gpt-6-3-astra/';
 export const chatgptAstraApiUrl='https://developers.openai.com/api/docs/models/gpt-6.3-astra';
 export const chatgptAstraWorkNote='GPT-6.3 Astraは対象のPlus・Pro・Business・Enterprise・EduのWork・Codexへ順次提供。利用できる時期はアカウントやWork・Codexで異なります。';
+export const chatgptAstraUsageNote='標準速度のGPT-6.3 Astraは、対象のPlus・Pro・Businessで、同じ契約のGPT-6.2 Astraに比べて契約に含まれる使用量が約3倍。実行できる回数は作業によって変わり、標準速度の購入済みクレジットは両モデルで同じ単価です。';
 export const chatgptAstraApiNote='APIのGPT-6.3 Astraのコンテキスト上限は105万トークン。100万テキストトークン当たり標準で入力$8・出力$40。入力272,000トークン超ではリクエスト全体に入力$16・出力$60を適用します。';
 export const claudeAppleWatchUrl='https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch';
 export const chatgptJapanPricingUrl='https://chatgpt.com/ja-JP/pricing/';
@@ -141,7 +144,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
 
 export const serviceModelRows=[
  {id:'gemini',name:'Gemini',models:'無料：Auto／AI Plus：Gemini 4 Hydrogen／Pro：Neon／Ultra：Carbon',access:'無料は自動選択。AI PlusはHydrogen、ProはNeon・Hydrogen、UltraはCarbonとNeonの上位アクセス。',media:'画像：Nano Banana 3（順次）／動画：Gemini Omni／音楽：Lyria／音声：Gemini 4 Live（順次）',note:'日本の個人向けプランで確認。Live TranslateはGoogle翻訳や対象のMeet等で順次提供。Nano Banana 3はGeminiアプリの無料枠を含む対象に順次展開。APIではTranscribe 1とTranscribe Live 1を追加。' + geminiArgonApiNote,checkedAt:'2026-12-12',source:googlePlans,extraSource:geminiLiveModelsUrl},
- {id:'chatgpt',name:'ChatGPT',models:'無料・Go：GPT-6 Luna／有料のChat：GPT-6.2 Solなど／Work・Codex：GPT-6.3 Astra（順次）・GPT-6.2 Solなど／PlusのDots：提供開始時は主にGPT-6.2 Sol',access:'通常ChatのGPT-6.2は会話向けのSolで、Pro推論はGPT-6 Pro。' + chatgptAstraWorkNote + '',media:'Plus・Pro・Business・Enterpriseの対象Work・Codexで、添付した動画・音声を分析。動画生成のSoraは提供終了。',note:chatgptLunaNote+' '+chatgptDotsModelNote+' '+chatgptLegacyModelNote+' 外部ベンチマークはAPIモデルの評価です。',checkedAt:'2026-12-12',source:chatgptChatModelsUrl,extraSource:chatgptAstraUrl},
+ {id:'chatgpt',name:'ChatGPT',models:'無料・Go：GPT-6 Luna／有料のChat：GPT-6.2 Solなど／Work・Codex：GPT-6.3 Astra（順次）・GPT-6.2 Solなど／PlusのDots：提供開始時は主にGPT-6.2 Sol',access:'通常ChatのGPT-6.2は会話向けのSolで、Pro推論はGPT-6 Pro。' + chatgptAstraWorkNote,media:'Plus・Pro・Business・Enterpriseの対象Work・Codexで、添付した動画・音声を分析。動画生成のSoraは提供終了。',note:chatgptLunaNote+' '+chatgptDotsModelNote+' '+chatgptLegacyModelNote+' 外部ベンチマークはAPIモデルの評価です。',checkedAt:'2026-12-12',source:chatgptChatModelsUrl,extraSource:chatgptAstraUrl},
  {id:'claude',name:'Claude',models:'Haiku 5.5／Sonnet 5.5／Opus 5.5／Fable 5.2',access:'軽い仕事はHaiku、日常はSonnet、複雑な仕事はOpus・Fable。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。',media:'図解：HTML/SVG／Motion：コードのアニメ。写真生成モデルはなし。',note:'APIクレジットはアプリの利用枠と別です。'+claudeSonnetTransitionNote,checkedAt:'2026-12-09',source:'https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings',extraSource:'https://claude.com/ja/pricing'},
  {id:'grok',name:'Grok',models:'Grok 4.7',access:'会話・コードを担当。推論量はlow〜xhigh。画像・映像には別モデルを使う。',media:'画像：Grok Imagine Image 2.0／動画：Video 1.5／音声：Voice',note:'Web・X検索は検索ツールで情報を取得する。',source:'https://docs.x.ai/developers/models'},
  {id:'copilot',name:'Copilot',models:'GPT系／Claude系（Researcherのモデル選択）',access:'Microsoft 365の対象ライセンス。Claudeの利用は管理者設定、Model CouncilはFrontier。',media:'画像作成／Clipchamp素材編集／生成クリップは米国先行',note:'Copilot全体に一つの固定モデル名・点数は付けない。',source:'https://support.microsoft.com/en-us/microsoft-365-copilot/use-model-council-with-researcher-in-microsoft-365-copilot'},
