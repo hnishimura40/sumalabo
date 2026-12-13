@@ -12,6 +12,7 @@ import RelatedGuides from "../components/RelatedGuides.astro";
 import AiIntroSeries from "../components/AiIntroSeries.astro";
 import SameCategoryLatest from "../components/SameCategoryLatest.astro";
 import ComparisonColumnLinks from "../components/article/ComparisonColumnLinks.astro";
+import GuideIcon from "../components/article/GuideIcon.astro";
 import MobileCampaignPresentation from "../components/article/MobileCampaignPresentation.astro";
 import ArticleReadingFlow from "../components/article/ArticleReadingFlow.astro";
 import ArticleVideo from "../components/video/ArticleVideo.astro";
@@ -307,7 +308,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     </div>}
 
     {sectionLinks.length > 0 && <nav class="article-section-links" aria-label="記事内の案内" data-pagefind-ignore="all">
-      {sectionLinks.map(link => <a href={link.href}>{link.text}<span aria-hidden="true">↓</span></a>)}
+      {sectionLinks.map((link, i) => <a href={link.href}>{isCampaignGuide && <GuideIcon icon={["signal","wallet","gift","list"][i]}/>}{isCampaignGuide && i === 2 ? <span class="guide-jump-label">キャンペーン<wbr />を比べる</span> : link.text}<span aria-hidden="true">↓</span></a>)}
     </nav>}
 
     {

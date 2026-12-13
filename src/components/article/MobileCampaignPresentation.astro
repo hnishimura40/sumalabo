@@ -1,4 +1,28 @@
+---
+import "../../styles/mobile-reader.css";
+---
+<dialog id="mobile-reader" aria-labelledby="reader-title" data-pagefind-ignore="all">
+  <div class="reader-bar">
+    <button type="button" data-close>× 一覧に戻る</button>
+    <span data-counter aria-live="polite"></span>
+    <button type="button" data-save aria-label="この特典を保存">☆</button>
+  </div>
+  <div class="reader-heading">
+    <h2 id="reader-title"></h2>
+    <div data-benefit></div>
+  </div>
+  <div data-navigation></div>
+  <div class="reader-content" tabindex="0"></div>
+  <div class="reader-foot">
+    <button type="button" data-prev>〈 前の特典</button>
+    <button type="button" data-close>☰　一覧</button>
+    <button type="button" data-next>次の特典 〉</button>
+  </div>
+</dialog>
 <script>
+  import { createReader } from "./mobileReader";
+  import { setupPlans } from "./planPicker";
+  import { setupOffers } from "./offerReader";
   const section = document.querySelector<HTMLElement>(".mobile-campaigns");
   if (section) {
     const filters = section.querySelector<HTMLElement>(".campaign-filters");
@@ -42,12 +66,14 @@
       title.after(heading, highlight);
     }
 
+    let applySaved: (() => void) | undefined;
     const update = () => {
       for (const item of [...rows, ...offers]) {
         const audiences = item.dataset.audiences?.split(" ").filter(Boolean) || [];
         const audienceMatches = audience === "all" || !audiences.length || audiences.includes(audience);
         item.hidden = !audienceMatches || (carrier?.value !== "all" && item.dataset.carrier !== carrier?.value);
       }
+      applySaved?.();
       const count = rows.filter(row => !row.hidden).length;
       if (status) status.textContent = `${count}件を表示`;
       if (empty) empty.hidden = count > 0;
@@ -63,26 +89,27 @@
     carrier?.addEventListener("change", update);
     if (filters) filters.hidden = false;
 
-    const openLinkedOffer = () => {
-      const target = document.getElementById(location.hash.slice(1));
-      if (!(target instanceof HTMLDetailsElement) || !section.contains(target)) return;
-      target.open = true;
-      const history = target.closest<HTMLDetailsElement>(".campaign-history");
-      if (history) history.open = true;
-      if (target.hidden) {
-        audience = "all";
+    for (const header of document.querySelectorAll<HTMLElement>(".campaign-reader-checks section:last-child h3, .offer-faq h3")) {
+      const answer = header.nextElementSibling;
+      if (!answer?.matches("p")) continue;
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      details.className = "reader-faq";
+      details.open = !matchMedia("(max-width: 767px)").matches || location.hash === "#" + encodeURIComponent(header.id);
+      details.id = header.id;
+      summary.append(...header.childNodes);
+      header.replaceWith(details);
+      details.append(summary, answer);
+    }
+    if (typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal) {
+      const reader = createReader();
+      setupPlans(reader, document.querySelector(".sim-guide")!);
+      applySaved = setupOffers(reader, section, update, () => {
         if (carrier) carrier.value = "all";
-        for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.audienceFilter === "all"));
-        update();
-      }
-      target.scrollIntoView({ block: "start" });
-    };
-    window.addEventListener("hashchange", openLinkedOffer);
-    section.addEventListener("click", event => {
-      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#offer-"]');
-      if (link?.hash === location.hash) openLinkedOffer();
-    });
-    openLinkedOffer();
+        buttons[0].click();
+      });
+      update();
+    }
   }
 </script>
 
