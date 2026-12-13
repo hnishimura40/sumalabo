@@ -1,0 +1,214 @@
+---
+title: "GOの「AI予約」は何を予測する？ 迎えの車が決まるまで"
+slug: "202612-go-ai-app-store-13-ai"
+type: "news"
+category: "ニュースをかみくだく"
+description: "GOのAI予約が予測するものと、予約受付から迎えの車が決まるまでを図解。利用できる場所や、申し込む前に確認したい料金も整理します。"
+thumbnail: "/images/thumbnails/202612-go-ai-app-store-13-ai.webp"
+thumbnailAlt: "雨上がりの集合住宅の軒下。ひまりが卓上のスマホに表示された「予約受付」を確認し、らぼまると乗車場所の方を見る。"
+status: "ready"
+priority: 1
+updated: "2026-12-13"
+pubDate: "2026-12-13"
+publishAt: "2026-12-12T20:05:45.420Z"
+tags: ["GO", "タクシー", "AI予約", "スマホアプリ"]
+characterUse: {"recommended":true,"count":2,"primary":"himari_question_icon.webp","secondary":"labomaru_normal_icon.webp"}
+---
+
+import Summary30 from "../../src/components/article/Summary30.astro";
+import Callout from "../../src/components/article/Callout.astro";
+import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
+import Note from "../../src/components/article/Note.astro";
+
+<p class="lead">GOの「AI予約」は、乗る場所と希望時刻を指定して、迎えのタクシーを前もって探してもらう機能です。ここでいうAIは、先の時間帯にタクシーをどれくらい利用できそうか、データから見積もる仕組みです。 <a href="https://go.goinc.jp/service/ai-reservation">GO「AI予約」</a>・<a href="https://techblog.goinc.jp/entry/2023/03/01/090000">GO Tech Blog「AI予約編」</a></p>
+
+<Summary30 title="30秒で分かる">
+  <ul>
+    <li data-summary-point="subject">GOは、希望の時間帯にタクシーを呼びたい人と用意できそうな車の数をAIで見込み、予約を何件受け付けるか調整します。</li>
+    <li data-summary-point="context">申し込みが受け付けられても、迎えの車が見つからなかったり、車が決まっても到着が遅れたりする場合があります。</li>
+    <li data-summary-point="audience">通院や列車に合わせて出発時刻が決まっている人は、最短15分後から7日後までの日時を指定できます。</li>
+    <li data-summary-point="answer">乗る場所が対象かを確かめ、個人利用に必要なGO Pay（登録した方法でアプリから支払う仕組み）を選び、申し込む前に「料金詳細」（費用の内訳を見る画面）で金額を確認します。</li>
+  </ul>
+</Summary30>
+
+## 通院や列車に合わせて、出発時刻を決めているなら
+
+<p data-reader-scope="relevant">朝の通院や駅への移動など、家を出る時刻が決まっているときは、先に迎えを頼んでおけます。遅れると通院の予約や列車に間に合わない予定なら、車が見つからなかったときに使える移動手段も考えておけます。</p>
+
+<p data-reader-scope="unaffected">その場ですぐ乗ることが多いなら、その時点で車を探してもらう「今すぐ呼ぶ」で足ります。乗る場所がAI予約の対象外なら、普段の呼び方が選択肢になります。</p>
+
+<section class="article-slide-section">
+  <p class="slide-intro">外出前に、迎えを頼む場所と時間を決めます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-go-ai-app-store-13-ai/slide01.webp"><img src="/images/articles/202612-go-ai-app-store-13-ai/slide01.webp" alt="外出前のひまりが、GOのAI予約で指定する乗車場所と時刻をスマホで確かめる。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図1　乗る場所と時刻を先に伝える（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>指定できるのは最短15分後から7日後まで。</li>
+      <li>通院や列車に合わせて出発したいとき、先に迎えを頼める。</li>
+    </ul>
+  </div>
+</section>
+
+## 自分が乗る場所で使えるか
+
+AI予約には専用の対象地域があり、東京23区や大阪市などが含まれます。対象地域内でも、日時や車の状況によって受け付けられないことがあります。アプリの地図で実際に乗る場所を指定すると、使えるかどうかを確認できます。 [GO「AI予約が利用可能な地域」](https://support.go.goinc.jp/hc/ja/articles/25883318533017)・[GO「AI予約の使い方」](https://support.go.goinc.jp/hc/ja/articles/25883288265369)
+
+<section class="article-slide-section">
+  <p class="slide-intro">対象エリアは、乗車地点を地図に置いて確かめます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-go-ai-app-store-13-ai/slide02.webp"><img src="/images/articles/202612-go-ai-app-store-13-ai/slide02.webp" alt="ひまりがアプリの地図ピンと道路脇を見比べ、指定した場所でAI予約を使えるか確かめる。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図2　自分が乗る場所で使えるか（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>東京23区や大阪市などが対象。対象地域でも、日時や車の状況で受け付けられない場合がある。</li>
+      <li>個人で使うときは、登録した方法でアプリから支払う「GO Pay」が必要。</li>
+    </ul>
+  </div>
+</section>
+
+## 日本のiPhone向けチャートで17位
+
+<Callout kind="facts" title="12月13日に確認した掲載順位">
+  <p>App Storeは、iPhoneなどでアプリを入手できるAppleのサービスです。2026年12月13日（日本時間）の確認では、GOは日本のiPhone向け「無料アプリ総合」（分野を問わず、無料で入手できるアプリを並べたランキング）で17位でした。 <a href="https://apps.apple.com/jp/iphone/charts">Appleの日本のiPhoneチャート</a></p>
+</Callout>
+
+17位はGOアプリ全体の掲載順位です。GOは2021年4月に、希望日時を指定できる機能を「AI予約」に改めると発表していました。 [GO「AI予約」への変更告知](https://go.goinc.jp/news/36)
+
+## 1時間後に出たいとき、GOはいつ車を探す？
+
+「今すぐ呼ぶ」では、その時点で最も早く着くとGOが見込んだ車を手配します。1時間後に自宅を出たいときは、AI予約で乗る場所と希望時刻を指定できます。GOはその時間帯に受け付けられる件数を見込み、申し込みを受け付けたあとに、希望時刻に向けて空いている車を探します。 [GO「タクシーが手配される仕組み」](https://support.go.goinc.jp/hc/ja/articles/30705399818137)・[GO「AI予約」](https://go.goinc.jp/service/ai-reservation)
+
+<section class="article-slide-section">
+  <p class="slide-intro">出発したい時刻に合わせて、アプリで呼び方を選びます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-go-ai-app-store-13-ai/slide03.webp"><img src="/images/articles/202612-go-ai-app-store-13-ai/slide03.webp" alt="GOで今すぐ乗るときの手配と、AI予約で希望時刻に向けて車を探す流れを見比べる図。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図3　今すぐ乗るか、希望時刻に合わせるか</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>「今すぐ呼ぶ」では、その時点で最も早く着くとGOが見込んだ車を手配する。</li>
+      <li>1時間後に出たいときは、AI予約で乗る場所と希望時刻を指定する。</li>
+    </ul>
+  </div>
+</section>
+
+## AIはどの時間帯に何件受け付けられるかを見込む
+
+GOの技術ブログでは、乗務員が迎えの依頼を引き受ける見込みも、用意できる車の数の予測に取り入れた事例を紹介しています。近くを走っている車が同じ台数でも、迎えを引き受けられる車の数によって、受け付けられる件数は変わります。 [GO Tech Blog「AI予約編」](https://techblog.goinc.jp/entry/2023/03/01/090000)
+
+<section class="article-slide-section">
+  <p class="slide-intro">呼びたい人と用意できそうな車の両方から、引き受けられる件数を調整します。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-go-ai-app-store-13-ai/slide04.webp"><img src="/images/articles/202612-go-ai-app-store-13-ai/slide04.webp" alt="GOが希望の時間帯に呼びたい人と用意できそうな車の数を見込み、受付件数を調整する模式図。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図4　AIは何を見込んでいる？</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>予測するのは先の時間帯に利用したい人と、用意できそうな車の数。</li>
+      <li>GOの技術ブログには、乗務員が迎えを引き受ける見込みも車の予測に取り入れた事例がある。</li>
+    </ul>
+  </div>
+</section>
+
+## 受付後は車を探し、見つかれば迎えが決まる
+
+申し込んだあとは、次の段階を区別しておくと状況が分かります。
+
+- **予約受付**は、指定した場所と時刻に合わせて車を探す依頼を、アプリが受け付けた段階です。
+- **車両確定**は、実際に迎えに来る車が決まった段階です。
+
+空き状況によっては、予約受付のあとも車が見つからない場合があります。車両確定のあとも、道路や天候の状況によって到着が遅れることがあります。 [GO「AI予約」](https://go.goinc.jp/service/ai-reservation)・[GO「AI予約の使い方」](https://support.go.goinc.jp/hc/ja/articles/25883288265369)
+
+<section class="article-slide-section">
+  <p class="slide-intro">アプリの受付表示から、迎えの車が決まるまでの流れです。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-go-ai-app-store-13-ai/slide05.webp"><img src="/images/articles/202612-go-ai-app-store-13-ai/slide05.webp" alt="GOのAI予約は受付後に車を探し、見つかった場合に迎えの車が決まる。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図5　受付のあとに迎えの車を探す（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>受付後も車が見つからない場合がある。アプリで車が決まったかを確認する。</li>
+      <li>車が決まったあとも、道路や天候によって到着が遅れることがある。</li>
+    </ul>
+  </div>
+</section>
+
+## 申し込む前に「料金詳細」で見る金額
+
+アプリは無料で入手できます。AI予約で乗ると、運賃（タクシーに乗って移動するための代金）に加え、利用条件に応じて次の費用がかかります。 [App Store「GO」](https://apps.apple.com/jp/app/id1254341709)・[GOアプリ料金案内](https://go.goinc.jp/price)
+
+- AI予約手配料（希望時刻に合わせてGOに車を探してもらうために払うお金）は、GOの案内では**370〜980円**です。地域や時間帯、車の混み具合などで変わります。
+- 迎車料金（指定した場所まで迎えに来てもらうために払うお金）は、タクシー会社の定めによりかかる場合があります。
+- アプリ手配料（アプリでタクシーを呼ぶために払うお金）は、利用条件によってかかる場合があります。
+
+予約画面で「メーター運賃」や目安の金額をタップすると、「料金詳細」で内訳を確認できます。車が決まらなかった場合や、希望時刻から**5分以上遅れて到着した場合**は、AI予約手配料がかかりません。 [GO「AI予約の手配料金について」](https://support.go.goinc.jp/hc/ja/articles/25883297185561)
+
+<section class="article-slide-section">
+  <p class="slide-intro">予約画面で料金の内訳を開き、AI予約手配料の行を見ます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-go-ai-app-store-13-ai/slide06.webp"><img src="/images/articles/202612-go-ai-app-store-13-ai/slide06.webp" alt="GOのAI予約手配料の案内額は370〜980円。ひまりが申し込み前の「料金詳細」を確かめる。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図6　申し込む前に「料金詳細」を見る（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>予約画面の「メーター運賃」や金額の目安を開くと、内訳を確認できる。</li>
+      <li>運賃のほか、条件により迎車料金やアプリ手配料も加わる。</li>
+    </ul>
+  </div>
+</section>
+
+## 車が決まらないときや、到着が遅れたときの手配料
+
+車が決まらなかった場合や、希望時刻から<strong>5分以上遅れて到着した場合</strong>は、AI予約手配料がかかりません。 [GO「AI予約の手配料金について」](https://support.go.goinc.jp/hc/ja/articles/25883297185561)
+
+<section class="article-slide-section">
+  <p class="slide-intro">手配できなかった場合と、希望時刻からの遅れで手配料を判断します。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-go-ai-app-store-13-ai/slide07.webp"><img src="/images/articles/202612-go-ai-app-store-13-ai/slide07.webp" alt="車が決まらないか、希望時刻から5分以上遅れて到着すると、GOのAI予約手配料がかからない。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図7　AI予約手配料がかからない条件（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>遅れの5分は、アプリで指定した希望時刻を起点に数える。</li>
+      <li>この条件で免除される費目はAI予約手配料。</li>
+    </ul>
+  </div>
+</section>
+
+## 出発の予定が変わったら
+
+<CharacterBubble speaker="himari" mood="curious">「通院の予定が早まって、予約を取り消したくなったら？」</CharacterBubble>
+
+<CharacterBubble speaker="labo" mood="point">「GOが車を探し始める前なら取り消せるよ。希望時刻の15分前が目安。迎えに来る車が決まったあとに取り消すと、キャンセル料がかかることがあるよ」</CharacterBubble>
+
+[GO「AI予約のキャンセル」](https://support.go.goinc.jp/hc/ja/articles/25883297331225)
+
+<section class="article-slide-section">
+  <p class="slide-intro">外出予定が動いたら、車を探し始めたかを確認します。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202612-go-ai-app-store-13-ai/slide08.webp"><img src="/images/articles/202612-go-ai-app-store-13-ai/slide08.webp" alt="出発の予定が変わり、ひまりがGOのAI予約を取り消せる段階かスマホで確かめる。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図8　出発の予定が変わったら（模式図）</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>取り消しの判断は、GOが車を探し始めたかどうかで確認する。</li>
+      <li>迎えの車が決まったあとは、キャンセル料がかかる場合がある。</li>
+    </ul>
+  </div>
+</section>
+
+出発時刻をずらしにくい日は、申し込みを受け付けた表示に続いて、迎えに来る車が決まったかをアプリで確認しておきましょう。 [GO「AI予約の使い方」](https://support.go.goinc.jp/hc/ja/articles/25883288265369)
+
+## 参考情報
+
+- [GO「AI予約」](https://go.goinc.jp/service/ai-reservation)
+- [GO「AI予約の使い方」](https://support.go.goinc.jp/hc/ja/articles/25883288265369)
+- [GO「AI予約の手配料金について」](https://support.go.goinc.jp/hc/ja/articles/25883297185561)
+- [GO Tech Blog「AI予約編」](https://techblog.goinc.jp/entry/2023/03/01/090000)
+- [Apple「日本のiPhoneチャート」](https://apps.apple.com/jp/iphone/charts)
+- [Appleの日本向け無料アプリ公式フィード](https://rss.marketingtools.apple.com/api/v2/jp/apps/top-free/100/apps.json)
+
+<Note>公表資料は2026年12月13日（日本時間）に確認しました。</Note>
