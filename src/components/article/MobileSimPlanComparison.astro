@@ -2,6 +2,7 @@
 import { mobileSimPlans as carriers } from "../../../data/mobile-sim-plans.mjs";
 
 const usageOptions = [1, 3, 5, 7, 10, 15, 20, 30, 35, 40, 50, 60, 120];
+const quickUsage = [3, 5, 10, 20, 30];
 const defaultUsage = 5;
 type Plan = (typeof carriers)[number]["plans"][number];
 const displayDate = (date: string) => new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", dateStyle: "long" }).format(new Date(date));
@@ -11,71 +12,80 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
 ---
 
 <section class="sim-guide" aria-labelledby="plan-diagnosis">
-  <h2 id="plan-diagnosis">使うデータ量で回線を選ぶ</h2>
-  <p>携帯会社のアプリで直近3カ月の使用量を調べ、普段よく使う月のデータ量に近い数字を選んでください。</p>
+  <header class="sim-hero">
+    <h2 id="plan-diagnosis">使う<span>データ量</span>で回線を選ぶ</h2>
+    <p>携帯会社のアプリで直近3カ月の使用量を調べ、普段よく使う月のデータ量に近い数字を選んでください。</p>
+  </header>
+
   <div class="sim-controls" data-sim-controls hidden>
-    <label>
-      <span>1カ月に使うデータ量</span>
-      <select data-sim-usage>
-        {usageOptions.map((value) => <option value={value} selected={value === defaultUsage}>{value}GB</option>)}
-        <option value="unlimited">120GB超・無制限</option>
-      </select>
-    </label>
+    <span id="sim-usage-label">1カ月に使うデータ量</span>
+    <div class="sim-presets" role="group" aria-labelledby="sim-usage-label">
+      {quickUsage.map(value => <button type="button" data-sim-quick={value} aria-pressed={value === defaultUsage}>{value}GB</button>)}
+      <label class="sim-more">
+        <span data-sim-caption aria-hidden="true">その他</span>
+        <select data-sim-usage aria-label="1カ月に使うデータ量をすべての候補から選ぶ">
+          {usageOptions.map(value => <option value={value} selected={value === defaultUsage}>{value}GB</option>)}
+          <option value="unlimited">120GB超・無制限</option>
+        </select>
+      </label>
+    </div>
     <label class="sim-shop-filter">
-      <input type="checkbox" data-sim-shop />
-      <span>契約後の手続きを店舗で相談できる回線を表示</span>
+      <input type="checkbox" role="switch" data-sim-shop />
+      契約後の手続きを店舗で相談できる回線を表示
     </label>
   </div>
 
-  <h3 id="campaign-normal-fees">{carriers.length}社の通常料金と初期費用</h3>
-  <p class="sim-basis">通話できるSIMを1回線契約する場合の税込料金です。期間限定の特典、家族・固定回線・カードによる割引、別料金の通話・補償などは含みません。povoは30日間で使える3・5・30GBの購入額を載せています。</p>
-  <p class="sim-status" role="status" data-sim-status>{defaultUsage}GBを使う場合の比較・{carriers.length}社</p>
-  <div class="guide-scroll" tabindex="0" role="region" aria-label="通常料金と初期費用の比較表">
-  <table class="sim-results" data-sim-results>
-    <thead><tr>
-      <th scope="col">携帯会社</th><th scope="col" data-jump="容量">データ量</th><th scope="col" class="guide-focus" data-jump="料金">通常料金</th>
-      <th scope="col" data-jump="初期費用">初期費用</th><th scope="col" data-jump="窓口">サポート</th>
-      <th scope="col" data-jump="内訳">条件・料金の内訳</th><th scope="col" data-jump="公式">公式確認・出典</th>
-    </tr></thead>
-    <tbody>
-    {carriers.map((carrier) => {
+  <div class="sim-heading">
+    <h3 id="campaign-normal-fees"><span data-sim-question>{defaultUsage}GB</span>使うと、いくら？</h3>
+    <p class="sim-status" role="status" data-sim-status>{carriers.length}社の通常料金と初期費用</p>
+  </div>
+  <p class="sim-basis" id="sim-basis">通話できるSIMを1回線契約する場合の税込料金です。期間限定の特典、家族・固定回線・カードによる割引、別料金の通話・補償などは含みません。povoは30日間で使える3・5・30GBの購入額を載せています。</p>
+
+  <div class="sim-results" data-sim-results>
+    {carriers.map(carrier => {
       const plan = carrier.plans.find(([capacity]) => capacity >= defaultUsage)!;
       const period = carrier.period ?? "月";
+      const nameId = `sim-name-${carrier.id}`;
       return (
-        <tr id={`sim-plan-${carrier.id}`} data-sim-carrier data-shop={carrier.contractSupport ? "true" : "false"}>
-          <th scope="row">{carrier.name}</th>
-          <td><span data-sim-plan>{planText(plan)}</span></td>
-          <td class="guide-focus"><strong data-sim-price>{priceText(plan[1])}</strong>／{period}</td>
-          <td>{carrier.initialFee}</td>
-          <td>{carrier.support}</td>
-          <td>
-          {carrier.note && <p class="sim-note">{carrier.note}</p>}
-          <details>
-            <summary>ほかの容量・料金の内訳</summary>
-            <ul>
-              {carrier.plans.map((item) => (
-                <li data-sim-tier data-capacity={item[0]}>
-                  <span data-tier-label>{planText(item)}</span> <strong data-tier-price>{priceText(item[1])}</strong>／{period}
-                </li>
-              ))}
-            </ul>
-          </details>
-          </td>
-          <td>
-          <time datetime={carrier.checkedOn}>{displayDate(carrier.checkedOn)}</time>
-          <div class="sim-sources">
-            <a href={carrier.priceUrl} aria-label={`${carrier.name}の公式料金`}>公式料金</a>
-            {carrier.feeUrl && <a href={carrier.feeUrl} aria-label={`${carrier.name}の初期費用・手数料`}>手数料</a>}
-            <a href={carrier.deviceUrl} aria-label={`${carrier.name}の対応端末・利用条件`}>対応端末</a>
-            {carrier.supportUrl && <a href={carrier.supportUrl} aria-label={`${carrier.name}のサポート窓口`}>窓口</a>}
-            {carrier.extraUrl && <a href={carrier.extraUrl}>{carrier.extraLabel}</a>}
+        <section id={`sim-plan-${carrier.id}`} class="sim-carrier" aria-labelledby={nameId}
+          data-sim-carrier data-shop={carrier.contractSupport ? "true" : "false"}>
+          <h4 id={nameId} class="sim-name">{carrier.name}</h4>
+          <div class="sim-cost"><span class="sim-key">通常料金</span>
+            <span><strong data-sim-price>{priceText(plan[1])}</strong>／{period}</span>
           </div>
-          </td>
-        </tr>
+          <div class="sim-plan"><span class="sim-key">データ量</span><span data-sim-plan>{planText(plan)}</span></div>
+          <div><span class="sim-key">初期費用</span><span data-sim-fee>{carrier.initialFee}</span></div>
+          <div><span class="sim-key">サポート</span><span data-sim-support>{carrier.support}</span></div>
+          <div class="sim-notice"><span class="sim-key">注意点</span>
+            {carrier.note ? <span class="sim-note">{carrier.note}</span> : <span>—</span>}
+          </div>
+          <div class="sim-details">
+            <span class="sim-key">料金内訳</span>
+            <div class="sim-tiers">
+              {carrier.plans.map(item => (
+                <div data-sim-tier data-capacity={item[0]} aria-current={item === plan ? "true" : undefined}>
+                  <span data-tier-label>{planText(item)}</span>
+                  <span><span data-tier-price>{priceText(item[1])}</span>／{period}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="sim-official">
+            <span class="sim-key">公式出典</span>
+            <div>
+              <time datetime={carrier.checkedOn}>{displayDate(carrier.checkedOn)}</time>
+              <div class="sim-sources">
+                <a href={carrier.priceUrl} aria-label={`${carrier.name}の公式料金`}>公式料金</a>
+                {carrier.feeUrl && <a href={carrier.feeUrl} aria-label={`${carrier.name}の初期費用・手数料`}>手数料</a>}
+                <a href={carrier.deviceUrl} aria-label={`${carrier.name}の対応端末・利用条件`}>対応端末</a>
+                {carrier.supportUrl && <a href={carrier.supportUrl} aria-label={`${carrier.name}のサポート窓口`}>窓口</a>}
+                {carrier.extraUrl && <a href={carrier.extraUrl}>{carrier.extraLabel}</a>}
+              </div>
+            </div>
+          </div>
+        </section>
       );
     })}
-    </tbody>
-  </table>
   </div>
   <p class="sim-basis">表示した容量・料金の範囲で比較しています。SIMだけで申し込む前に、対応端末の型番・SIMの種類と、通話・SMSの利用条件を各社のページで確認してください。</p>
 </section>
@@ -86,33 +96,53 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
     const usage = guide.querySelector<HTMLSelectElement>("[data-sim-usage]")!;
     const shop = guide.querySelector<HTMLInputElement>("[data-sim-shop]")!;
     const status = guide.querySelector<HTMLElement>("[data-sim-status]")!;
+    const question = guide.querySelector<HTMLElement>("[data-sim-question]")!;
     const rows = Array.from(guide.querySelectorAll<HTMLElement>("[data-sim-carrier]"), (row) => ({
       row,
       shop: row.dataset.shop === "true",
       plan: row.querySelector<HTMLElement>("[data-sim-plan]")!,
       price: row.querySelector<HTMLElement>("[data-sim-price]")!,
       tiers: Array.from(row.querySelectorAll<HTMLElement>("[data-sim-tier]"), (tier) => ({
+        tier,
         capacity: Number(tier.dataset.capacity),
         label: tier.querySelector("[data-tier-label]")!.textContent,
         price: tier.querySelector("[data-tier-price]")!.textContent,
       })),
     }));
 
+    const presets = Array.from(guide.querySelectorAll<HTMLButtonElement>("[data-sim-quick]"));
+    const caption = guide.querySelector<HTMLElement>("[data-sim-caption]")!;
+    for (const preset of presets) {
+      preset.addEventListener("click", () => {
+        usage.value = preset.dataset.simQuick!;
+        updateResults();
+      });
+    }
+
     function updateResults() {
+      const presetActive = presets.some(button => button.dataset.simQuick === usage.value);
+      for (const button of presets) button.setAttribute("aria-pressed", String(button.dataset.simQuick === usage.value));
+      caption.textContent = presetActive ? "その他" : usage.value === "unlimited" ? "無制限" : usage.selectedOptions[0].text;
+      caption.parentElement!.classList.toggle("is-active", !presetActive);
       const capacity = usage.value === "unlimited" ? Infinity : Number(usage.value);
       let count = 0;
       for (const { row, shop: inStore, plan, price, tiers } of rows) {
         const match = tiers.find((tier) => tier.capacity >= capacity);
         row.hidden = !match || (shop.checked && !inStore);
         if (row.hidden || !match) continue;
+        for (const item of tiers) {
+          if (item === match) item.tier.setAttribute("aria-current", "true");
+          else item.tier.removeAttribute("aria-current");
+        }
         plan.textContent = match.label;
         price.textContent = match.price;
         count++;
       }
       const selected = usage.selectedOptions[0].text;
-      const usageDescription = usage.value === "unlimited" ? "120GBを超えて使う場合" : selected + "を使う場合";
+      const usageDescription = usage.value === "unlimited" ? "120GB超" : selected;
+      question.textContent = usageDescription;
       status.textContent = count
-        ? `${usageDescription}の比較・${count}社`
+        ? `${usageDescription}で比較　${count}社の通常料金と初期費用`
         : `${selected}と店舗の条件に合う回線はありません。データ量や店舗の条件を変更してください。`;
     }
     usage.addEventListener("change", updateResults);
@@ -139,39 +169,200 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
 </script>
 
 <style>
-  .sim-guide { margin-block: 2rem 3rem; }
+  .sim-guide {
+    --sim-bar: #edf5fa;
+    --rule: color-mix(in srgb, var(--guide-rule) 70%, var(--guide-paper));
+    --sim-selected: #006f68;
+    --sim-on-selected: white;
+    --sim-price: #006c65;
+    margin-block: 2rem 3rem;
+    color: var(--guide-ink);
+  }
+  :global(html.dark) .sim-guide {
+    --sim-bar: #1b3043;
+    --sim-selected: #60f4db;
+    --sim-on-selected: #05262d;
+    --sim-price: #80f6e5;
+  }
+  .sim-guide [hidden] { display: none !important; }
+
+  .sim-guide button { font: inherit; cursor: pointer; color: inherit; background: none; border: 0; }
+  .sim-guide :is(button,input,a):focus-visible, .sim-more:focus-within {
+    outline: 3px solid var(--guide-accent);
+    outline-offset: 3px;
+  }
+
+  .sim-guide .sim-hero h2 {
+    margin: 0 0 .4em;
+    padding: 0;
+    border: 0;
+    color: var(--guide-ink);
+    font: 850 clamp(1.4rem,2.4vw,2.1rem)/1.35 var(--guide-display);
+  }
+  .sim-guide .sim-hero p { margin: 0 0 1rem; color: var(--fg-mid); }
   .sim-controls {
     display: flex;
+    gap: 1rem;
+    align-items: center;
     flex-wrap: wrap;
-    align-items: end;
-    gap: 1rem 1.5rem;
-    padding: .9rem 1rem;
-    border-block: 1px solid var(--guide-rule, var(--line));
+    padding: .95rem 1.25rem;
+    margin: .35rem 0 1.25rem;
+    border: 1px solid var(--guide-rule);
+    border-radius: .85rem;
+    font-weight: 750;
+    background: linear-gradient(105deg, var(--sim-bar), color-mix(in srgb, var(--sim-bar) 55%, var(--guide-paper)));
   }
-  .sim-controls[hidden] { display: none; }
-  .sim-controls label { display: grid; gap: .35rem; font-weight: 700; }
-  .sim-controls select {
-    min-block-size: 2.75rem;
-    padding-inline: .6rem;
-    border: 1px solid var(--line);
-    border-radius: .35rem;
-    background: var(--surface, Canvas);
-    color: inherit;
-    font: inherit;
+  .sim-presets { display: flex; flex: 1; flex-wrap: wrap; gap: .45rem; }
+  .sim-presets button, .sim-more {
+    display: flex;
+    position: relative;
+    flex: 1 0 4.25rem;
+    align-items: center;
+    justify-content: center;
+    padding: .45rem;
+    border-radius: .55rem;
+    border: 1px solid color-mix(in srgb, var(--guide-rule) 70%, var(--guide-ink));
+    background: var(--guide-paper);
+    font-size: 1rem;
+    min-height: 44px;
   }
-  .sim-controls .sim-shop-filter { display: flex; align-items: center; min-block-size: 2.75rem; }
-  .sim-shop-filter input { inline-size: 1.15rem; block-size: 1.15rem; margin: 0 .3rem 0 0; flex: none; }
-  .sim-basis, .sim-note { font-size: .9em; }
-  .sim-status { font-weight: 700; }
-  .sim-results tr[hidden] { display: none; }
-  .sim-results [data-sim-price] { font-size: 1.25rem; white-space: nowrap; }
-  .sim-results tr { scroll-margin-block: 4rem; }
-  .sim-results tr:target > * { outline: 2px solid var(--guide-accent); outline-offset: -2px; }
-  .sim-guide .sim-note { margin-block: .5rem; }
-  .sim-guide summary { cursor: pointer; min-block-size: 2rem; }
-  .sim-sources { display: flex; flex-wrap: wrap; gap: .25rem .8rem; font-size: .9em; }
-  .sim-sources a { display: inline-flex; align-items: center; min-block-size: 1.75rem; }
-  @media (max-width: 680px) {
-    .sim-controls { gap: .35rem 1rem; padding-inline: 0; }
+  .sim-presets button:hover, .sim-more:hover { border-color: var(--guide-accent); }
+  .sim-presets [aria-pressed="true"], .sim-more.is-active {
+    background: var(--sim-selected);
+    color: var(--sim-on-selected);
+    border-color: var(--sim-selected);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--sim-selected) 27%, transparent);
+  }
+  .sim-more { flex-basis: 6.2rem; gap: .6rem; }
+  .sim-more::after { content: ""; width: .4em; height: .4em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.1em) rotate(45deg); }
+  .sim-more select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 1rem; }
+  .sim-shop-filter { display: flex; align-items: center; gap: .65rem; border-inline-start: 1px solid var(--guide-rule); padding-left: 1.1rem; font-size: 1rem; min-height: 44px; cursor: pointer; }
+  .sim-shop-filter input { appearance: none; cursor: pointer; width: 2.85rem; height: 1.6rem; padding: .2rem; margin: 0; border: 0; border-radius: 2rem; background: #64758b; }
+  .sim-shop-filter input::after { content: ""; display: block; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: white; }
+  .sim-shop-filter input:checked { background: #008479; }
+  .sim-shop-filter input:checked::after { transform: translateX(1.25rem); }
+
+  .sim-shop-filter input { flex-shrink: 0; }
+  .sim-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.5rem; margin: 2rem 0 .7rem; }
+  .sim-guide .sim-heading h3 {
+    margin: 0 auto 0 0;
+    padding: 0;
+    border: 0;
+    color: var(--guide-ink);
+    font: 900 clamp(1.5rem,4vw,3.6rem)/1.3 var(--guide-display);
+    letter-spacing: -.035em;
+    scroll-margin-top: 7rem;
+  }
+  .sim-guide .sim-heading .sim-status { margin: 0; font-weight: 700; font-size: 1rem; }
+  .sim-guide .sim-basis { font-size: .94rem; line-height: 1.7; color: var(--fg-mid); margin: .6rem 0 1.5rem; }
+  .sim-results {
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+    line-height: 1.6;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .sim-guide .sim-carrier { margin: 0 0 2rem; padding: 0; scroll-margin-top: 7rem; min-width: 0; }
+  .sim-carrier:target { outline: 2px solid var(--guide-accent); outline-offset: 2px; }
+  .sim-guide .sim-carrier > * {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: .85rem clamp(.6rem,1.25vw,1.3rem);
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sim-guide .sim-carrier .sim-name {
+    color: var(--fg);
+    font: 850 clamp(1.2rem,2vw,1.85rem)/1.35 var(--guide-display);
+  }
+  .sim-name::before, .sim-note::before {
+    content: "";
+    display: inline-block;
+    width: .72em;
+    height: .72em;
+    margin-right: .45em;
+    background: var(--dot, #25bfae);
+    border-radius: 50%;
+    flex: none;
+  }
+  #sim-plan-nihontsushin { --dot: #2870d5; }
+  #sim-plan-ymobile { --dot: #ed404d; }
+  #sim-plan-uq { --dot: #f24c95; }
+  #sim-plan-ahamo { --dot: #40bde8; }
+  #sim-plan-rakuten { --dot: #ff6855; }
+  #sim-plan-povo { --dot: #e3af13; }
+  #sim-plan-linemo { --dot: #1cb664; }
+  #sim-plan-mineo { --dot: #84bc3a; }
+  .sim-note::before { background: #e6a415; vertical-align: .04em; }
+  .sim-key { font-weight: 800; color: var(--fg); }
+  .sim-cost > span:last-child { white-space: nowrap; font-weight: 700; }
+  .sim-cost [data-sim-price] { color: var(--sim-price); font-size: clamp(1.75rem,3.3vw,3rem); font-weight: 850; line-height: 1.3; }
+  .sim-carrier :is([data-sim-support],.sim-note) { text-wrap: balance; }
+  .sim-guide .sim-carrier .sim-details, .sim-guide .sim-carrier .sim-official { align-items: flex-start; }
+  .sim-tiers { width: 100%; display: grid; gap: .18rem; }
+  [data-sim-tier] { display: flex; flex-wrap: wrap; gap: 0 .4em; justify-content: space-between; padding: .2rem .46rem; }
+  [data-sim-tier] > span:last-child { margin-left: auto; white-space: nowrap; }
+  [data-sim-tier][aria-current] { background: var(--guide-wash); color: var(--sim-price); font-weight: 800; border-radius: .32rem; }
+  .sim-sources { display: flex; flex-wrap: wrap; gap: .35em .85em; margin-top: .25rem; }
+  .sim-guide .sim-sources a { color: var(--guide-accent); font-size: .94rem; text-underline-offset: .23em; font-weight: 700; }
+
+  /* The eight rows share heights across each group. Only the first visible
+     carrier in each group paints the labels in the left gutter. */
+  @supports (grid-template-rows: subgrid) and selector(:nth-child(1 of *)) {
+    @media (min-width: 960px) {
+      .sim-results {
+        --label: clamp(7rem,11vw,10rem);
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        padding-left: var(--label);
+      }
+      .sim-results:not(:has(> :nth-child(3 of :not([hidden])))) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .sim-results:not(:has(> :nth-child(2 of :not([hidden])))) { grid-template-columns: 1fr; }
+      .sim-carrier {
+        display: grid;
+        grid-row: span 8;
+        grid-template-rows: subgrid;
+        border-left: 1px solid var(--rule);
+      }
+      .sim-key { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+      .sim-carrier:nth-child(3n+1 of :not([hidden])) .sim-key {
+        clip-path: none;
+        inset: 0 auto -1px calc(-1 * var(--label) - 1px);
+        display: flex;
+        align-items: center;
+        width: var(--label);
+        height: auto;
+        padding: .85rem .4rem;
+        font-size: clamp(1rem,1.45vw,1.25rem);
+        border-bottom: 1px solid var(--rule);
+      }
+      .sim-carrier:nth-child(3n+1 of :not([hidden])) :is(.sim-details,.sim-official) .sim-key { align-items: flex-start; }
+    }
+  }
+  @media (max-width: 1199px) {
+    .sim-presets { flex-basis: 65%; }
+    .sim-shop-filter { padding: 0; border: 0; }
+  }
+  @media (max-width: 959px) {
+    .sim-guide .sim-carrier { display: grid; grid-template-columns: auto 1fr; border-top: 2px solid var(--guide-rule); }
+    .sim-guide .sim-carrier > * { padding: .85rem .22rem; grid-column: 1/-1; align-items: baseline; }
+    .sim-guide .sim-carrier .sim-name { grid-column: 1; align-items: center; font-size: clamp(1rem,5.25vw,1.6rem); }
+    .sim-guide .sim-carrier .sim-cost { grid-column: 2; justify-content: end; align-items: center; font-size: .86rem; }
+    .sim-cost [data-sim-price] { font-size: clamp(1.35rem,7.2vw,2.25rem); }
+    .sim-cost .sim-key { position: absolute; clip-path: inset(50%); }
+    .sim-key { flex: 0 0 5.35rem; }
+    .sim-guide .sim-carrier .sim-details { flex-direction: column; gap: .4rem; }
+    .sim-details .sim-key { flex: none; }
+    .sim-guide .sim-carrier .sim-notice:not(:has(.sim-note)) { display: none; }
+  }
+  @media (max-width: 767px) {
+    .sim-controls { gap: .5rem; padding: .85rem; margin: .9rem 0; font-size: .95rem; }
+    .sim-presets { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); flex-basis: 100%; gap: .45rem; }
+    .sim-presets button, .sim-more { font-size: .92rem; padding-inline: .15rem; gap: .25rem; }
+    .sim-shop-filter { font-size: .88rem; }
+    .sim-results { font-size: .95rem; }
   }
 </style>
