@@ -217,7 +217,7 @@ main .sim-intro [data-article-slug="what-is-cheap-sim"] > table:first-of-type td
 main .article-shell.mobile-guide .article-content table td.guide-focus strong { color: var(--guide-accent); }
 .mobile-guide table a { color: var(--guide-accent); text-underline-offset: .2em; }
 .mobile-guide .guide-scroll tr:is(:hover,:focus-within) > * { background-image: linear-gradient(#00a6930c,#00a6930c); }
-.mobile-guide table.campaign-table { min-width: 76rem; }
+.mobile-guide table.campaign-table { min-width: 0; }
 .mobile-guide table.campaign-table thead th:nth-child(1) { width: 12%; }
 .mobile-guide table.campaign-table thead th:nth-child(2) { width: 14%; }
 .mobile-guide table.campaign-table thead th:nth-child(3) { width: 21%; }
