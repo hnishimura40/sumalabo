@@ -16,6 +16,10 @@ const comparisonSlides = new Map<string, ReadonlySet<string>>([
   ["power-bank-recall-check", new Set()],
 ]);
 
+// One line of the himari/labo conversation (CharacterBubble). Grouped conversations (.feature-conversation)
+// keep their own full-width layout.
+const dialogue = ".talk";
+
 function isPortrait(figure: Element) {
   if (!figure.matches(slideSelector) || figure.matches(fullWidth) || figure.querySelector("table")) return false;
   const image = figure.querySelector("img");
@@ -129,6 +133,10 @@ export function initArticlePortraitLayout(article: HTMLElement) {
         } else if (isPortrait(element) || slideSection) {
           if (hasHeading) run.push(element);
           else if (keepWide && element.matches(".article-slide-section.article-wide-block")) arrange([element]);
+        } else if (hasHeading && element.matches(dialogue)) {
+          // The characters' lines belong to the left column with the text, so the two columns start right
+          // below the heading. A section without a portrait slide stays full width (arrange does nothing).
+          run.push(element);
         } else if (element.matches(fullWidth) || element.matches("figure, section") || element.querySelector(fullWidth)) {
           arrange(run);
           run = [];
