@@ -107,6 +107,7 @@ async function main() {
   });
   // 添付計画（本投稿の画像 / 返信ツリー / variant）を投稿JSONに載せて Phase C 実行側へ渡す。
   result.attachmentPlan = attachmentPlan;
+  if (attachmentPlan.holdReason) console.warn(`[X] 投稿保留 ${attachmentPlan.holdReason}。独立検品のサムネイル・選抜・除外理由を確認してください。`);
 
   // ファイル保存
   const draftsDir = "drafts/social";
