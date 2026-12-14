@@ -57,7 +57,7 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
     results.hidden = compact;
     overview.hidden = !compact;
     overview.classList.toggle("upfront", upfront);
-    guide.dataset.tone = upfront ? "blue" : "mint";
+    guide.dataset.tone = upfront ? "peach" : "mint";
     guide.querySelector<HTMLElement>(".monthly-label")!.hidden = upfront;
     guide.querySelector<HTMLElement>(".fee-label")!.hidden = !upfront;
     more.hidden = !compact || list.length <= 4 || !mobile.matches;

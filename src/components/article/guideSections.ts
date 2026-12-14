@@ -1,12 +1,14 @@
+import { decorateGuide } from "./guideMarks";
+
 // Theme existing blocks in place. Tables, headings, links and their fragment IDs
 // must survive moving the article into the full-screen reader.
-const tones = ["mint", "blue", "gold", "violet"] as const;
+const tones = ["mint", "peach", "gold", "violet"] as const;
 type Tone = typeof tones[number];
 
 function topic(label: string, index: number): Tone {
   if (/注意|リスク|特典|割引|対象だったら|被害|傷|違約/.test(label)) return "gold";
   if (/手続|乗り換え|向いている|公開する|買い時|まとめ|処分|対策|守る|よくある質問/.test(label)) return "violet";
-  if (/比較|違い|条件|内訳|選び方|調べ方|対応|確認/.test(label)) return "blue";
+  if (/比較|違い|条件|内訳|選び方|調べ方|対応|確認/.test(label)) return "peach";
   if (/月額|料金|メリット|使い方|総額|とは何/.test(label)) return "mint";
   return tones[index % tones.length];
 }
@@ -56,7 +58,7 @@ export function themeGuide(root: HTMLElement) {
     if (campaign) {
       if (heading.closest(".offer-faq")) tone = "gold";
       else if (heading.id === "mobile-activation") tone = "violet";
-      else if (heading.nextElementSibling?.matches(".mobile-carrier-cta")) tone = "blue";
+      else if (heading.nextElementSibling?.matches(".mobile-carrier-cta")) tone = "peach";
       else if (heading.nextElementSibling?.matches(".bill-example") || heading.id.startsWith("料金を見直す")) tone = "mint";
     } else if (tone === previous) tone = tones[(tones.indexOf(tone)+1) % tones.length];
     previous = tone;
@@ -72,6 +74,7 @@ export function themeGuide(root: HTMLElement) {
       }
     }
   });
+  decorateGuide(content);
   for (const p of content.querySelectorAll("p, .campaign-table td:nth-child(6)")) {
     if (p.closest(".character-dialogue,.campaign-offer,pre,.plan-help")) continue;
     highlight(p, caution, "guide-warning");
@@ -89,17 +92,15 @@ export function followCampaign(root: HTMLElement, guide: HTMLElement, links: HTM
   offers.dataset.tone = "gold";
   checks.dataset.tone = "violet";
   links.forEach((link,i) => link.dataset.tone = tones[i]);
-  for (const [heading,i] of [["#mobile-campaigns",2],["#campaign-switch-checklist",3]] as const) {
-    const icon = links[i].querySelector("svg");
-    if (icon) root.querySelector(heading)?.prepend(icon.cloneNode(true));
-  }
+  const gift = links[2].querySelector("svg");
+  if (gift) root.querySelector("#mobile-campaigns")?.prepend(gift.cloneNode(true));
   // A sticky link bar's current position cannot serve as its own return target.
   root.querySelectorAll<HTMLAnchorElement>(".plan-back").forEach(link => {
     link.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       guide.scrollIntoView({block:"start",behavior:"instant"});
-      links[guide.dataset.tone === "blue" ? 1 : 0].focus({preventScroll:true});
+      links[guide.dataset.tone === "peach" ? 1 : 0].focus({preventScroll:true});
     });
   });
   let active = -1;
@@ -107,7 +108,7 @@ export function followCampaign(root: HTMLElement, guide: HTMLElement, links: HTM
   let frame = 0;
   function track() {
     frame = 0;
-    let index = guide.dataset.tone === "blue" ? 1 : 0;
+    let index = guide.dataset.tone === "peach" ? 1 : 0;
     if (offers.getBoundingClientRect().top <= edge) {
       index = offers.getBoundingClientRect().bottom > edge ? 2 : 0;
       if (checks.getBoundingClientRect().top <= edge) index = 3;

@@ -278,12 +278,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
             <img class="article-thumbnail" src={heroImage} alt={article.thumbnailAlt || ""} loading="eager" fetchpriority="high" width="1280" height="720" />
           </picture> : <img
             class:list={["article-thumbnail", article.thumbnailFit === "contain" && "article-thumbnail--contain"]}
-            src={heroImage}
-            alt={hasIllustratedHero ? article.heroIllustrationAlt || "" : article.thumbnailAlt || ""}
+            src={isEditorialGuide ? "/images/characters/mobile-guide-duo.webp" : heroImage}
+            alt={isEditorialGuide ? "" : hasIllustratedHero ? article.heroIllustrationAlt || "" : article.thumbnailAlt || ""}
             loading="eager"
             fetchpriority="high"
-            width={heroWidth}
-            height={heroHeight}
+            width={isEditorialGuide ? 760 : heroWidth}
+            height={isEditorialGuide ? 380 : heroHeight}
           />}
         </figure>
       )}

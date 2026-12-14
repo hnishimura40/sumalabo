@@ -1,22 +1,8 @@
-/* The same chapter accents work in the article, the index and the full-screen reader. */
-:is(.reading-guide,.compact-plans) {
-  --mint: #006b60; --mint-bg:#e9faf4;
-  --blue: #075db9; --blue-bg:#eaf5ff;
-  --gold: #825000; --gold-bg:#fff8e5;
-  --violet: #7139a3; --violet-bg:#f7f1ff;
-  --caution: #a23d00; --caution-bg: #ffedda;
-  --accent:var(--mint); --wash:var(--mint-bg);
-}
-html.dark :is(.reading-guide,.compact-plans) {
-  --mint: #70f4dd; --mint-bg:#0e292c;
-  --blue: #80d7ff; --blue-bg:#10263e;
-  --gold: #ffdc64; --gold-bg:#29251d;
-  --violet: #ddaeff; --violet-bg:#241f33;
-  --caution:#ffb35b; --caution-bg:#412b1b;
-}
+@import "./guide-cocoa.css";
+
 :is(.reading-guide,.compact-plans) {
   & [data-tone=mint] {--accent:var(--mint); --wash:var(--mint-bg)}
-  & [data-tone=blue] {--accent:var(--blue); --wash:var(--blue-bg)}
+  & [data-tone=peach] {--accent:var(--peach); --wash:var(--peach-bg)}
   & [data-tone=gold] {--accent:var(--gold); --wash:var(--gold-bg)}
   & [data-tone=violet] {--accent:var(--violet); --wash:var(--violet-bg)}
   & [data-tone] {
@@ -177,9 +163,9 @@ main .compact-plans #mobile-reader[data-mode=offers] {
   & .reader-heading {background:var(--gold-bg)}
   & .reader-content .caution dt {color:var(--caution)}
 }
-main .compact-plans:has(.sim-guide[data-tone=blue]) #mobile-reader:not([data-mode=offers]) {
-  --guide-accent:var(--blue);
-  --guide-wash:var(--blue-bg);
+main .compact-plans:has(.sim-guide[data-tone=peach]) #mobile-reader:not([data-mode=offers]) {
+  --guide-accent:var(--peach);
+  --guide-wash:var(--peach-bg);
 }
 
 /* Phone layouts: give the page and comparison rows the full width.
