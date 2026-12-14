@@ -1,3 +1,4 @@
+import { decorate } from "./guideMarks";
 import { setupPhoneOffers } from "./phoneOffers";
 import { button, swipe, tabKeys, type Reader } from "./mobileReader";
 
@@ -106,6 +107,7 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
             dd.replaceChildren(bullets);
           }
         }
+        decorate(item.querySelector("dt")!);
         list.append(item);
       }
       content.append(list);
