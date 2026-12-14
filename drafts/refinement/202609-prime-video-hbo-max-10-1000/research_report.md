@@ -45,3 +45,18 @@
 - マイナビニュース: https://news.mynavi.jp/article/20260901-4898210/
 - U-NEXT公式ヘルプ（2024年のMax導入）: https://help.unext.jp/info-video/detail/info681a
 - ワーナー・ブラザース公式 配信情報: https://www.warnerbros.co.jp/tv/
+
+## 2026年12月14日改稿
+
+公式FAQで非会員の契約可否を確認。日本向けの公式発表の料金・同時接続数・解像度とU-NEXTの9月末の変更を反映した。月払い600円と年額5,900円に追加契約分を合算。割引なしの仮定。契約解除はPrime Videoでの申込分に限定。
+
+2026年12月14日に日本向けの提供条件を確認しました。
+
+- [Amazonが発表したHBO Maxの料金・画質・同時接続台数](https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-october-2026)
+- [Amazonプライムの会費](https://digprjsurvey.amazon.co.jp/csad/help/node/G34EUPKVMYFW8N2U)
+- [Prime Videoでの追加契約とキャンセル方法](https://www.aboutamazon.jp/news/guide/prime-video-subscription)
+- [U-NEXTのHBO Maxブランド展開終了のお知らせ](https://help.unext.jp/info-video/detail/info060c)
+
+画像利用の確認先　https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-october-2026
+
+発表や案内ページにある画像について、この媒体で転載できる条件を確認できなかった。既存の自社図解と今回作成した表を使用。
