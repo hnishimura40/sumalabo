@@ -101,3 +101,11 @@ test("新規の値引きは価格・仕様・期限の根拠が揃った行だ�
   assert.deepEqual(result.changes, [{ id, kind: "added" }]);
   assert.equal(result.issues[0].kind, "held");
 });
+
+test("同じIDでも別容量や別の回線の観測は上書きしない",()=>{
+  for(const change of [{storage:'other'}, {carrier:'other'}, {model:'other'}]){
+    const result=reconcile(observation(change));
+    assert.equal(result.catalog.rows[0].status,'checking');
+    assert.equal(result.catalog.rows[0].checkedAt,row.checkedAt);
+  }
+});
