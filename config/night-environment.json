@@ -47,7 +47,10 @@
     "refinementTimeoutMs": 300000,
     "researchTimeoutMs": 480000,
     "slidePlanTimeoutMs": 480000,
-    "executable": "C:\\Users\\hnish\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe"
+    "executable": "app\\resources\\codex.exe",
+    "packageFamily": "OpenAI.Codex_2p2nqsd0c76g0",
+    "model": "gpt-6.3-astra",
+    "reasoningEffort": "high"
   },
   "chrome": {
     "profileDirectory": "Profile 2",
@@ -139,5 +142,12 @@
       "--no-fund"
     ],
     "note": "No shell or direct npm.cmd launch; lock hash marker advances only after install succeeds."
+  },
+  "quietTasks": {
+    "launcher": "sumalabo-quiet-v1.exe",
+    "mobileTime": "17:00",
+    "mobileWatchTime": "18:15",
+    "rss": "https://smhn.info/feed",
+    "maxAgeHours": 96
   }
 }

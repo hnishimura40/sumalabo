@@ -11,6 +11,7 @@ import { probeGitHubToken } from "./github-token-probe.mjs";
 import { markPendingPublishResolved } from "../sumahon/preview-publication.mjs";
 import { parseFragment } from "parse5";
 import { checkBuiltArticleTables } from "../sumahon/table-theme-browser-qa.mjs";
+import { verifyPressAssets } from "./press-assets.mjs";
 import { parseSlidePlan } from "./codex-image-stage.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -119,6 +120,7 @@ export function dryRun(slug, root = ROOT) {
 export function verifyEightBodyFigures(slug, root = ROOT) {
   const [article] = allowedPaths(slug);
   const mdx = readFileSync(path.join(root, article), "utf8");
+  verifyPressAssets(root, slug, mdx, process.env.SUMALABO_PRESS_REQUIRED === "1" || process.env.SUMALABO_SLOT === "mobile");
   const sections = [...mdx.matchAll(/<section\b[^>]*\bclass=["'][^"']*\barticle-slide-section\b[^"']*["'][^>]*>([\s\S]*?)<\/section>/g)];
   const figures = sections.map(([, section]) => {
     const images = [...section.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/g)];

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  QUIET_EXE,
   buildNightTaskCommand,
   validateNightTaskXml,
 } from "../../scripts/automation/register-night-task.mjs";
@@ -14,14 +15,14 @@ const taskXml = (argumentsText) => `<Task><Settings>
   <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
   <IdleSettings><StopOnIdleEnd>false</StopOnIdleEnd></IdleSettings>
   <ExecutionTimeLimit>PT12H</ExecutionTimeLimit>
-</Settings><Actions><Exec><Command>cmd.exe</Command><Arguments>${argumentsText}</Arguments></Exec></Actions></Task>`;
+</Settings><Actions><Exec><Command>${QUIET_EXE}</Command><Arguments>${argumentsText}</Arguments></Exec></Actions></Task>`;
 
 test("本番タスクコマンドにtestMode・dryRun・自己診断フラグを含めない", () => {
   const command = buildNightTaskCommand(root);
   assert.doesNotMatch(command, /-(?:RunnerSelfTest|BrowserCheckOnly|DryRun|TestMode)\b/i);
-  assert.equal(command, "cmd.exe /d /c D:\\work\\sumalabo-night-entry.cmd");
+  assert.equal(command, "D:\\work\\sumalabo-quiet-v1.exe morning");
   assert.doesNotMatch(command, /動画作成関連|すまラボ/);
-  const args = command.replace(/^cmd\.exe\s+/i, "");
+  const args = command.slice(QUIET_EXE.length+1);
   assert.deepEqual(validateNightTaskXml(taskXml(args), root).problems, []);
 });
 
@@ -34,7 +35,7 @@ test("登録直後に3タスクを無効のまま保持できる", () => {
 
 for (const flag of ["-RunnerSelfTest", "-BrowserCheckOnly", "-DryRun", "-TestMode"]) {
   test(`実登録XMLは${flag}を拒否する`, () => {
-    const args = buildNightTaskCommand(root).replace(/^cmd\.exe\s+/i, "") + ` ${flag}`;
+    const args = buildNightTaskCommand(root).slice(QUIET_EXE.length+1) + ` ${flag}`;
     const result = validateNightTaskXml(taskXml(args), root);
     assert.equal(result.ok, false);
     assert.ok(result.problems.includes("test_flag_present"));

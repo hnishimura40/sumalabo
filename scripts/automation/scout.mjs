@@ -662,7 +662,7 @@ function recordPicked(pick) {
       arr = JSON.parse(readFileSync(PICKED_PATH, "utf-8"));
     } catch {}
   }
-  arr.push({ title: pick.title, link: pick.link, appChart: pick.appChart, newsTrend: pick.newsTrend, score: pick.score, breakdown: pick.breakdown, readerValue: pick.readerValue, readerChange: pick.readerChange, suggestedSlug: pick.suggestedSlug || null, at: new Date().toISOString() });
+  arr.push({ slot: pick.slot || "morning", title: pick.title, link: pick.link, appChart: pick.appChart, newsTrend: pick.newsTrend, score: pick.score, breakdown: pick.breakdown, readerValue: pick.readerValue, readerChange: pick.readerChange, suggestedSlug: pick.suggestedSlug || null, at: new Date().toISOString() });
   writeFileSync(PICKED_PATH, JSON.stringify(arr, null, 2) + "\n", "utf-8");
 }
 
@@ -673,6 +673,16 @@ async function main() {
   const limitIdx = argv.indexOf("--limit");
   const limit = limitIdx >= 0 ? Number(argv[limitIdx + 1]) : 10;
 
+  if (process.env.SUMALABO_SLOT === "mobile") {
+    const { previewMobile } = await import("./mobile-preview.mjs");
+    const { NIGHT_ENVIRONMENT: { quietTasks } } = await import("./night-environment.mjs");
+    const result = await previewMobile({feed:quietTasks.rss,maxAgeHours:quietTasks.maxAgeHours});
+    const picked = autoPick ? result.candidates[0] || null : null;
+    if (picked) recordPicked(picked);
+    console.log(JSON.stringify({picked, ...result},null,2));
+    process.exitCode = autoPick && !picked ? 10 : 0;
+    return;
+  }
   const result = await runScout();
   if (Object.keys(result.chartSnapshots).length) {
     mkdirSync(path.dirname(CHART_STATE_PATH), { recursive: true });
