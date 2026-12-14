@@ -5,7 +5,6 @@ import "../styles/mobile-guides.css";
 import "../styles/article-feature.css";
 import "../styles/article-portrait-layout.css";
 import BaseLayout from "./BaseLayout.astro";
-import { isGooglebotNoindexArticle } from "../lib/google-noindex";
 import ArticleNavigation from "../components/ArticleNavigation.astro";
 import PreviewVetoButton from "../components/PreviewVetoButton.astro";
 import RelatedGuides from "../components/RelatedGuides.astro";
@@ -45,8 +44,6 @@ type ArticleData = {
   publishAt?: string;
   tags?: string[];
   reviewMethod?: "automated";
-  allowGoogleIndex?: boolean;
-  articleTemplate?: "news" | "guide";
 };
 
 type Heading = {
@@ -57,6 +54,7 @@ type Heading = {
 
 interface Props {
   article: ArticleData;
+  googlebotNoindex: boolean;
   previousArticle?: ArticleData;
   nextArticle?: ArticleData;
   /** MDX render() の headings。渡されると h2 から目次を自動生成する */
@@ -217,7 +215,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
   canonicalPath={`/articles/${article.slug}/`}
   featureTheme={Boolean(article.featureArticle) || usesNewsFeature}
   paper={renewal && !usesNewsFeature}
-  googlebotNoindex={isGooglebotNoindexArticle(article)}
+  googlebotNoindex={Astro.props.googlebotNoindex}
 >
   <script type="application/ld+json" set:html={inlineJson(articleSchema)} />
   <script type="application/ld+json" set:html={inlineJson(breadcrumbSchema)} />

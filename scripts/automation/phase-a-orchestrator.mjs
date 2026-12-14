@@ -380,6 +380,8 @@ export function assistedInstruction(state, step, { nightRefinement = false } = {
     map.chatgpt_turn6_slideplan += "\n各本文図の節に `- 表示: 通常` または `- 表示: 比較表` の行を1つ置く。比較項目と値を行・列で読み取る表を画像に描く場合だけ「比較表」。対比イラスト、比較写真、手順図は「通常」。サムネイルにこの項目は不要。";
     map.write_mdx += "\nCLAUDE.mdの図解スライド規則に従う。通常の縦長図は対応するh2の下で <section class=\"article-slide-section\">。比較表を描いた画像のsectionだけに article-wide-block を追加する。slide_plan.mdの表示区分に合わせ、画像の実寸と読み取りの補足を記載する。";
   }
+  map.chatgpt_turn4_review += "\nニュース欄は docs/sumalabo-editorial-identity.md「ニュース欄のGoogle検索判定」に従い、Pass 2 に newsCoverage（brief / analysis / test）と理由を記録する。独自の結論がある場合は根拠と、条件次第で判断が変わる具体例を示す。";
+  map.write_mdx += "\nニュース欄は review_report.md と最終本文を照合し、通常の必須項目に加えて frontmatter に newsCoverage を記入する。docs/sumalabo-editorial-identity.md「ニュース欄のGoogle検索判定」に従い、analysis と test は本文から独自の結論を一文そのまま originalFinding に転記する。analysis は外部一次資料へのリンク、test は handsOnEvidence も必要。根拠不足や判断に迷う場合は brief。自動判定で allowGoogleIndex や guide を代用しない。";
   const label=isAiV2(state)&&step.name==='chatgpt_turn6_slideplan'?'Turn6: slide_plan（本文図0〜1枚とサムネ）':step.label;
   if (nightRefinement) {
     return map[step.name].replace(/^ChatGPT「すまラボ台本」プロジェクトで新規チャットを開き、|^同チャットで /, "");

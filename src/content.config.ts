@@ -40,6 +40,9 @@ const articles = defineCollection({
     // guide は Google 限定 noindex の対象から自動で外れる（src/lib/google-noindex.ts）。
     // 検品: npm run article:template-check -- --slug <slug>
     articleTemplate: z.enum(["news", "guide"]).optional(),
+    // 記事の見せ方とは別に、ニュース欄で読者に提供する判断材料を記録する。
+    newsCoverage: z.enum(["brief", "analysis", "test"]).optional(),
+    originalFinding: z.string().trim().optional(),
     // 実際に試した内容を体験として書く記事だけに、試した日と方法の記録先を書く（検品 untested_experience）。
     handsOnEvidence: z.string().optional(),
     featureArticle: z.object({
