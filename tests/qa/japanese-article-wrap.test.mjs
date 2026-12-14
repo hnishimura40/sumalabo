@@ -76,3 +76,25 @@ test("guide steps and table labels do not split hyphenated names", () => {
   assert.ok(contact.includes("問い合わせ窓口を<wbr>確認"));
   assert.ok(renderGuide("li", "総務省統計局「2025年 家計消費状況調査の概要」").includes("家計消費状況調査の概要」"));
 });
+
+test("staple guides keep navigation and headline terms together", () => {
+  const html = preserveJapaneseWords('<article class="staple-guide"><div class="article-content"><p>注意点と回収対象を比較しやすく。My Y!mobileで二段階認証を確認します。</p></div><span class="same-category__name">無料のスマホ</span><a class="article-navigation-card">初心者向けの充電池</a></article>', true);
+  for (const term of ["注意点", "回収対象", "比較しやすく", "My Y!mobile", "二段階認証", "確認します。", "無料", "スマホ", "初心者", "充電池"]) {
+    assert.ok(html.includes(term), term);
+  }
+  const card = preserveJapaneseWords('<a class="staple-card"><h3>乗り換え時のスマホ端末価格を比較</h3></a>');
+  assert.ok(card.includes("スマホ"));
+});
+
+test("compact guide tables keep their original values, links and column labels", () => {
+  const table = '<table><thead><tr><th>会社</th><th>モデル</th><th>料金</th></tr></thead><tbody><tr><td>OpenAI</td><td><a href="#details">ChatGPT</a></td><td>10ドル</td></tr></tbody></table>';
+  const render = t => preserveJapaneseWords('<article class="staple-guide staple-text-tables"><div class="article-content">' + t + '</div></article>', true);
+  const result = render(table);
+  assert.match(result, /data-stack/);
+  assert.ok(result.includes('data-field="モデル"'));
+  assert.ok(result.includes('<a href="#details">ChatGPT</a>'));
+  assert.equal(result.replace(/<[^>]+>/gu, ""), table.replace(/<[^>]+>/gu, ""));
+  assert.ok(!render(table.replace("<td>", '<td colspan="2">')).includes("data-stack"));
+  assert.ok(!render(table.replace("<table>", '<table class="campaign-table">')).includes("data-stack"));
+  assert.ok(!render(table.replace("<th>料金</th>", "").replace("<td>10ドル</td>", "")).includes("data-stack"));
+});
