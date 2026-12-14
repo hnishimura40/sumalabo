@@ -54,6 +54,18 @@ test("short guide quotes and monthly charges stay together without locking a lon
   assert.match(renderGuide("p", "「契約した後も店舗で相談できますか」"), /<wbr>/u);
 });
 
+test("guide FAQ answers keep time, verification and application terms intact", () => {
+  const answer = renderGuide("p", "生活圏と利用時間に合うかを確認します。申し込み画面で予約番号と本人確認書類を確認します。");
+  for (const term of ["利用時間に", "確認します。", "申し込み画面で", "予約番号と", "本人確認書類を"]) {
+    assert.ok(answer.includes(term), term);
+  }
+  assert.ok(answer.includes("<wbr>確認します。"));
+  const switching = renderGuide("p", "楽天モバイルの生活圏と混雑時間帯を確認します。予約番号なしで進められます。");
+  for (const term of ["楽天モバイル", "生活圏", "混雑時間帯", "予約番号なし", "進められます。"]) {
+    assert.ok(switching.includes(term), term);
+  }
+});
+
 test("guide steps and table labels do not split hyphenated names", () => {
   const steps = renderGuide("li", "SIMカードは同封の案内どおり装着し、eSIMはWi-Fiが使える場所で追加します。");
   assert.match(steps, /<wbr><span class="article-reading-unit">Wi-Fiが<\/span><wbr>使える/u);
