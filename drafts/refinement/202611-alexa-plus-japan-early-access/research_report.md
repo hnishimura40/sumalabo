@@ -31,3 +31,19 @@
 ## 読者が知りたいこと
 
 「いま月額3,000円が必要なのか」「プライムならすぐ使えるのか」「自分の端末でどう始めるか」「家電・外部サービスに追加費用があるか」。発表見出しを言い換えるだけでなく、時期と対象を分ける。
+
+## 2026年12月14日改稿
+
+日本では早期アクセス終了による自動課金なし。終了日記載なし。単体料金とプライム会費を12か月で比較。36,000円と5,900円で差額30,100円。家族会員は確認範囲を明記。
+
+2026年12月14日に日本向けの料金と利用条件を確認しました。
+
+- [Amazonの日本向け発表と早期アクセス終了後の料金](https://www.aboutamazon.jp/news/devices/amazon-launches-alexa-plus-in-japan)
+- [早期アクセス終了時の課金と有効化の手順](https://digprjsurvey.amazon.co.jp/csad/help/node/TQyKHieCzxubpsCgLe)
+- [Amazonプライムの通常会費](https://www.aboutamazon.jp/news/amazon-prime/prime-membership-seven-benefits) ／ [家族で共有できる特典の案内](https://www.aboutamazon.jp/news/amazon-prime/amazon-family)
+- [アカウントと地域の条件](https://digprjsurvey.amazon.co.jp/csad/help/node/TmfOsDBrHxFOGDyDao) ／ [対応しないデバイスの一覧](https://digprjsurvey.amazon.co.jp/csad/help/node/TNchvgYCsQJ0gCzV4M)
+- [早期アクセスを終了する方法](https://digprjsurvey.amazon.co.jp/csad/help/node/TxQg5eM59c1YXhLnCu)
+
+画像利用の確認先　https://press.aboutamazon.com/jp/2026/10/amazon-launches-alexa-its-generative-ai-powered-next-generation-personal-assistant-in-japan
+
+発表や案内ページにある画像について、この媒体で転載できる条件を確認できなかった。既存の自社図解と今回作成した表を使用。
