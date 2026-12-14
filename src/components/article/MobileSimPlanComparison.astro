@@ -36,7 +36,7 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
   </div>
 
   <div class="sim-heading">
-    <h3 id="campaign-normal-fees"><span data-sim-question>{defaultUsage}GB</span>使う場合</h3>
+    <h3 id="campaign-normal-fees"><span class="monthly-label"><span data-sim-question>{defaultUsage}GB</span>使う場合</span><span class="fee-label" hidden>初期費用</span></h3>
     <p class="sim-status" role="status" data-sim-status>{carriers.length}社の通常料金と初期費用</p>
   </div>
   <p class="sim-basis" id="sim-basis">通話できるSIMを1回線契約する場合の税込料金です。期間限定の特典、家族・固定回線・カードによる割引、別料金の通話・補償などは含みません。povoは30日間で使える3・5・30GBの購入額を載せています。</p>

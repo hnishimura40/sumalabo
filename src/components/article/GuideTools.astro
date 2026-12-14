@@ -1,5 +1,6 @@
 ---
 import "../../styles/guide-reader.css";
+import "../../styles/guide-sections.css";
 import GuideIcon from "./GuideIcon.astro";
 ---
 <div class="gr-launch" hidden data-pagefind-ignore="all">
@@ -22,7 +23,9 @@ import GuideIcon from "./GuideIcon.astro";
   <footer><button type="button" data-prev>‹ 前へ</button><button type="button" data-pair>並べて比較</button><button type="button" data-next>次へ ›</button></footer>
 </dialog>
 <script>
+  import { themeGuide } from "./guideSections";
   import { startGuide } from "./guideReader";
   const guide = document.querySelector<HTMLElement>(".reading-guide");
   if (guide && typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal) startGuide(guide);
+  if (guide) themeGuide(guide);
 </script>
