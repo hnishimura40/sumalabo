@@ -106,6 +106,9 @@ export function startGuide(root: HTMLElement) {
   }
   chapters.forEach((node,i)=>{
     const item = button(node.innerText.trim() || node.textContent.trim(),()=>read(i));
+    // Retain the heading's server-generated word boundaries in the chapter list.
+    const label = node.querySelector(".article-reading-text");
+    if (label && label.textContent.trim() === item.textContent) item.replaceChildren(label.cloneNode(true));
     const number = document.createElement("span");
     number.textContent=String(i+1);
     item.prepend(number);

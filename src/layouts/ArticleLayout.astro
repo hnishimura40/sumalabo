@@ -911,6 +911,21 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     }
   }
 
+  /* Preserve the same word boundaries in the page, reader and comparison dialogs. */
+  :global(main) .article-shell:is(.reading-guide, .article-shell--campaign-guide) {
+    & :global(.article-reading-text) {
+      line-break: strict;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    & :global(:is(.article-header h1, .article-content h2, .article-content h3, .article-content h4, .gr-list button)) {
+      text-wrap: balance;
+    }
+    & :global(:is(p, li, dd, figcaption)) {
+      text-wrap: pretty;
+    }
+  }
+
   .article-shell--comparison .article-content {
     border: 0;
     background: transparent;

@@ -37,8 +37,29 @@ function hasClass(element: Element, name: string) {
   return element.attrs.find(attr => attr.name === "class")?.value.split(/\s+/u).includes(name) ?? false;
 }
 
-function groupWords(text: string, compact: boolean) {
-  const fixed = [...text.matchAll(fixedPhrases)].map(match => ({
+// ICU may split compounds (スマ / ホ, 請求 / 額). Keep these phrases together,
+// but let the browser choose between phrases for each viewport and font size.
+const guidePhrases = [
+  /(?:中古|格安|3万円台)?スマホ(?:選び|価格)?|スマートフォン|携帯(?:電話|会社|料金)|格安SIM|初心者向け|らぼまる/gu,
+  /モバイルバッテリー|おすすめ比較|ノートPC|Webサイト|Googleサイト|OS選び|日本語対応|カード情報|安全重視|予算選び/gu,
+  /請求額と使用量|請求[額書]|使用量|通信費|端末(?:補償|代)|通話使用料|通常料金|料金割引|回線料金|インターネット代/gu,
+  /契約方法|特典額|初期費用|手続き方法|確認ポイント|追加料金|支払い方法|対応端末|購入元|契約解除料|事務手数料|通話オプション|受取方法|受取操作|有効期限|電話番号|連携し|申し込んだ/gu,
+  /総務省統計局|家計消費状況調査|月平均|日本時間|見直す前に|見比べて|分かりにくい|受け取って|使い続け|使い回さず|使っていない/gu,
+  /どこまで|どうなりますか|向いてい(?:ない|る)人|するまで|したい人?|すべきこと|してみる|みてください|ご覧ください|ください|ではなく|ありません|にくい|やすい|ませんか|ますか|ですか/gu,
+  /[0-9０-９]+(?:,\d{3})*(?:\.\d+)?(?:万円台?|円(?:相当|分)?|世帯(?:あたり)?|カ月(?:後|間)?|か月|日(?:間|以内)?|年(?:間)?|社|台|件|枠|候補|つ目|回線|段階|ポイント|[GMT]B|mAh|W|Mbps)/gu,
+  /\d{4}\/\d{1,2}\/\d{1,2}|\d{1,2}:\d{2}:\d{2}/gu,
+];
+
+function joinsGuideWord(previous: string, segment: string) {
+  if (previous.length > 10 || !/[\p{L}\p{N}ー）」』]$/u.test(previous)) return false;
+  if (/^(?:は|が|を|に|へ|で|と|の|も|や|な|から|まで|など|なら|です|ます|か|て|たい|ない|する|しよう|できる|ください)$/u.test(segment)) return true;
+  if (/^\p{Script=Katakana}/u.test(segment) && /[\p{Script=Katakana}ー]$/u.test(previous)) return true;
+  return /^\p{Script=Han}+$/u.test(previous) && /^[額量料費先日後前中時者用版台年月数別性法局省]$/u.test(segment);
+}
+
+function groupWords(text: string, compact: boolean, guide: boolean) {
+  const patterns = guide ? [fixedPhrases, ...guidePhrases] : [fixedPhrases];
+  const fixed = patterns.flatMap(re => [...text.matchAll(re)]).map(match => ({
     start: match.index,
     end: match.index + match[0].length,
   }));
@@ -51,7 +72,7 @@ function groupWords(text: string, compact: boolean) {
     }
     const joinsEnding = compact && ((suffix.test(segment) && /[\p{L}\p{N}]$/u.test(previous))
       || (singleKanji.test(previous) && kanaEnding.test(segment)));
-    if (joinsEnding || fixed.some(phrase => phrase.start < index && index < phrase.end)
+    if (joinsEnding || (guide && joinsGuideWord(previous, segment)) || fixed.some(phrase => phrase.start < index && index < phrase.end)
       || opening.test(previous) || (closing.test(segment) && !/\s$/u.test(previous))) {
       groups[groups.length - 1] += segment;
     } else {
@@ -61,10 +82,10 @@ function groupWords(text: string, compact: boolean) {
   return groups;
 }
 
-function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inText = false, prompt = false) {
+function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inText = false, prompt = false, guide = false) {
   for (const child of [...parent.childNodes]) {
     if (tree.isTextNode(child) && inRegion && inText && (japanese.test(child.value) || englishNames.test(child.value))) {
-      const groups = groupWords(child.value, compact);
+      const groups = groupWords(child.value, compact, guide);
       // Keep each original text node as a single inline box, including in flex layouts.
       const wrapper = compact ? tree.createElement("span", html.NS.HTML, [{ name: "class", value: "article-reading-text" }]) : undefined;
       const insert = (node: Child) => wrapper ? tree.appendChild(wrapper, node) : tree.insertBefore(parent, node, child);
@@ -102,9 +123,12 @@ function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inT
       }
       tree.appendChild(child, textContainer);
     }
-    const childRegion = inRegion || child.attrs.find(attr => attr.name === "class")?.value.split(/\s+/u).some(name => articleRegions.has(name)) === true;
-    wrapChildren(child, compact, childRegion, inText || textTags.has(child.tagName) || hasClass(child, "note")
-      || hasClass(child, "prompt-toolbar"), isPrompt);
+    const inGuide = guide || hasClass(child, "reading-guide") || hasClass(child, "article-shell--campaign-guide");
+    const guideText = inGuide && ["dt", "dd", "caption"].includes(child.tagName);
+    const childRegion = inRegion || (inGuide && hasClass(child, "article-ai-note"))
+      || child.attrs.find(attr => attr.name === "class")?.value.split(/\s+/u).some(name => articleRegions.has(name)) === true;
+    wrapChildren(child, compact, childRegion, inText || guideText || textTags.has(child.tagName) || hasClass(child, "note")
+      || hasClass(child, "prompt-toolbar"), isPrompt, inGuide);
   }
 }
 

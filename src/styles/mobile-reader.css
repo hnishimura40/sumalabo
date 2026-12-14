@@ -280,6 +280,7 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
 @media (max-width:959px) {
   main .article-shell--campaign-guide .sim-guide .sim-results .inactive-plan { display: none; }
   main .article-shell--campaign-guide .sim-guide .sim-results .sim-carrier { border: none; }
+  main .article-shell.mobile-guide.article-shell--campaign-guide .article-content > h2 { font-size: clamp(1.25rem, 6.1vw, 1.5rem); }
   main .article-shell--campaign-guide .article-content .editorial-opening > div:first-child h2 { font-size: clamp(1.1rem,5.1vw,1.5rem); }
   main .article-shell--campaign-guide .article-section-links a:nth-child(n+3) { border-top: 1px solid var(--subtle); }
   main .article-shell--campaign-guide .article-content .mobile-campaigns.with-reader .guide-scroll { max-height: none; }
