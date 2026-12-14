@@ -64,3 +64,9 @@ AIのニュース検索にはMeta・Muse・Llama・DeepSeekを加え、Artificia
 夜間runnerは開始時に`origin/main`へ同期する。昼間workspaceの変更だけでは反映完了ではない。正本のコードをPR経由でmainへ反映し、次回取得する同じコードであることを確認する。起動層・スケジュールは変更しない。
 
 次の評価では新方針後の記事を、公開後7日・28日で旧方針と比較する。上位記事の再採点は実装の整合確認であり、将来の流入改善を実証したことにはしない。
+
+## 2026年12月14日追加のスマホ・通信枠
+
+朝4時30分のAI主軸の選定と別に、夕方17時からスマホ・通信を1件まで選ぶ。公開は検品完了後。18時15分に夕方分を監視する。時刻は日本時間。AI枠の選定基準、8時の携帯キャンペーン保守、9時のAI比較更新は別管理。スマホ枠は直近96時間の新着を起点に既報、実機レビュー、広告、憶測、除外テーマを除く。判定の詳細は [独自解説とプレス画像](mobile-press-editorial.md) を参照。適格候補ゼロなら何も公開しない。朝用の予備記事を消費しない。
+
+非公開の候補確認は node scripts/automation/mobile-preview.mjs で行う。採用履歴は朝夕共通、実行済み判定・監視ログは各枠で分離する。自動再試行の追加は禁止。起動は QuietNight.cs を Windows の winexe として entryRoot 内の quietTasks.launcher にビルドし、既存の3つの cmd を呼び出す。引数は auth、morning、watch、mobile、mobile-watch のいずれか一つ。設定の正本は config/night-environment.json。Xは専用の非表示環境で直接添付可能な場合のみ実行する。

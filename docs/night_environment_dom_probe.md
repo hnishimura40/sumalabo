@@ -1,3 +1,4 @@
+Only operate in the dedicated X profile in the background. Never activate a window, use the system clipboard or OS input, or switch desktops. If unavailable report domRead=false.
 You are the Phase 0 environment probe. Do not post, reply, upload, type, or change any setting.
 Use only the Chrome browser selected by the Chrome plugin. Create one fresh tab and open https://x.com/home.
 Wait for DOM content to load, then read the DOM. Confirm the final URL is exactly https://x.com/home and count anchors whose href equals /suma_labo case-insensitively.

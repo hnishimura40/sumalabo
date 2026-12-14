@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { nightCli } from "./night-cli.mjs";
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -71,6 +72,8 @@ function stagePrompt(state, step, pick) {
     `題材: ${state.theme}`,
     `引き継ぐ資料: ${previous.join("、") || "なし"}`,
     assistedInstruction(state, step, { nightRefinement: true }),
+    "docs/mobile-press-editorial.md を読む。調査で発表元の写真・作例・画面の配布場所と利用条件を探し、公式URLと利用判断の根拠を調査資料に残す。公式写真を説明に使える箇所を図解設計で提案する。レビューでは反例と適用外条件を確認し、金額・期間の比較を原典から再計算する。取材・転載の判断メモを公開本文に載せない。",
+    pick.slot === "mobile" ? "スマホ・通信専用枠。候補の見出しは話題発見だけに使う。原記事を言い換えず、発表元の一次資料だけで事実を再確認し独自の構成・例・比較で読者の問いに答える。実機レビュー・出典不明・独自報道に依存する内容は不採用。海外版と国内版、対象者と対象外を分ける。AIを主題にする必要はない。" : null,
     extra[step.name],
     step.name === "chatgpt_turn6_slideplan" ? `直近10記事の類型照合資料: ${JSON.stringify(recentIllustrations())}` : null,
     "成果物がまとまったら最終メッセージにMarkdown本文を直接出力する。外側が保存・検査・完了報告を担当する。本文の再出力を目的にシェルや報告用コマンドを実行する必要はない。",
@@ -95,10 +98,10 @@ export function refineStep(state, step, pick, { env, runId, temp }) {
     const events = `${base}.attempt${attempt}.codex.jsonl`;
     writeFileSync(events, "", { flag: "wx" });
     const search = isResearch || step.name === "chatgpt_turn4_review" ? ["--search"] : [];
-    const result = spawnSync(NIGHT_ENVIRONMENT.codex.executable, [
+    const result = spawnSync(nightCli(), [
       "--ask-for-approval", "never", ...search, "exec", "--ephemeral", "--json", "--sandbox", "read-only",
-      "--skip-git-repo-check", "--color", "never", "--model", "gpt-6.2-sol",
-      "-c", 'model_reasoning_effort="high"', "-C", SOURCE_ROOT, "-",
+      "--skip-git-repo-check", "--color", "never", "--model", codex.model,
+      "-c", 'model_reasoning_effort=' + JSON.stringify(codex.reasoningEffort), "-C", SOURCE_ROOT, "-",
     ], {
       cwd: SOURCE_ROOT, env, input: readFileSync(attempt === 1 ? original : retry, "utf8"),
       encoding: "utf8", timeout: timeoutMs, maxBuffer: 8 * 1024 * 1024, windowsHide: true,
@@ -139,6 +142,7 @@ export function refineStep(state, step, pick, { env, runId, temp }) {
 
 export function runNightRefinement(pick, { runId, startedAt, temp } = {}) {
   const slug = validateNightPick(pick, startedAt);
+  if ((pick.slot === "mobile") !== (process.env.SUMALABO_SLOT === "mobile")) throw Error("night_slot_mismatch");
   if (!/^20\d{6}T\d{6}\.\d{3}$/.test(runId || "") || !temp) throw new Error("night_refinement_run_context_missing");
   if (aiPolicy.enabled) throw new Error("night_refinement_requires_eight_figure_template");
   const handoff = path.join(ARTICLE_LOG, `${slug}.publish-handoff.json`);

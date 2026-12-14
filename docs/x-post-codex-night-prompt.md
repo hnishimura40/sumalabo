@@ -12,8 +12,8 @@ Read `chrome.xReadiness` from `config/night-environment.json`. After opening a f
 
 必須条件:
 
-- Chrome連携を使い、非対話Codex自身が `tabs.new()` で専用の新規タブを作る。handoffタブや既存の対話セッション所有タブはclaimしない。作成したXタブを可視・選択状態にしてから操作する。
-- 外側工程が `attachmentPlan.attach` の画像4枚をCF_HDROPクリップボードへ事前配置済み。file chooserや `scripts/automation/x-post-chrome.ps1` はこの非対話Codex内から使わない。可視・選択中のX composer本文欄へフォーカスして `Ctrl+V` を1回だけ送り、DOMの添付数が4であることを必ず確認する。添付数が4でなければ送信せずfailedとする。
+- 夜間はこの操作制約を優先する。Chrome連携が専用プロファイルのバックグラウンドで動く場合だけ新規タブを作る。従来の tabs.new() も前面化が起きないことが条件。handoffタブや既存タブはclaimしない。前面化、仮想デスクトップ切替、OSへの入力は禁止。
+- 公式ブラウザ連携で画面を奪わず直接ファイル添付できると確認した場合だけ、attachmentPlan.attach の画像4枚を指定順で添付する。file chooser の画面操作、クリップボード、物理キー、外部スクリプトは使わない。DOMの添付数が4であることを照合する。非対応や確認不能なら何も送信せず、最終行に x_direct_upload_unavailable だけを返して保留する。本文と返信はブラウザ連携の入力機能を使う。
 - `https://x.com` は事前許可済みであることを前提にする。許可拒否、ログアウト、`@suma_labo` のDOM不一致があれば回避せずfailedとして停止する。
 - 投稿前に `@suma_labo`、本文完全一致、添付数、送信ボタン有効をDOMで確認する。
 - 本投稿と返信はそれぞれ送信を1回だけ行う。送信後に不明状態でも再クリックせず、まずプロフィール/with_repliesのDOMで実在を確認する。

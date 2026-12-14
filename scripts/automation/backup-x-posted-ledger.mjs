@@ -27,7 +27,7 @@ export function backupXPostedLedger({
   const source = JSON.parse(readFileSync(ledgerPath, "utf8").replace(/^\uFEFF/u, ""));
   if (!source || source.version !== 1 || !Array.isArray(source.posts)) throw new Error("x_ledger_schema_invalid");
   mkdirSync(backupDirectory, { recursive: true });
-  const backupPath = path.join(backupDirectory, `${datePart}.x-posted.json`);
+  const backupPath = path.join(backupDirectory, process.env.SUMALABO_SLOT === "mobile" ? datePart + ".mobile.x-posted.json" : `${datePart}.x-posted.json`);
   copyFileSync(ledgerPath, backupPath);
   const sourceSha256 = sha256(ledgerPath);
   const backupSha256 = sha256(backupPath);

@@ -8,14 +8,17 @@ import { notifyAutonomyEvent } from "./autonomy-notify.mjs";
 import { probeGitHubToken } from "./github-token-probe.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const CODEX_EXE = process.env.CODEX_EXE || "C:\\Users\\hnish\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe";
+import { nightCli } from "./night-cli.mjs";
+import { NIGHT_ENVIRONMENT } from "./night-environment.mjs";
+const CODEX_EXE = nightCli();
 const startedAt = new Date().toISOString();
 const github = await probeGitHubToken();
 const codexEnv = { ...process.env };
+delete codexEnv.GITHUB_TOKEN;
 delete codexEnv.GH_TOKEN;
 delete codexEnv.GH_TOKEN_EXPIRES_AT;
 const result = spawnSync(CODEX_EXE, [
-  "exec", "--ephemeral", "--sandbox", "read-only", "--skip-git-repo-check",
+  "exec", "--ephemeral", "--model", NIGHT_ENVIRONMENT.codex.model, "--sandbox", "read-only", "--skip-git-repo-check",
   "--color", "never", "-C", ROOT, "-",
 ], {
   cwd: ROOT,

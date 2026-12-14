@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { DRIVER_ENTRY, validateNightTaskXml } from "./register-night-task.mjs";
+import { QUIET_EXE, validateNightTaskXml } from "./register-night-task.mjs";
 
 const hardenedXml = `
 <Task>
@@ -11,7 +11,7 @@ const hardenedXml = `
     <AllowStartOnDemand>true</AllowStartOnDemand>
     <ExecutionTimeLimit>PT12H</ExecutionTimeLimit>
   </Settings>
-  <Actions><Exec><Command>cmd.exe</Command><Arguments>/d /c ${DRIVER_ENTRY}</Arguments></Exec></Actions>
+  <Actions><Exec><Command>${QUIET_EXE}</Command><Arguments>morning</Arguments></Exec></Actions>
 </Task>`;
 
 test("production task XML carries the unattended stop protections", () => {
