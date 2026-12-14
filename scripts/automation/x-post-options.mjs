@@ -98,37 +98,57 @@ export function thumbnailPath(slug, root = ROOT) {
   return existsSync(p) ? p : null;
 }
 
-/**
- * 独立検品（Phase C 前）の xSelection を実ファイルパス配列に解決する。
- * logs/article/{slug}.independent-inspection.json の xSelection（id 配列・'thumbnail' / slide id）を
- * public 以下の実ファイルへマップする。ファイルが無い id はスキップ。最大4枚。
- * 検品結果が無い / xSelection 空 → null（呼び出し側は従来のサムネ+先頭スライドにフォールバック）。
- */
-export function loadInspectionSelection(slug, root = ROOT) {
-  const p = path.join(root, "logs", "article", `${slug}.independent-inspection.json`);
-  if (!existsSync(p)) return null;
-  let data;
-  try { data = JSON.parse(readFileSync(p, "utf-8")); } catch { return null; }
-  const sel = Array.isArray(data.xSelection) ? data.xSelection : [];
-  if (sel.length === 0) return null;
-  // 検品 JSON の xSelection は素の id（例 "slide02"）で、実ファイルは記述サフィックス付き
-  // （"slide02-12gatu-to-9gatu.webp"）のことがある。完全一致→前方一致（basename が id または id- で始まる）
-  // の順に実ファイルへ解決する（2026-07-15: 素の id が解決できず1枚だけ添付になる不具合を修正）。
-  const slideDir = path.join(root, "public", "images", "articles", slug);
-  const slideFiles = existsSync(slideDir) ? readdirSync(slideDir).filter((f) => f.endsWith(".webp")) : [];
-  const resolved = [];
-  for (const id of sel.slice(0, 4)) {
-    if (id === "thumbnail") {
-      const thumb = path.join(root, "public", "images", "thumbnails", `${slug}.webp`);
-      if (existsSync(thumb)) resolved.push(thumb);
-      continue;
-    }
-    const exact = path.join(slideDir, `${id}.webp`);
-    if (existsSync(exact)) { resolved.push(exact); continue; }
-    const match = slideFiles.find((f) => f === `${id}.webp` || f.startsWith(`${id}-`));
-    if (match) resolved.push(path.join(slideDir, match));
+// 検品がない旧記事 (null) と、検品済みだが使えない画像 (空配列) を区別する。
+function inspectionPool(slug, root, slides, leadWithThumbnail) {
+  const file = path.join(root, "logs", "article", `${slug}.independent-inspection.json`);
+  if (!existsSync(file)) return null;
+  let review;
+  try { review = JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/u, "")); }
+  catch { return []; }
+  if (review?.overallPass !== true || (review.slug && review.slug !== slug) ||
+      !Array.isArray(review.slides) || !Array.isArray(review.excludedFromX) ||
+      !Array.isArray(review.xSelection) || !review.xSelection.length) return [];
+
+  // 旧記事の slide02 → slide02-説明.webp は一意な場合だけ解決する。
+  const names = new Map(slides.map(f => [path.basename(f, ".webp"), f]));
+  function resolve(id) {
+    if (id === "thumbnail") return thumbnailPath(slug, root);
+    if (typeof id !== "string" || !/^(?:slide|fig)\d+(?:-.+)?$/.test(id)) return null;
+    if (names.has(id)) return names.get(id);
+    const matches = [...names.keys()].filter(name => name.startsWith(id + "-"));
+    return matches.length === 1 ? names.get(matches[0]) : null;
   }
-  return resolved.length ? resolved : null;
+  const excluded = new Set(review.excludedFromX.map(x => resolve(typeof x === "string" ? x : x?.id)));
+  const valid = item => ["ok", "ok_with_warning"].includes(item?.verdict);
+  const thumb = review.thumbnail;
+  const cover = resolve("thumbnail");
+  const eligible = new Map();
+  // サムネイルはスライドと異なり、検品スキーマに点数や文字密度の必須項目がない。
+  if (cover && !excluded.has(cover) && valid(thumb) && thumb.textDensity !== "high" &&
+      thumb.numbersAccurate !== false && thumb.standsAlone !== false) eligible.set(cover, thumb);
+  if (leadWithThumbnail && !eligible.has(cover)) return [];
+
+  for (const item of review.slides) {
+    const image = resolve(item?.id);
+    if (!image || image === cover || excluded.has(image) || !valid(item) ||
+        !["low", "mid"].includes(item.textDensity) || item.numbersAccurate !== true ||
+        item.standsAlone !== true || !Number.isInteger(item.xPostScore) ||
+        item.xPostScore <= 0 || item.xPostScore > 100) continue;
+    eligible.set(image, item);
+  }
+  const pool = new Set(leadWithThumbnail ? [cover] : []);
+  for (const id of review.xSelection) {
+    const image = resolve(id);
+    if (eligible.has(image)) pool.add(image);
+  }
+  // 選抜順を保ち、不足分だけ同じ検品の適格スライドを得点順で使う。
+  const reserves = [...eligible.keys()].filter(f => f !== cover && !pool.has(f));
+  reserves.sort((a, b) => eligible.get(b).xPostScore - eligible.get(a).xPostScore);
+  return [...pool, ...reserves];
+}
+
+export function loadInspectionSelection(slug, root = ROOT) {
+  return inspectionPool(slug, root, listSlideImages(slug, root), true)?.slice(0, 4) ?? null;
 }
 
 /**
@@ -146,29 +166,21 @@ export function buildAttachmentPlan(slug, options = X_POST_OPTIONS_DEFAULT, root
   const slides = listSlideImages(slug, root);
   const count = options.attachSlidesCount;
 
-  // 優先: 独立検品（Phase C 前）が選んだ xSelection を使う（文字量少・数字正確・単体で意味が通る上位4枚。
-  // needs_revision と文字密度 high は検品側で除外済み）。無ければ従来のサムネ+先頭スライドにフォールバック。
-  const inspected = loadInspectionSelection(slug, root);
+  const inspected = inspectionPool(slug, root, slides, options.leadWithThumbnail);
   let attach;
-  let usedSlides;
+  let rest;
   let selectionSource;
-  if (inspected && inspected.length) {
-    attach = inspected.slice(0, count);
+  if (inspected !== null || options.leadWithThumbnail) {
+    // 夜間のサムネ先頭運用では検品が欠けてもファイル順で埋めない。
+    const pool = inspected ?? [];
+    attach = pool.slice(0, count);
+    rest = pool.slice(count);
     selectionSource = "independent_inspection";
-    const attachSet = new Set(attach);
-    usedSlides = slides.filter((s) => attachSet.has(s));
-  } else if (options.leadWithThumbnail) {
-    const thumb = thumbnailPath(slug, root);
-    const lead = thumb ? [thumb] : [];
-    usedSlides = slides.slice(0, Math.max(0, count - lead.length));
-    attach = [...lead, ...usedSlides];
-    selectionSource = "default_lead_thumbnail";
   } else {
-    usedSlides = slides.slice(0, count);
-    attach = usedSlides;
+    attach = slides.slice(0, count);
+    rest = slides.slice(count);
     selectionSource = "default_first_slides";
   }
-  const rest = slides.filter((s) => !usedSlides.includes(s));
   const threadBatches = [];
   if (options.threadAllSlides) {
     for (let i = 0; i < rest.length; i += 4) threadBatches.push(rest.slice(i, i + 4));
@@ -179,6 +191,8 @@ export function buildAttachmentPlan(slug, options = X_POST_OPTIONS_DEFAULT, root
     threadBatches,
     linkInReply: options.linkInReply === true,
     selectionSource,
+    ...(attach.length < count && { holdReason: inspected === null && options.leadWithThumbnail
+      ? "inspection_missing" : `eligible_images_insufficient:expected=${count};actual=${attach.length}` }),
   };
 }
 

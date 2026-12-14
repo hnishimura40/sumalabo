@@ -1,0 +1,34 @@
+<script>
+  // 列名を使って移動する。列幅やフォントが変わっても固定列の裏に隠さない。
+  for (const area of document.querySelectorAll<HTMLElement>(".guide-scroll")) {
+    const labels = area.querySelectorAll<HTMLTableCellElement>("thead [data-jump]");
+    const first = area.querySelector<HTMLTableCellElement>("thead th");
+    if (!first || !labels.length) continue;
+    const nav = document.createElement("div");
+    nav.className = "column-links";
+    nav.setAttribute("role", "group");
+    nav.setAttribute("aria-label", "表の列へ移動");
+    nav.append("列へ移動");
+    for (const cell of labels) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = cell.dataset.jump!;
+      button.addEventListener("click", () => {
+        const left = cell.getBoundingClientRect().left - first.getBoundingClientRect().right;
+        area.scrollLeft = cell.cellIndex === 1 ? 0 : area.scrollLeft + left;
+      });
+      nav.append(button);
+    }
+    area.before(nav);
+    const resize = () => {
+      nav.hidden = area.scrollWidth <= area.clientWidth + 1;
+      // 狭い画面では特典名が固定列に入るので、先頭と特典は同じ位置になる。
+      labels.forEach((cell, index) => {
+        const button = nav.querySelectorAll("button")[index];
+        button.hidden = !cell.offsetWidth;
+      });
+    };
+    new ResizeObserver(resize).observe(area);
+    resize();
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
 import { inlineJson } from "../lib/inline-json.mjs";
 import "../styles/comparison-editorial.css";
+import "../styles/mobile-guides.css";
 import "../styles/article-feature.css";
 import "../styles/article-portrait-layout.css";
 import BaseLayout from "./BaseLayout.astro";
@@ -10,6 +11,8 @@ import PreviewVetoButton from "../components/PreviewVetoButton.astro";
 import RelatedGuides from "../components/RelatedGuides.astro";
 import AiIntroSeries from "../components/AiIntroSeries.astro";
 import SameCategoryLatest from "../components/SameCategoryLatest.astro";
+import ComparisonColumnLinks from "../components/article/ComparisonColumnLinks.astro";
+import GuideIcon from "../components/article/GuideIcon.astro";
 import MobileCampaignPresentation from "../components/article/MobileCampaignPresentation.astro";
 import ArticleReadingFlow from "../components/article/ArticleReadingFlow.astro";
 import ArticleVideo from "../components/video/ArticleVideo.astro";
@@ -61,6 +64,7 @@ interface Props {
 }
 
 const { article, previousArticle, nextArticle, headings = [], renewal = false } = Astro.props;
+const isSimIntro = ["what-is-esim", "what-is-cheap-sim"].includes(article.slug);
 const isCampaignGuide = article.slug === "mobile-plan-cost-comparison";
 const isMnpGuide = article.slug === "mnp-smartphone-price-comparison";
 const isReturnPriceWatch = article.slug === "iphone-18-pro-return-price-watch";
@@ -118,7 +122,13 @@ const editorialTitle = isMnpGuide
   : isCampaignGuide ? article.title.match(/^([^｜]+)｜(.+)$/) : null;
 const heroWidth = isEditorialGuide && hasIllustratedHero ? 1920 : hasIllustratedHero ? 1536 : 1280;
 const heroHeight = isEditorialGuide && hasIllustratedHero ? 724 : hasIllustratedHero ? 1024 : 720;
-const sectionLinks = isMnpGuide ? [
+const sectionLinks = isSimIntro ? headings.filter(h => h.depth === 2).flatMap(h => {
+  const label = h.text.includes("違い") || h.text.includes("何が違う") ? "違いを比較"
+    : h.text.endsWith("メリット") ? "メリット"
+    : h.text.endsWith("注意点") ? "注意点"
+    : h.text.includes("向いている人") ? "向いている人" : "";
+  return label ? [{ href: "#" + h.slug, text: label }] : [];
+}) : isMnpGuide ? [
   { href: "#mnp-device-finder", text: "3問で候補を探す" },
   { href: "#mnp-prices-title", text: "端末価格" },
   { href: "#mnp-total-cost", text: "24カ月の費用" },
@@ -199,7 +209,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
   <script type="application/ld+json" set:html={inlineJson(articleSchema)} />
   <script type="application/ld+json" set:html={inlineJson(breadcrumbSchema)} />
   <ArticleReadingFlow enabled prose={article.slug !== "202611-spacefast-cli-hands-on"}>
-  <article class:list={["article-shell", `article-shell--${article.type}`, {"article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
+  <article class:list={["article-shell", `article-shell--${article.type}`, {"mobile-guide":isSimIntro || isEditorialGuide, "sim-intro":isSimIntro, "article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
     {!isGithubEditorial && !isAssistantEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">{siteConfig.siteName}</a>
       <span aria-hidden="true">›</span>
@@ -298,7 +308,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     </div>}
 
     {sectionLinks.length > 0 && <nav class="article-section-links" aria-label="記事内の案内" data-pagefind-ignore="all">
-      {sectionLinks.map(link => <a href={link.href}>{link.text}<span aria-hidden="true">↓</span></a>)}
+      {sectionLinks.map((link, i) => <a href={link.href}>{isCampaignGuide && <GuideIcon icon={["signal","wallet","gift","list"][i]}/>}{isCampaignGuide && i === 2 ? <span class="guide-jump-label">キャンペーン<wbr />を比べる</span> : link.text}<span aria-hidden="true">↓</span></a>)}
     </nav>}
 
     {
@@ -362,6 +372,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       <slot />
     </div>
     {isCampaignGuide && <MobileCampaignPresentation />}
+    {isEditorialGuide && <ComparisonColumnLinks />}
     <AiIntroSeries currentSlug={article.slug} />
 
     {!renewal && <RelatedGuides

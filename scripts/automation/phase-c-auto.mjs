@@ -181,6 +181,11 @@ async function main() {
     process.exitCode = 1;
     return;
   }
+  if (plan.holdReason) {
+    console.error(`[phase-c] BLOCK: ${plan.holdReason}。画像の独立検品を確認してください。`);
+    process.exitCode = 1;
+    return;
+  }
   console.log(`1. npm run social:generate-x-post -- --slug ${args.slug} で投稿文を生成・確認（logs/social/${args.slug}.x-post.json に本投稿文・reply・attachmentPlan が入る）`);
   if (plan.attach.length > 0) {
     console.log(`2. Chrome で x.com/compose/post を前面で開き、本投稿文を入力後、以下の画像 ${plan.attach.length} 枚を添付（独立検品の xSelection・1枚目=サムネ）:`);

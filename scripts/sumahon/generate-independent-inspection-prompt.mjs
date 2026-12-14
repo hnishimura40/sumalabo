@@ -169,7 +169,7 @@ export const INDEPENDENT_INSPECTION_SCHEMA = {
     xSelection: {
       type: "array",
       items: { type: "string" },
-      description: "X直接投稿に載せる画像IDの並び（最大4・先頭は原則 'thumbnail'）。needs_revision と textDensity=high は含めない",
+      description: "X投稿用に合格した thumbnail と全図から選んだ3枚を順に記録。4枚揃わない場合は投稿保留。除外画像を含めない",
     },
     excludedFromX: {
       type: "array",
@@ -254,10 +254,10 @@ X には**上位4枚だけ**を直接添付する。次の3点が満たされる
 - needs_revision のスライドは xPostScore=0。
 
 ### xSelection の作り方（厳守）
-- **先頭は原則 'thumbnail'**（サムネは最強フック。ただしサムネが needs_revision なら外す）。
-- 残りは xPostScore の高い順にスライドを並べ、**合計4つ**になるまで選ぶ（thumbnail 含めて4）。
-- **textDensity=high と needs_revision は xSelection に入れない**（記事内専用に回す）。excludedFromX に理由付きで列挙。
-- 選べるものが4未満でも構わない（無理に埋めない。3枚でも2枚でもよい）。
+- 検品に合格した 'thumbnail' を先頭に置き、続けて適格なスライドを xPostScore 順に3枚、重複なく選ぶ。
+- 図解設計のX候補は参考。候補外も含めた全図を最終画像で採点し、候補外という理由だけで除外しない。
+- needs_revision、文字密度 high、数値不一致、単体で意味が通らない図、記事内専用指定は excludedFromX に理由付きで記録。適格な次点の図は除外に入れない。
+- サムネイルが不合格、または適格な図が3枚未満なら選べた分だけを記録し、X投稿を保留する。除外画像で枚数を合わせない。
 
 ## (D) 本文の内部導線リンクの自然さ（B: 収益記事への文脈リンク）
 最終稿(final_article)本文に、収益記事への内部リンク（\`/articles/power-bank-comparison/\`・\`/articles/usb-c-charger-comparison/\`・\`/articles/power-bank-recall-check/\`）が入っている場合、次を白紙の目で判定して internalLinks に返す:

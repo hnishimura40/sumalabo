@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import {
   loadXPostOptions,
   resolvePostWindow,
@@ -132,6 +132,79 @@ test("8. listSlideImages: fig*.webp のみ昇順", () => {
   const files = listSlideImages(slug, TMP);
   assert.equal(files.length, 7);
   assert.ok(files[0] < files[1]);
+});
+
+function inspectedPlan(slug, selection, { excluded = [], overrides = {}, files, report = {}, options = {} } = {}) {
+  const dir = join(TMP, "public", "images", "articles", slug);
+  const covers = join(TMP, "public", "images", "thumbnails");
+  const logs = join(TMP, "logs", "article");
+  for (const folder of [dir, covers, logs]) mkdirSync(folder, { recursive: true });
+  const slides = Array.from({ length: 8 }, (_, index) => {
+    const id = `slide0${index + 1}`;
+    return { id, verdict: "ok", textDensity: "low", numbersAccurate: true,
+      standsAlone: true, xPostScore: 80 + index, ...overrides[id] };
+  });
+  for (const name of files ?? slides.map(s => s.id)) writeFileSync(join(dir, name + ".webp"), "stub");
+  writeFileSync(join(covers, slug + ".webp"), "stub");
+  if (report !== null) writeFileSync(join(logs, slug + ".independent-inspection.json"),
+    typeof report === "string" ? report : JSON.stringify({
+      overallPass: true, slides, thumbnail: { verdict: "ok_with_warning" },
+      xSelection: selection, excludedFromX: excluded.map(id => ({ id, reason: "記事内専用" })), ...report,
+    }));
+  const plan = buildAttachmentPlan(slug, { attachSlides: true, leadWithThumbnail: true,
+    attachSlidesCount: 4, linkInReply: true, ...options }, TMP);
+  return { ...plan, names: plan.attach.map(f => basename(f, ".webp")) };
+}
+
+test("12/13: 選抜3図の前に検品済みサムネイルを戻し、選抜順を維持", () => {
+  const plan = inspectedPlan("dec13", ["slide01", "slide04", "slide05"], {
+    report: { thumbnail: { verdict: "ok", xPostScore: 0 } },
+  });
+  assert.deepEqual(plan.names, ["dec13", "slide01", "slide04", "slide05"]);
+  assert.equal(plan.variant, "images4+reply");
+  assert.equal(plan.holdReason, undefined);
+});
+
+test("12/11: 選抜2図なら適格な次点から補う。明示除外が残る場合は保留", () => {
+  const selected = ["slide01", "slide06"];
+  const overrides = { slide02: { textDensity: "high" }, slide05: { textDensity: "high" },
+    slide07: { standsAlone: false } };
+  const next = inspectedPlan("reserve", selected, { overrides });
+  assert.deepEqual(next.names, ["reserve", ...selected, "slide08"]);
+  const held = inspectedPlan("excluded", selected, { overrides, excluded: ["slide03", "slide04", "slide08"] });
+  assert.deepEqual(held.names, ["excluded", ...selected]);
+  assert.match(held.holdReason, /expected=4;actual=3/);
+});
+
+test("選抜・補充・返信すべてで不適格な図を使わない", () => {
+  const plan = inspectedPlan("reject", ["thumbnail", "slide01", "slide04", "slide08"], {
+    excluded: ["slide08"], options: { threadAllSlides: true }, overrides: {
+      slide01: { verdict: "needs_revision" }, slide02: { textDensity: "high" },
+      slide03: { standsAlone: false }, slide04: { numbersAccurate: false },
+      slide05: { xPostScore: 0 }, slide06: { numbersAccurate: undefined },
+    },
+  });
+  assert.deepEqual(plan.names, ["reject", "slide07"]);
+  assert.deepEqual(plan.threadBatches, []);
+});
+
+test("別名の重複、実体欠落、曖昧な前方一致を数えず、設定枚数を超えない", () => {
+  const plan = inspectedPlan("suffix", ["slide01", "slide01-a", "slide02", "slide03", "slide04"], {
+    files: ["slide01-a", "slide02-a", "slide02-b", "slide04", "slide05"],
+    options: { attachSlidesCount: 3, threadAllSlides: true },
+  });
+  assert.deepEqual(plan.names, ["suffix", "slide01-a", "slide04"]);
+  assert.deepEqual(plan.threadBatches.flat().map(f => basename(f)), ["slide05.webp"]);
+});
+
+test("サムネ先頭運用で検品不備・空選抜・表紙不合格をファイル順で埋めない", () => {
+  for (const [i, report] of [null, "{", { overallPass: false }, { slug: "other" },
+    { xSelection: [] }, { thumbnail: { verdict: "needs_revision" } },
+    { excludedFromX: [{ id: "thumbnail" }] }].entries()) {
+    const plan = inspectedPlan("blocked" + i, ["slide01", "slide02", "slide03", "slide04"], { report });
+    assert.deepEqual(plan.attach, []);
+    assert.ok(plan.holdReason);
+  }
 });
 
 test.after(() => {

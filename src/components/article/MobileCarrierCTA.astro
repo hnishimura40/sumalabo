@@ -12,7 +12,7 @@ const href = entry.affiliateHref || entry.officialHref;
 const sponsored = Boolean(entry.affiliateHref);
 ---
 
-<aside class="mobile-carrier-cta article-wide-block">
+<aside data-carrier={carrier} class="mobile-carrier-cta article-wide-block">
   <p class="mobile-carrier-cta__title">{entry.label}の最新料金を確認</p>
   <p class="mobile-carrier-cta__description">{description}</p>
   <a
