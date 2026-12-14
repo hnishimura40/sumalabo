@@ -76,3 +76,18 @@ GOの公式料金案内では、**AI予約手配料は370〜980円**。地域や
 ## 後続工程で使う判断材料
 
 「1時間後に出たい」場面なら、希望時刻を入れて先に手配を頼める。その場で乗りたいなら通常配車が対応する。時刻に余裕がない移動では、予約受付後も車が決まらない可能性が判断に関わる。費用を判断する箇所は、乗車地点と日時を入力した後の「料金詳細」。見出しで13位を断定するには、採用時点の元データとの照合が必要。 [GO「AI予約」](https://go.goinc.jp/service/ai-reservation)、[GO「AI予約の手配料金について」](https://support.go.goinc.jp/hc/ja/articles/25883297185561)
+
+## 2026年12月14日改稿
+
+AI予約の手配開始目安は希望の約15分前。通常のタクシー配車が対象。手配料とキャンセル料は別。再手配の公式案内が異なるため、両方を併記し、利用中のアプリの状況を確かめる。所要時間は仮定。
+
+2026年12月14日にGOの公式案内を確認しました。
+
+- [AI予約の仕組みと利用条件](https://go.goinc.jp/service/ai-reservation) ／ [GOの技術解説](https://techblog.goinc.jp/entry/2023/03/01/090000)
+- [通常配車の操作](https://support.go.goinc.jp/hc/ja/articles/25883259640601) ／ [AI予約の操作](https://support.go.goinc.jp/hc/ja/articles/25883288265369)
+- [料金一覧](https://go.goinc.jp/price) ／ [予約手配料がかからない条件](https://support.go.goinc.jp/hc/ja/articles/25883297185561)
+- [AI予約の取り消し](https://support.go.goinc.jp/hc/ja/articles/25883297331225) ／ [キャンセルポリシー](https://go.goinc.jp/cancel_policy)
+
+画像利用の確認先　https://goinc.jp/news/
+
+発表や案内ページにある画像について、この媒体で転載できる条件を確認できなかった。既存の自社図解と今回作成した表を使用。
