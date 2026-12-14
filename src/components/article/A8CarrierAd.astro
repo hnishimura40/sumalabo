@@ -1,0 +1,17 @@
+---
+import { mobileCarrierLinks, type MobileCarrierKey } from "../../data/mobileCarrierLinks";
+
+interface Props {
+  carrier: MobileCarrierKey;
+}
+
+// すまラボ用のA8配布素材（2026-12-14）。説明・広告表示は素材の外側に置く。
+const entry = mobileCarrierLinks[Astro.props.carrier];
+if (entry.network !== "A8" || !entry.affiliateHref) {
+  throw new Error("A8の回線広告が未設定です");
+}
+// a8mat 内の + を維持するため、発行されたクエリをそのまま使う。
+const pixel = 'https://' + entry.pixelHost + '/0.gif' + new URL(entry.affiliateHref).search;
+---
+<a href={entry.affiliateHref} rel="nofollow">{entry.adText}</a>
+<img border="0" width="1" height="1" src={pixel} alt="">
