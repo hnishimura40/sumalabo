@@ -2,6 +2,7 @@
 import "../../styles/mobile-reader.css";
 import "../../styles/plan-overview.css";
 import "../../styles/guide-sections.css";
+import "../../styles/phone-offers.css";
 import GuideIcon from "./GuideIcon.astro";
 ---
 <template id="carrier-icons">
@@ -82,7 +83,7 @@ import GuideIcon from "./GuideIcon.astro";
       }
       applySaved?.();
       const count = rows.filter(row => !row.hidden).length;
-      if (status) status.textContent = `${count}件を表示`;
+      if (status) status.textContent = count + (status.closest(".guide-lead") ? "件" : "件を表示");
       if (empty) empty.hidden = count > 0;
     };
 
