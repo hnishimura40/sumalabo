@@ -13,6 +13,7 @@ import AiIntroSeries from "../components/AiIntroSeries.astro";
 import SameCategoryLatest from "../components/SameCategoryLatest.astro";
 import ComparisonColumnLinks from "../components/article/ComparisonColumnLinks.astro";
 import GuideIcon from "../components/article/GuideIcon.astro";
+import GuideTools from "../components/article/GuideTools.astro";
 import MobileCampaignPresentation from "../components/article/MobileCampaignPresentation.astro";
 import ArticleReadingFlow from "../components/article/ArticleReadingFlow.astro";
 import ArticleVideo from "../components/video/ArticleVideo.astro";
@@ -71,6 +72,18 @@ const isReturnPriceWatch = article.slug === "iphone-18-pro-return-price-watch";
 const isAgentEditorial = article.slug === "ai-agent-guide";
 const isGithubEditorial = article.slug === "github-ai-guide";
 const isAssistantEditorial = article.slug === "always-on-ai-assistant-guide";
+const hasGuideReader = isSimIntro || isMnpGuide || isReturnPriceWatch || [
+  "202611-automattic-spacefast-chatgpt-claude",
+  "202611-spacefast-cli-hands-on",
+  "202611-data-breach-ai-security",
+  "202611-personal-data-leak-protection",
+  "power-bank-comparison",
+  "usb-c-charger-comparison",
+  "power-bank-recall-check",
+  "iphone-vs-android",
+  "smartphone-under-30000-guide",
+  "used-smartphone-guide",
+].includes(article.slug);
 const isGuideEditorial = isAgentEditorial || isGithubEditorial || isAssistantEditorial;
 // 記事に埋め込む動画は src/data/videos.ts の articles で決める。
 const articleVideo = videoForArticle(article.slug);
@@ -209,7 +222,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
   <script type="application/ld+json" set:html={inlineJson(articleSchema)} />
   <script type="application/ld+json" set:html={inlineJson(breadcrumbSchema)} />
   <ArticleReadingFlow enabled prose={article.slug !== "202611-spacefast-cli-hands-on"}>
-  <article class:list={["article-shell", `article-shell--${article.type}`, {"mobile-guide":isSimIntro || isEditorialGuide, "sim-intro":isSimIntro, "article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
+  <article class:list={["article-shell", `article-shell--${article.type}`, {"reading-guide":hasGuideReader, "mobile-guide":isSimIntro || isEditorialGuide, "sim-intro":isSimIntro, "article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
     {!isGithubEditorial && !isAssistantEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">{siteConfig.siteName}</a>
       <span aria-hidden="true">›</span>
@@ -308,7 +321,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     </div>}
 
     {sectionLinks.length > 0 && <nav class="article-section-links" aria-label="記事内の案内" data-pagefind-ignore="all">
-      {sectionLinks.map((link, i) => <a href={link.href}>{isCampaignGuide && <GuideIcon icon={["signal","wallet","gift","list"][i]}/>}{isCampaignGuide && i === 2 ? <span class="guide-jump-label">キャンペーン<wbr />を比べる</span> : link.text}<span aria-hidden="true">↓</span></a>)}
+      {sectionLinks.map((link, i) => <a href={link.href}>{(isCampaignGuide || hasGuideReader) && <GuideIcon icon={(isMnpGuide ? ["list","phone","coins"] : isReturnPriceWatch ? ["phone","wallet","calendar","list","coins"] : isSimIntro ? ["signal","gift","list","family"] : ["signal","wallet","gift","list"])[i]}/>}{isCampaignGuide && i === 2 ? <span class="guide-jump-label">キャンペーン<wbr />を比べる</span> : link.text}<span aria-hidden="true">↓</span></a>)}
     </nav>}
 
     {
@@ -366,6 +379,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     }
 
     {/* サイト内検索の索引対象は h1 とこの本文だけ（data-pagefind-body）。それ以外は自動的に除外される */}
+    {hasGuideReader && <GuideTools />}
     <div class="article-content" data-article-slug={article.slug} data-pagefind-body>
       <span hidden data-pagefind-meta={`title:${article.title}`}></span>
       <span hidden data-pagefind-meta={`updated:${article.updated}`}></span>
