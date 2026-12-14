@@ -1,6 +1,7 @@
 ---
 import "../../styles/mobile-reader.css";
 import "../../styles/plan-overview.css";
+import "../../styles/guide-sections.css";
 import GuideIcon from "./GuideIcon.astro";
 ---
 <template id="carrier-icons">
@@ -25,6 +26,7 @@ import GuideIcon from "./GuideIcon.astro";
   </div>
 </dialog>
 <script>
+  import { themeGuide } from "./guideSections";
   import { createReader } from "./mobileReader";
   import { setupPlans } from "./planPicker";
   import { setupOffers } from "./offerReader";
@@ -94,13 +96,14 @@ import GuideIcon from "./GuideIcon.astro";
     carrier?.addEventListener("change", update);
     if (filters) filters.hidden = false;
 
-    for (const header of document.querySelectorAll<HTMLElement>(".campaign-reader-checks section:last-child h3, .offer-faq h3")) {
+    for (const header of document.querySelectorAll<HTMLElement>(".campaign-reader-checks h3, .offer-faq h3")) {
       const answer = header.nextElementSibling;
       if (!answer?.matches("p")) continue;
       const details = document.createElement("details");
       const summary = document.createElement("summary");
       details.className = "reader-faq";
-      details.open = !matchMedia("(max-width: 767px)").matches || location.hash === "#" + encodeURIComponent(header.id);
+      const check = header.closest(".campaign-reader-checks section:first-child");
+      details.open = !!(check && check.querySelectorAll("details").length < 2) || !matchMedia("(max-width: 767px)").matches || location.hash === "#" + encodeURIComponent(header.id);
       details.id = header.id;
       summary.append(...header.childNodes);
       header.replaceWith(details);
@@ -114,6 +117,7 @@ import GuideIcon from "./GuideIcon.astro";
         buttons[0].click();
       });
       update();
+      themeGuide(section.closest<HTMLElement>(".article-shell")!);
     }
   }
 </script>

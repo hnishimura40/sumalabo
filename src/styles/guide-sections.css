@@ -1,0 +1,183 @@
+/* The same chapter accents work in the article, the index and the full-screen reader. */
+:is(.reading-guide,.compact-plans) {
+  --mint: #006b60; --mint-bg:#e9faf4;
+  --blue: #075db9; --blue-bg:#eaf5ff;
+  --gold: #825000; --gold-bg:#fff8e5;
+  --violet: #7139a3; --violet-bg:#f7f1ff;
+  --caution: #a23d00; --caution-bg: #ffedda;
+  --accent:var(--mint); --wash:var(--mint-bg);
+}
+html.dark :is(.reading-guide,.compact-plans) {
+  --mint: #70f4dd; --mint-bg:#0e292c;
+  --blue: #80d7ff; --blue-bg:#10263e;
+  --gold: #ffdc64; --gold-bg:#29251d;
+  --violet: #ddaeff; --violet-bg:#241f33;
+  --caution:#ffb35b; --caution-bg:#412b1b;
+}
+:is(.reading-guide,.compact-plans) {
+  & [data-tone=mint] {--accent:var(--mint); --wash:var(--mint-bg)}
+  & [data-tone=blue] {--accent:var(--blue); --wash:var(--blue-bg)}
+  & [data-tone=gold] {--accent:var(--gold); --wash:var(--gold-bg)}
+  & [data-tone=violet] {--accent:var(--violet); --wash:var(--violet-bg)}
+  & [data-tone] {
+    --guide-accent:var(--accent); --guide-wash:var(--wash);
+    --gr-link:var(--accent); --gr-soft:var(--wash)
+  }
+  & .article-content .guide-key {
+    font-weight:750;color:inherit;background:color-mix(in srgb,var(--accent) 18%,transparent);
+    padding:.02em .1em; border-radius:.16em; box-decoration-break:clone; -webkit-box-decoration-break:clone
+  }
+  & .article-content .guide-warning {
+    color:var(--caution); background:var(--caution-bg); border-radius:.25rem; padding:.06rem .22rem;
+    font-weight:750; box-decoration-break:clone; -webkit-box-decoration-break:clone
+  }
+  & .guide-warning::before {content:"⚠︎ ";font-family:system-ui,sans-serif}
+}
+main .article-shell:is(.reading-guide,.compact-plans) {
+  & .article-content .feature-section[data-tone] p > strong:only-of-type {color:var(--accent)}
+  & .article-content h2.chapter-heading {
+    color:var(--fg); text-shadow:none; border-inline-start:4px solid var(--accent);
+    padding-inline-start:.58em
+  }
+  & .article-content :is(h2.chapter-heading[data-tone],.feature-section[data-tone],.article-slide-section[data-tone],.guide-lead[data-tone],.offer-faq[data-tone],.watch-device-notes[data-tone]) {
+    background:var(--wash);border-top:3px solid var(--accent);
+  }
+  & .article-content h2.chapter-heading[data-tone] {
+    padding:.68em .6em; border-inline-start:0; margin-bottom:.65em;
+  }
+  & .article-content :is(.feature-section,.article-slide-section,.offer-faq)[data-tone] {
+    padding:clamp(.72rem,2.5vw,1.6rem); margin-block:1.25rem; border-radius:.3rem
+  }
+  & .article-content .feature-section[data-tone] > h2 {margin-top:0; border:0}
+  & .article-content .feature-section[data-tone]::before {border-color:var(--accent)}
+  & .article-content .point-grid[data-tone] > :first-child {border-color:var(--accent)}
+  & .article-content .gr-simple[data-tone] tbody tr:nth-child(even) > td {background-color:var(--wash)}
+  & .article-content .gr-simple[data-tone] tbody tr > :first-child {color:var(--accent)}
+  & .article-content .gr-panel[data-tone] {border-top:3px solid var(--accent)}
+  & .article-content .bill-example[data-tone] {background:var(--wash);padding-inline:.9rem}
+  & .article-section-links a[data-tone] svg {color:var(--accent)}
+  & .gr-index .gr-list button[data-tone] > span:first-child {color:var(--accent);background:var(--wash)}
+}
+main .article-shell.mobile-guide.compact-plans {
+  & #plan-menu {
+    position:sticky;top:var(--tabs-top,0px);z-index:12;background:var(--bg-elev);
+    isolation:isolate; box-shadow:0 4px 8px #0000000a;
+  }
+  & .article-section-links a[data-tone]:nth-child(n) {text-decoration:none}
+  & .article-section-links a[data-tone][aria-current]:nth-child(n) {
+    color:var(--accent); border-bottom-color:var(--accent)
+  }
+  & .article-content :is([id],.sim-guide,.mobile-campaigns,.campaign-reader-checks) {
+    scroll-margin-top:var(--tabs-offset,10rem);
+  }
+  & .article-content :is(.sim-guide,.mobile-campaigns,.campaign-reader-checks)[data-tone] {
+    background-color:var(--wash); color:var(--fg);
+    padding:clamp(.5rem,1.25vw,1.2rem);
+    --subtle:color-mix(in srgb,var(--accent) 27%,var(--wash));
+  }
+  & .article-content .sim-guide {
+    --sim-price:var(--accent); --sim-selected:var(--accent);
+    --guide-rule:color-mix(in srgb,var(--accent) 32%,var(--wash));
+    --sim-on-selected:white;
+  }
+  & .sim-guide .sim-hero h2 {margin-top:.4rem}
+  & .sim-guide .sim-heading h3 {border-left:.2em solid var(--accent);padding-left:.48em}
+  & .sim-guide .sim-presets [aria-pressed=true], & .sim-guide .sim-more.is-active {
+    color:var(--sim-on-selected);background:var(--accent);border-color:var(--accent);
+  }
+  & .sim-guide .plan-row:nth-child(even) {background:color-mix(in srgb,var(--accent) 4%,transparent)}
+  & .sim-guide .plan-row:hover {background:color-mix(in srgb,var(--accent) 11%,transparent)}
+  & .sim-guide .upfront .plan-row strong.guide-warning {line-height:1.8;color:var(--caution)}
+  & .campaign-reader-checks .guide-warning {display:inline-block;max-width:100%}
+  & .sim-guide .upfront .plan-row .guide-warning {display:inline-block;max-width:100%}
+  & .sim-guide .upfront .plan-row > span:last-child {text-wrap:pretty}
+  & .sim-guide .upfront .plan-row strong.guide-warning {font-size:clamp(.77rem,3.65vw,.9rem)}
+  & .sim-guide .upfront .plan-row {gap:.45rem;grid-template-columns:minmax(6rem,1fr) minmax(0,2fr) .5rem}
+  & .sim-guide .upfront small {font-size:clamp(.73rem,3.4vw,.83rem)}
+  & #campaign-switch-checklist {border:0; padding:0; text-wrap:pretty; scroll-margin-top:calc(var(--tabs-offset) + .9rem)}
+  & #mobile-campaigns {scroll-margin-top:calc(var(--tabs-offset) + 2.3rem)}
+  & #campaign-switch-checklist + .plan-back, & #mobile-campaigns + .plan-back {font-size:.82rem;padding-block:.35rem}
+  & .article-content .campaign-reader-checks section:first-child .reader-faq p {margin-top:.2rem;margin-bottom:.6rem}
+  & .sim-guide .plan-actions {margin:0}
+  & .article-content :is(.mobile-campaigns,.campaign-reader-checks)[data-tone] {
+    margin-block:1.4rem 1rem;border-top:3px solid var(--accent)
+  }
+  & .mobile-campaigns .guide-lead {
+    margin-top:0;background:none;min-height:0;padding-block:.45rem;gap:.5rem;
+    border:none;
+  }
+  & .mobile-campaigns .guide-lead::before {display:none}
+  & .mobile-campaigns .guide-lead h2, & .campaign-reader-checks h2 {
+    margin:0; color:var(--fg); background:none; line-height:1.4; border:0; padding:0;
+  }
+  & .mobile-campaigns .guide-lead h2 svg, & .campaign-reader-checks h2 svg {
+    color:var(--accent);width:1.2em;height:1.2em;margin-right:.35rem;
+  }
+  & .mobile-campaigns .campaign-filters {background:transparent;border-color:var(--subtle)}
+  & .mobile-campaigns .campaign-options button {background:none;border-color:var(--guide-rule)}
+  & .mobile-campaigns :is(.campaign-options button[aria-pressed=true],.offer-link) {
+    background:#ffde60;color:#241e0a;border-color:#98770c;text-decoration:none
+  }
+  & .mobile-campaigns .campaign-table tbody tr {border-color:var(--subtle)}
+  & .mobile-campaigns .campaign-table tbody tr > .guide-focus strong {color:var(--accent)}
+  & .mobile-campaigns .campaign-table tbody td:nth-child(5)::before {color:var(--caution)}
+  & .mobile-campaigns .reader-saved[aria-pressed=true] {border-color:var(--accent)}
+  & .article-content .campaign-reader-checks section:first-child .reader-faq {
+    padding-block:.64rem; border-color:var(--subtle)
+  }
+  & .article-content .campaign-reader-checks section:first-child .reader-faq summary {padding-block:.42rem}
+  & .article-content .campaign-reader-checks section:first-child .reader-faq summary::before,
+  & .article-content .campaign-reader-checks section:first-child .reader-faq p::before {display:none}
+  & .article-content .campaign-reader-checks section:first-child .reader-faq summary::after {content:"⌄"}
+  & .article-content .campaign-reader-checks section:first-child .reader-faq[open] summary::after {content:"⌃"}
+  & .article-content .campaign-reader-checks section:first-child .reader-faq p {padding-left:0;line-height:1.8}
+  & .article-content .campaign-reader-checks section:first-child summary .article-reading-text::first-letter {color:var(--accent)}
+  & .article-content .mobile-carrier-cta[data-tone] {background:var(--wash);padding-inline:1rem}
+}
+html.dark main .article-shell.mobile-guide.compact-plans .sim-guide {--sim-on-selected:#06212b}
+@media (max-width:959px) {
+  main .article-shell.mobile-guide.compact-plans {
+    & .article-section-links a[data-tone]:nth-child(n) {padding:.55rem 0 .4rem}
+    & .sim-guide .sim-hero h2 {margin-top:.36rem}
+
+      & .mobile-campaigns .campaign-table tbody tr td.guide-focus strong {font-size:clamp(1rem,4.9vw,1.2rem)}
+    & .mobile-campaigns .campaign-table tbody td:nth-child(5)::before {content:"⚠︎ 申込期限　"}
+    & #mobile-campaigns {
+    font-size:clamp(1.01rem,4.75vw,1.5rem);max-width:80%;text-wrap:pretty;
+    background:none; letter-spacing:-.04em;
+  }
+  & .mobile-campaigns .guide-lead::after {width:21%;top:.8rem}
+  & .mobile-campaigns .guide-lead {padding-inline:0}
+  & #campaign-switch-checklist {font-size:clamp(1.04rem,5vw,1.45rem)}
+  & .article-content .mobile-campaigns .campaign-table tbody tr > :is(th,td) {background:transparent}
+  & .article-content .mobile-campaigns .campaign-table tbody tr {background:var(--wash)}
+  & .article-content .mobile-campaigns .campaign-table tbody tr .offer-link {background:#ffde60;color:#211c0e}
+  & .article-content .mobile-campaigns .campaign-table tbody tr td.guide-focus strong {text-wrap:wrap;display:block}
+  & .article-content .mobile-campaigns .campaign-table tbody tr .guide-focus .article-reading-text {word-break:keep-all}
+  & .article-content .mobile-campaigns .campaign-table tbody tr > td:nth-child(5) {font-weight:700}
+  & .article-content .mobile-campaigns .campaign-filters {padding:.38rem 0;gap:.48rem;border:none}
+  & .article-content .mobile-campaigns .guide-lead p {font-size:.9rem}
+  & .article-content .mobile-campaigns .guide-lead > span {font-size:.76rem}
+  & .article-content .mobile-campaigns .guide-lead {gap:.32rem}
+  & .sim-guide .sim-heading {margin-top:.9rem}
+  & .sim-guide .sim-hero h2 {margin-bottom:.55rem}
+  }
+}
+@media(max-height:520px) {
+  main .article-shell.mobile-guide.compact-plans .article-section-links a:nth-child(n) {
+    flex-direction:row; min-height:44px; padding:.3rem .1rem;
+  }
+  main .article-shell.mobile-guide.compact-plans .article-section-links a svg {display:none}
+}
+
+/* Preserve the section cue when the list opens into the full-screen reader. */
+main .compact-plans #mobile-reader[data-mode=offers] {
+  --guide-accent:var(--gold);
+  --guide-wash:var(--gold-bg);
+  & .reader-heading {background:var(--gold-bg)}
+  & .reader-content .caution dt {color:var(--caution)}
+}
+main .compact-plans:has(.sim-guide[data-tone=blue]) #mobile-reader:not([data-mode=offers]) {
+  --guide-accent:var(--blue);
+  --guide-wash:var(--blue-bg);
+}

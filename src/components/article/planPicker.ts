@@ -1,5 +1,6 @@
 import { button, type Reader } from "./mobileReader";
 import { carrierName as name, carrierView, price, fee } from "./carrierView";
+import { followCampaign } from "./guideSections";
 import { compactIntro } from "./compactIntro";
 
 export function setupPlans(reader: Reader, guide: HTMLElement) {
@@ -7,6 +8,7 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
   const results = guide.querySelector<HTMLElement>("[data-sim-results]")!;
   const mobile = matchMedia("(max-width:959px)");
   const links = compactIntro(guide);
+  const track = followCampaign(guide.closest<HTMLElement>(".article-shell")!, guide, links);
   const shops = guide.querySelector(".sim-shop-filter")!;
   const status = guide.querySelector<HTMLElement>("[data-sim-status]")!;
   const amount = (c: HTMLElement) => Number(c.querySelector<HTMLElement>("[data-sim-tier][aria-current]")?.dataset.yen);
@@ -55,6 +57,9 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
     results.hidden = compact;
     overview.hidden = !compact;
     overview.classList.toggle("upfront", upfront);
+    guide.dataset.tone = upfront ? "blue" : "mint";
+    guide.querySelector<HTMLElement>(".monthly-label")!.hidden = upfront;
+    guide.querySelector<HTMLElement>(".fee-label")!.hidden = !upfront;
     more.hidden = !compact || list.length <= 4 || !mobile.matches;
     more.textContent = expanded ? "4社に戻す" : "残り"+Math.max(0,list.length-4)+"社を見る";
     more.setAttribute("aria-expanded", String(expanded));
@@ -72,7 +77,14 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
         value.append(base);
         if (suffix) {
           const note = document.createElement("small");
-          for (const part of suffix.split(/(（eSIM発行[\d,]+円）|[\d,.]+(?:〜[\d,.]+)?円|\d+回線目)/u)) {
+          // Preserve the qualification from the source even when the amount changes.
+          const exception = suffix.match(/^（(.+?累計)(\d+回線目から[\d,]+円)）$/u);
+          if (exception) {
+            const warning = document.createElement("strong");
+            warning.className = "guide-warning";
+            warning.textContent = exception[2];
+            note.append(warning, document.createElement("br"), exception[1].replace("で過去","・過去"));
+          } else for (const part of suffix.split(/(（eSIM発行[\d,]+円）|[\d,.]+(?:〜[\d,.]+)?円|\d+回線目)/u)) {
             const span = document.createElement("span");
             span.textContent = part;
             note.append(/^(?:\d|（eSIM)/.test(part) ? span : part);
@@ -98,17 +110,15 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
       star.hidden = list.length < 2;
       star.disabled = !added && chosen.length >= limit();
     });
-    links.slice(0,2).forEach((link,i) => {
-      if (i === Number(upfront)) link.setAttribute("aria-current","true");
-      else link.removeAttribute("aria-current");
-    });
+    track();
   }
   links.slice(0,2).forEach((link,i) => link.addEventListener("click", e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     upfront = i === 1;
     refresh();
-    if (link.getBoundingClientRect().top < 0) link.scrollIntoView({block:"center"});
+    if (guide.getBoundingClientRect().top < link.getBoundingClientRect().bottom - 5) guide.scrollIntoView({block:"start",behavior:"instant"});
+    track();
   }));
   const { navigation, heading, content, dialog } = reader;
   function compare(linked: boolean) {
