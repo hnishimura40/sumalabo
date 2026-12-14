@@ -176,6 +176,9 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   & :is(.article-section-links a,.editorial-opening li):nth-child(4) svg { color: var(--purple-icon); }
   & .comparison-intro { border: 0; }
   & .article-content .editorial-opening > div:first-child h2 { max-width: none; font-size: clamp(1.27rem,2.4vw,2.18rem); color: var(--fg); }
+  & .article-content .editorial-opening { margin-bottom: 0; padding-block: clamp(1rem, 1.8vw, 1.5rem); }
+  & .article-content .editorial-opening .summary ul { margin-block: 0; }
+  & .article-content .editorial-opening + .sim-guide { margin-top: clamp(1rem, 1.8vw, 1.5rem); }
   & .article-content .editorial-opening .summary-head { display: block; margin: 0; font-size: clamp(1.24rem,2vw,1.84rem); }
   & .article-content .editorial-opening li { position: relative; padding: .82rem 0 .82rem 3.2rem; margin: 0; font-size: 1rem; }
   & .article-content .editorial-opening li + li { border-top: 1px solid var(--subtle); }
@@ -200,11 +203,15 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   & .campaign-spending dt { border: 0; padding-top: 1rem; }
   & .campaign-spending svg { display: block; margin: auto auto .5rem; width: 2rem; height: 2rem; }
   & .campaign-spending dd { padding-top: 0; font-size: clamp(1.15rem,4.8vw,2rem); }
-  & .article-content .character-dialogue { display: block; background: none; border: none; border-bottom: 1px solid var(--subtle); border-radius: 0; box-shadow: none; padding: 1rem 0; max-width: 58rem; }
+  & .article-content .mobile-campaigns { margin-bottom: 0; }
+  & .mobile-campaigns .campaign-history { padding-top: 0; }
+  & .article-content .character-dialogue + h2 { margin-top: clamp(1rem, 1.8vw, 1.5rem); }
+  & .article-content .character-dialogue { display: block; margin: 0; background: none; border: none; border-bottom: 1px solid var(--subtle); border-radius: 0; box-shadow: none; padding: .35rem 0 1rem; max-width: 58rem; }
   & .character-dialogue > img { display: none; }
-  & .character-dialogue .dialogue-lines p { position: relative; margin: .5rem 0; padding-left: 5rem; min-height: 4.2rem; color: var(--fg); }
-  & .character-dialogue .dialogue-lines p::before { position: absolute; content: ""; top: 0; left: 0; width: 4rem; height: 4rem; background: url("/images/characters/himari_question_icon.webp") center/contain no-repeat; }
-  & .character-dialogue .dialogue-lines p + p::before { background-image: url("/images/characters/labomaru_normal_icon.webp"); }
+  & .character-dialogue .dialogue-lines { gap: 1rem; }
+  & .character-dialogue .dialogue-lines p { position: relative; margin: 0; padding-left: 5rem; min-height: 4.2rem; color: var(--fg); }
+  & .character-dialogue .dialogue-lines p::before { position: absolute; content: ""; top: 0; left: 0; width: 4rem; height: 4rem; background: url("/images/characters/faces/himari-curious-agent-guide.webp") center/contain no-repeat; }
+  & .character-dialogue .dialogue-lines p + p::before { background-image: url("/images/characters/faces/labo-point-agent-guide.webp"); }
   & .character-dialogue .dialogue-lines strong { background: none; color: var(--fg); padding: 0; font-size: 1.1rem; }
   & .article-content .mobile-carrier-cta { margin: 0; border: 0; border-bottom: 1px solid var(--subtle); border-radius: 0; box-shadow: none; background: none; padding: 1.2rem .4rem; text-align: left; }
   & .mobile-carrier-cta .mobile-carrier-cta__title { margin: 0; font-size: 1.23rem; }
@@ -258,7 +265,8 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
     & .article-section-links a:nth-child(odd) { border-left: 0; }
     & .article-section-links svg { width: 1.55em; }
     & .editorial-opening, & .campaign-reader-checks { grid-template-columns: 1fr; gap: 1.4rem; }
-    & .editorial-opening .summary { border: 0; border-top: 1px solid var(--subtle); padding: 1.5rem 0 0; }
+    & .article-content .editorial-opening { gap: 1rem; padding-bottom: 0; }
+    & .editorial-opening .summary { border: 0; border-top: 1px solid var(--subtle); padding: 0; }
     & .bill-example dl { display: block; }
     & .bill-example dl > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-block: .5rem; }
     & .bill-example dl > div + div::before { content: none; }
