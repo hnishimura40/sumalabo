@@ -17,6 +17,7 @@ import MobileCampaignPresentation from "../components/article/MobileCampaignPres
 import ArticleReadingFlow from "../components/article/ArticleReadingFlow.astro";
 import ArticleVideo from "../components/video/ArticleVideo.astro";
 import { videoForArticle } from "../data/videos";
+import { buildVideoSchema } from "../lib/video-schema";
 
 import { siteConfig } from "../config/site";
 import { getCategoryByName } from "../lib/categories";
@@ -84,7 +85,8 @@ const hasGuideReader = isSimIntro || isMnpGuide || isReturnPriceWatch || [
 ].includes(article.slug);
 const isGuideEditorial = isAgentEditorial || isGithubEditorial || isAssistantEditorial;
 // 記事に埋め込む動画は src/data/videos.ts の articles で決める。
-const articleVideo = videoForArticle(article.slug);
+const relatedVideo = videoForArticle(article.slug);
+const articleVideo = relatedVideo?.inlinePlayer || !renewal ? relatedVideo : undefined;
 const guideTitle = isGuideEditorial ? article.title.match(/^(.+？)\s*(.+)$/u) : null;
 const assistantTitle = isAssistantEditorial ? article.title.match(/^(.+？)\s*(アプリを閉じても働くAI)の(.+)$/u) : null;
 const guideSourceChecked = "2026-11-29";
@@ -186,6 +188,7 @@ const articleUrl = new URL(`/articles/${article.slug}/`, siteConfig.siteUrl).toS
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
+  ...(articleVideo ? { video: buildVideoSchema(articleVideo) } : {}),
   headline: article.title,
   description: article.description,
   datePublished,
@@ -293,7 +296,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       </aside>
     )}
 
-    {articleVideo && !renewal && <ArticleVideo video={articleVideo} />}
+    {articleVideo && !articleVideo.inlinePlayer && <ArticleVideo video={articleVideo} />}
 
     {isAssistantEditorial && <nav class="assistant-jumps" aria-label="記事の目次" data-pagefind-ignore="all">
       <span class="assistant-jumps-label" aria-hidden="true">目次</span>

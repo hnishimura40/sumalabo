@@ -16,6 +16,7 @@ export const GET: APIRoute = () => {
     `    <loc>${escapeXml(child)}</loc>`,
     `    <lastmod>${new Date().toISOString()}</lastmod>`,
     "  </sitemap>",
+    `  <sitemap><loc>${escapeXml(siteConfig.siteUrl)}/video-sitemap.xml</loc></sitemap>`,
     "</sitemapindex>",
   ].join("\n");
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8" } });

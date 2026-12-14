@@ -2,7 +2,7 @@
 // 記事の中の動画埋め込み（旧 SpacefastVideo）。動画は src/data/videos.ts の一覧から選ぶ。
 // 使い方: <ArticleVideo id="spacefast" /> か <ArticleVideo video={videoForArticle(slug)} />
 import type { SumalaboVideo } from "../../data/videos";
-import { getVideo } from "../../data/videos";
+import { getVideo, videoPath } from "../../data/videos";
 import VideoPlayer from "./VideoPlayer.astro";
 
 interface Props {
@@ -18,7 +18,7 @@ const srcset = video?.poster ? `${video.thumbnail} 640w, ${video.poster} 1280w` 
 {video && (
   <figure class="article-video" data-pagefind-ignore="all">
     <figcaption>
-      <strong>【動画】{video.title}</strong>
+      <strong><a href={videoPath(video)}>【動画】{video.title}</a></strong>
       {video.hasAdLinks && <span>この動画には広告リンクが含まれます</span>}
     </figcaption>
     <VideoPlayer video={video} srcset={srcset} sizes="(min-width: 800px) 760px, 100vw" />
