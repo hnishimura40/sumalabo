@@ -209,6 +209,7 @@
       ],
       "paths": [
         "/mobile/campaigns/",
+        "/mobile/service/netflix/",
         "/mobile/special/sim-paypay-point/"
       ],
       "resources": [

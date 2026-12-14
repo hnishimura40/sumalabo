@@ -11,10 +11,18 @@ const naturalKey = row => [row.device, row.capacityGb, row.offerId].join("/");
 const latest = new Map(catalog.observations.map(row => [naturalKey(row), row]));
 
 if (command === "check" && input) {
-  const urls = [...new Set([...latest.values()].flatMap(row => row.sources.map(source => source.url)))];
-  const hosts = [...new Set(urls.map(url => new URL(url).hostname))];
-  const fetched = await sweepOfficialSources(urls.map(url => ({ url, hosts })));
-  const results = fetched.map(result => ({ ...result, outcome: result.transport === "ok" ? "fetched" : "unconfirmed" }));
+  // Keep each source tied to the offers which actually cite it. A redirect
+  // to a different retailer is not evidence for the original store.
+  const targets = new Map();
+  for (const [key,row] of latest) {
+    for (const {url} of row.sources) {
+      if (!targets.has(url)) targets.set(url, new Set());
+      targets.get(url).add(key);
+    }
+  }
+  const fetched = await sweepOfficialSources([...targets.keys()].map(url => ({ url, hosts: [new URL(url).hostname] })));
+  const results = fetched.map(result => ({ ...result, offers: [...targets.get(result.address)],
+    outcome: result.transport === "ok" ? "fetched" : "unconfirmed" }));
   await mkdir(dirname(input), { recursive: true });
   await writeFile(input, JSON.stringify({ checkedAt: new Date().toISOString(), results }, null, 2) + "\n", "utf8");
   console.log(JSON.stringify({ sources: results.length, unavailable: results.filter(row => row.outcome === "unconfirmed").length }));

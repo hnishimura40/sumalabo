@@ -85,8 +85,8 @@ export function compareObservations(previous,observations,now){
     if(!observation.ok){
       // Published offers require a retry even if nothing can be downloaded.
       for(const campaign of next.publishedCampaigns||[]){
-        if(campaign.status!=='active'||campaign.carrier!==observation.carrier||campaign.url!==observation.url)continue;
-        const id=hash('verification_failed:'+campaign.id+':'+observation.error).slice(0,24);
+        if(campaign.status!=='active'||campaign.carrier!==observation.carrier||canonicalUrl(campaign.url)!==observation.url)continue;
+        const id=hash('verification_failed:'+campaign.id+':'+observation.error+':'+(before?.observedAt||'initial')).slice(0,24);
         if(next.pending.some(e=>e.id===id)||next.completed.some(e=>e.id===id))continue;
         const event={id,kind:'verification_failed',carrier:observation.carrier,url:observation.url,title:campaign.title,detectedAt:now,status:'pending_review',error:observation.error};
         next.pending.push(event);changes.push(event);
@@ -96,7 +96,7 @@ export function compareObservations(previous,observations,now){
     const after={...observation,observedAt:now};
     if(!before || before.hash!==after.hash || JSON.stringify(before.links?.map(x=>x.url))!==JSON.stringify(after.links?.map(x=>x.url))){
       const kind=!before?(after.kind==='listing'?'initial_listing':'new_campaign_page'):(after.kind==='listing'?'listing_changed':'campaign_page_changed');
-      const id=hash(key+'\n'+(before?.hash||'initial')+'\n'+after.hash+'\n'+JSON.stringify(after.links)).slice(0,24);
+      const id=hash(key+'\n'+(before?.observedAt||'initial')+'\n'+(before?.hash||'initial')+'\n'+after.hash+'\n'+JSON.stringify(after.links)).slice(0,24);
       const event={id,kind,carrier:after.carrier,url:after.url,title:after.title,detectedAt:now,
         before:before?{hash:before.hash,text:before.text,observedAt:before.observedAt}:null,
         after:{hash:after.hash,text:after.text,observedAt:now},
@@ -128,10 +128,12 @@ export async function collectCampaigns(config,state={},fetchImpl=fetch){
       .filter(url=>!listingUrls.has(url));
     // Keep previously observed detail URLs even after removal from the index.
     const tracked=Object.values(state.pages||{}).filter(p=>p.carrier===carrier.id&&p.kind==='detail').map(p=>p.url);
-    const urls=[...new Set([...discovered,...tracked])].filter(url=>allowedUrl(url,carrier)&&!listingUrls.has(url));
+    const published=(state.publishedCampaigns||[]).filter(c=>c.status==="active"&&c.carrier===carrier.id).map(c=>canonicalUrl(c.url));
+    const outside=published.filter(url=>!allowedUrl(url,carrier));
+    const urls=[...new Set([...published,...discovered,...tracked])].filter(url=>allowedUrl(url,carrier)&&!listingUrls.has(url));
     const selected=urls.slice(0,config.maxDetailsPerCarrier);
     const primaryListing = group[0];
-    coverage.push({carrier:carrier.id,listingOk:group.every(r=>r.ok),found:urls.length,selected:selected.length,truncated:urls.length>selected.length,needsBrowser:group.some(r=>!r.ok)||!primaryListing?.links?.length||discovered.length<(carrier.minimumDetails||2)});
+    coverage.push({carrier:carrier.id,listingOk:group.every(r=>r.ok),found:urls.length,selected:selected.length,truncated:urls.length>selected.length,outside,needsBrowser:outside.length>0||group.some(r=>!r.ok)||!primaryListing?.links?.length||discovered.length<(carrier.minimumDetails||2)});
     for(const url of selected)jobs.push(async()=>({...await fetchPage(url,carrier,config,fetchImpl),carrier:carrier.id,kind:'detail'}));
   }
   observations.push(...await pool(jobs,config.concurrency));
@@ -160,7 +162,7 @@ export async function verifyPublicationReceipt(receipt,config,fetchImpl=fetch){
   if(!pr.ok || (await pr.json()).merged!==true)throw Error('pr_not_merged');
   const page=await fetchImpl(articleUrl,{signal:AbortSignal.timeout(config.timeoutMs)});
   if(page.status!==200 || !(await page.text()).includes(`data-campaign-version="${receipt.sectionVersion}"`))throw Error('published_version_not_visible');
-  const verify=await fetchImpl(`https://sumalabo.com/api/verify-publication?slug=${config.targetSlug}`,{signal:AbortSignal.timeout(config.timeoutMs)});
+  const verify=await fetchImpl(`https://sumalabo.com/api/verify-publication?slug=${config.targetSlug}&strict=1`,{signal:AbortSignal.timeout(config.timeoutMs)});
   if(!verify.ok || (await verify.json()).status!=='published')throw Error('strict_verification_failed');
 }
 function atomicWrite(file,value){const temp=file+'.tmp';fs.writeFileSync(temp,JSON.stringify(value,null,2)+'\n');fs.renameSync(temp,file);}
@@ -193,7 +195,8 @@ export async function main(argv=process.argv.slice(2)){
     const compared=compareObservations(state,observations,now);
     const failures=observations.filter(o=>!o.ok).map(({carrier,url,status,error,via,fallbackFrom})=>({carrier,url,status,error,via,fallbackFrom}));
     const recovered=observations.filter(o=>o.ok&&o.fallbackFrom).map(({carrier,url,via,fallbackFrom})=>({carrier,url,via,fallbackFrom}));
-    const report={at:now,coverage,failures,recovered,newChanges:compared.changes.map(({id,kind,carrier,url,title})=>({id,kind,carrier,url,title})),pending:compared.state.pending.length};
+    const required=coverage.filter(c=>c.truncated||c.needsBrowser).map(c=>c.carrier);
+    const report={at:now,acquisition:failures.length||required.length?'partial':'complete',requiresSupplement:required,coverage,failures,recovered,newChanges:compared.changes.map(({id,kind,carrier,url,title})=>({id,kind,carrier,url,title})),pending:compared.state.pending.length};
     atomicWrite(file,compared.state);atomicWrite(path.join(dir,'latest-check.json'),report);
     console.log(JSON.stringify(report));
     if(failures.length||coverage.some(c=>c.truncated||c.needsBrowser))process.exitCode=2;

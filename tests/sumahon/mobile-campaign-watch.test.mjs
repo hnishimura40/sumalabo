@@ -115,7 +115,7 @@ test('完了前にPR実マージ・公開本文のバージョン・strict verif
   const c={...cfg,targetSlug:'mobile-plan-cost-comparison'};
   const receipt={outcome:'published',articleUrl:'https://sumalabo.com/articles/mobile-plan-cost-comparison/',prUrl:'https://github.com/hnishimura40/sumalabo/pull/1',sectionVersion:'a'.repeat(24)};
   const fetcher=async url=>url.includes('api.github')?Response.json({merged:true}):url.includes('verify-publication')?Response.json({status:'published'}):new Response('<section data-campaign-version="'+receipt.sectionVersion+'">');
-  await verifyPublicationReceipt(receipt,c,fetcher);
+  await verifyPublicationReceipt(receipt,c,async url=>{if(url.includes('verify-publication'))assert.equal(new URL(url).searchParams.get('strict'),'1');return fetcher(url);});
   await assert.rejects(()=>verifyPublicationReceipt(receipt,c,async url=>url.includes('api.github')?Response.json({merged:false}):fetcher(url)));
   await assert.rejects(()=>verifyPublicationReceipt(receipt,c,async url=>url.includes('/articles/')?new Response('old content'):fetcher(url)));
 });
@@ -188,4 +188,30 @@ test('applyが承認済みでも不完全な入力で既存記事を変更しな
   const result=spawnSync(process.execPath,[command,'not-used.json','--apply'],{encoding:'utf8',windowsHide:true});
   assert.notEqual(result.status,0);assert.match(result.stderr,/ENOENT/);assert.doesNotMatch(result.stderr,/publication_authorization_required/);
   assert.equal(readFileSync(article,'utf8'),before);
+});
+
+test('掲載中の特典を一覧から消えても優先し、ページ内リンクを正規化する',async()=>{
+  const url=page().url;
+  const publishedCampaigns=[{...campaign(),url:url+'#detail'}];
+  const seen=[];
+  const result=await collectCampaigns({...cfg,maxDetailsPerCarrier:1},{publishedCampaigns},async address=>{
+    seen.push(address);
+    return new Response('<main>月末までに新規申し込みと開通を確認すること。<a href="/campaign/b/">別の対象特典</a></main>',{headers:{'content-type':'text/html'}});
+  });
+  assert.ok(seen.includes(url));
+  assert.equal(result.coverage[0].truncated,true);
+  const failed={carrier:'sample',url,ok:false,error:'offline'};
+  const first=compareObservations({...initial,publishedCampaigns},[failed],now);
+  assert.equal(first.changes[0].kind,'verification_failed');
+  assert.equal(compareObservations(first.state,[failed],now).changes.length,0);
+});
+
+test('一度完了した同じ値への変化も、復帰を挟んだら再確認する',()=>{
+  const a=compareObservations(initial,[page('A')],now);
+  const b=compareObservations(a.state,[page('B')],'2026-11-04T00:00:00Z');
+  const done=acknowledge(b.state,{outcome:'no_material_change',reason:'表示順のみ',eventIds:[b.changes[0].id]},now);
+  const back=compareObservations(done,[page('A')],'2026-11-05T00:00:00Z');
+  const again=compareObservations(back.state,[page('B')],'2026-11-06T00:00:00Z');
+  assert.equal(again.changes.length,1);
+  assert.notEqual(again.changes[0].id,b.changes[0].id);
 });
