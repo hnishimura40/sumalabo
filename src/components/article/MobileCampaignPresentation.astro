@@ -1,6 +1,11 @@
 ---
 import "../../styles/mobile-reader.css";
+import "../../styles/plan-overview.css";
+import GuideIcon from "./GuideIcon.astro";
 ---
+<template id="carrier-icons">
+  {["coins","phone","wallet","person"].map(icon => <span class={icon}><GuideIcon icon={icon}/></span>)}
+</template>
 <dialog id="mobile-reader" aria-labelledby="reader-title" data-pagefind-ignore="all">
   <div class="reader-bar">
     <button type="button" data-close>× 一覧に戻る</button>
