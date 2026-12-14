@@ -2,7 +2,7 @@
 import { mobileSimPlans as carriers } from "../../../data/mobile-sim-plans.mjs";
 
 const usageOptions = [1, 3, 5, 7, 10, 15, 20, 30, 35, 40, 50, 60, 120];
-const quickUsage = [3, 5, 10, 20, 30];
+const quickUsage = [3, 5, 10, 20];
 const defaultUsage = 5;
 type Plan = (typeof carriers)[number]["plans"][number];
 const displayDate = (date: string) => new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", dateStyle: "long" }).format(new Date(date));
@@ -13,7 +13,7 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
 
 <section class="sim-guide" aria-labelledby="plan-diagnosis">
   <header class="sim-hero">
-    <h2 id="plan-diagnosis">使う<span>データ量</span>で回線を選ぶ</h2>
+    <h2 id="plan-diagnosis">毎月どれくらい使う？</h2>
     <p>携帯会社のアプリで直近3カ月の使用量を調べ、普段よく使う月のデータ量に近い数字を選んでください。</p>
   </header>
 
@@ -31,12 +31,12 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
     </div>
     <label class="sim-shop-filter">
       <input type="checkbox" role="switch" data-sim-shop />
-      契約後の手続きを店舗で相談できる回線を表示
+      契約後も店舗で相談できる回線のみ
     </label>
   </div>
 
   <div class="sim-heading">
-    <h3 id="campaign-normal-fees"><span data-sim-question>{defaultUsage}GB</span>使うと、いくら？</h3>
+    <h3 id="campaign-normal-fees"><span data-sim-question>{defaultUsage}GB</span>使う場合</h3>
     <p class="sim-status" role="status" data-sim-status>{carriers.length}社の通常料金と初期費用</p>
   </div>
   <p class="sim-basis" id="sim-basis">通話できるSIMを1回線契約する場合の税込料金です。期間限定の特典、家族・固定回線・カードによる割引、別料金の通話・補償などは含みません。povoは30日間で使える3・5・30GBの購入額を載せています。</p>
@@ -63,7 +63,7 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
             <span class="sim-key">料金内訳</span>
             <div class="sim-tiers">
               {carrier.plans.map(item => (
-                <div data-sim-tier data-capacity={item[0]} aria-current={item === plan ? "true" : undefined}>
+                <div data-sim-tier data-capacity={item[0]} data-yen={item[1]} aria-current={item === plan ? "true" : undefined}>
                   <span data-tier-label>{planText(item)}</span>
                   <span><span data-tier-price>{priceText(item[1])}</span>／{period}</span>
                 </div>
@@ -141,10 +141,10 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
       const selected = usage.selectedOptions[0].text;
       const usageDescription = usage.value === "unlimited" ? "120GB超" : selected;
       question.textContent = usageDescription;
-      guide.dispatchEvent(new Event("plans-updated"));
       status.textContent = count
-        ? `${usageDescription}で比較　${count}社の通常料金と初期費用`
+        ? `${count}社・税込`
         : `${selected}と店舗の条件に合う回線はありません。データ量や店舗の条件を変更してください。`;
+      guide.dispatchEvent(new Event("plans-updated"));
     }
     usage.addEventListener("change", updateResults);
     shop.addEventListener("change", updateResults);

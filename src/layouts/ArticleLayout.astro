@@ -152,10 +152,10 @@ const sectionLinks = isSimIntro ? headings.filter(h => h.depth === 2).flatMap(h 
   { href: "#return-scratches", text: "返却の査定" },
   { href: "#return-buy-timing", text: "買い時" },
 ] : isCampaignGuide ? [
-  { href: "#plan-diagnosis", text: "データ量から回線を探す" },
-  { href: "#campaign-normal-fees", text: "通常料金・初期費用" },
-  { href: "#mobile-campaigns", text: "キャンペーンを比べる" },
-  { href: "#campaign-switch-checklist", text: "乗り換え前の確認" },
+  { href: "#plan-diagnosis", text: "料金" },
+  { href: "#campaign-normal-fees", text: "初期費用" },
+  { href: "#mobile-campaigns", text: "特典" },
+  { href: "#campaign-switch-checklist", text: "乗り換え" },
 ] : [];
 
 // 目次は h2 のみ・2 個以上あるときだけ出す（v3: モバイルは折りたたみ、PCは開いた状態）
@@ -315,13 +315,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       <nav aria-label="記事の操作"><a href="#article-toc">目次へ</a><a href="#article-share">共有</a></nav>
     </div>}
 
+    {isCampaignGuide && article.hasAffiliate && <p class="plan-pr" role="note"><strong>PR</strong> 広告を含みます <a href="/disclosure/" aria-label="広告掲載の方針">ⓘ</a></p>}
     {isEditorialGuide && <div class="comparison-intro" data-pagefind-ignore="all">
-      {usesSharedEditorial && article.hasAffiliate && <p class="comparison-pr" role="note"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
+      {usesSharedEditorial && !isCampaignGuide && article.hasAffiliate && <p class="comparison-pr" role="note"><strong>PR</strong> 本記事は広告（アフィリエイトリンク）を含みます。<a href="/disclosure/">広告掲載の方針</a></p>}
       <p>{article.description}</p>
     </div>}
 
     {sectionLinks.length > 0 && <nav class="article-section-links" aria-label="記事内の案内" data-pagefind-ignore="all">
-      {sectionLinks.map((link, i) => <a href={link.href}>{(isCampaignGuide || hasGuideReader) && <GuideIcon icon={(isMnpGuide ? ["list","phone","coins"] : isReturnPriceWatch ? ["phone","wallet","calendar","list","coins"] : isSimIntro ? ["signal","gift","list","family"] : ["signal","wallet","gift","list"])[i]}/>}{isCampaignGuide && i === 2 ? <span class="guide-jump-label">キャンペーン<wbr />を比べる</span> : link.text}<span aria-hidden="true">↓</span></a>)}
+      {sectionLinks.map((link, i) => <a href={link.href}>{(isCampaignGuide || hasGuideReader) && <GuideIcon icon={(isMnpGuide ? ["list","phone","coins"] : isReturnPriceWatch ? ["phone","wallet","calendar","list","coins"] : isSimIntro ? ["signal","gift","list","family"] : ["coins","wallet","gift","switch"])[i]}/>}{link.text}{!isCampaignGuide && <span aria-hidden="true">↓</span>}</a>)}
     </nav>}
 
     {

@@ -20,7 +20,7 @@ html.reading-offer body { overflow: hidden; }
 }
 #mobile-reader::backdrop { background: rgb(2 12 25 / 70%); }
 #mobile-reader[open] { display: flex; flex-direction: column; }
-#mobile-reader :is(button,select), .sim-guide .plan-actions button, .sim-guide .plan-picker button, .sim-guide .plan-star, .reader-saved {
+#mobile-reader :is(button,select), .sim-guide .plan-actions button, .sim-guide .plan-star, .reader-saved {
   cursor: pointer; font: inherit; font-weight: 700; border: 0; background: transparent; color: inherit; min-height: 44px;
 }
 #mobile-reader button:hover, .sim-guide .plan-star:hover { color: var(--guide-accent); }
@@ -48,7 +48,7 @@ html.dark #mobile-reader [data-save] { color: #ffde57; }
 #mobile-reader [data-navigation], .reader-foot { display: flex; padding-inline: var(--edge); }
 #mobile-reader [data-navigation] { border-bottom: 1px solid var(--line); }
 #mobile-reader [role=tab] { flex: 1; padding: 0; border-bottom: 3px solid transparent; }
-#mobile-reader [role=tab][aria-selected=true], .sim-guide .plan-picker button[aria-selected=true] {
+#mobile-reader [role=tab][aria-selected=true] {
   color: var(--guide-accent); border-bottom: 3px solid currentColor;
 }
 #mobile-reader .reader-content {
@@ -93,12 +93,7 @@ html.dark #mobile-reader .reader-reward { background: #1c303f; border: 1px solid
 .reader-content [data-sim-tier][aria-current] { color: var(--guide-accent); background: var(--guide-wash); font-weight: 750; }
 .reader-content [data-sim-tier] span:last-child { display: inline-block; }
 .reader-content .sim-sources { display: flex; flex-wrap: wrap; gap: .55rem; }
-.plan-picker, .plan-actions { display: flex; align-items: center; gap: .5rem; }
-.plan-picker { display: none; }
-.sim-guide .plan-picker [role=tablist] { position: relative; display: flex; overflow-x: auto; flex: 1; scrollbar-width: thin; }
-.sim-guide .plan-picker button { flex: none; white-space: nowrap; padding-inline: .85rem; border-bottom: 3px solid transparent; }
-.sim-guide .plan-picker > button { font-size: 1.6rem; }
-.sim-guide .plan-picker button[aria-selected=true] { background: var(--guide-wash); }
+.plan-actions { display: flex; align-items: center; gap: .5rem; }
 .sim-guide .plan-actions { justify-content: flex-end; margin: .5rem 0; }
 .sim-guide .plan-actions .plan-compare { padding: .5em 1.3em; border-radius: 2rem; background: var(--sim-selected); color: var(--sim-on-selected); }
 .sim-guide .sim-name .plan-star { font-size: .84rem; color: var(--guide-accent); padding: .18rem .4rem; margin-left: auto; white-space: nowrap; }
@@ -111,8 +106,6 @@ html.dark #mobile-reader .reader-reward { background: #1c303f; border: 1px solid
   #mobile-reader { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; }
   #mobile-reader [data-navigation] { font-size: .93rem; }
   .reader-content section { font-size: .91rem; }
-  .sim-guide .plan-picker { display: flex; }
-  .sim-guide .sim-carrier.inactive-plan { display: none; }
   .sim-guide .sim-results .sim-carrier .sim-cost { justify-content: start; font-size: 1rem; }
   .sim-guide .sim-results .sim-carrier .sim-name { padding-block: .25rem; }
   .sim-guide .sim-results .sim-carrier { border-top: 0; margin-bottom: .55rem; }
@@ -120,7 +113,6 @@ html.dark #mobile-reader .reader-reward { background: #1c303f; border: 1px solid
     position: sticky; bottom: 0; z-index: 2; margin: 0; justify-content: center; font-size: .96rem;
     background: var(--guide-paper); padding: .55rem 0 max(.55rem,env(safe-area-inset-bottom)); border-top: 1px solid var(--guide-rule);
   }
-  .plan-comparison .sim-results { scroll-margin-bottom: 5rem; }
   .sim-guide .plan-actions .plan-clear { font-size: .84rem; }
   .sim-guide .plan-compare { flex: 1; }
   .sim-guide .sim-name .plan-star { border: 1px solid var(--guide-rule); border-radius: .4rem; padding-inline: .7rem; }
@@ -278,7 +270,6 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   }
 }
 @media (max-width:959px) {
-  main .article-shell--campaign-guide .sim-guide .sim-results .inactive-plan { display: none; }
   main .article-shell--campaign-guide .sim-guide .sim-results .sim-carrier { border: none; }
   main .article-shell.mobile-guide.article-shell--campaign-guide .article-content > h2 { font-size: clamp(1.25rem, 6.1vw, 1.5rem); }
   main .article-shell--campaign-guide .article-content .editorial-opening > div:first-child h2 { font-size: clamp(1.1rem,5.1vw,1.5rem); }
@@ -297,7 +288,6 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
 
 .mobile-campaigns .reader-more { display: none; }
 .with-reader .campaign-table tbody tr { cursor: pointer; }
-main .article-shell--campaign-guide .article-section-links a .guide-jump-label { font: inherit; color: inherit; word-break: keep-all; }
 main .article-shell--campaign-guide .article-content .editorial-opening > div:first-child h2 { max-inline-size: none; text-wrap: wrap; }
 @media(max-width:959px) {
   .mobile-campaigns .reader-more:not([hidden]) {
