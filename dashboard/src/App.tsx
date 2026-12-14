@@ -108,6 +108,26 @@ export default function App() {
           ) : (
             <p className="mt-2 text-sm text-slate-400">登録状況の取得結果はまだありません。</p>
           )}
+          {snapshot.guidePerformance && (
+            <div className="mt-4 border-t border-white/10 pt-3 text-sm">
+              <h3 className="font-bold">改善対象{snapshot.guidePerformance.total}記事の検索実績</h3>
+              {snapshot.indexCoverage?.focused && (
+                <p className="mt-1">
+                  週次登録確認　{snapshot.indexCoverage.focused.indexed}／{snapshot.indexCoverage.focused.total}記事
+                  {snapshot.indexCoverage.focused.unknown > 0 && '（判定未取得 ' + snapshot.indexCoverage.focused.unknown + '件）'}
+                </p>
+              )}
+
+              <p className="mt-1 text-slate-300">
+                {snapshot.guidePerformance.midpoint} ～ {snapshot.guidePerformance.endDate}（太平洋時間）
+              </p>
+              <p className="mt-1">直近28日　表示あり {snapshot.guidePerformance.current.visible}記事 ／
+                表示 {snapshot.guidePerformance.current.impressions}回 ／ クリック {snapshot.guidePerformance.current.clicks}回</p>
+              <p className="mt-1 text-slate-300">前の28日　表示あり {snapshot.guidePerformance.previous.visible}記事 ／
+                表示 {snapshot.guidePerformance.previous.impressions}回 ／ クリック {snapshot.guidePerformance.previous.clicks}回</p>
+              <p className="mt-1 text-xs text-slate-400">ページ別の合計です。サイト全体の表示回数とは集計方法が異なります。</p>
+            </div>
+          )}
         </section>
 
         <section className="rounded-xl border border-white/10 p-4" aria-labelledby="sumalabo-price-maintenance">

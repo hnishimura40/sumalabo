@@ -280,6 +280,7 @@ export interface SimulatorStats {
 }
 
 export interface IndexCoverage {
+  focused?: { indexed: number; unknown: number; total: number };
   indexed: number;
   total: number;
   unknown: number;
@@ -301,6 +302,15 @@ export interface DashboardSnapshot {
     status: 'published' | 'no-change' | 'blocked';
     stats: { mnp: PriceMaintenanceCounts; iphone: PriceMaintenanceCounts };
   } | null;
+  guidePerformance?: {
+    startDate: string;
+    midpoint: string;
+    endDate: string;
+    total: number;
+    current: { visible: number; impressions: number; clicks: number };
+    previous: { visible: number; impressions: number; clicks: number };
+  } | null;
+
   indexCoverage?: IndexCoverage | null;
   generatedAt: string;
   /** 既存 UI 互換のサイト別表示データ */

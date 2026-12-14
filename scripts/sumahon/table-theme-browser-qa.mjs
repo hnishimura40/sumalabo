@@ -133,7 +133,7 @@ function inspectTables({ theme, width }) {
 }
 
 export async function checkBuiltArticleTables({ slug, root = ROOT }) {
-  if (!/^20\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || "")) throw new Error("invalid_slug");
+  if (typeof slug !== "string" || !/^(?:20\d{4}-[a-z0-9]+|[a-z][a-z0-9]*)(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("invalid_slug");
   const url = `${ORIGIN}/articles/${slug}/`;
   const dist = realpathSync(path.join(root, "dist"));
   const html = path.join(dist, "articles", slug, "index.html");
@@ -177,6 +177,16 @@ export async function checkBuiltArticleTables({ slug, root = ROOT }) {
           }
         });
         await openDetails();
+        // モバイルの項目別表示では元の表が閉じている。一覧表を開いて全セルを検査する。
+        const openLists = async () => {
+          for (const button of await article.locator('.gr-switch button').all()) {
+            if (await button.isVisible() && await button.getAttribute("aria-pressed") === "false" && (await button.textContent())?.trim() === "一覧表") {
+              await button.click();
+            }
+          }
+        };
+        await openLists();
+
         const views = [await page.evaluate(inspectTables, { theme, width })];
         const tabs = await article.locator('[role="tab"][aria-controls]').all();
         for (const tab of tabs) {
@@ -184,6 +194,7 @@ export async function checkBuiltArticleTables({ slug, root = ROOT }) {
           if (!controlsTables || !(await tab.isVisible())) continue;
           await tab.click();
           await openDetails();
+          await openLists();
           views.push(await page.evaluate(inspectTables, { theme, width }));
         }
         const covered = new Set(views.flatMap(view => view.tables.map(table => table.index)));

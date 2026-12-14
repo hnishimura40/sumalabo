@@ -3,13 +3,28 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 const origin = 'https://sumalabo.com';
+// 比較期間中は同じ集合を使う。変更時は登録率の前週差をリセットする。
+export const focusSlugs = [
+  'what-is-ai-smartphone',
+  'mobile-plan-cost-comparison',
+  'ai-model-benchmark-cost-guide-2026',
+  'power-bank-comparison',
+  'always-on-ai-assistant-guide',
+  '202605-google-ai-pro-youtube-premium-lite-benefits-overview',
+  '202608-company-ai-banned-personal-learning-gap',
+  '202608-galaxy-web-try-galaxy-galaxy-ai',
+  '202611-ai-31-ai-ai',
+  '202611-ai-slopcodebench',
+  '202612-ai-dellows-news',
+  '202612-wickfall-ai-15-remio',
+];
+
 const articleSlugs = [
+  ...focusSlugs,
   'mnp-smartphone-price-comparison',
   'iphone-18-pro-return-price-watch',
-  'mobile-plan-cost-comparison',
   'ai-work-productivity-experience-2026',
   'ai-youtube-video-creation-guide-2026',
-  'power-bank-comparison',
   'usb-c-charger-comparison',
   'power-bank-recall-check',
   'ai-agent-guide',
@@ -23,11 +38,9 @@ const articleSlugs = [
   '202607-school-ai-class-proposal-explained',
   '202607-vivant-ai-hayato-reality-check',
   '202611-automattic-spacefast-chatgpt-claude',
-  'ai-model-benchmark-cost-guide-2026',
   'company-ai-copilot-gemini-work-tips',
   'foldable-smartphone-iphone-guide',
   'moonix-ai-smart-glasses',
-  'what-is-ai-smartphone',
 ];
 export const indexPaths = [
   '/', '/articles/', '/about/',
@@ -36,7 +49,8 @@ export const indexPaths = [
   '/ai/music/', '/ai/voice/', '/ai/local/', '/ai/workflow/', '/ai/models/',
   ...articleSlugs.map((slug) => '/articles/' + slug + '/'),
 ];
-const targetKey = [...indexPaths].sort().join('\n');
+const focus = new Set(focusSlugs.map(slug => '/articles/' + slug + '/'));
+const targetKey = [...indexPaths].sort().join('\n') + '\nfocus\n' + [...focus].sort().join('\n');
 const dayMs = 86_400_000;
 const statePath = process.env.SUMALABO_INDEX_STATE_PATH ||
   join(homedir(), '.sumalabo', 'state', 'google-index-coverage.json');
@@ -69,17 +83,23 @@ export async function updateIndexCoverage(inspect, { now = new Date(), path = st
   const previous = cached?.week === week ? state.previous : cached;
   if (!Number.isFinite(Date.parse(week))) throw new Error('Invalid inspection date');
   const counts = { indexed: 0, unknown: 0 };
+  const focused = { indexed: 0, unknown: 0, total: focus.size };
   let firstError;
   for (const target of indexPaths) {
+    let status;
     try {
-      const status = await inspect(origin + target);
-      if (status === 'PASS') counts.indexed++;
-      else if (!['NEUTRAL', 'FAIL', 'SOFT_FAIL'].includes(status)) counts.unknown++;
+      status = await inspect(origin + target);
     } catch (error) {
       firstError ??= error;
-      counts.unknown++;
+    }
+    const key = status === 'PASS' ? 'indexed'
+      : ['NEUTRAL', 'FAIL', 'SOFT_FAIL'].includes(status) ? null : 'unknown';
+    if (key) {
+      counts[key]++;
+      if (focus.has(target)) focused[key]++;
     }
   }
+
   if (counts.unknown === indexPaths.length && firstError) throw firstError;
 
   const comparable = previous?.targetKey === targetKey &&
@@ -87,6 +107,7 @@ export async function updateIndexCoverage(inspect, { now = new Date(), path = st
     previous.summary.unknown === 0 && counts.unknown === 0;
   const summary = {
     ...counts,
+    focused,
     total: indexPaths.length,
     checkedAt: now.toISOString(),
     previousDelta: comparable ? counts.indexed - previous.summary.indexed : null,

@@ -386,6 +386,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       <span hidden data-pagefind-meta={`title:${article.title}`}></span>
       <span hidden data-pagefind-meta={`updated:${article.updated}`}></span>
       <slot />
+      {article.slug === "power-bank-comparison" && (
+        <p>
+          容量と重さで迷ったら、<a href="/articles/power-bank-guide/">モバイルバッテリーの選び方</a>へ。
+          手元の製品を買い替える前に、<a href="/articles/power-bank-recall-check/">型番からリコールの対象を調べる方法</a>も確認できます。
+        </p>
+      )}
     </div>
     {isCampaignGuide && <MobileCampaignPresentation />}
     {isEditorialGuide && <ComparisonColumnLinks />}
