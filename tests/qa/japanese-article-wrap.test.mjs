@@ -53,3 +53,14 @@ test("short guide quotes and monthly charges stay together without locking a lon
   assert.ok(renderGuide("p", "すまラボの詳しい解説").includes("すまラボ"));
   assert.match(renderGuide("p", "「契約した後も店舗で相談できますか」"), /<wbr>/u);
 });
+
+test("guide steps and table labels do not split hyphenated names", () => {
+  const steps = renderGuide("li", "SIMカードは同封の案内どおり装着し、eSIMはWi-Fiが使える場所で追加します。");
+  assert.match(steps, /<wbr><span class="article-reading-unit">Wi-Fiが<\/span><wbr>使える/u);
+  for (const name of ["Wi-Fi", "Wi‑Fi", "USB-C", "USB-A", "USB-C1", "Type-C", "U-NEXT", "So-net"]) {
+    assert.ok(renderGuide("td", name).includes('<span class="article-reading-unit">' + name + '</span>'));
+  }
+  const contact = renderGuide("li", "乗り換え先の初期設定・問い合わせ窓口を確認してください。");
+  assert.ok(contact.includes("問い合わせ窓口を<wbr>確認"));
+  assert.ok(renderGuide("li", "総務省統計局「2025年 家計消費状況調査の概要」").includes("家計消費状況調査の概要」"));
+});

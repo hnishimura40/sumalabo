@@ -230,8 +230,8 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   & .reader-faq p { position: relative; margin: .65rem 0 0; padding-left: 1.65rem; font-size: 1rem; }
   & .reader-faq p::before { content: "A"; font-weight: 750; position: absolute; left: 0; color: var(--fg-mid); }
   & .offer-faq p a { display: block; margin-top: .45rem; }
-  & .offer-faq, & .article-content > ol, & #まとめ + ul { max-width: 60rem; }
-  & .article-content > ol, & #まとめ + ul, & #参考情報 + ul { padding: 0; list-style: none; counter-reset: item; }
+  & .offer-faq { max-width: 60rem; }
+  & .article-content > ol, & #まとめ + ul, & #参考情報 + ul { max-width: none; padding: 0; list-style: none; counter-reset: item; }
   & .article-content > ol li, & #まとめ + ul li { position: relative; padding: .35rem 0 1.1rem 2.75rem; counter-increment: item; margin: 0; }
   & .article-content > ol li::before, & #まとめ + ul li::before {
     content: counter(item); position: absolute; left: 0; top: .35rem; width: 1.85rem; height: 1.85rem;
@@ -239,9 +239,10 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   }
   & #mobile-activation + ol li:not(:last-child)::after { content: ""; position: absolute; left: .9rem; top: 2.2rem; bottom: -.35rem; border-left: 1px solid var(--guide-accent); }
   & #mobile-activation + ol strong { display: block; font-size: 1.15rem; }
+  & #mobile-activation + ol li > .article-reading-text { display: block; text-wrap: balance; }
   & #まとめ + ul li::before { content: "✓"; }
-  & #参考情報 + ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,25rem),1fr)); gap: 0 2rem; }
-  & #参考情報 + ul li { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--subtle); }
+  & #参考情報 + ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,max(25rem,40%)),1fr)); gap: 0 2rem; }
+  & #参考情報 + ul li { text-wrap: balance; margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--subtle); }
 }
 @media(max-width:959px) {
   main .article-shell.article-shell--campaign-guide.mobile-guide {
