@@ -1,14 +1,14 @@
 /* The homepage shares the site's theme toggle and keeps its own palette and grid. */
 html:has(.home-editorial) {
-  --bg: #fafaf7;
-  --bg-elev: #fafaf7;
-  --bg-sunk: #eff3ef;
-  --fg: #142124;
-  --fg-mid: #3e4d4d;
+  --bg: #fff;
+  --bg-elev: #fff;
+  --bg-sunk: #f5f6f6;
+  --fg: #202122;
+  --fg-mid: #444647;
   --fg-soft: var(--fg-mid);
-  --fg-faint: #526261;
-  --line: #ccd7d3;
-  --line-strong: #aabbb7;
+  --fg-faint: #626467;
+  --line: #dedfe0;
+  --line-strong: #85888b;
   --brand: var(--home-accent);
   --teal: var(--home-accent);
   --teal-deep: var(--home-accent);
@@ -23,17 +23,17 @@ html:has(.home-editorial) {
 }
 
 html.dark:has(.home-editorial) {
-  --bg: #111719;
-  --bg-elev: #111719;
-  --bg-sunk: #1b2528;
-  --fg: #f1f5f4;
-  --fg-mid: #c2cecd;
-  --fg-faint: #aababa;
-  --line: #39494a;
-  --line-strong: #526668;
+  --bg: #181818;
+  --bg-elev: #181818;
+  --bg-sunk: #282828;
+  --fg: #fafafa;
+  --fg-mid: #dedede;
+  --fg-faint: #bbb;
+  --line: #434343;
+  --line-strong: #646464;
   --home-accent: #84d0c0;
   --home-button-ink: #102423;
-  --home-band: #1a302e;
+  --home-band: #233431;
 }
 
 body:has(.home-editorial) {
@@ -139,6 +139,20 @@ body:has(.home-editorial) .footer-links {
   text-wrap: pretty;
 }
 
+.home-editorial :is(.ai-entry-note, .campaign-entry-copy small, .category-grid a > span, h3) {
+  text-wrap: balance;
+  line-break: strict;
+}
+
+.home-editorial :is(.quick-cat-name, .category-grid strong, .char-strip-text strong, .video-card-body p, .video-card--channel p) {
+  text-wrap: balance;
+  line-break: strict;
+}
+
+.home-editorial .home-phrase {
+  white-space: nowrap;
+}
+
 .home-editorial .ai-entry {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
@@ -157,7 +171,8 @@ body:has(.home-editorial) .footer-links {
 
 .home-editorial .ai-entry h2 {
   margin-bottom: .5rem;
-  font-size: clamp(2.25rem, 4.85vw, 4rem);
+  font-size: clamp(1.72rem, 3.05vw, 2.46rem);
+  text-wrap: balance;
   font-weight: 850;
   letter-spacing: -.035em;
   line-height: 1.1;
@@ -578,7 +593,7 @@ html.dark .home-editorial .ai-entry-services [data-ai-logo="chatgpt"] {
   line-height: 1.5;
 }
 
-.home-editorial .category-grid span {
+.home-editorial .category-grid a > span {
   color: var(--fg-mid);
   font-size: .8125rem;
   line-height: 1.55;
@@ -693,7 +708,7 @@ html.dark .home-editorial .ai-entry-services [data-ai-logo="chatgpt"] {
 
   .home-editorial .ai-entry h2 {
     margin-bottom: .35rem;
-    font-size: clamp(2rem, 8vw, 3rem);
+    font-size: clamp(1.55rem, 8vw, 2.95rem);
   }
 
   .home-editorial .ai-entry-copy > p:not(.ai-entry-eyebrow) {
@@ -721,7 +736,7 @@ html.dark .home-editorial .ai-entry-services [data-ai-logo="chatgpt"] {
   }
 
   .home-editorial .campaign-entry {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 41%);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
     grid-template-areas: "copy art" "action art";
     align-items: start;
     gap: .25rem .5rem;
