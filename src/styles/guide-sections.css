@@ -181,3 +181,65 @@ main .compact-plans:has(.sim-guide[data-tone=blue]) #mobile-reader:not([data-mod
   --guide-accent:var(--blue);
   --guide-wash:var(--blue-bg);
 }
+
+/* Phone layouts: give the page and comparison rows the full width.
+   Apply the text inset once, leaving the separate full-screen reader alone. */
+@media (max-width:720px) {
+  main .article-shell:is(.reading-guide,.compact-plans) {
+    --guide-inset: 12px;
+    width:100%;
+    max-width:100%;
+    margin-inline:0;
+    padding-inline:0;
+    border-inline:0;
+    border-radius:0;
+
+    & > :is(.article-breadcrumb,.ad-disclosure,.feature-takeaway,.comparison-intro,.same-category),
+    & > .article-header .article-heading {
+      padding-inline:var(--guide-inset);
+    }
+    & > :is(.article-header,.gr-launch,.article-section-links,.article-content) {
+      border-inline:0;
+      border-radius:0;
+    }
+    & > .article-content,
+    &.article-shell--comparison > .article-content {
+      padding-inline:var(--guide-inset);
+    }
+
+    /* Expand from the text column without relying on viewport units. */
+    & > .article-content > :is(
+      .spacefast-guide,h2.chapter-heading[data-tone],.feature-section,.article-slide-section,
+      .guide-lead,.offer-faq,.bill-example,.mobile-carrier-cta,.gr-simple,
+      .sim-guide,.mobile-campaigns,.campaign-reader-checks
+    ),
+    & > .article-content .gr-panel,
+    & > .article-content > .spacefast-guide .gr-simple,
+    & > .article-content :is(.comparison-renewal,.return-watch) > h2.chapter-heading[data-tone],
+    &.compact-plans > .article-content > .sim-guide :is(.sim-heading,.plan-overview,.plan-more),
+    &.compact-plans > .article-content > .mobile-campaigns .guide-scroll {
+      margin-inline:calc(-1 * var(--guide-inset));
+      width:calc(100% + 2 * var(--guide-inset));
+      max-width:none;
+      box-sizing:border-box;
+      border-radius:0;
+    }
+    & > .article-content .gr-panel :is(.gr-switch,.gr-metrics,.gr-results button),
+    & > .article-content > .spacefast-guide > .feature-section[data-tone],
+    & > .article-content > :is(.guide-lead,.feature-section,.article-slide-section,.offer-faq)[data-tone] {
+      padding-inline:var(--guide-inset);
+    }
+  }
+
+  main .article-shell.mobile-guide.compact-plans > .article-content {
+    & > :is(.sim-guide,.mobile-campaigns,.campaign-reader-checks)[data-tone] {
+      padding-inline:var(--guide-inset);
+    }
+    & > .sim-guide :is(.sim-heading,.plan-row) {
+      padding-inline:var(--guide-inset);
+    }
+    & > .mobile-campaigns .campaign-table tbody tr {
+      padding-inline:calc(var(--guide-inset) - .25rem);
+    }
+  }
+}
