@@ -9,9 +9,19 @@ import { isDeviceOfferEnded, isDeviceOfferStale, validateCatalog } from "../../l
 import { getBuildNow } from "../../lib/articles";
 
 const now = getBuildNow().getTime();
+type CpuResult = { single: number; multi: number; url: string; method?: string };
+type DeviceBenchmark = {
+  chip: string;
+  score: CpuResult | null;
+  geekbench6?: CpuResult;
+  antutu10Lite?: { approxTotal: number; url: string; method: string };
+  modelCode?: string;
+  ramGB?: number;
+};
+const benchmarks: Record<string, DeviceBenchmark> = benchmarkCatalog.devices;
 const rows = validateCatalog(catalog).rows.slice().sort((a, b) => a.mnpYen - b.mnpYen).map(row => ({
   ...row,
-  benchmark: benchmarkCatalog.devices[row.id as keyof typeof benchmarkCatalog.devices],
+  benchmark: benchmarks[row.id],
   ended: isDeviceOfferEnded(row, now),
   stale: isDeviceOfferStale(row, now),
 }));
@@ -41,6 +51,8 @@ const references = activeRows.filter(row => row.status === "verified" && !row.st
 const scatterPoint = (row: typeof activeRows[number]) => ({
   id: row.id, name: row.model, carrier: mobileCarrierLinks[row.carrier as MobileCarrierKey].label,
   yen: row.mnpYen, reference: row.id in referenceDetails, cpu: row.benchmark?.score?.multi ?? null,
+  cpu6: row.benchmark?.geekbench6?.multi ?? null,
+  antutu: row.benchmark?.antutu10Lite?.approxTotal ?? null,
   weight: numericSpec(row.specs.weight), screen: numericSpec(row.specs.display),
 });
 ---
@@ -74,6 +86,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
       <label>価格帯（乗り換え一括）
         <select data-mnp-max>
           <option value="">すべての価格</option>
+          <option value="10000">1万円以下</option>
           <option value="30000">3万円以下</option>
           <option value="50000">5万円以下</option>
           <option value="100000">10万円以下</option>
@@ -185,11 +198,21 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
           </td>
           <td role="cell" class="mnp-tech">
                 <p class="mnp-feature">{row.specs.feature}</p>
-                {row.benchmark?.score ? <p class="mnp-feature mnp-bench">
-                  <a href={row.benchmark.score.url}>Geekbench 7</a>{" "}
-                  シングル {row.benchmark.score.single.toLocaleString("ja-JP")} ／ マルチ {row.benchmark.score.multi.toLocaleString("ja-JP")}
-                  {" "}<span class="mnp-small">{row.benchmark.score.method}</span>
-                </p> : <span class="mnp-small">Geekbench 7の点数は未確認</span>}
+                {row.benchmark?.modelCode && <span class="mnp-small">{row.benchmark.modelCode}・RAM {row.benchmark.ramGB}GB</span>}
+                {[{version:7, result:row.benchmark?.score}, {version:6, result:row.benchmark?.geekbench6}].map(({version, result}) =>
+                  result && <p class="mnp-feature mnp-bench">
+                    <a href={result.url}>Geekbench {version}</a>{" "}
+                    シングル {result.single.toLocaleString("ja-JP")} ／ マルチ {result.multi.toLocaleString("ja-JP")}
+                    {" "}<span class="mnp-small">{result.method ?? "公開測定1件"}</span>
+                  </p>
+                )}
+                {row.benchmark?.antutu10Lite && <p class="mnp-feature mnp-bench">
+                  <a href={row.benchmark.antutu10Lite.url}>AnTuTu v10</a>{" "}
+                  総合 約{row.benchmark.antutu10Lite.approxTotal / 10000}万点
+                  <span class="mnp-small">{row.benchmark.antutu10Lite.method}</span>
+                </p>}
+                {!row.benchmark?.score && !row.benchmark?.geekbench6 && !row.benchmark?.antutu10Lite &&
+                  <span class="mnp-small">Geekbench 7の点数は未確認</span>}
           </td>
         </tr>)}
     </tbody>

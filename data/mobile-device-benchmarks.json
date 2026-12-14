@@ -47,6 +47,193 @@
     "ahamo-iphone-18-pro-256": {
       "chip": "Apple A20 Pro",
       "score": { "single": 3988, "multi": 11214, "method": "機種別集計", "url": "https://browser.geekbench.com/ios_devices/iphone-18-pro" }
+    },
+    "rakuten-galaxy-a25-5g-64": {
+      "chip": "Dimensity 6100+",
+      "checkedOn": "2026-12-14",
+      "modelCode": "SM-A253C",
+      "ramGB": 4,
+      "score": null,
+      "geekbench6": {
+        "single": 674,
+        "multi": 1820,
+        "url": "https://browser.geekbench.com/v6/cpu/18861136"
+      }
+    },
+    "rakuten-moto-g37j-64": {
+      "chip": "Dimensity 6300",
+      "checkedOn": "2026-12-14",
+      "modelCode": "moto g37j",
+      "ramGB": 4,
+      "score": {
+        "single": 674,
+        "multi": 1148,
+        "url": "https://browser.geekbench.com/v7/cpu/944502"
+      },
+      "geekbench6": {
+        "single": 793,
+        "multi": 2079,
+        "url": "https://browser.geekbench.com/v6/cpu/19468304"
+      }
+    },
+    "uq-oppo-a5-5g-128": {
+      "chip": "Dimensity 6300",
+      "checkedOn": "2026-12-14",
+      "modelCode": "OPG06",
+      "ramGB": 4,
+      "score": {
+        "single": 562,
+        "multi": 1418,
+        "url": "https://browser.geekbench.com/v7/cpu/776030"
+      },
+      "geekbench6": {
+        "single": 753,
+        "multi": 1710,
+        "url": "https://browser.geekbench.com/v6/cpu/18716497"
+      }
+    },
+    "ymobile-galaxy-a25-5g-64": {
+      "chip": "Dimensity 6100+",
+      "checkedOn": "2026-12-14",
+      "modelCode": "SM-A253Z",
+      "ramGB": 4,
+      "score": {
+        "single": 625,
+        "multi": 1998,
+        "url": "https://browser.geekbench.com/v7/cpu/678339"
+      },
+      "geekbench6": {
+        "single": 666,
+        "multi": 1803,
+        "url": "https://browser.geekbench.com/v6/cpu/19521238"
+      }
+    },
+    "ymobile-nubia-s2-128": {
+      "chip": "UNISOC T8100",
+      "checkedOn": "2026-12-14",
+      "modelCode": "A504ZT",
+      "ramGB": 6,
+      "score": {
+        "single": 662,
+        "multi": 2109,
+        "url": "https://browser.geekbench.com/v7/cpu/762452"
+      },
+      "geekbench6": {
+        "single": 737,
+        "multi": 2317,
+        "url": "https://browser.geekbench.com/v6/cpu/18709186"
+      }
+    },
+    "iijmio-moto-g06-128": {
+      "chip": "Helio G81 Extreme",
+      "checkedOn": "2026-12-14",
+      "modelCode": "moto g06",
+      "ramGB": 4,
+      "score": {
+        "single": 378,
+        "multi": 1409,
+        "url": "https://browser.geekbench.com/v7/cpu/886581"
+      },
+      "geekbench6": {
+        "single": 406,
+        "multi": 1311,
+        "url": "https://browser.geekbench.com/v6/cpu/18225822"
+      }
+    },
+    "ymobile-oppo-a5-5g-128": {
+      "chip": "Dimensity 6300",
+      "checkedOn": "2026-12-14",
+      "modelCode": "A502OP",
+      "ramGB": 4,
+      "score": {
+        "single": 688,
+        "multi": 1612,
+        "url": "https://browser.geekbench.com/v7/cpu/951903"
+      },
+      "geekbench6": {
+        "single": 755,
+        "multi": 1686,
+        "url": "https://browser.geekbench.com/v6/cpu/19420657"
+      }
+    },
+    "ymobile-rakuraku-smartphone-a-64": {
+      "chip": "Dimensity 7025",
+      "checkedOn": "2026-12-14",
+      "modelCode": "A401FC",
+      "ramGB": 4,
+      "score": null,
+      "antutu10Lite": {
+        "approxTotal": 489000,
+        "url": "https://yasu-suma.jp/a401fc-antutu-bench-score",
+        "method": "やすスマの貸出機での測定。3DはLite版"
+      }
+    },
+    "ymobile-moto-g66y-5g-128": {
+      "chip": "Dimensity 7060",
+      "checkedOn": "2026-12-14",
+      "modelCode": "moto g66y 5G",
+      "ramGB": 4,
+      "score": null,
+      "geekbench6": {
+        "single": 1034,
+        "multi": 2269,
+        "url": "https://browser.geekbench.com/v6/cpu/14696642"
+      }
+    },
+    "ahamo-galaxy-a25-5g-sc53f-64": {
+      "chip": "Dimensity 6100+",
+      "checkedOn": "2026-12-14",
+      "modelCode": "SC-53F",
+      "ramGB": 4,
+      "score": {
+        "single": 610,
+        "multi": 1748,
+        "url": "https://browser.geekbench.com/v7/cpu/1085424"
+      },
+      "geekbench6": {
+        "single": 661,
+        "multi": 1824,
+        "url": "https://browser.geekbench.com/v6/cpu/19594714"
+      }
+    },
+    "uq-oppo-reno13-a-128": {
+      "chip": "Snapdragon 6 Gen 1",
+      "checkedOn": "2026-12-14",
+      "modelCode": "OPG05",
+      "ramGB": 8,
+      "score": {
+        "single": 786,
+        "multi": 2712,
+        "url": "https://browser.geekbench.com/v7/cpu/1044212"
+      }
+    },
+    "uq-galaxy-a25-5g-64": {
+      "chip": "Dimensity 6100+",
+      "checkedOn": "2026-12-14",
+      "modelCode": "SCG33",
+      "ramGB": 4,
+      "score": null,
+      "geekbench6": {
+        "single": 656,
+        "multi": 1524,
+        "url": "https://browser.geekbench.com/v6/cpu/19551797"
+      }
+    },
+    "rakuten-oppo-a5-5g-128": {
+      "chip": "Dimensity 6300",
+      "checkedOn": "2026-12-14",
+      "modelCode": "CPH2735",
+      "ramGB": 4,
+      "score": {
+        "single": 699,
+        "multi": 1767,
+        "url": "https://browser.geekbench.com/v7/cpu/971599"
+      },
+      "geekbench6": {
+        "single": 772,
+        "multi": 1818,
+        "url": "https://browser.geekbench.com/v6/cpu/14694077"
+      }
     }
   }
 }
