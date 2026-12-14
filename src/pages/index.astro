@@ -110,22 +110,22 @@ const homeCategories = [
   {
     slug: "news",
     name: "ニュースをかみくだく",
-    description: "AI・スマホ・ガジェットのニュースを、やさしく整理します。",
+    description: ["AI・", "スマホ・", "ガジェットの", "ニュースを、", "やさしく", "整理します。"],
   },
   {
     slug: "hands-on",
     name: "やってみた・検証",
-    description: "実際に使って・試して分かったことを、体験ベースで整理します。",
+    description: ["実際に", "使って・", "試して", "分かったことを、", "体験ベースで", "整理します。"],
   },
   {
     slug: "smartphone",
     name: "スマホの選び方",
-    description: "iPhone・Android・中古など、選び方で迷う点を整理します。",
+    description: ["iPhone・", "Android・", "中古など、", "選び方で", "迷う点を", "整理します。"],
   },
   {
     slug: "gadgets",
     name: "周辺機器・ガジェット",
-    description: "充電器・モバイルバッテリー・周辺機器の選び方を整理します。",
+    description: ["充電器・", "モバイルバッテリー・", "周辺機器の", "選び方を", "整理します。"],
   },
 ];
 
@@ -140,7 +140,7 @@ const homeCategories = [
     <a class="campaign-entry" href="/articles/mobile-plan-cost-comparison/#mobile-campaigns">
       <span class="campaign-entry-copy">
         <strong>携帯キャンペーンを比較</strong>
-        <small>乗り換え・新しい番号・再契約の対象条件と期限を確認</small>
+        <small>乗り換え・新しい番号・<span class="home-phrase">再契約の</span><span class="home-phrase">対象条件</span>と期限を確認</small>
       </span>
       <span class="campaign-entry-action">早見表を見る <span aria-hidden="true">→</span></span>
       <span class="campaign-entry-art" aria-hidden="true">
@@ -253,8 +253,8 @@ const homeCategories = [
         decoding="async"
       />
       <span class="char-strip-text">
-        <strong>案内役：らぼまる &amp; ひまり</strong>
-        <small>むずかしい話を、ふたりが読みやすく噛み砕きます。</small>
+        <strong>案内役：<span class="home-phrase">らぼまる &amp; ひまり</span></strong>
+        <small>むずかしい話を、ふたりが<span class="home-phrase">読みやすく</span><span class="home-phrase">噛み砕きます。</span></small>
       </span>
       <span class="char-strip-cta" aria-hidden="true">→</span>
     </a>
@@ -270,7 +270,7 @@ const homeCategories = [
           homeCategories.map((category) => (
             <a href={`/categories/${category.slug}/`}>
               <strong>{category.name}</strong>
-              <span>{category.description}</span>
+              <span>{category.description.map(part => <span class="home-phrase">{part}</span>)}</span>
             </a>
           ))
         }
@@ -280,7 +280,7 @@ const homeCategories = [
     <section class="site-note" aria-label="すまラボの運営方針">
       <div>
         <strong>すまラボの運営方針</strong>
-        <p>読者が選びやすく、損しにくい判断につながる情報整理を大切にしています。</p>
+        <p>読者が選びやすく、損しにくい判断に<span class="home-phrase">つながる</span>情報整理を大切にしています。</p>
       </div>
       <div class="site-note-links">
         <a href="/about/">すまラボについて</a>

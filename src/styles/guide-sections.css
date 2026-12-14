@@ -26,7 +26,7 @@ main .article-shell:is(.reading-guide,.compact-plans) {
     padding-inline-start:.58em
   }
   & .article-content :is(h2.chapter-heading[data-tone],.feature-section[data-tone],.article-slide-section[data-tone],.guide-lead[data-tone],.offer-faq[data-tone],.watch-device-notes[data-tone]) {
-    background:var(--wash);border-top:3px solid var(--accent);
+    background:var(--card);border-top:3px solid var(--accent);
   }
   & .article-content h2.chapter-heading[data-tone] {
     padding:.68em .6em; border-inline-start:0; margin-bottom:.65em;
@@ -37,10 +37,10 @@ main .article-shell:is(.reading-guide,.compact-plans) {
   & .article-content .feature-section[data-tone] > h2 {margin-top:0; border:0}
   & .article-content .feature-section[data-tone]::before {border-color:var(--accent)}
   & .article-content .point-grid[data-tone] > :first-child {border-color:var(--accent)}
-  & .article-content .gr-simple[data-tone] tbody tr:nth-child(even) > td {background-color:var(--wash)}
+  & .article-content .gr-simple[data-tone] tbody tr:nth-child(even) > td {background-color:var(--recess)}
   & .article-content .gr-simple[data-tone] tbody tr > :first-child {color:var(--accent)}
   & .article-content .gr-panel[data-tone] {border-top:3px solid var(--accent)}
-  & .article-content .bill-example[data-tone] {background:var(--wash);padding-inline:.9rem}
+  & .article-content .bill-example[data-tone] {background:var(--card);padding-inline:.9rem}
   & .article-section-links a[data-tone] svg {color:var(--accent)}
   & .gr-index .gr-list button[data-tone] > span:first-child {color:var(--accent);background:var(--wash)}
 }
@@ -57,7 +57,7 @@ main .article-shell.mobile-guide.compact-plans {
     scroll-margin-top:var(--tabs-offset,10rem);
   }
   & .article-content :is(.sim-guide,.mobile-campaigns,.campaign-reader-checks)[data-tone] {
-    background-color:var(--wash); color:var(--fg);
+    background-color:var(--card); color:var(--fg);
     padding:clamp(.5rem,1.25vw,1.2rem);
     --subtle:color-mix(in srgb,var(--accent) 27%,var(--wash));
   }
@@ -118,7 +118,7 @@ main .article-shell.mobile-guide.compact-plans {
   & .article-content .campaign-reader-checks section:first-child .reader-faq[open] summary::after {content:"⌃"}
   & .article-content .campaign-reader-checks section:first-child .reader-faq p {padding-left:0;line-height:1.8}
   & .article-content .campaign-reader-checks section:first-child summary .article-reading-text::first-letter {color:var(--accent)}
-  & .article-content .mobile-carrier-cta[data-tone] {background:var(--wash);padding-inline:1rem}
+  & .article-content .mobile-carrier-cta[data-tone] {background:var(--card);padding-inline:1rem}
 }
 html.dark main .article-shell.mobile-guide.compact-plans .sim-guide {--sim-on-selected:#06212b}
 @media (max-width:959px) {

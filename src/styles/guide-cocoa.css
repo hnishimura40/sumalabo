@@ -1,22 +1,22 @@
 /* Scope the paper and chrome to the guide templates, including open readers. */
 html:root:has(.article-shell:is(.reading-guide,.article-shell--campaign-guide)) {
-  --paper:#fffaf4; --card:#fffdf9; --recess:#f6ede6; --banner:#ffeed8;
-  --ink-main:#37251f; --ink-mid:#654e46; --muted:#735f57;
-  --rule:#e2d2c7; --outline:#b29b8e;
-  --mint:#006c58; --mint-bg:#e0f8ef; --mint-fill:#7eefd1;
-  --peach:#aa381e; --peach-bg:#ffe6dc; --peach-fill:#ffb29a;
-  --gold:#865000; --gold-bg:#fff3cf; --gold-fill:#ffdf65;
-  --violet:#743398; --violet-bg:#f2e5fc; --violet-fill:#dfbaff;
-  --caution:#983b0b; --caution-bg:#ffebce;
+  --paper:#fff; --card:#fff; --recess:#f5f6f6; --banner:#f6f7f7;
+  --ink-main:#202122; --ink-mid:#444647; --muted:#626467;
+  --rule:#dedfe0; --outline:#85888b;
+  --mint:#006c58; --mint-bg:#e3f7f1; --mint-fill:#7eefd1;
+  --peach:#aa381e; --peach-bg:#ffefeb; --peach-fill:#ffb29a;
+  --gold:#865000; --gold-bg:#fff7d8; --gold-fill:#ffdf65;
+  --violet:#743398; --violet-bg:#f5effc; --violet-fill:#dfbaff;
+  --caution:#983b0b; --caution-bg:#fff4df;
   &.dark {
-    --paper:#282123; --card:#31292b; --recess:#3a3032; --banner:#503836;
-    --ink-main:#fff9f2; --ink-mid:#ecddd6; --muted:#d1bbb2;
-    --rule:#594a49; --outline:#a48e86;
-    --mint:#80f1d1; --mint-bg:#263c36;
-    --peach:#ffb59e; --peach-bg:#4a302c;
-    --gold:#ffdc6d; --gold-bg:#413324;
-    --violet:#e8baff; --violet-bg:#463146;
-    --caution:#ffc486; --caution-bg:#503020;
+    --paper:#181818; --card:#202020; --recess:#282828; --banner:#1e1e1e;
+    --ink-main:#fafafa; --ink-mid:#dedede; --muted:#bbb;
+    --rule:#434343; --outline:#919191;
+    --mint:#78e8c7; --mint-bg:#233431;
+    --peach:#ffb09a; --peach-bg:#38292c;
+    --gold:#ffdc68; --gold-bg:#302f28;
+    --violet:#d9b6ff; --violet-bg:#302a38;
+    --caution:#ffe184; --caution-bg:#343128;
   }
   &, & body:is(.editorial-page,.renewal-paper) {
     --bg:var(--paper); --bg-elev:var(--card); --bg-sunk:var(--recess); --bg-tint:var(--recess);
@@ -61,14 +61,16 @@ html:root body main .article-shell:is(.reading-guide,.article-shell--campaign-gu
   }
   & :is(.article-ai-note,.related-guides,.article-share,.article-navigation-card,.same-category) {background:var(--card);border-color:var(--rule)}
   & .article-content :is(.guide-lead,.summary-box,.check-box,.character-callout,.character-guide-card,.product-card,.gr-launch) {border-color:var(--rule)}
-  & .article-content table thead tr > th:nth-child(n) {background:#57403b;color:#fffaf4}
+  & .article-content table thead tr > th:nth-child(n) {background:#363636;color:#fff}
   & .article-content table thead tr > th:is(.guide-focus,:nth-child(3)) {background:#006b59;color:#fff}
-  & :is(.gr-detail,.gr-room,.gr-index,#mobile-reader)::backdrop {background:rgb(30 18 16 / .72)}
+  & :is(.gr-detail,.gr-room,.gr-index,#mobile-reader)::backdrop {background:rgb(16 16 16 / .72)}
   & .article-content table.gr-simple.gr-cols-4 thead tr > th:nth-child(3) {background:#006b59;color:#fff}
   & .article-content .gr-simple thead tr > th:nth-child(2) {background:#704088}
   & .article-content .gr-simple thead tr > th:nth-child(4) {background:#9c402a}
   & .article-content .gr-simple {border-color:var(--rule)}
+  & .article-content :is(.guide-lead,.gr-simple tbody th,.gr-simple tbody td:first-child) {background-color:var(--card)}
   & .article-content .gr-simple :is(th,td) {border-color:var(--rule)}
+  & .article-content .feature-section[data-tone] > h2.chapter-heading {background:var(--wash); padding-block:.35em}
   & .article-content .chapter-heading {text-wrap:balance;line-height:1.48;letter-spacing:-.02em}
   & .article-content h2.chapter-heading[data-tone] {
     font-size:clamp(1.22rem,5.6vw,2.15rem);
@@ -80,8 +82,8 @@ html:root body main .article-shell:is(.reading-guide,.article-shell--campaign-gu
   }
   & .article-content .scatter-area {--guide-navy:var(--violet);--guide-mint:var(--mint)}
   & .article-content .bubble .name {color:var(--accent)}
-  & .article-content .product-card-button {background:#57403b;color:#fffaf4}
-  & .article-content pre.astro-code {background-color:#30292a!important}
+  & .article-content .product-card-button {background:#363636;color:#fff}
+  & .article-content pre.astro-code {background-color:#242424!important}
   & .share-btn.share-btn--hatena {background:#00668d;color:white}
   & .article-section-links a[data-tone] svg {
     flex:none; width:1.92em; height:1.92em; padding:.22em; box-sizing:border-box;
@@ -165,7 +167,7 @@ html:root body main .article-shell.article-shell--comparison.mobile-guide {
 }
 html:root body main .article-shell.mobile-guide.compact-plans {
   & #plan-menu {
-    background:var(--paper); border-color:var(--rule); box-shadow:0 2px 5px #3515100a;
+    background:var(--paper); border-color:var(--rule); box-shadow:0 2px 5px #0000000a;
   }
   & #plan-menu a[data-tone]:nth-child(n) {
     background:transparent; color:var(--fg); gap:.18rem .48rem; font-family:var(--font-heading);
@@ -178,9 +180,9 @@ html:root body main .article-shell.mobile-guide.compact-plans {
   & #plan-menu a[data-tone]:is([aria-current],:hover) {
     color:var(--accent); background:var(--wash); border-bottom-color:var(--accent);
   }
-  & #plan-menu a[data-tone][aria-current] svg {background:var(--fill);color:#382721}
+  & #plan-menu a[data-tone][aria-current] svg {background:var(--fill);color:#202020}
   & .article-content :is(.sim-guide,.mobile-campaigns,.campaign-reader-checks)[data-tone] {
-    background:color-mix(in srgb,var(--wash) 28%,var(--card)); color:var(--fg);
+    background:var(--card); color:var(--fg);
     --subtle:color-mix(in srgb,var(--accent) 35%,var(--card));
   }
   & .sim-guide .sim-hero h2 {display:flex;align-items:center;letter-spacing:-.03em;gap:.02em}
@@ -194,7 +196,7 @@ html:root body main .article-shell.mobile-guide.compact-plans {
     background:var(--card); border:1px solid var(--outline); color:var(--fg);border-radius:.55rem;
   }
   & .sim-guide .sim-presets :is([aria-pressed=true],.is-active), & .sim-guide .plan-compare {
-    background:var(--fill);color:#38271f; border-color:transparent; font-weight:800;
+    background:var(--fill);color:#202020; border-color:transparent; font-weight:800;
   }
   & .sim-guide .plan-row {border-color:var(--subtle)}
   & .sim-guide .plan-row:nth-child(even) {background:transparent}
@@ -217,7 +219,7 @@ html:root body main .article-shell.mobile-guide.compact-plans {
   & .article-content .mobile-campaigns.with-reader {
     & .campaign-options button, & .offer-filter, & .reader-saved, & .campaign-carrier-label select {border-color:var(--outline)}
     & .campaign-options button[aria-pressed=true], & .offer-filter[aria-expanded=true],
-    & .guide-lead .reader-saved[aria-pressed=true] {color:#38271f; background:var(--gold-fill);border-color:transparent}
+    & .guide-lead .reader-saved[aria-pressed=true] {color:#202020; background:var(--gold-fill);border-color:transparent}
     & .campaign-targets .target-mnp {background:#cef7e8;color:#0c5747}
     & .campaign-targets .target-new {background:#ffe1d6;color:#8f301c}
     & .campaign-targets .target-return {background:#eadbff;color:#63318c}

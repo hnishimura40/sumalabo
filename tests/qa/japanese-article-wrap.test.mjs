@@ -10,8 +10,11 @@ test("article headings keep short quoted product names in one wrapping unit", ()
 });
 
 function renderGuide(tag, text) {
+  const element = `<${tag}>${text}</${tag}>`;
+  // A standalone td would be dropped by the HTML parser before wrapping.
+  const content = tag === "td" ? `<table><tr>${element}</tr></table>` : element;
   const markup = preserveJapaneseWords(
-    `<article class="reading-guide"><div class="article-content"><${tag}>${text}</${tag}></div></article>`, true
+    `<article class="reading-guide"><div class="article-content">${content}</div></article>`, true
   );
   assert.equal(markup.replace(/<[^>]+>/gu, ""), text);
   return markup;
@@ -37,4 +40,16 @@ test("guide wrapping leaves links, code and unrelated definitions intact", () =>
   const markup = preserveJapaneseWords('<article class="article-shell--campaign-guide"><div class="article-content">' + source + '</div></article>', true);
   assert.ok(markup.includes('<a href="#fees"><span class="article-reading-text">請求額</span></a><code>端末補償</code>'));
   assert.ok(preserveJapaneseWords('<div class="article-content">' + source + '</div>', true).includes(source));
+});
+
+test("short guide quotes and monthly charges stay together without locking a long sentence", () => {
+  for (const tag of ["p", "dd", "td", "li"]) {
+    const markup = renderGuide(tag, "請求書の「回線料金」を見て、月額料金と手数料を確認してください。");
+    for (const term of ["「回線料金」", "月額料金"]) {
+      assert.ok(markup.split('<span class="article-reading-unit">').slice(1)
+        .some(part => part.split("</span>")[0].includes(term)));
+    }
+  }
+  assert.ok(renderGuide("p", "すまラボの詳しい解説").includes("すまラボ"));
+  assert.match(renderGuide("p", "「契約した後も店舗で相談できますか」"), /<wbr>/u);
 });

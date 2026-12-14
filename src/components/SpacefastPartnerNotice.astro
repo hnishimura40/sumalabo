@@ -10,8 +10,8 @@ const articleHref = "/articles/202611-automattic-spacefast-chatgpt-claude/";
 ---
 <a class="campaign-entry partner-band" href={articleHref} aria-labelledby="partner-band-title">
   <span class="campaign-entry-copy">
-    <strong id="partner-band-title">Spacefastに、<wbr />すまラボ読者向け<wbr />ページが登場</strong>
-    <small><span class="partner-band-label">提携のお知らせ</span>AIで作ったページやアプリを公開できるサービスの案内</small>
+    <strong id="partner-band-title">Spacefastに、<wbr />すまラボ<wbr />読者向けページが登場</strong>
+    <small><span class="partner-band-label">提携のお知らせ</span><span class="home-phrase">AIで作った</span><span class="home-phrase">ページやアプリを</span><span class="home-phrase">公開できる</span><span class="home-phrase">サービスの案内</span></small>
   </span>
   <span class="campaign-entry-action">料金と使い方を見る <span aria-hidden="true">→</span></span>
   <span class="campaign-entry-art partner-band-art" aria-hidden="true">
@@ -53,6 +53,11 @@ const articleHref = "/articles/202611-automattic-spacefast-chatgpt-claude/";
   }
 
   @media (max-width: 720px) {
+    .partner-band-label {
+      display: table;
+      margin: .25rem 0;
+    }
+
     .partner-band-art {
       background: #403e4d;
     }

@@ -5,7 +5,7 @@ import {featured} from '../data/ai-featured';
 <section class="ai-entry" aria-labelledby="ai-entry-heading" data-ai-home-entry>
  <div class="ai-entry-copy">
   <p class="ai-entry-eyebrow">すまラボの常設AI比較ガイド</p>
-  <h2 id="ai-entry-heading">毎日のAI、<br /><span>どれにする？</span></h2>
+  <h2 id="ai-entry-heading">毎日のAI、<span class="home-phrase">どれにする？</span></h2>
   <p>無料でできること、料金、得意なこと。<br />主要6サービスを同じ項目で見比べよう。</p>
   <a class="ai-entry-primary" href="/ai/">AI比較ガイドを見る <span aria-hidden="true">→</span></a>
  </div>
@@ -14,6 +14,6 @@ import {featured} from '../data/ai-featured';
    {featured.map(p=><a href={`/ai/#major-detail-${p.id}`}><AiServiceLogo id={p.id} size={44} /><span>{p.name}</span></a>)}
   </nav>
   <nav class="ai-entry-purposes" aria-label="AIの用途から選ぶ"><a href="/ai/#major-compare">無料・有料の早見表</a><a href="/ai/companions/">常時動くAI秘書</a><a href="/ai/images/">画像・創作から選ぶ</a></nav>
-  <p class="ai-entry-note">ロゴから各AIの詳細へ。無料枠の上限や、日本で使う条件も掲載。</p>
+  <p class="ai-entry-note">ロゴから各AIの詳細へ。<span class="home-phrase">無料枠の上限や、</span><span class="home-phrase">日本で使う条件も掲載。</span></p>
  </div>
 </section>

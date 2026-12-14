@@ -6,7 +6,7 @@ type Child = DefaultTreeAdapterTypes.ChildNode;
 
 const words = new Intl.Segmenter("ja", { granularity: "word" });
 const japanese = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
-const englishNames = /Claude Code|GitHub Pages|Windows 11|HTTP 200|sf 0\.10\.0|Traffic stats|Page enhancements/u;
+const englishNames = /Nano Banana \d+|Claude Code|GitHub Pages|Windows 11|HTTP 200|sf 0\.10\.0|Traffic stats|Page enhancements/u;
 // Longer phrases come first so shorter alternatives cannot split them.
 const articleTerms = [
   "知っておくこと[①②③]", "Windowsで(?=再公開が止まったら)", "再公開が止まったら", "止める設定", "公開の手順",
@@ -39,11 +39,15 @@ function hasClass(element: Element, name: string) {
 
 // ICU may split compounds (スマ / ホ, 請求 / 額). Keep these phrases together,
 // but let the browser choose between phrases for each viewport and font size.
+// Keep short Japanese quotes with their brackets even when WebKit falls
+// back to character wrapping. Leave longer quotations free to reflow.
+const shortQuote = /「[^「」\s]{1,6}」/u;
 const guidePhrases = [
-  /(?:中古|格安|3万円台)?スマホ(?:選び|価格)?|スマートフォン|携帯(?:電話|会社|料金)|格安SIM|初心者向け|らぼまる/gu,
+  new RegExp(shortQuote.source, "gu"),
+  /(?:中古|格安|3万円台)?スマホ(?:選び|価格)?|スマートフォン|携帯(?:電話|会社|料金)|格安SIM|初心者向け|すまラボ|らぼまる|ひまり/gu,
   /モバイルバッテリー|おすすめ比較|ノートPC|Webサイト|Googleサイト|OS選び|日本語対応|カード情報|安全重視|予算選び/gu,
-  /請求額と使用量|請求[額書]|使用量|通信費|端末(?:補償|代)|通話使用料|通常料金|料金割引|回線料金|インターネット代/gu,
-  /契約方法|特典額|初期費用|手続き方法|確認ポイント|追加料金|支払い方法|対応端末|購入元|契約解除料|事務手数料|通話オプション|受取方法|受取操作|有効期限|電話番号|連携し|申し込んだ/gu,
+  /請求額と使用量|請求[額書]|使用量|通信費|端末(?:補償|代)|通話使用料|通常料金|月額料金|料金割引|回線料金|インターネット代/gu,
+  /契約方法|特典額|初期費用|手続き方法|確認ポイント|追加料金|支払い方法|対応端末|購入元|契約解除料|事務手数料|通話オプション|受取時期|対象条件|申込期限|料金プラン|受取方法|受取操作|有効期限|電話番号|連携し|申し込んだ/gu,
   /総務省統計局|家計消費状況調査|月平均|日本時間|見直す前に|見比べて|分かりにくい|受け取って|使い続け|使い回さず|使っていない/gu,
   /どこまで|どうなりますか|向いてい(?:ない|る)人|するまで|したい人?|すべきこと|してみる|みてください|ご覧ください|ください|ではなく|ありません|にくい|やすい|ませんか|ますか|ですか/gu,
   /[0-9０-９]+(?:,\d{3})*(?:\.\d+)?(?:万円台?|円(?:相当|分)?|世帯(?:あたり)?|カ月(?:後|間)?|か月|日(?:間|以内)?|年(?:間)?|社|台|件|枠|候補|つ目|回線|段階|ポイント|[GMT]B|mAh|W|Mbps)/gu,
@@ -96,6 +100,7 @@ function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inT
         const text = tree.createTextNode(group);
         const protectedGroup = compact
           ? /\S\s+\S/u.test(group) || estimatedYen.test(group) || quotedProductName.test(group)
+            || (guide && (shortQuote.test(group) || group.includes("月額料金")))
           : japanese.test(group) || englishNames.test(group);
         if (protectedGroup) {
           const unit = tree.createElement("span", html.NS.HTML, [{ name: "class", value: "article-reading-unit" }]);
