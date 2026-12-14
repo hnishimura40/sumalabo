@@ -1,6 +1,6 @@
 // Primary-source checks: 2026-11-15. App plans are distinct from API billing.
 // Country describes the provider's corporate location, not inference/data residency.
-import { chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, musePhoneHelpUrl } from './ai-featured-guide';
+import { chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
 export type ServiceFact = {
   country: string;
   countryNote: string;
@@ -101,7 +101,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
     country: '米国', countryNote: 'Meta Platformsの本社は米国Menlo Park。常時稼働する専用VMの所在地を示す表示ではない。',
     price: '無料上限あり。公式USDはPower $20/月（週500Mトークン）、Maximum $100/月（週3B）。米国の事業者への電話代行は、米国のPower日10回・Maximum日20回、早期利用対象の一部Free日5回（同じ事業者は日2回まで）。日本の高度音声とは別の機能。日本円額は公式ヘルプに未掲載。地域・アカウント・購入経路別の最終額を確認。' + museEmberApiPricing,
     japan: '2026/10/23日本提供開始。iOS・Android・Web。11/6のSpacesはMuse提供地域へ展開し、自分用の予定表や管理画面を作れる。契約は18歳または成年・Metaアカウント。高度音声・Avatar・専用メール等の日本提供とは別。', japanStatus: 'available',
-    sources: [metaCountry, s('Spacesの展開地域・専用画面', 'https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/'), s('日本での提供開始・機能の地域差', 'https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/'), s('公式料金・週次枠・年齢条件', 'https://www.meta.com/help/subscriptions/1021145227643680/'), s('電話代行の対象地域と枠', musePhoneHelpUrl), s('Muse Ember 1.1の提供とAPI単価', museEmberDeveloperUrl), s('マネーフォワードMEの参照専用連携', 'https://prtimes.jp/main/html/rd/p/000001705.000008962.html')],
+    sources: [metaCountry, s('Spacesの展開地域・専用画面', 'https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/'), s('日本での提供開始・機能の地域差', 'https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/'), s('公式料金・週次枠・年齢条件', 'https://www.meta.com/help/subscriptions/1021145227643680/'), s('電話代行の対象地域と枠', musePhoneHelpUrl), s('Muse Ember 1.1の提供とAPI単価', museEmberDeveloperUrl), s('Meta研究ブログの無料期間', museEmberReleaseUrl), s('マネーフォワードMEの参照専用連携', 'https://prtimes.jp/main/html/rd/p/000001705.000008962.html')],
   },
   duet: {
     country: '米国', countryNote: claudeNote,
