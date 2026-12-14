@@ -1,3 +1,5 @@
+import { sumalaboChannel } from "../data/videos.ts";
+
 export const siteConfig = {
   renewalClickTracking: true, // false disables renewal-specific click events
   newsFeatureAppearance: true, // false で news の外装のみ従来に戻す
@@ -27,7 +29,7 @@ export const siteConfig = {
   // Organization の logo（構造化データ用）。正方形に近いブランドアイコン。
   logoPath: "/images/brand/sumalab-brand-icon.png",
   // Organization.sameAs（同一主体を示す外部プロフィール）。エンティティ認識の補強。
-  sameAs: ["https://x.com/suma_labo"],
+  sameAs: ["https://x.com/suma_labo", sumalaboChannel.url],
   // トップ・OGP未指定ページのデフォルトOGP画像（1200×630 PNG＝X card互換）。
   defaultOgpImage: "/images/ogp/home.png",
   authorName: "すまラボ編集部",

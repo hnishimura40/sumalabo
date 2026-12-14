@@ -246,6 +246,26 @@ const [nameMain, nameSub = ""] = sumalaboChannel.name.split(/(?=【)/);
     gap: 1rem;
   }
 
+  .channel-promo--card { container-type: inline-size; }
+
+  @container (max-width: 540px) {
+    .channel-promo-body {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "avatar" "copy" "actions";
+      align-self: start;
+      margin-top: -1.25rem;
+    }
+    .channel-promo-avatar { width: 2.75rem; height: 2.75rem; }
+    .channel-promo-name { font-size: 1rem; }
+    .channel-promo-name span { white-space: normal; }
+    .channel-promo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem 1rem;
+    }
+  }
+
   @media (max-width: 720px) {
     .channel-promo-body {
       grid-template-columns: minmax(0, 1fr);
