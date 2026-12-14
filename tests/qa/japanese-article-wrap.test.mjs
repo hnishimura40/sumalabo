@@ -8,3 +8,33 @@ test("article headings keep short quoted product names in one wrapping unit", ()
   assert.match(markup, /<span class="article-reading-unit">「Dots」<\/span>/u);
   assert.equal(markup.replace(/<[^>]+>/gu, ""), title);
 });
+
+function renderGuide(tag, text) {
+  const markup = preserveJapaneseWords(
+    `<article class="reading-guide"><div class="article-content"><${tag}>${text}</${tag}></div></article>`, true
+  );
+  assert.equal(markup.replace(/<[^>]+>/gu, ""), text);
+  return markup;
+}
+
+test("guide headings offer breaks between phrases and keep questions together", () => {
+  const markup = renderGuide("h2", "料金を見直す前に、請求額と使用量を確認しよう");
+  assert.ok(markup.includes("前に、<wbr>請求額と使用量を<wbr>確認しよう"));
+  assert.ok(renderGuide("h3", "返却しないとどうなりますか？").includes("どうなりますか？"));
+});
+
+test("guide prose and offer details keep terms, quantities and units intact", () => {
+  for (const tag of ["p", "dd", "td", "summary"]) {
+    const markup = renderGuide(tag, "3万円台のスマホ、端末補償と通信費（1世帯あたり月平均）。料金は3,850円相当。比べてください。");
+    for (const term of ["3万円台", "スマホ", "端末補償", "通信費", "（1世帯あたり", "月平均）", "3,850円相当。", "ください。"]) {
+      assert.ok(markup.includes(term), term);
+    }
+  }
+});
+
+test("guide wrapping leaves links, code and unrelated definitions intact", () => {
+  const source = '<dd><a href="#fees">請求額</a><code>端末補償</code></dd>';
+  const markup = preserveJapaneseWords('<article class="article-shell--campaign-guide"><div class="article-content">' + source + '</div></article>', true);
+  assert.ok(markup.includes('<a href="#fees"><span class="article-reading-text">請求額</span></a><code>端末補償</code>'));
+  assert.ok(preserveJapaneseWords('<div class="article-content">' + source + '</div>', true).includes(source));
+});

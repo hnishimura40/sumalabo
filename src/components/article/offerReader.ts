@@ -71,14 +71,21 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
         if (key === "特典" && current.dataset.carrier === "povo") showRewards(item.querySelector("dd")!);
         if (key === "必須条件" || key === "対象外・併用条件" || key === "受取時期・方法") {
           const dd = item.querySelector("dd")!;
-          const parts = dd.textContent.split(/(?<=。)(?=.)/);
-          if (!dd.childElementCount && parts.length > 1) {
+          const prose = dd.querySelector(":scope > .article-reading-text:only-child");
+          if (prose && prose.textContent === dd.textContent && /。./.test(prose.textContent)) {
+            // Move the cloned words (including wbr and inline units) into the bullets.
             const bullets = document.createElement("ul");
-            for (const part of parts) {
-              const li = document.createElement("li");
-              li.textContent = part;
-              bullets.append(li);
+            let li = document.createElement("li");
+            for (const word of [...prose.childNodes]) {
+              if (!li.hasChildNodes() && word.nodeName === "WBR") continue;
+              li.append(word);
+              if (word.textContent.endsWith("。")) {
+                bullets.append(li);
+                li = document.createElement("li");
+              }
             }
+            if (li.hasChildNodes()) bullets.append(li);
+            bullets.className = "article-reading-text";
             dd.replaceChildren(bullets);
           }
         }

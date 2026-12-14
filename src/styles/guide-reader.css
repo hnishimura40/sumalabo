@@ -64,7 +64,7 @@ main .article-shell.reading-guide {
     max-width:100%; width:100%; margin-inline:auto; left:auto; transform:none;
   }
   & .gr-list button {display:flex;align-items:center;gap:.9rem;text-align:left;width:100%;padding:.92rem 1rem;border-bottom:1px solid var(--gr-line)}
-  & .gr-list button span {font-size:.86rem;flex:none;border-radius:.42rem;background:var(--gr-soft);color:var(--gr-link);padding:.25rem;width:2rem;text-align:center}
+  & .gr-list button > span:first-child {font-size:.86rem;flex:none;border-radius:.42rem;background:var(--gr-soft);color:var(--gr-link);padding:.25rem;width:2rem;text-align:center}
   & .gr-list button[aria-current], & .gr-list button:hover, & .gr-results button:hover {background:var(--gr-soft)}
   & .gr-panel {max-width:100%;width:min(100%,62rem);margin:1rem auto;line-height:1.55}
   & .gr-panel :is(.gr-metrics,.gr-switch) {display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .7rem}
