@@ -52,3 +52,18 @@
 ## 報道照合
 
 - ITmedia Mobile: https://www.itmedia.co.jp/mobile/articles/2608/25/news091.html
+
+## 2026年12月14日改稿
+
+日本のpovo2.0 通話＋データで従来契約から切り替える例。対応機種一覧でiPhone 14・13の表示を比較。再発行後の種類で手数料を判定。サービス月額は無料、カード3,850円、eSIMは通常440円で当面無料。提供開始記念キャンペーンの期間は8月25日～10月31日。
+
+2026年12月14日に日本向けの案内を確認しました。
+
+- [povoの5G SA対象プランと利用条件](https://povo.jp/service/5gsa/) ／ [対応機種の検索](https://povo.jp/product/)
+- [5G SA対応SIMへの変更と圏外時の確認](https://faq.povo.jp/faq/show/2743) ／ [再発行の手数料](https://faq.povo.jp/faq/show/1023)
+- [Appleの機種情報の確認方法](https://support.apple.com/ja-jp/guide/iphone/iph3dd5fc7e/27/ios/27) ／ [機種別のスイッチの場所](https://faq.povo.jp/faq/show/2730?site_domain=default)
+- [サービス提供開始の発表](https://povo.jp/news/newsrelease/20260825_01/) ／ [キャンペーンの終了案内](https://povo.jp/campaign/detail/5gsa_2608/)
+
+画像利用の確認先　https://povo.jp/general_terms/
+
+発表や案内ページにある画像について、この媒体で転載できる条件を確認できなかった。既存の自社図解と独自の試算表を使用。
