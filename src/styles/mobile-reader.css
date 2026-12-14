@@ -179,7 +179,8 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   & .article-content > h2, & .campaign-reader-checks h2, & .offer-faq h2 {
     border-left: .18em solid var(--guide-accent); padding-left: .55em; line-height: 1.36; text-wrap: balance; color: var(--fg);
   }
-  & .article-content > p { max-width: 62rem; }
+  /* Standalone sections follow the same column as the comparison and activation steps. */
+  & .article-content > :is(p, .campaign-spending, .character-dialogue, .offer-faq) { max-width: none; }
   & .bill-example { margin: 1.2rem 0; padding: 1.25rem 0; border-block: 1px solid var(--subtle); }
   & .bill-example > strong { font-size: 1.25rem; }
   & .bill-example dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin: 1.35rem 0 0; }
@@ -191,14 +192,14 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   & .bill-example dd strong { font-size: clamp(1.8rem,4.1vw,3.5rem); line-height: 1.4; margin-inline: .1em; }
   & .bill-example dl > div:first-child strong { color: var(--gold-icon); }
   & .bill-example dl > div:last-child dd, & .campaign-spending dd { color: var(--guide-accent); }
-  & .article-content .campaign-spending { max-width: 58rem; margin-block: 1.4rem; }
+  & .article-content .campaign-spending { margin-block: 1.4rem; }
   & .campaign-spending dt { border: 0; padding-top: 1rem; }
   & .campaign-spending svg { display: block; margin: auto auto .5rem; width: 2rem; height: 2rem; }
   & .campaign-spending dd { padding-top: 0; font-size: clamp(1.15rem,4.8vw,2rem); }
   & .article-content .mobile-campaigns { margin-bottom: 0; }
   & .mobile-campaigns .campaign-history { padding-top: 0; }
   & .article-content .character-dialogue + h2 { margin-top: clamp(1rem, 1.8vw, 1.5rem); }
-  & .article-content .character-dialogue { display: block; margin: 0; background: none; border: none; border-bottom: 1px solid var(--subtle); border-radius: 0; box-shadow: none; padding: .35rem 0 1rem; max-width: 58rem; }
+  & .article-content .character-dialogue { display: block; margin: 0; background: none; border: none; border-bottom: 1px solid var(--subtle); border-radius: 0; box-shadow: none; padding: .35rem 0 1rem; }
   & .character-dialogue > img { display: none; }
   & .character-dialogue .dialogue-lines { gap: 1rem; }
   & .character-dialogue .dialogue-lines p { position: relative; margin: 0; padding-left: 5rem; min-height: 4.2rem; color: var(--fg); }
@@ -230,7 +231,7 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   & .reader-faq p { position: relative; margin: .65rem 0 0; padding-left: 1.65rem; font-size: 1rem; }
   & .reader-faq p::before { content: "A"; font-weight: 750; position: absolute; left: 0; color: var(--fg-mid); }
   & .offer-faq p a { display: block; margin-top: .45rem; }
-  & .offer-faq { max-width: 60rem; }
+  & .article-content .reader-faq :is(summary, p) { text-wrap: balance; }
   & .article-content > ol, & #まとめ + ul, & #参考情報 + ul { max-width: none; padding: 0; list-style: none; counter-reset: item; }
   & .article-content > ol li, & #まとめ + ul li { position: relative; padding: .35rem 0 1.1rem 2.75rem; counter-increment: item; margin: 0; }
   & .article-content > ol li::before, & #まとめ + ul li::before {
