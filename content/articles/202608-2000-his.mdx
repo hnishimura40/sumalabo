@@ -1,9 +1,9 @@
 ---
-title: "30GBが月1,999円へ。HISモバイル新料金は「自分で見直す」"
+title: "HISモバイルの自由自在3.0は自動で変わる？料金の適用日と容量変更の手順"
 slug: "202608-2000-his"
 type: "news"
 category: "ニュースをかみくだく"
-description: "HISモバイルの自由自在3.0プランは、100MB未満280円から30GB 1,999円まで。9月17日の開始予定、通話、海外eSIM、自動で最安にはならない注意点をやさしく整理します。"
+description: "HISモバイルの自由自在3.0で、既存契約の料金がいつ変わるか、My HISモバイルで容量を変えるといつ反映されるかを解説。10GBと20GBで、通話を含めてどちらが年にいくら安いかを比べます。"
 thumbnail: "/images/thumbnails/202608-2000-his.webp"
 thumbnailAlt: "出発ロビー風の通信準備カウンターで、ひまりとらぼまるが容量札と海外通信チケットを確認するサムネイル。『HISモバイル 新料金』『30GB 1,999円』『海外eSIM 年1回』と表示"
 status: "review"
@@ -22,314 +22,103 @@ tags:
   - "すまラボ"
 related: []
 pubDate: "2026-08-29"
-updated: "2026-08-29"
+updated: "2026-12-14"
+allowGoogleIndex: true
 publishAt: "2026-08-29T04:54:00+09:00"
 ---
 
 import Summary30 from "../../src/components/article/Summary30.astro";
-import Callout from "../../src/components/article/Callout.astro";
-import NumCards from "../../src/components/article/NumCards.astro";
-import Timeline from "../../src/components/article/Timeline.astro";
-import TimelineItem from "../../src/components/article/TimelineItem.astro";
 import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
-import Note from "../../src/components/article/Note.astro";
 
-SIMは、スマホで電話番号と通信契約を使うための情報です。HISモバイルは、大手通信会社から回線を借りて独自料金で提供するMVNOです。MVNOとは、大手の通信設備を借りることで、料金や容量を独自に設計する通信会社のことです。
-
-2026年9月17日から、新しい「自由自在3.0プラン」が始まる予定です。月の通信量が100MB未満なら280円、最大30GBでも1,999円。かけ放題とは、決められた時間内などの国内通話料金を定額にする仕組みです。20GBと30GBには、1回6分以内の国内通話を定額にする「6分かけ放題」が含まれます。
-
-eSIMとは、カードを差さず、スマホ本体へ通信契約を追加する仕組みです。このプランには、海外で使えるeSIM特典も付く予定です。
+**対象の既存契約には新料金が自動で適用されます。契約するデータ容量は自分で変更します。** 30GBを契約していて今月は7GBしか使わなかった場合も、基本料は30GBの月1,999円です。
 
 <Summary30>
   <ol>
-    <li><strong>これは何？</strong> 少量から30GBまで選べる、HISモバイルの音声通話付き料金プランです。</li>
-    <li><strong>何があった？</strong> 10GB以上の料金が下がり、全ての基本料金が月額2,000円未満になります。提供は9月17日10時からの予定です。</li>
-    <li><strong>誰に関係ある？</strong> 月30GB以内で使う人、短い通話が多い人、海外へ行く人です。</li>
-    <li><strong>結局どうなの？</strong> 料金は選びやすい一方、自動で最安にはなりません。利用明細を見て、自分で容量を選び直せる人に合います。</li>
+    <li data-summary-point="subject">自由自在3.0は、HISモバイルの音声通話とデータ通信が使える料金プランです。</li>
+    <li data-summary-point="context">2026年9月17日から、既存契約の対象料金にも新しい金額が適用されました。</li>
+    <li data-summary-point="audience"><p data-reader-scope="relevant">毎月データが余る人は、実際の使用量と電話をかける回数を確認してください。</p><p data-reader-scope="unaffected">契約中の容量でちょうどよく、すでに対象の新料金なら、容量変更の操作は不要です。</p></li>
+    <li data-summary-point="answer">契約容量の変更は次の料金月（開通日を基準にした1か月の区切り）から反映されます。</li>
   </ol>
 </Summary30>
 
-<NumCards
-  items={[
-    { num: "9/17", cap: "新料金の提供開始予定" },
-    { num: "1,999円", cap: "30GBの月額料金" },
-    { num: "年1回", cap: "海外eSIMの無料特典" },
-  ]}
-/>
+## 自由自在3.0はいつから？　明細のどこを見る？
 
-<Callout kind="facts" title="公式発表で確認できたこと">
-  <ul>
-    <li>100MB未満280円から30GB 1,999円まで、基本料金は全段階で月額2,000円未満</li>
-    <li>20GBと30GBには、1回6分以内の国内通話定額が含まれる</li>
-    <li>海外4GB・15日間のeSIMを、1電話番号につき年1回使える特典が予定されている</li>
-  </ul>
-</Callout>
+HISモバイルが自由自在3.0の提供を始めたのは2026年9月17日です。既存の対象契約については、**利用期間が始まった日よりも、請求がいつ確定したか**がポイントです。
 
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">まず、新料金の開始日と最大容量の価格を確認します。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202608-2000-his/slide01-new-plan.webp"
-         alt="『HISモバイル 新料金』『9/17から』『30GB 1,999円』と表示し、出発ロビー風のカウンターでひまりとらぼまるが容量札を確認する図解"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：自由自在3.0プランは9月17日開始予定</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <ul>
-      <li><strong>開始</strong>：2026年9月17日10時予定</li>
-      <li><strong>最大容量</strong>：30GBで月額1,999円</li>
-      <li><strong>全段階</strong>：基本料金は月額2,000円未満</li>
-    </ul>
-  </div>
-</section>
+| 請求の状況 | 料金の扱い |
+|---|---|
+| 9月16日までに確定していた請求 | 変更の対象外 |
+| 9月17日以降に発生した対象料金の請求 | 変更手続きなしで新料金 |
+| 利用期間が9月17日より前に始まり、対象料金の請求が9月17日以降に発生 | この場合も新料金 |
 
-## そもそも自由自在3.0プランって何？
+履歴やメールに「自由自在290プラン」と表示される場合があると、HISモバイルは説明しています。名前が古くても、まずは明細で契約容量と月額基本料を照らし合わせてください。別の音声プランやデータ専用プランの場合は、契約中のサービス名から確認しましょう。
 
-<p class="lead">スマホの電話番号とデータ通信をまとめて使える、HISモバイルの新しい基本プランです。</p>
+## 使う量が少ないと、いくら下がる？
 
-料金は、毎月使えるデータ容量で変わります。
+金額は税込です。月額基本料に通話をどこまで含むかも一緒に比べます。
 
-<div class="table-card article-wide-block">
+| 契約容量 | 月額基本料 | 1回6分までの対象国内通話 |
+|---|---:|---|
+| 1GB | 550円 | 別料金 |
+| 3GB | 770円 | 別料金 |
+| 7GB | 990円 | 別料金 |
+| 10GB | 1,299円 | 別料金 |
+| 20GB | 1,699円 | 基本料に含む |
+| 30GB | 1,999円 | 基本料に含む |
 
-| 月のデータ容量 | 月額料金（税込） | 通話の扱い |
-| --- | ---: | --- |
-| 100MB未満 | 280円 | 30秒9円 |
-| 1GB | 550円 | 30秒9円 |
-| 3GB | 770円 | 30秒9円 |
-| 7GB | 990円 | 30秒9円 |
-| 10GB | 1,299円 | 30秒9円 |
-| 20GB | 1,699円 | 6分かけ放題込み |
-| 30GB | 1,999円 | 6分かけ放題込み |
-
-</div>
-
-100MB未満の280円は、100MBで通信を止める専用コースではありません。1GBの枠で使い、月の利用量が100MB未満なら280円、100MB以上なら550円になる仕組みです。
+例外は**1GB契約で月の利用量が100MB未満**のときです。この月は自動で280円になります。100MBちょうどなら550円。3GB以上の契約でほとんど使わなかった場合に、月額基本料は契約容量のままです。
 
 <section class="article-slide-section article-wide-block">
-  <p class="slide-intro">7段階の容量と月額を、小さい順に並べて見ます。</p>
   <figure class="article-slide-figure">
-    <img src="/images/articles/202608-2000-his/slide02-all-prices.webp"
-         alt="『使う量でえらぶ』『280円〜1,999円』として、100MB未満から30GBまで7段階の月額料金を並べた図解"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：100MB未満から30GBまでの7段階</figcaption>
+    <img src="/images/articles/202608-2000-his/slide04-manual-review.webp" alt="明細で使用量を確認してから契約容量を見直す" loading="lazy" decoding="async" />
+    <figcaption>図解：明細で使用量を確認してから契約容量を見直す</figcaption>
   </figure>
-  <div class="slide-reading-note">
-    <ul>
-      <li>100MB未満は280円、1GBは550円</li>
-      <li>3GBは770円、7GBは990円、10GBは1,299円</li>
-      <li>20GBは1,699円、30GBは1,999円</li>
-    </ul>
-  </div>
 </section>
 
-## 今回、何が変わった？
+### 10GBと20GB、電話で逆転するのは何回？
 
-<p class="lead">大きな変更は10GB以上の値下げと、20GB以上への短時間通話定額の追加です。</p>
+毎月データを8GB使う人を想定します。通常の国内通話料は30秒9円。たとえば1回3分ちょうどの対象通話は54円です。1回6分以内の対象通話が定額になるオプションは月500円です。
 
-従来の自由自在2.0プランと比べ、10GBは1,340円から1,299円、20GBは2,090円から1,699円、30GBは2,970円から1,999円になります。
+| 毎月の使い方 | 10GBの月額 | 20GBの月額 | 12か月の差 |
+|---|---:|---:|---|
+| 有料の通話なし | 1,299円 | 1,699円 | 10GBが4,800円安い |
+| 3分の電話を7回 | 1,677円 | 1,699円 | 10GBが264円安い |
+| 3分の電話を8回 | 1,731円 | 1,699円 | 20GBが384円安い |
+| 6分かけ放題を利用 | 1,799円 | 1,699円 | 20GBが1,200円安い |
 
-20GBと30GBには6分かけ放題が含まれます。10GB以下でも月額500円で追加でき、完全かけ放題は月額1,480円です。
+たとえば8回の行は、10GBの基本料1,299円に54円を8回分足した金額です。**3分の電話が月7回から8回に増えると、安いほうが入れ替わります。** 無料通話アプリで済ませる人と、病院やお店に電話をかける人で、選び方が変わります。
 
-データ容量を使い切った場合は、1GB 200円で追加できます。データチャージとは、契約容量を使い切った後に通信量を追加購入することです。
+<CharacterBubble speaker="himari" mood="curious">週に2回くらいお店に電話するけど、すぐ切ることが多いよ。それでも20GB？</CharacterBubble>
+
+<CharacterBubble speaker="labo" mood="point">30秒以内の電話が月8回なら72円だよ。10GBに足しても1,371円。発信履歴で、何分くらい話しているかも見てみよう。</CharacterBubble>
+
+試算は同じ使い方を12か月続けた場合です。対象外の番号への発信や6分を超えた分の料金、端末代、契約事務手数料、各種負担金は含みません。
 
 <section class="article-slide-section article-wide-block">
-  <p class="slide-intro">通話料金は、20GB以上と10GB以下で分けて確認します。</p>
   <figure class="article-slide-figure">
-    <img src="/images/articles/202608-2000-his/slide03-call-options.webp"
-         alt="『20GB・30GB』『6分通話つき』『通話30秒9円』と表示し、短い通話札と容量札を確認する図解"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：20GBと30GBは6分通話付き</figcaption>
+    <img src="/images/articles/202608-2000-his/slide03-call-options.webp" alt="20GBと30GBには1回6分までの対象国内通話が含まれる" loading="lazy" decoding="async" />
+    <figcaption>図解：20GBと30GBには1回6分までの対象国内通話が含まれる</figcaption>
   </figure>
-  <div class="slide-reading-note">
-    <ul>
-      <li>20GBと30GBは6分かけ放題込み</li>
-      <li>10GB以下は月額500円で追加可能</li>
-      <li>完全かけ放題は月額1,480円</li>
-    </ul>
-  </div>
 </section>
 
-## 「使わないギガを減らす」は手動
+## 容量変更はいつ反映される？　今月だけ足りない場合は？
 
-<p class="lead">利用明細を見て、自分に合う容量へ自分で変更する考え方です。</p>
+料金月とは、回線を開通した日を基準に区切る1か月のことです。たとえば毎月15日が起算日なら、12月15日から1月14日が1料金月。12月20日に容量変更の手続きを済ませると、新しい容量は1月15日からです。
 
-HISモバイルは、まず大きめの容量で使い始め、毎月の利用明細を見て、自分に合う小さい容量へ下げる使い方を提案しています。
+1. My HISモバイルで対象の回線を選び、契約中の容量と次の料金月の開始日を確認します。
+2. 今後も容量を変えたい場合は「プラン変更」を開きます。容量のほか、6分かけ放題が含まれるかも確認して申し込みます。
+3. 変更完了のメールを確認し、次の料金月に容量と基本料を照合します。通話料などは基本料と請求のタイミングが異なる場合があります。
 
-<Callout kind="claims" title="HISモバイルが提案する使い方">
-  <p>実際の利用量を確認し、容量が余るなら小さいプランへ変更することで、使わないデータ分を減らせるという考え方です。</p>
-</Callout>
+**今月だけ足りない**なら、使い切った後に「チャージ」から1GBを200円で追加できます。たとえば10GB契約で11GB使う月は合計1,499円です。追加した分は今の料金月の末までで、残っても翌料金月には持ち越せません。
 
-ここは誤解しやすい点です。余ったデータが翌月へ自動で移る機能でも、毎月の料金が自動で最安へ変わる機能でもありません。
-
-例えば30GBで始めたものの、実際は月3GBほどだったとします。その場合は、明細を確認した後、自分で3GBプランへ変更します。安さを活かすには、使った量をときどき見る必要があります。
-
-<CharacterBubble speaker="himari" mood="aha">契約しただけで自動的に安くなるのではなく、明細を見て選び直すのね。</CharacterBubble>
-
-<CharacterBubble speaker="labo" mood="point">まず過去3カ月の使用量を見ると、自分に近い容量を選びやすいよ。</CharacterBubble>
-
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">30GBから3GBへ変える例で、手動見直しの意味を確認します。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202608-2000-his/slide04-manual-review.webp"
-         alt="『自動では下がらない』『明細を見て変更』として、30GBから3GBへ自分で変更する流れと『くりこし機能ではない』を示す図解"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：明細を見て自分で容量を変える</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <ul>
-      <li>料金が自動で最安になる仕組みではない</li>
-      <li>明細を確認し、自分で容量を変更する</li>
-      <li>余った容量を翌月へ移す機能ではない</li>
-    </ul>
-  </div>
-</section>
-
-## 海外eSIM年1回は何が付く？
-
-<p class="lead">海外130以上の国・地域で使える4GB・15日間の通信が、1電話番号につき年1回付く予定です。</p>
-
-eSIMとは、カードを差さず、スマホ本体へ通信契約を追加する仕組みです。特典は新規・既存の契約者が対象で、開始は10月1日の予定です。
-
-eSIMに対応するスマホが必要で、対象国や利用手順は渡航前に確認します。4GBを使い切ると無料分の通信は止まり、必要なら有料で追加します。
-
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">海外特典の容量、期間、端末条件を1枚にまとめます。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202608-2000-his/slide05-overseas-esim.webp"
-         alt="『海外eSIM 年1回』『4GB・15日間』『10/1予定』と表示し、旅行バッグの横で海外通信チケットを確認する図解"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：海外4GB・15日間を年1回</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <ul>
-      <li>海外130以上の国・地域が対象</li>
-      <li>新規・既存の契約者が対象</li>
-      <li>利用にはeSIM対応端末が必要</li>
-    </ul>
-  </div>
-</section>
-
-## 「国内3回線eSIM」とは別
-
-<p class="lead">無料の海外特典と、国内で3つの通信会社へ接続する有料商品は別サービスです。</p>
-
-10月1日には、国内でドコモ・au・ソフトバンクの3回線へ接続できる有料eSIMも始まる予定です。こちらは1日50MB 199円、1GB 299円、3GB 499円の別商品です。
-
-海外4GBの年1回特典を受けるだけで、国内3回線がいつでも無料になるわけではありません。2つのeSIMを分けて理解する必要があります。
-
-デュアルSIMとは、1台のスマホで2つの回線を使い分ける機能です。予備回線として使える場合もありますが、対応するSIMの組み合わせや同時利用の可否は端末によって違います。
-
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">海外の無料特典と、国内の有料商品を左右に分けます。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202608-2000-his/slide06-two-esims.webp"
-         alt="『2つは別サービス』として、『海外4GB 年1回』と『国内3回線 有料』を左右のトレーへ分けた図解"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：海外特典と国内3回線商品は別</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <ul>
-      <li>海外特典は4GB・15日間を年1回</li>
-      <li>国内3回線の商品は1日単位の有料サービス</li>
-      <li>無料で常時3回線を使えるわけではない</li>
-    </ul>
-  </div>
-</section>
-
-## あなたに関係ある？
-
-<p class="lead">月30GB以内で使い、明細を見直せる人ほど特徴を活かしやすいプランです。</p>
-
-### 関係がある人
-
-- 月の使用量が1〜30GBほどに収まる
-- 20GB以上を使い、6分以内の通話が多い
-- 毎月の明細を見て容量を調整できる
-- 年に1回ほど海外へ行き、eSIM対応スマホを使っている
-- もう1回線を低い基本料金で持ちたい
-
-### あまり関係がない人
-
-- 毎月30GBを大きく超える
-- 混雑時の速度や店頭サポートを料金より優先する
-- eSIM非対応端末で、海外特典だけを目的にしている
-- 利用量を見直さず、常に自動で最安になる仕組みを求める
-
-料金が安いことと、使う場所で快適につながることは別です。MVNOの実効速度は、場所や時間帯、回線の混雑で変わります。
-
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">容量、見直し、通話・旅行の3方向から相性を見ます。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202608-2000-his/slide07-who-it-fits.webp"
-         alt="『こんな人に合う』として、『月30GB以内』『明細を見直せる』『短い通話・海外旅行』の3項目を示す図解"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：このプランを活かしやすい人</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <ul>
-      <li>月の使用量が30GB以内</li>
-      <li>明細を見て容量を変更できる</li>
-      <li>短い通話か海外旅行の特典を使える</li>
-    </ul>
-  </div>
-</section>
-
-## 申し込み前の3問
-
-1. 過去3カ月のデータ使用量は30GB以内？
-2. 1回6分以内の国内通話をよく使う？
-3. 海外eSIMを使える端末で、年1回ほど渡航する？
-
-1つ目が当てはまり、2つ目か3つ目にも当てはまるなら、特徴を活かしやすいプランです。使用量が大きく変わる人は、最初から最小容量へ絞らず、明細を見てから下げる方が安全です。
-
-## 申し込み前に気をつけること
-
-<p class="lead">正式開始時の変更手順と、eSIMの端末条件を公式ページで確認します。</p>
-
-<Callout kind="unc" title="2026年8月29日時点で開始後に再確認すること">
-  <ul>
-    <li>既存契約から新プランへ変更する手順と、変更が反映される日</li>
-    <li>海外eSIM特典の対象国、端末条件、利用開始の詳しい手順</li>
-    <li>先行販売のエントリーパッケージ価格と残数</li>
-  </ul>
-</Callout>
-
-先行販売のエントリーパッケージは、先着人数によって199円から1,999円へ変わります。購入後の返品・返金・キャンセルはできず、回線契約を保証する商品でもありません。割引だけで急いで買うのではなく、コードの期限と条件を読んでから判断します。
-
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">申し込み前に見る項目を4つに絞ります。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202608-2000-his/slide08-before-applying.webp"
-         alt="『申し込み前に確認』として、使用量、変更日、eSIM対応、パッケージ条件の4項目を並べた図解"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：申し込み前の4つの確認</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <ul>
-      <li>過去3カ月のデータ使用量</li>
-      <li>新プランへの変更日と反映時期</li>
-      <li>eSIM対応端末と海外特典の条件</li>
-      <li>先行パッケージの期限と返金不可条件</li>
-    </ul>
-  </div>
-</section>
-
-<Timeline>
-  <TimelineItem date="8月28日">HISモバイルが自由自在3.0プランを発表</TimelineItem>
-  <TimelineItem date="9月17日" hot>10時から新料金の提供開始予定</TimelineItem>
-  <TimelineItem date="10月1日" hot>海外eSIM特典と国内3回線eSIMの開始予定</TimelineItem>
-</Timeline>
-
-<Note>料金、提供条件、対象国、対応端末は変わる可能性があります。契約や渡航の直前に公式ページで確認してください。</Note>
-
-## すまラボまとめ
-
-自由自在3.0プランは、少量から30GBまでの基本料金を2,000円未満に収め、20GB以上に短時間通話を付けた新料金です。海外4GB・15日間のeSIMを年1回使える予定なのも特徴です。
-
-ただし、料金は自動で最安になりません。毎月の利用量を確認し、自分で合う容量へ変えることが、安さを活かすポイントです。9月17日の正式開始時に、変更手順とeSIM条件をもう一度確認しましょう。
+なお、契約者向けに年1回提供される「HIS Travel eSIM」は、対応端末に海外用の通信設定を追加して使う特典です。海外向けの4GB・15日間は、ここで比べた国内プランの容量には足していません。
 
 ## 参考情報
 
-- [HISモバイル公式「新料金プラン登場」](https://onlineshop.his-mobile.com/view/news/20260828121637)
-- [HISモバイル公式「自由自在3.0プラン」](https://his-mobile.com/domestic/planlp_vc?lp=lp1)
-- [ITmedia Mobile「HISモバイル新料金の狙い」](https://www.itmedia.co.jp/mobile/articles/2608/28/news087.html)
-- [ITmedia Mobile「30GBを月額1,999円に値下げ」](https://www.itmedia.co.jp/mobile/articles/2608/28/news079.html)
+2026年12月14日に日本国内の料金と手続きを確認しました。
+
+- [HISモバイルの提供開始発表と既存契約への適用条件](https://www.atpress.ne.jp/news/633141)
+- [自由自在3.0の料金と通話オプション](https://his-mobile.com/domestic/planlp_vc?lp=lp1) ／ [1GB契約での少量利用時の条件](https://his-mobile.com/domestic/sub_account)
+- [料金月と決済日の説明](https://his-mobile.com/domestic/service/jiyujizai290)
+- [旧プラン名で表示される場合の案内](https://support.his-mobile.com/hc/ja/articles/12468087538831--%E8%87%AA%E7%94%B1%E8%87%AA%E5%9C%A82-0%E3%83%97%E3%83%A9%E3%83%B3-%E3%81%A8-%E8%87%AA%E7%94%B1%E8%87%AA%E5%9C%A83-0%E3%83%97%E3%83%A9%E3%83%B3-%E3%81%AE%E9%81%95%E3%81%84%E3%81%AF%E4%BD%95%E3%81%A7%E3%81%99%E3%81%8B)
+- [契約容量の変更と追加チャージの違い](https://support.his-mobile.com/hc/ja/articles/10587476306959-%E3%83%87%E3%83%BC%E3%82%BF%E9%80%9A%E4%BF%A1%E3%81%AE%E4%B8%8A%E9%99%90%E5%80%A4%E3%82%92%E8%B6%85%E3%81%88%E3%81%9F%E5%A0%B4%E5%90%88-%E3%83%87%E3%83%BC%E3%82%BF%E9%87%8F%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B)
