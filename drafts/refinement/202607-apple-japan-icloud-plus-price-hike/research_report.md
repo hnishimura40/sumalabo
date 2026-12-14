@@ -31,3 +31,15 @@
 - 携帯キャリア、家電量販店、ECサイトが販売するiPhoneの価格やキャンペーンは、Apple Storeの価格と同時・同額で改定されるとは限らない。
 - Apple TV+の年間プラン、通信会社などを通じたセット契約、無料特典期間中の扱いが日本でどう変わるかは、契約経路ごとの確認が必要。
 - 円相場が戻った場合に価格が引き下げられるか、今後さらに改定されるかは不明。今回の値上げから将来の価格推移を断定することはできない。
+
+## 2026年12月14日再調査
+
+月額と年額の差を区別。家族が個別に50GBを契約した場合と、200GBを分ける場合を試算。Apple Oneの料金表とストレージの取り扱いを照合した。
+
+
+2026年12月14日に日本向けの料金と利用条件を確認しました。
+
+- [AppleのiCloud+料金表](https://www.apple.com/jp/icloud/) ／ [Apple Oneのプラン比較](https://www.apple.com/jp/apple-one/)
+- [iPhone本体の使用量の確認](https://support.apple.com/ja-jp/108429) ／ [iCloudの空き容量の管理](https://support.apple.com/ja-jp/108922)
+- [iCloud+のファミリー共有](https://support.apple.com/ja-jp/108783) ／ [Apple Oneへの登録と既存プランの扱い](https://support.apple.com/ja-jp/108104)
+- [Impress Watchの2026年7月の価格改定報道](https://www.watch.impress.co.jp/docs/news/2126292.html)

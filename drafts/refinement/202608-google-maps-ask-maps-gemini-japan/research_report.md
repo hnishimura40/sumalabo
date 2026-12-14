@@ -156,3 +156,15 @@
 
 5. **記事の結論は「万能AI化」より「Google マップ内の検索・比較の手間が減る」が適切**
    日本では現時点で米国版のエージェント機能すべてが使えるわけではない。一方、自然言語検索、クチコミを使った候補整理、リアルタイム情報、Gmail連携だけでも日常利用への影響は大きい。**「目的地を検索するアプリ」から「どこへ行くか相談するアプリ」に一歩近づいた**、という整理がすまラボの記事軸として使いやすい。
+
+## 2026年12月14日再調査
+
+両OSの公式操作案内にあるメニューと検索バー下の記述を区別。アカウントの不具合とは断定せず、時間の例は実際の店や混雑を調べた結果と区別した。
+
+
+2026年12月14日にGoogleの案内を確認しました。
+
+- [日本での提供開始とGmail連携について](https://blog.google/intl/ja-jp/products/connect-communicate/japanese-ask-maps/)
+- Googleマップで質問する方法　[iPhone・iPad版](https://support.google.com/maps/answer/16842041?co=GENIE.Platform%3DiOS&hl=ja) ／ [Android版](https://support.google.com/maps/answer/16842041?co=GENIE.Platform%3DAndroid&hl=ja)
+- アプリの更新手順　[iPhone・iPad版](https://support.google.com/maps/answer/3615175?co=GENIE.Platform%3DiOS&hl=ja) ／ [Android版](https://support.google.com/maps/answer/3615175?co=GENIE.Platform%3DAndroid&hl=ja)
+- [GoogleマップのAI機能が使う情報](https://support.google.com/maps/answer/16833938?hl=ja)

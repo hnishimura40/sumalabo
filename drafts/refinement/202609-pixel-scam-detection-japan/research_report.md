@@ -43,3 +43,15 @@
 - Google Security Blog（詐欺対策の背景）: https://blog.google/security/new-ai-powered-scam-detection-features/
 - ケータイ Watch: https://k-tai.watch.impress.co.jp/docs/news/2141355.html
 
+## 2026年12月14日再調査
+
+チャット通知と通話の初期設定・操作・提供範囲を区別。電話アプリの米国限定の注記と、警察庁およびIPAの注意喚起を確認した。
+
+
+2026年12月14日に日本向けの案内を確認しました。
+
+- [Google Pixelの通知の詐欺検知と設定方法](https://support.google.com/pixelphone/answer/16704479?hl=ja)
+- [Googleの電話アプリの対応機種、SIM条件と通話中の動作](https://support.google.com/phoneapp/answer/15654065?hl=ja)
+- [Googleによる日本語の通知への対応発表](https://blog.google/intl/ja-jp/feed/september-2026-pixel-drop/)
+- [警察庁による警察署の番号を偽装する電話への注意喚起](https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/250325/01.html)
+- [情報処理推進機構（IPA）の個人情報を守るための対策](https://www.ipa.go.jp/security/anshin/attention/2026/mgdayori20261026.html)

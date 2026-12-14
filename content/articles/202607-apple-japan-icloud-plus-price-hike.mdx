@@ -1,9 +1,9 @@
 ---
-title: "iCloud+が値上げ、あなたの月額はいくら増える？Apple Music・Apple Oneとの違いも整理"
+title: "iCloud+の料金はいくら？50GBが足りないときの年額とApple Oneの選び方"
 slug: "202607-apple-japan-icloud-plus-price-hike"
 type: "news"
 category: "ニュースをかみくだく"
-description: "日本のiCloud+が50GB〜12TBの全有料プランで約20%値上げ。月額・年間でいくら増えるか、無料5GBは据え置き、Apple MusicやApple Oneなど同時期値上げとの違いを整理します。"
+description: "iCloud+の値上げ後の月額と年額を50GBから12TBまで比較。iPhone本体の空き容量の確認方法、家族で200GBを分ける場合とApple Oneを使う場合の差額を試算します。"
 thumbnail: "/images/thumbnails/202607-apple-japan-icloud-plus-price-hike.webp"
 thumbnailAlt: "「iCloud+ 値上げ／増えるのは誰？いくら？」のサムネイル。ひまりが料金メーターの上昇に驚き、らぼまるがチェックリストを持って落ち着いて案内する変化実感型のイラスト"
 status: "review"
@@ -22,98 +22,55 @@ tags:
   - "サブスクリプション"
   - "すまラボ"
 pubDate: "2026-07-19"
-updated: "2026-07-19"
+updated: "2026-12-14"
+allowGoogleIndex: true
 publishAt: "2026-07-19T05:48:38+09:00"
 ---
 
 import Summary30 from "../../src/components/article/Summary30.astro";
-import Callout from "../../src/components/article/Callout.astro";
-import Chip from "../../src/components/article/Chip.astro";
-import NumCards from "../../src/components/article/NumCards.astro";
-import Timeline from "../../src/components/article/Timeline.astro";
-import TimelineItem from "../../src/components/article/TimelineItem.astro";
 import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
-import Note from "../../src/components/article/Note.astro";
 
-日本のiCloud+が値上げされました。50GBから12TBまでの全有料プランが約20％上がりましたが、iPhoneを持っているだけで請求が増えるわけではありません。何が変わって、誰にいくら関係するのかを、公式情報と報道を分けてやさしく整理します。
+**50GBから200GBに増やすと、月に360円、1年間で4,320円の追加です。** その前に、容量不足の表示がiPhone本体とiCloudのどちらに出ているかを確かめてください。
 
 <Summary30>
   <ol>
-    <li>日本のiCloud+は<strong>50GB〜12TBの全有料プランが約20％値上げ</strong>（6TB・12TBは約22％）</li>
-    <li>50GBは月額<strong>150円→180円</strong>、2TBは<strong>1,500円→1,800円</strong>。無料の5GBは据え置き</li>
-    <li>増える金額は<strong>契約容量しだい</strong>（月30円〜2,000円）。一律ではない</li>
-    <li>Apple Music・Apple TV+・Apple One・iPhoneも近い時期に日本で値上げされた</li>
+    <li data-summary-point="subject">iCloud+は、写真やバックアップをネット上に保存できる容量を増やす有料サービスです。</li>
+    <li data-summary-point="context">2026年7月に日本の料金が上がり、50GBは月180円、200GBは月540円になりました。</li>
+    <li data-summary-point="audience"><p data-reader-scope="relevant">50GBを使い切りそうな人は、写真とバックアップがそれぞれ何GBあるかを確認しましょう。</p><p data-reader-scope="unaffected">無料の5GBで足りている人に、今回の値上げによる追加の支払いはありません。</p></li>
+    <li data-summary-point="answer">家族で分けるなら、家族の人数と合計使用量を確かめてからプランを選びます。</li>
   </ol>
 </Summary30>
 
-<NumCards
-  items={[
-    { num: "約20%", cap: "50GB〜2TBの値上げ率（6TB・12TBは約22%）" },
-    { num: "5GB", cap: "無料ストレージは据え置き" },
-    { num: "30〜2,000円", cap: "月額の増加幅（契約容量による）" },
-  ]}
-/>
+## 50GBが足りないとき、最初に見る2つの画面
 
-<CharacterBubble speaker="himari" mood="curious">iCloudって値上げされたの？ わたしの料金もいくら増えるの？</CharacterBubble>
+iPhoneの「設定」を開いて、次の順で見比べます。
 
-<CharacterBubble speaker="labo" mood="point">対象は有料プランを契約している人だけ。無料の5GBだけならこれまでどおりだよ。順番に見ていこう。</CharacterBubble>
+| 確認したいこと | 設定の開き方 | 空きが少なければ |
+|---|---|---|
+| ネット上に写真やバックアップを保存できるか | 自分の名前 → iCloud | 容量を多く使う項目を確認。今後も増えるなら増量を検討 |
+| 本体にアプリや動画を入れられるか | 一般 → iPhoneストレージ | 本体で大きな容量を使うアプリやダウンロード済みの動画を確認 |
 
-## 何が変わった？全有料プランが約20％アップ
+<CharacterBubble speaker="himari" mood="curious">128GBのiPhoneで残りが1GB。200GBのプランに変えたら、旅行の動画をもっと撮れる？</CharacterBubble>
 
-<p class="lead">iCloud+は、写真・動画・端末バックアップをネット上に保存できる<strong>有料</strong>サービスです。今回、日本の全有料プランが値上げされました。</p>
+<CharacterBubble speaker="labo" mood="point">本体の容量は128GBのままだよ。旅行前なら「iPhoneストレージ」で、端末にダウンロードした動画がどれくらいあるか見てみよう。</CharacterBubble>
 
-<Callout kind="facts">
-  <ul>
-    <li>50GB：150円 → 180円（月30円増）</li>
-    <li>200GB：450円 → 540円（月90円増）</li>
-    <li>2TB：1,500円 → 1,800円（月300円増）</li>
-    <li>6TB：4,500円 → 5,500円（月1,000円増）</li>
-    <li>12TB：9,000円 → 11,000円（月2,000円増）</li>
-    <li>無料の5GBは据え置き</li>
-  </ul>
-</Callout>
+iCloudの空きがなくなると、新しい写真のアップロードやバックアップが止まることがあります。写真を整理する前に、必要な写真や動画は別の場所にもコピーし、開けることを確かめましょう。
 
-50GB・200GB・2TBは20％、6TB・12TBは約22％の値上げです。毎月の差額は50GBで30円、200GBで90円ですが、大容量プランほど負担増は大きくなります。
+## iCloud+の値上げで年にいくら増えた？
 
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">まず全体像を1枚で。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202607-apple-japan-icloud-plus-price-hike/slide01-intro.webp"
-         alt="「iCloud+が値上げ」の導入図解。日本の有料プランぜんぶが約20％アップ、無料の5GBはそのまま、iPhoneを持つだけでは請求は増えないの3点を整理。ひまりが『iCloudって値上げされたの？いくら増えるの？』と疑問を出し、らぼまるが『有料プランだけが対象。順番に見ていこう』と案内する構図"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：iCloud+が値上げ（全体像）</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
-    <ul>
-      <li><strong>対象</strong>：日本の有料プランぜんぶ（約20％アップ）</li>
-      <li><strong>据え置き</strong>：無料の5GBはそのまま</li>
-      <li><strong>誤解しやすい点</strong>：iPhoneを持つだけでは請求は増えない</li>
-    </ul>
-  </div>
-</section>
+日本での通常料金を、同じプランで12か月使う前提で計算しました。「年間の増加額」は**容量を変えずに値上げだけがあった場合**の差です。
+
+| 容量 | 旧月額 | 現在の月額 | 現在の年額 | 年間の増加額 |
+|---|---:|---:|---:|---:|
+| 50GB | 150円 | 180円 | 2,160円 | 360円 |
+| 200GB | 450円 | 540円 | 6,480円 | 1,080円 |
+| 2TB | 1,500円 | 1,800円 | 21,600円 | 3,600円 |
+| 6TB | 4,500円 | 5,500円 | 66,000円 | 12,000円 |
+| 12TB | 9,000円 | 11,000円 | 132,000円 | 24,000円 |
+
+年額は月額を12倍した目安です。以前から契約している場合、自分の支払いがいつ切り替わったかは、Appleの価格変更のお知らせと実際の請求を照らし合わせてください。
 
 <section class="article-slide-section article-wide-block">
-  <p class="slide-intro">新旧の料金を、月額で見比べます。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202607-apple-japan-icloud-plus-price-hike/slide02-price-table.webp"
-         alt="「新旧料金くらべ（月額）」の表図解。50GB 150円→180円、200GB 450円→540円、2TB 1,500円→1,800円、6TB 4,500円→5,500円、12TB 9,000円→11,000円。らぼまるが『50〜2TBは20％、6TB・12TBは約22％のアップ』と補足する構図"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：新旧料金くらべ（月額）</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
-    <ul>
-      <li><strong>50GB</strong>：150円 → 180円 ／ <strong>200GB</strong>：450円 → 540円</li>
-      <li><strong>2TB</strong>：1,500円 → 1,800円</li>
-      <li><strong>6TB</strong>：4,500円 → 5,500円 ／ <strong>12TB</strong>：9,000円 → 11,000円</li>
-      <li><strong>値上げ率</strong>：50〜2TBは20％、6TB・12TBは約22％</li>
-    </ul>
-  </div>
-</section>
-
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">1年でどれだけ増えるかも見ておきます。</p>
   <figure class="article-slide-figure">
     <img src="/images/articles/202607-apple-japan-icloud-plus-price-hike/slide03-annual.webp"
          alt="「1年でどれだけ増える？」の数字カード図解。50GB +360円、200GB +1,080円、2TB +3,600円、6TB +12,000円、12TB +24,000円。ひまりが『大きい容量ほど差が広がるんだね』と気づく構図"
@@ -121,7 +78,7 @@ import Note from "../../src/components/article/Note.astro";
     <figcaption>図解：1年でどれだけ増える？</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>年間の負担増（コピー可能）</strong></p>
+    <p><strong>年間の負担増</strong></p>
     <ul>
       <li><strong>50GB</strong>：+360円 ／ <strong>200GB</strong>：+1,080円</li>
       <li><strong>2TB</strong>：+3,600円</li>
@@ -131,71 +88,28 @@ import Note from "../../src/components/article/Note.astro";
   </div>
 </section>
 
-## 誰に関係する？iPhoneの有無ではなく「契約プラン」で決まる
+## 家族で200GBを分けると安くなるのは何人から？
 
-<p class="lead">今回の影響は、iPhoneを持っているかどうかではなく、<strong>どのストレージプランを契約しているか</strong>で決まります。</p>
+家族がそれぞれ50GBを個別に契約している例で考えます。200GBを共有する場合は、家族で合計200GBを使えます。
 
-無料の5GBだけを使っている人には、今回の料金改定による直接的な負担増はありません。iCloud+の料金と、iPhone本体の代金は別ものです。すでに購入したiPhoneの本体代が、この値上げを理由に後から上がることもありません。
+- **2人**なら、個別で月360円。2人とも50GBで足りるなら個別が月180円安くなります。
+- **3人**なら、どちらも月540円。共有なら、たとえば80GB、40GB、30GBと、1人だけ50GBを超えても収まります。
+- **4人**なら、個別で月720円。共有のほうが月180円、年間2,160円安くなります。
 
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">関係する人・しない人を分けて整理します。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202607-apple-japan-icloud-plus-price-hike/slide04-who.webp"
-         alt="「関係するのはどんな人？」の2列図解。関係する人は50GB以上を契約・写真や動画をiCloudに多く保存・家族で共有、関係しない人は無料5GBだけ・iCloud+は未契約・別の場所に保存。らぼまるが『iPhone本体代とiCloud+の料金は別もの』と補足する構図"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：関係するのはどんな人？</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
-    <ul>
-      <li><strong>関係する人</strong>：50GB以上を契約／写真・動画をiCloudに多く保存／家族で共有</li>
-      <li><strong>関係しない人</strong>：無料5GBだけ／iCloud+は未契約／別の場所に保存</li>
-      <li><strong>ポイント</strong>：iPhone本体代とiCloud+の料金は別もの</li>
-    </ul>
-  </div>
-</section>
+共有できるのは契約者を含めて最大6人。各自のApple Accountを使えば、容量を共有しただけで家族に写真や書類が公開されることはありません。
 
-## iCloud+だけじゃない。同時期のApple値上げ
+## Apple Oneと別々に払う場合の差は？
 
-<p class="lead">今回話題になっているのは、iCloud+だけでなく<strong>複数のAppleサービスや製品</strong>の日本価格が近い時期に上がっているためです。</p>
+Apple Oneは、iCloud+とApple Musicなどをまとめて契約するサービスです。音楽もすでに利用している場合は、次の組み合わせで月額を比較できます。
 
-<div class="table-card article-wide-block">
+| 利用する内容 | 個別契約の合計 | Apple One |
+|---|---:|---:|
+| 50GBとApple Music個人 | 180円＋1,180円で1,360円 | 個人は1,350円 |
+| 200GBとApple Musicファミリー | 540円＋1,980円で2,520円 | ファミリーは2,500円 |
 
-| サービス | プラン | 旧価格 | 新価格 | 月額の増加 |
-| --- | --- | ---: | ---: | ---: |
-| Apple Music | 個人 | 1,080円 | 1,180円 | 100円 |
-| Apple Music | ファミリー | 1,680円 | 1,980円 | 300円 |
-| Apple Music | 学生 | 580円 | 680円 | 100円 |
-| Apple TV+ | 月額 | 900円 | 1,200円 | 300円 |
-| Apple One | 個人 | 1,200円 | 1,350円 | 150円 |
-| Apple One | ファミリー | 1,980円 | 2,500円 | 520円 |
-
-</div>
-
-Apple Oneは、Apple Music・Apple TV+・iCloud+などをまとめたセットサービスです。個人プランにはiCloud+の50GB、ファミリープランには200GBが含まれています。
+この組み合わせなら、セットのほうが個人で月10円、ファミリーで月20円安くなります。反対に、音楽などを使わず50GBだけ欲しいなら、単体の月180円で済みます。学生料金や無料体験は計算に含めていません。
 
 <section class="article-slide-section article-wide-block">
-  <p class="slide-intro">iCloud+以外の値上げも1枚に。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202607-apple-japan-icloud-plus-price-hike/slide05-other-apple.webp"
-         alt="「同じ時期に上がったApple料金」の表図解。Apple Music 個人1,080円→1,180円・ファミリー1,680円→1,980円・学生580円→680円、Apple TV+ 900円→1,200円、Apple One 個人1,200円→1,350円・ファミリー1,980円→2,500円。ひまりが『iCloud+だけじゃないんだ』と気づく構図"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：同じ時期に上がったApple料金</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
-    <ul>
-      <li><strong>Apple Music</strong>：個人 1,080→1,180／ファミリー 1,680→1,980／学生 580→680</li>
-      <li><strong>Apple TV+</strong>：900 → 1,200</li>
-      <li><strong>Apple One</strong>：個人 1,200→1,350／ファミリー 1,980→2,500</li>
-    </ul>
-  </div>
-</section>
-
-<CharacterBubble speaker="labo" mood="point">Apple Oneを使っている人は、単体のiCloud+料金と混同しやすいから、契約の形で分けて考えるといいよ。</CharacterBubble>
-
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">Apple One利用者の注意点を整理します。</p>
   <figure class="article-slide-figure">
     <img src="/images/articles/202607-apple-japan-icloud-plus-price-hike/slide06-apple-one.webp"
          alt="「Apple Oneを使う人の注意」の2分岐図解。セットの容量だけ使う人はApple Oneの新料金を見る、別に容量を足している人はApple One＋追加iCloud+の両方を見る。らぼまるが『追加契約があると、月額の合計を見落としやすい』と補足する構図"
@@ -203,7 +117,7 @@ Apple Oneは、Apple Music・Apple TV+・iCloud+などをまとめたセット�
     <figcaption>図解：Apple Oneを使う人の注意</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
+    <p><strong>図のポイント</strong></p>
     <ul>
       <li><strong>セットの容量だけ使う</strong> → Apple Oneの新料金を見る</li>
       <li><strong>別に容量を足している</strong> → Apple One＋追加iCloud+の両方を見る</li>
@@ -212,116 +126,13 @@ Apple Oneは、Apple Music・Apple TV+・iCloud+などをまとめたセット�
   </div>
 </section>
 
-<Note>日本のApple Storeでは、2026年7月18日にiPhoneの販売価格も引き上げられました。影響を受けるのは基本的に価格改定後に新しく購入する人で、すでに購入した端末の代金が後から変わるものではありません。</Note>
-
-## よくある誤解を先に正す
-
-<p class="lead">「すべての人の料金が上がる」「毎月300円ずつ増える」といった<strong>読み違い</strong>が起きやすいところです。先に整理しておきます。</p>
-
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">勘違いしやすい3点をQ&Aで。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202607-apple-japan-icloud-plus-price-hike/slide07-misconceptions.webp"
-         alt="「やりがちな勘違い」のQ&A図解。対象はどこまで？→有料契約者だけ（無料5GBは対象外）、毎月300円ずつ増える？→容量しだい（30〜2,000円）、iPhoneを持つだけで増える？→いいえ、の3問を整理した構図"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：やりがちな勘違い</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
-    <ul>
-      <li><strong>対象はどこまで？</strong> → 有料契約者だけ（無料5GBは対象外）</li>
-      <li><strong>毎月300円ずつ増える？</strong> → 容量しだい（月30〜2,000円）</li>
-      <li><strong>iPhoneを持つだけで増える？</strong> → いいえ</li>
-    </ul>
-  </div>
-</section>
-
-<CharacterBubble speaker="himari" mood="aha">「同じ金額だけ一律に値上げ」じゃないんだね。自分の契約容量を見ればいいのか。</CharacterBubble>
-
-## 確定していること・していないこと
-
-<p class="lead">今回の値上げは、<strong>確認できている事実</strong>と、<strong>報道をもとにした背景の見方</strong>を分けて考えると読み違えません。</p>
-
-<Callout kind="facts" title="確定していること">
-  <ul>
-    <li>日本のiCloud+全有料プランが値上げされた（50GBは150円→180円、2TBは1,500円→1,800円）</li>
-    <li>無料の5GBは据え置かれた</li>
-    <li>iCloud+の値上げは、日本を含む8カ国で行われた</li>
-    <li>Apple Music・Apple TV+・Apple Oneも日本で値上げされた</li>
-    <li>iPhoneは2026年7月18日に日本のApple Storeで値上げされた</li>
-    <li>日本のiCloud+は2024年11月にも値上げされている（今回は約20か月後）</li>
-  </ul>
-</Callout>
-
-<Callout kind="claims" title="報道ベースで考えられること">
-  <ul>
-    <li>一連の日本での価格改定には、円安や為替変動が影響しているとみられる</li>
-    <li>Apple Musicについては、ライセンスコストの上昇も理由の一つと報じられている</li>
-    <li>ただしAppleは、今回の日本向けiCloud+値上げの理由を公式には説明していない</li>
-  </ul>
-</Callout>
-
-<Callout kind="unc" title="まだ分からないこと（2026年7月時点）">
-  <ul>
-    <li>既存契約者に新価格が適用される正確なタイミング・通知方法</li>
-    <li>Apple Music・Apple TV+・Apple Oneの既存契約者への詳しい適用時期</li>
-    <li>為替が戻った場合に価格が再改定・値下げされるか</li>
-    <li>各サービスの値上げが、すべて同じ理由によるものか</li>
-  </ul>
-</Callout>
-
-<CharacterBubble speaker="labo" mood="worried">「円安だけが原因」「日本だけを狙った値上げ」と断定はできないよ。確定と報道は分けて読んでね。</CharacterBubble>
-
-<Timeline>
-  <TimelineItem date="2024/11">前回の日本iCloud+値上げ</TimelineItem>
-  <TimelineItem date="2026/7">iCloud+・Apple Music・Apple TV+・Apple Oneが日本で値上げ</TimelineItem>
-  <TimelineItem date="2026/7/18">日本のApple StoreでiPhoneも値上げ</TimelineItem>
-  <TimelineItem date="適用時期" hot>既存契約者への新価格適用の詳細は要確認</TimelineItem>
-</Timeline>
-
-## いま確認しておきたいこと
-
-<p class="lead">値上げされたからといって、あわてて解約する必要はありません。<strong>まず契約容量と使用量を確認</strong>するのが先です。</p>
-
-iPhoneでは「設定」→自分の名前→「iCloud」から使用状況を確認できます。たとえば200GBを契約していて使用量が40GB程度なら、50GBに下げられる可能性があります。一方、使用量が50GBに近い場合は、容量を下げると写真の同期やバックアップが止まるおそれがあるため、余裕を含めて判断しましょう。
-
-<section class="article-slide-section article-wide-block">
-  <p class="slide-intro">やることを2ステップで。</p>
-  <figure class="article-slide-figure">
-    <img src="/images/articles/202607-apple-japan-icloud-plus-price-hike/slide08-checklist.webp"
-         alt="「まず確認したい2ステップ」のチェックリスト図解。STEP1は『設定』→自分の名前→『iCloud』で契約容量と使用量を見る、STEP2はいらないデータ（古いバックアップ・長い動画・大きなファイル）を整理できるか確認。注意としてiCloud写真は消すと他の端末からも消えることがあるので保存先を確認してから、を明記。ひまりが『あわてて解約しなくて大丈夫。まず使用量チェック』と話す構図"
-         loading="lazy" decoding="async" />
-    <figcaption>図解：まず確認したい2ステップ</figcaption>
-  </figure>
-  <div class="slide-reading-note">
-    <p><strong>やることチェック（コピー可能）</strong></p>
-    <ul>
-      <li><strong>STEP1</strong>：「設定」→自分の名前→「iCloud」で契約容量と使用量を見る</li>
-      <li><strong>STEP2</strong>：いらないデータ（古いバックアップ・長い動画・大きなファイル）を整理できるか確認</li>
-      <li><strong>注意</strong>：iCloud写真は消すと他の端末からも消えることがある。保存先を確認してから</li>
-      <li><strong>結論</strong>：あわてて解約しなくて大丈夫。まず使用量チェック</li>
-    </ul>
-  </div>
-</section>
-
-## まとめ：まずは自分の契約容量と使用量を確認
-
-iCloud+を含む固定費を見直す流れで、スマホ回線の月額も確認するなら、[3問で候補を絞る「通信費比較」](/articles/mobile-plan-cost-comparison/)を使えます。
-
-<p class="lead">日本のiCloud+は全有料プランが約20％値上げされましたが、<strong>影響は契約容量しだい</strong>です。無料5GBは据え置きで、iPhoneを持つだけで請求が増えるわけではありません。</p>
-
-- 年間の負担増：50GBで360円、200GBで1,080円、2TBで3,600円、6TBで12,000円、12TBで24,000円
-- Apple Music・Apple TV+・Apple One・iPhoneも近い時期に値上げ → Apple関連の支出をまとめて見直す機会
-- まずは現在の契約容量と使用量を確認し、今のプランが使い方に合っているか判断する
-
-<CharacterBubble speaker="himari" mood="aha">自分ごとかどうかは、契約プランを見ればわかるんだね。まず使用量チェックからやってみる。</CharacterBubble>
-
-<CharacterBubble speaker="labo" mood="smile">それで十分だよ。価格や適用時期は変わりやすいから、最後は公式の最新表示で確認してね。</CharacterBubble>
+特に注意したいのが、すでに200GBを契約していて、50GB付きのApple One個人に入る場合です。今の契約を維持すると合計250GB、月額は540円＋1,350円で**1,890円**になります。Apple Oneだけにまとめたいなら、先に使用量が50GBに収まるか確認しましょう。
 
 ## 参考情報
 
-この記事は公式情報と主要報道をもとに整理しています。値上げの理由や既存契約者への適用時期は報道ベース・未確定の情報を含み、公式に断定されたものではありません。最終的な料金・提供条件は、必ず公式の最新表示で確認してください。
+2026年12月14日に日本向けの料金と利用条件を確認しました。
 
-- [Apple公式：iCloud+（日本）](https://www.apple.com/jp/icloud/)
-- [Apple公式：Apple One（日本）](https://www.apple.com/jp/apple-one/)
-- [Apple公式：Apple Music（日本）](https://www.apple.com/jp/apple-music/)
+- [AppleのiCloud+料金表](https://www.apple.com/jp/icloud/) ／ [Apple Oneのプラン比較](https://www.apple.com/jp/apple-one/)
+- [iPhone本体の使用量の確認](https://support.apple.com/ja-jp/108429) ／ [iCloudの空き容量の管理](https://support.apple.com/ja-jp/108922)
+- [iCloud+のファミリー共有](https://support.apple.com/ja-jp/108783) ／ [Apple Oneへの登録と既存プランの扱い](https://support.apple.com/ja-jp/108104)
+- [Impress Watchの2026年7月の価格改定報道](https://www.watch.impress.co.jp/docs/news/2126292.html)
