@@ -17,16 +17,28 @@ characterUse:
 related: ["ai-agent-guide", "github-ai-guide"]
 tags: ["AI", "AI秘書", "定期実行", "ChatGPT"]
 pubDate: "2026-11-29"
+publishAt: "2026-11-29T00:00:00+09:00"
 updated: "2026-12-14"
 allowGoogleIndex: true
 hasAffiliate: false
 ---
 
+import Summary30 from "../../src/components/article/Summary30.astro";
 import "../../src/styles/ai-agent-guide.css";
 import "../../src/styles/ai-assistant-guide.css";
 import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
 import CopyablePrompt from "../../src/components/article/CopyablePrompt.astro";
 import AssistantGuideScreen from "../../src/components/article/AssistantGuideScreen.astro";
+
+<Summary30>
+  <ol>
+    <li data-summary-point="subject">ここでいうAI秘書とは、指定した時刻にウェブページを調べ、結果を知らせる機能です。</li>
+    <li data-summary-point="context">定期実行を設定すると、毎回同じ質問を入力する手間を省けます。</li>
+    <li data-summary-point="audience"><p data-reader-scope="relevant">募集開始日が未定のイベントを追う人は、確認先と頻度を指定しましょう。</p><p data-reader-scope="unaffected">予定が決まっている人は、カレンダーの通知で十分です。</p></li>
+    <li data-summary-point="answer">まず一度だけ調べてもらい、結果と通知が届くかを確かめてから定期実行に移ります。</li>
+  </ol>
+</Summary30>
+
 export const diagramImages = "/images/articles/always-on-ai-assistant-guide/";
 
 export const readingPrompt = "大阪市立科学館の公式イベントページ（https://www.sci-museum.jp/event/）を実際に確認してください。現在掲載されているイベントを最大3件、イベント名、開催日時、公式リンク付きで表示してください。確認できなかった場合は推測せず、取得できなかったと教えてください。";
@@ -35,7 +47,7 @@ export const notificationPrompt = "今日の利用可能な時間帯に「AI秘�
 
 <section id="assistant-basics" className="assistant-chapter">
 
-## 30秒で分かるAI秘書
+## 日時が決まっているかで選ぶ
 
 **秘書アプリを探しているなら、まず「日時がもう決まっているか」で考えてみてください。** 土曜の朝に出発することを忘れたくないなら、スマホのカレンダーに通知を設定すれば十分です。
 
