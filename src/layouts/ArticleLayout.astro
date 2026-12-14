@@ -926,6 +926,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
+    & :global(.article-reading-text .article-reading-unit) {
+      white-space: nowrap;
+    }
     & :global(:is(.article-header h1, .article-content h2, .article-content h3, .article-content h4, .gr-list button)) {
       text-wrap: balance;
     }

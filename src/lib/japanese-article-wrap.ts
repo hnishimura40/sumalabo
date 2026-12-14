@@ -42,7 +42,12 @@ function hasClass(element: Element, name: string) {
 // Keep short Japanese quotes with their brackets even when WebKit falls
 // back to character wrapping. Leave longer quotations free to reflow.
 const shortQuote = /「[^「」\s]{1,6}」/u;
+// ICU separates the hyphen from both sides. Keep short labels intact even
+// when a browser also offers its own line break after a hyphen.
+const guideLabel = /\b(?:Wi[-‐‑]Fi|USB[-‐‑][AC]\d?|Type[-‐‑]C|U-NEXT|So-net)\b/iu;
 const guidePhrases = [
+  new RegExp(guideLabel.source, "giu"),
+  /旧回線|再ログイン|回線切替|SIMカード|モバイル通信|つながらない|乗り換え先|初期設定|問い合わせ窓口|調査の概要/gu,
   new RegExp(shortQuote.source, "gu"),
   /(?:中古|格安|3万円台)?スマホ(?:選び|価格)?|スマートフォン|携帯(?:電話|会社|料金)|格安SIM|初心者向け|すまラボ|らぼまる|ひまり/gu,
   /モバイルバッテリー|おすすめ比較|ノートPC|Webサイト|Googleサイト|OS選び|日本語対応|カード情報|安全重視|予算選び/gu,
@@ -88,7 +93,7 @@ function groupWords(text: string, compact: boolean, guide: boolean) {
 
 function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inText = false, prompt = false, guide = false) {
   for (const child of [...parent.childNodes]) {
-    if (tree.isTextNode(child) && inRegion && inText && (japanese.test(child.value) || englishNames.test(child.value))) {
+    if (tree.isTextNode(child) && inRegion && inText && (japanese.test(child.value) || englishNames.test(child.value) || (guide && guideLabel.test(child.value)))) {
       const groups = groupWords(child.value, compact, guide);
       // Keep each original text node as a single inline box, including in flex layouts.
       const wrapper = compact ? tree.createElement("span", html.NS.HTML, [{ name: "class", value: "article-reading-text" }]) : undefined;
@@ -100,8 +105,8 @@ function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inT
         const text = tree.createTextNode(group);
         const protectedGroup = compact
           ? /\S\s+\S/u.test(group) || estimatedYen.test(group) || quotedProductName.test(group)
-            || (guide && (shortQuote.test(group) || group.includes("月額料金")))
-          : japanese.test(group) || englishNames.test(group);
+            || (guide && (guideLabel.test(group) || shortQuote.test(group) || group.includes("月額料金")))
+          : japanese.test(group) || englishNames.test(group) || (guide && guideLabel.test(group));
         if (protectedGroup) {
           const unit = tree.createElement("span", html.NS.HTML, [{ name: "class", value: "article-reading-unit" }]);
           tree.appendChild(unit, text);
