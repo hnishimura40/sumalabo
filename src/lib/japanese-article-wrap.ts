@@ -45,7 +45,10 @@ const shortQuote = /「[^「」\s]{1,6}」/u;
 // ICU separates the hyphen from both sides. Keep short labels intact even
 // when a browser also offers its own line break after a hyphen.
 const guideLabel = /\b(?:Wi[-‐‑]Fi|USB[-‐‑][AC]\d?|Type[-‐‑]C|U-NEXT|So-net)\b/iu;
+const guideNames = /(?:My )?Y!mobile|UQ mobile|USB PD|ChatGPT Work|Claude Duet|Google|OpenAI|ChatGPT|Anthropic|OpenClaw|Perplexity|GitHub|Gemini|Android|iPhone|Claude|Windows|YouTube|Microsoft|Copilot|Spacefast|Apple|SoftBank/iu;
 const guidePhrases = [
+  new RegExp(guideNames.source, "giu"),
+  /比較しやすく|分かりやすく|取りやすい|押さえれば|販売先|未確定|二段階認証|注意点|回収対象|充電池|充電器|初心者|無料|有料|広告|更新日|価格比較|端末価格|確認します|[0-9.,]+ドル/gu,
   new RegExp(guideLabel.source, "giu"),
   /生活圏|利用時間|混雑時間帯|本人確認書類|契約者名義|支払い名義|口座振替|有料サポート|対応店舗|アプリ更新/gu,
   /楽天モバイル|MNPワンストップ|(?:MNP)?予約番号(?:なし)?|MNP手続き|申し込み画面|乗り換え元|SIMのみ|「初めてお申し込み」/gu,
@@ -94,7 +97,37 @@ function groupWords(text: string, compact: boolean, guide: boolean) {
   return groups;
 }
 
-function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inText = false, prompt = false, guide = false) {
+// Use the existing column headings for the narrow-screen view. Leave
+// multi-row headers, merged cells and interactive comparison tables alone.
+function labelTextTable(table: Element) {
+  const elements = (e: Element) => e.childNodes.filter(tree.isElementNode);
+  const head = elements(table).find(e => e.tagName === "thead");
+  const bodies = elements(table).filter(e => e.tagName === "tbody");
+  if (!head || elements(head).length !== 1 || !bodies.length) return;
+  const headers = elements(elements(head)[0]);
+  const rows = bodies.flatMap(elements);
+  const merged = (e: Element) => e.attrs.some(a => a.name === "colspan" || a.name === "rowspan");
+  if (headers.length < 3 || headers.some(e => e.tagName !== "th" || merged(e)) ||
+      rows.some(row => elements(row).length !== headers.length || elements(row).some(e => e.tagName !== "td" || merged(e)))) return;
+  const plain = (e: Child): string => tree.isTextNode(e) ? e.value :
+    tree.isElementNode(e) ? e.childNodes.map(plain).join("") : "";
+  const labels = headers.map(e => plain(e).trim());
+  if (labels.some(label => !label)) return;
+  table.attrs.push({ name: "data-stack", value: "" });
+  for (const row of rows) {
+    elements(row).forEach((cell, index) => {
+      cell.attrs.push({ name: "data-field", value: labels[index] });
+      const value = tree.createElement("span", html.NS.HTML, [{ name: "class", value: "field-value" }]);
+      for (const node of [...cell.childNodes]) {
+        tree.detachNode(node);
+        tree.appendChild(value, node);
+      }
+      tree.appendChild(cell, value);
+    });
+  }
+}
+
+function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inText = false, prompt = false, guide = false, textTables = false) {
   for (const child of [...parent.childNodes]) {
     if (tree.isTextNode(child) && inRegion && inText && (japanese.test(child.value) || englishNames.test(child.value) || (guide && guideLabel.test(child.value)))) {
       const groups = groupWords(child.value, compact, guide);
@@ -136,12 +169,14 @@ function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inT
       }
       tree.appendChild(child, textContainer);
     }
-    const inGuide = guide || hasClass(child, "reading-guide") || hasClass(child, "article-shell--campaign-guide");
+    const inGuide = guide || hasClass(child, "staple-guide") || hasClass(child, "staple-card") || hasClass(child, "reading-guide") || hasClass(child, "article-shell--campaign-guide");
     const guideText = inGuide && ["dt", "dd", "caption"].includes(child.tagName);
-    const childRegion = inRegion || (inGuide && hasClass(child, "article-ai-note"))
+    const navigationText = inGuide && (hasClass(child, "same-category__name") || hasClass(child, "article-navigation-card"));
+    const childRegion = inRegion || navigationText || (inGuide && (child.tagName === "figcaption" || hasClass(child, "article-ai-note")))
       || child.attrs.find(attr => attr.name === "class")?.value.split(/\s+/u).some(name => articleRegions.has(name)) === true;
-    wrapChildren(child, compact, childRegion, inText || guideText || textTags.has(child.tagName) || hasClass(child, "note")
-      || hasClass(child, "prompt-toolbar"), isPrompt, inGuide);
+    wrapChildren(child, compact, childRegion, inText || guideText || navigationText || textTags.has(child.tagName) || hasClass(child, "note")
+      || hasClass(child, "prompt-toolbar"), isPrompt, inGuide, textTables || hasClass(child, "staple-text-tables"));
+    if (textTables && child.tagName === "table" && !child.attrs.length) labelTextTable(child);
   }
 }
 

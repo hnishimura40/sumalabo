@@ -92,7 +92,6 @@ html.dark .article-shell.article-shell--comparison {
   letter-spacing: -.025em;
 }
 .article-shell.article-shell--comparison .article-content p { line-height: 1.7; }
-.article-shell.article-shell--comparison .article-content:has(.return-watch) > p { max-width: 61rem; }
 .article-shell.article-shell--price-watch .return-watch [hidden] { display: none !important; }
 
 .article-shell.article-shell--comparison :is(.watch-overview, .editorial-opening) {

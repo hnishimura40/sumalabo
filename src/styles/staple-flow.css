@@ -1,0 +1,128 @@
+/* Keep section text aligned with its heading. The article shell, grids,
+   media, centered introductions and full-screen reader retain their widths. */
+@media (min-width: 900px) {
+  main .article-shell.staple-guide:not(.sim-intro) .article-content {
+    & > :is(p, ul, ol),
+    & .feature-section > :is(p, ul, ol),
+    & :is(.co, .note, .check-box) > :is(p, ul, ol),
+    & li > :is(ul, ol) {
+      max-width: none;
+    }
+  }
+
+  main .article-shell.staple-guide.article-shell--renewal .article-content {
+    & :is(.comparison-renewal, .r-summary, .pc-reader-note, .r-theme, .r-common) > :is(p, ul, ol),
+    & > p {
+      max-width: none;
+    }
+  }
+}
+
+main .article-shell.staple-guide {
+  & :is(.article-content, .same-category__name, .article-navigation-card) .article-reading-text {
+    line-break: strict;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  & .article-reading-unit {
+    white-space: nowrap;
+  }
+
+  & .article-content p:has(> a:only-child) {
+    text-wrap: balance;
+  }
+
+  & .article-content p > a:only-child:not([class]) {
+    display: inline;
+    white-space: normal;
+  }
+}
+
+.home-staples .staple-card .title-phrase {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: top;
+  word-break: keep-all;
+}
+
+/* Plain comparison matrices keep a single set of cells and native headers.
+   Narrow screens show the first value as a heading and label the rest. */
+main .article-shell.staple-text-tables .article-content {
+  & table :is(td, th) {
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  @media (max-width: 720px) {
+    & table[data-stack] {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+      white-space: normal;
+      margin-block: 1rem 1.4rem;
+
+      & thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+      }
+      & tbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: .82rem;
+      }
+      & tr {
+        display: block;
+        border: 1px solid var(--line);
+        border-radius: .65rem;
+        overflow: hidden;
+        background: var(--bg-elev);
+        color: var(--fg);
+      }
+      & tbody tr td {
+        display: grid;
+        grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+        align-items: baseline;
+        column-gap: .7rem;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        padding: .65rem .8rem;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        font-size: .94rem;
+        line-height: 1.6;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      & tbody tr td + td {
+        border-top: 1px solid var(--line);
+      }
+      & tbody tr td::before {
+        content: attr(data-field);
+        content: attr(data-field) / "";
+        font-size: .84rem;
+        font-weight: 650;
+        text-align: left;
+        color: var(--fg-mid);
+        text-wrap: balance;
+      }
+      & tbody tr td:first-child {
+        background: color-mix(in srgb, var(--accent, #189e91) 13%, var(--bg-elev));
+        font-weight: 750;
+        font-size: 1rem;
+      }
+      & .field-value {
+        min-width: 0;
+        text-wrap: pretty;
+      }
+    }
+  }
+}
