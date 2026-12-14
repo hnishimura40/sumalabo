@@ -48,3 +48,17 @@
 - 現在の公式ヘルプ: Teamは最低2名。
 - 採用方針: 現在の一次情報を優先し、「最低2名」と書く。条件更新の可能性を注記する。
 
+## 2026年12月14日改稿
+
+日本語設定はPC版の操作。5時間の利用枠と会話の長さを区別。読書会の例と照合用の見本は編集部作成。米国の料金は日本での請求額と区別。
+
+2026年12月14日にAnthropicの案内を確認しました。
+
+- [表示言語と音声の設定](https://support.claude.com/ja/articles/10769299) ／ [ログイン方法](https://support.claude.com/ja/articles/13189465)
+- [無料版の利用上限](https://support.claude.com/ja/articles/8114491) ／ [利用量と会話の長さの違い](https://support.claude.com/ja/articles/11647753)
+- [エラー表示の読み方](https://support.claude.com/ja/articles/12466728) ／ [Proの料金と利用条件](https://support.claude.com/ja/articles/8325606)
+- [個人向けサービスのデータ利用条件（英語）](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)
+
+画像利用の確認先　https://www.anthropic.com/news
+
+発表や案内ページにある画像について、この媒体で転載できる条件を確認できなかった。既存の自社図解と今回作成した表を使用。
