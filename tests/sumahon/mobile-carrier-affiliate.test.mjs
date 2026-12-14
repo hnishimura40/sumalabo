@@ -56,3 +56,27 @@ test("mobile plan comparison keeps disclosure, fact date, and recommendation ord
   const ahamoCta = article.indexOf('<MobileCarrierCTA carrier="ahamo"');
   assert.ok(uqCta >= 0 && ahamoCta > uqCta);
 });
+
+test("A8 carrier text and its matching impression image stay together in both placements", () => {
+  const links = read("src/data/mobileCarrierLinks.ts");
+  const template = read("src/components/article/A8CarrierAd.astro");
+  const cta = read("src/components/article/MobileCarrierCTA.astro");
+  const mnp = read("src/components/article/MnpMobileCarrierAds.astro");
+  for (const [carrier, label, host] of [
+    ["ahamo", "ahamo", "www14.a8.net"],
+    ["ymobile", "【Yステーション】お問合せ・お申込みはこちら", "www17.a8.net"],
+    ["rakuten", "【楽天モバイル】", "www14.a8.net"],
+  ]) {
+    const entry = links.split(`  ${carrier}: {`)[1].split("  },")[0];
+    assert.ok(entry.includes(`adText: "${label}"`));
+    assert.ok(entry.includes(`pixelHost: "${host}"`));
+  }
+  assert.ok(template.includes('<a href={entry.affiliateHref} rel="nofollow">{entry.adText}</a>'));
+  assert.ok(template.includes("new URL(entry.affiliateHref).search"));
+  assert.ok(template.includes('<img border="0" width="1" height="1" src={pixel} alt="">'));
+  assert.ok(cta.includes('entry.network === "A8" && sponsored'));
+  assert.ok(cta.includes("<A8CarrierAd carrier={carrier} />"));
+  for (const carrier of ["ahamo", "rakuten"]) {
+    assert.ok(mnp.includes(`<A8CarrierAd carrier="${carrier}" />`));
+  }
+});

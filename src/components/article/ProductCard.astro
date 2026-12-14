@@ -55,7 +55,7 @@ const {
 
 const malls: Array<{ store: MallStore; label: string; raw: string }> = [
   { store: "amazon", label: "Amazonで見る", raw: amazonUrl },
-  { store: "rakuten", label: "楽天市場で見る", raw: rakutenUrl },
+  { store: "rakuten", label: rakutenUrl.startsWith("https://search.rakuten.co.jp/") ? "楽天市場で検索" : "楽天市場で見る", raw: rakutenUrl },
   { store: "yahoo", label: "Yahoo!で見る", raw: yahooUrl },
 ];
 
@@ -69,22 +69,16 @@ const buttons = malls
 
 <aside class="product-card article-wide-block">
   <div class="product-card-body">
-    <div class="product-card-media">
-      {
-        rakutenImageUrl ? (
-          <RakutenAffiliateImage
-            imageUrl={rakutenImageUrl}
-            rakutenUrl={rakutenUrl}
-            alt={imageAlt || name}
-            productName={name}
-          />
-        ) : (
-          <div class="product-card-placeholder" aria-hidden="true">
-            <span>画像準備中</span>
-          </div>
-        )
-      }
-    </div>
+    {rakutenImageUrl && rakutenUrl && (
+      <div class="product-card-media">
+        <RakutenAffiliateImage
+          imageUrl={rakutenImageUrl}
+          rakutenUrl={rakutenUrl}
+          alt={imageAlt || name}
+          productName={name}
+        />
+      </div>
+    )}
     <div class="product-card-main">
       <p class="product-card-name">{name}</p>
       {
@@ -151,19 +145,6 @@ const buttons = malls
     border-radius: var(--radius-md);
     background: #fff;
     filter: var(--img-filter);
-  }
-
-  .product-card-placeholder {
-    display: flex;
-    width: 128px;
-    height: 128px;
-    align-items: center;
-    justify-content: center;
-    border: 1px dashed var(--line-strong);
-    border-radius: var(--radius-md);
-    background: var(--bg-sunk);
-    color: var(--fg-faint);
-    font-size: 12px;
   }
 
   .product-card-main {
