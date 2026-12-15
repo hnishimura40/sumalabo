@@ -1,5 +1,5 @@
 import type { ServiceGuide } from './types';
-import { claudeSonnetTransitionNote, claudeSonnetTransitionUrl } from '../ai-featured-guide';
+import { claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, claudeSonnetTransitionNote, claudeSonnetTransitionUrl } from '../ai-featured-guide';
 
 const plans = ['Anthropicの公式プラン比較', 'https://claude.com/ja/pricing'] as const;
 const cowork = ['Claudeでタスクを委任する', 'https://claude.com/product/cowork'] as const;
@@ -20,11 +20,12 @@ export default {
     { name: 'Artifacts・Docs・Slidesで作りながら修正する', access: 'チャット横のArtifacts、対象のDocs・Slides', description: 'Artifactsでは下書きやインタラクティブな成果物をチャットと並べて見られます。文書やスライドは作業面を開いて、文章や該当スライドを指示しながら修正します。使える機能と書き出し方法はプランや入口で違います。', example: 'スライドの結論とグラフだけを直す。書き出したファイルで文字や図を個別に選択できるか確かめる。', sources: [plans] },
     { name: 'Claude Designとダッシュボードで見せ方を詰める', access: '対象のClaude Design・ダッシュボード', description: 'レイアウトの案や画面の試作をキャンバスで確認し、指示で構成を変えられます。データを見せるなら、チャットのファイル出力、Artifactsの可視化、対象のダッシュボードを使い分けます。過去の画面にある設定や機能名は現在の表示と異なることがあります。', example: '見積比較の画面を試作し、スマホで先に見るべき条件とグラフの計算根拠を確認する。', sources: [['Claude Designの公式紹介', 'https://claude.com/product/design'], plans] },
     { name: 'タスクの委任とClaude Codeを使い分ける', access: 'Claudeのタスク委任・Claude Code', description: '資料の取りまとめやフォルダーを使う事務作業は委任の入口から。Anthropicは従来Coworkと呼んでいた作業機能をClaudeに統合しています。既存のコードを読み、ファイル変更やテストまで進める仕事にはClaude Codeが向きます。' + claudeSonnetTransitionNote + ' 既存のチャットは残ります。一部のチャットや予約タスクは自動で切り替わらないため、使い続けるものはモデルを確認してください。', example: '資料の整理は指定フォルダーだけを共有。コードの修正では対象範囲と確認したいテストを先に伝える。', sources: [cowork, code, ['AnthropicのSonnet 4.6切り替え案内', claudeSonnetTransitionUrl]] },
+    { name: 'Claude Duetに先回りの仕事を任せる', access: '別アプリのClaude Duet・日本の対象有料契約', description: claudeDuetAccess + ' ProとTeam StandardではOpus 5.5で動きます。Max・Ultraと多くのTeam Premium席はFable 5.2を選べます。', example: '許可したメールと予定表を参照し、会議で確認したい事項を翌朝までにまとめてもらう。', sources: [['Claude Duetの正式提供', claudeDuetReleaseUrl], ['Claude Duetの利用条件', claudeDuetUrl]] },
     { name: 'スマホから相談し、必要なアプリだけつなぐ', access: 'Claudeモバイル・Apple Watch・対応する連携先', description: '外出中の調べものや音声相談に使えます。Apple Watchの音声会話はFreeから使え、watchOS 26以降と、最新のClaude for iOSを入れたペアリング済みiPhoneが必要です。組織アカウントは管理者の設定などに従います。マイク、メール、カレンダーの権限は必要なものだけ設定します。', example: '会議の予定と公開情報から当日の確認事項を作り、メールは送信前に自分で読み返す。', sources: [plans, ['Apple Watchの利用条件', 'https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch'], ['Claudeのコネクター一覧', 'https://claude.com/connectors']] },
   ],
   plans: [
     { name: 'Free', price: '$0', use: '相談、編集、ファイル作成を利用枠内で試す。' },
-    { name: 'Pro', price: '$20 / 月', use: '使用量を増やし、タスクを委任したりClaude Codeを使ったりする。' },
+    { name: 'Pro', price: '$20 / 月', use: '使用量を増やし、Claude Codeや日本請求でのClaude Duetを使う。' },
     { name: 'Max', price: '$100から / 月', use: 'Claudeを日常的に多く使い、Proより大きな枠が必要な場合。' },
     { name: 'Ultra', price: '$200 / 月', use: '長い作業が多く、5時間枠や週次枠、認証条件の違いを検討する場合。' },
   ],

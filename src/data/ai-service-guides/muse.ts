@@ -1,5 +1,5 @@
 import type { ServiceGuide } from './types';
-import { museEmberApiPricing, museEmberDeveloperUrl, musePhoneHelpUrl } from '../ai-featured-guide';
+import { museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from '../ai-featured-guide';
 
 const product = ['MetaのMuse公式紹介', 'https://muse.ai/'] as const;
 const phone = ['Metaの電話代行ヘルプと利用枠', musePhoneHelpUrl] as const;
@@ -30,7 +30,7 @@ export default {
     { name: 'Maximum', price: '$100 / 月', use: '複数件の仕事を並行し、Powerでも枠が足りない場合。' },
   ],
   pricingNote: 'Metaの公式案内の米ドル表示です。国内の請求額はWeb・アプリの購入画面で確認してください。利用枠は週次で回復し、必要に応じて単発の追加購入も検討できます。止まっていた用事は回復後に履歴で状態を確認してください。開発者向けの利用料も別に案内されています。' + museEmberApiPricing,
-  pricingSources: [pricing, japan, ['MetaのMuse Ember 1.1とAPI料金の案内', museEmberDeveloperUrl]],
+  pricingSources: [pricing, japan, ['MetaのMuse Ember 1.1とAPI料金の案内', museEmberDeveloperUrl], ['Meta研究ブログの無料期間', museEmberReleaseUrl]],
   trial: {
     intro: 'まず公開情報のチェックを1件だけ、短い期間で試します。メールや決済をつなぐ必要はありません。',
     prompt: 'この商品の公式ページを、今後7日間、毎朝9時に確認してください。送料込みの価格が指定の予算以下の場合だけ、金額・確認時刻・商品のURLを知らせてください。購入・予約・投稿・外部への送信は行わないでください。',

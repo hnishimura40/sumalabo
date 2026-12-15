@@ -34,7 +34,7 @@ const comparisonData={entries:list.map(e=>({...e,logo:logoSources.find(l=>l.id==
  <script type="application/json" id="ai-comparison-data" set:html={inlineJson(comparisonData)}></script>
  </>}
  {['local','models'].includes(section.slug)&&<section class="ai-callout"><h2>「どこで動く」と「何が公開される」は別。</h2><p>アプリがPC内で動いても、推論や外部APIはクラウドの場合があります。コードの公開、モデルの重みの公開、商用・再配布条件を分けて確認しましょう。重みを取得できるだけで、全てがオープンソースとは限りません。</p><p><a href="https://opensource.org/ai/open-source-ai-definition" target="_blank" rel="noopener noreferrer">OSIのOpen Source AI定義 ↗</a></p></section>}
- {section.slug==='companions'&&<CharacterBubble speaker="labo" mood="point">DotsやMuseを選ぶ前に「日本で使う条件」を見よう。Duetは日本が対象として案内されていないし、OpenClawは自分で運用する道具。料金だけで同じ条件とは考えないでね。</CharacterBubble>}
+ {section.slug==='companions'&&<CharacterBubble speaker="labo" mood="point">日本でも有料のClaude Duetを選べるよ。Duetはアプリを閉じた後の確認にもClaudeの利用枠を使う。無料枠から頼めるMuseや、自分で動かすOpenClawとは、使い始める条件が違うよ。</CharacterBubble>}
  {section.slug==='images'&&<CharacterBubble speaker="himari" mood="curious">画像の見た目だけじゃなく、文字やキャラクターを何回直すかでも選びたいね。</CharacterBubble>}
 </AiGuideLayout>
 <script>
