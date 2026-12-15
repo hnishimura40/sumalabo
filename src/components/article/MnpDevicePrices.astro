@@ -1,4 +1,5 @@
 ---
+import GuideIcon from "./GuideIcon.astro";
 import catalog from "../../../data/mnp-device-prices.json";
 import benchmarkCatalog from "../../../data/mobile-device-benchmarks.json";
 import MnpDeviceFinder from "./MnpDeviceFinder.astro";
@@ -63,7 +64,10 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
   <div class="guide-lead">
     <span>すまラボ　｜　スマホ購入ガイド</span>
     <h2 id="mnp-prices-title">端末価格の早見表</h2>
-    <p>手元に残すなら「乗り換え一括」、期限内に返すなら「返却時の負担」を見ます。</p>
+  </div>
+  <div class="lab-tips">
+    <div><GuideIcon icon="phone" /><span>手元に残すなら<b>乗り換え一括</b></span></div>
+    <div><GuideIcon icon="calendar" /><span>期限内に返すなら<b>返却時の負担額</b></span></div>
   </div>
   <div class="mnp-notes">
     <p class="mnp-price-guide">返却額の記載がない機種は一括の列へ。終了した価格は一覧から外しています。</p>
@@ -93,6 +97,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
           <option value="over">10万円超</option>
         </select>
       </label>
+      <label class="lab-search">機種名で検索<input type="search" data-model-search placeholder="例：Pixel、iPhone" /></label>
       <p data-mnp-count role="status" aria-live="polite">{activeRows.length}件</p>
     </div>
     {lastChecked && <p class="mnp-checked-at">価格確認 <time datetime={lastChecked}>{time(lastChecked)}</time>（日本時間）</p>}
@@ -120,7 +125,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
       <th scope="col" role="columnheader">特徴・性能</th>
     </tr></thead>
     <tbody role="rowgroup">
-      {activeRows.map(row => <tr role="row" data-mnp-id={row.id} data-carrier={row.carrier} data-price={row.mnpYen}
+      {activeRows.map(row => <tr role="row" data-mnp-id={row.id} data-storage={row.storage} data-installments={row.real?.installments} data-carrier={row.carrier} data-price={row.mnpYen}
           data-pay={row.real ? Math.min(row.mnpYen, row.real.yen) : row.mnpYen} data-return={row.real ? "1" : "0"}
           data-checked={row.checkedAt} data-mnp-ends={row.endsAt} data-state={row.status}
           data-mnp-point={JSON.stringify(scatterPoint(row))}>
@@ -136,7 +141,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
               </figure>}
               <div class="mnp-device-info">
                 <span class="mnp-carrier">{mobileCarrierLinks[row.carrier as MobileCarrierKey].label}</span>
-                <strong class="mnp-model">{row.model}</strong>
+                <strong class="mnp-model">{row.model.split(/(\S+ 5G\b)/u).map((part,i)=>i%2 ? <span class="lab-model-unit">{part}</span> : part)}</strong>
                 <a class="mnp-device-link" href={row.specUrl}>{"photo" in row && row.photo ? "公式仕様を見る" : "公式の外観写真・仕様を見る"} <span aria-hidden="true">↗</span></a>
               </div>
             </div>
@@ -219,7 +224,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
   </table>
   </div>
   </div>
-  <p data-mnp-empty hidden={activeRows.length > 0}>該当する機種がありません。会社や価格帯を変えてください。</p>
+  <p data-mnp-empty hidden={activeRows.length > 0}>該当する機種がありません。機種名や会社、価格帯を変えてください。</p>
   <MnpPriceScatter>
     {references.length > 1 && <div class="mnp-reference" data-mnp-references>
       <h3>価格帯ごとに何が違う？</h3>
@@ -264,6 +269,8 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
     const views = section.querySelector<HTMLElement>("[data-mnp-views]")!;
     const modeButtons = [...views.querySelectorAll<HTMLButtonElement>("[data-mnp-mode]")];
     const sortButton = views.querySelector<HTMLButtonElement>("[data-mnp-sort]")!;
+    const search = section.querySelector<HTMLInputElement>("[data-model-search]")!;
+    const normalize = (s:string) => s.normalize("NFKC").toLowerCase().replace(/\s/g,"");
     const carrier = section.querySelector<HTMLSelectElement>("[data-mnp-carrier]")!;
     const max = section.querySelector<HTMLSelectElement>("[data-mnp-max]")!;
     const status = section.querySelector<HTMLElement>("[data-mnp-count]")!;
@@ -296,6 +303,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
       window.clearTimeout(expiryTimer);
       let shown = 0;
       let nextExpiry = Infinity;
+      const query = normalize(search.value);
       const live = rows.filter(row => !isDeviceOfferEnded({ status: row.dataset.state, endsAt: row.dataset.mnpEnds }, now));
       const allChecking = live.length > 0 && live.every(row => row.dataset.state === "checking");
       const allStale = live.length > 0 && live.every(row => isDeviceOfferStale({ checkedAt: row.dataset.checked }, now));
@@ -314,7 +322,8 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
         row.querySelector<HTMLElement>("[data-mnp-stale]")!.hidden = allStale || !stale;
         const inBudget = !max.value || (max.value === "over" ? price > 100000 : price <= Number(max.value));
         const inMode = mode === "all" || (mode === "return") === (row.dataset.return === "1");
-        row.hidden = ended || !inMode || Boolean((carrier.value && row.dataset.carrier !== carrier.value) || !inBudget);
+        const matches = !query || normalize(row.querySelector(".mnp-model")!.textContent).includes(query);
+        row.hidden = ended || !matches || !inMode || Boolean((carrier.value && row.dataset.carrier !== carrier.value) || !inBudget);
         if (!row.hidden) shown++;
       }
       // 1行おきの色は、表示中の行だけで数える
@@ -342,6 +351,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
       }
       refresh();
     });
+    search.addEventListener("input", refresh);
     filters.addEventListener("change", refresh);
     window.addEventListener("pageshow", refresh);
     refresh();

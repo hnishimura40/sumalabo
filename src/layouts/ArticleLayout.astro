@@ -2,6 +2,7 @@
 import { inlineJson } from "../lib/inline-json.mjs";
 import "../styles/comparison-editorial.css";
 import "../styles/mobile-guides.css";
+import "../styles/mobile-lab.css";
 import "../styles/staple-flow.css";
 import { getListStapleTargets } from "../lib/related-guides";
 import "../styles/article-feature.css";
@@ -70,6 +71,10 @@ const isSimIntro = ["what-is-esim", "what-is-cheap-sim"].includes(article.slug);
 const isCampaignGuide = article.slug === "mobile-plan-cost-comparison";
 const isMnpGuide = article.slug === "mnp-smartphone-price-comparison";
 const isReturnPriceWatch = article.slug === "iphone-18-pro-return-price-watch";
+const showMobileBrands = isSimIntro || isCampaignGuide || isMnpGuide || isReturnPriceWatch ||
+  ["通信費を下げる", "スマホの選び方"].includes(article.category) ||
+  /スマホ|スマートフォン|携帯電話|乗り換え|iPhone|Galaxy|Xperia|AQUOS|Pixel/iu.test(article.title) ||
+  /格安SIM|eSIM|MNP|ahamo|IIJmio|ドコモ|ソフトバンク|ワイモバイル|UQ mobile|Y!mobile|povo|楽天モバイル|LINEMO|\bau\b|KDDI|日本通信SIM|mineo/iu.test(article.title + " " + article.description);
 const isAgentEditorial = article.slug === "ai-agent-guide";
 const isGithubEditorial = article.slug === "github-ai-guide";
 const isAssistantEditorial = article.slug === "always-on-ai-assistant-guide";
@@ -230,12 +235,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
   <script type="application/ld+json" set:html={inlineJson(articleSchema)} />
   <script type="application/ld+json" set:html={inlineJson(breadcrumbSchema)} />
   <ArticleReadingFlow enabled prose={article.slug !== "202611-spacefast-cli-hands-on"}>
-  <article class:list={["article-shell", `article-shell--${article.type}`, {"staple-guide":isStaple, "staple-text-tables":hasTextTables, "reading-guide":hasGuideReader, "mobile-guide":isSimIntro || isEditorialGuide, "sim-intro":isSimIntro, "article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
+  <article data-mobile-brands={showMobileBrands || undefined} class:list={["article-shell", `article-shell--${article.type}`, {"staple-guide":isStaple, "staple-text-tables":hasTextTables, "reading-guide":hasGuideReader, "mobile-guide":isSimIntro || isEditorialGuide, "sim-intro":isSimIntro, "article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
     {!isGithubEditorial && !isAssistantEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">{siteConfig.siteName}</a>
       <span aria-hidden="true">›</span>
       <a href={articleCollection.path}>{articleCollection.name}</a>
-      {!article.featureArticle && article.type !== "news" && <>
+      {!isEditorialGuide && !article.featureArticle && article.type !== "news" && <>
         <span aria-hidden="true">›</span>
         <span aria-current="page">{article.title}</span>
       </>}
@@ -248,6 +253,24 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       )
     }
     {/* サイト内検索: header はタイトル(h1)だけを索引に入れる。h1 の見出し重みを効かせるため header を索引ルートにする */}
+    {isEditorialGuide ? (
+      <header class="lab-cover" data-pagefind-body>
+        <div class="lab-copy">
+          <div class="lab-ribbon" data-pagefind-ignore="all">{isMnpGuide ? "スマホ購入ガイド" : isReturnPriceWatch ? "定点観測　256GB" : "通信費を下げる"}</div>
+          <h1 data-pagefind-weight="10">
+            {isCampaignGuide && editorialTitle ? <>{editorialTitle[1].split("・")[0]}<br/><em>{editorialTitle[1].split("・").slice(1).join("・")}</em><small>{editorialTitle[2]}</small></>
+              : watchTitle ? <>{watchTitle[1]}<br/><em>{watchTitle[2]}</em></>
+              : editorialTitle ? <>{editorialTitle[1]}<br/><em>{editorialTitle[2]}</em></>
+              : article.title}
+          </h1>
+          <div class="lab-dates" data-pagefind-ignore="all">
+            <time class="article-updated" datetime={dateModified}>{article.updated.replaceAll("-", ".")} 更新</time>
+            <time class="article-published" datetime={datePublished}>{publishedDate.replaceAll("-", ".")} 公開</time>
+          </div>
+        </div>
+        <img class="lab-art" src={"/images/articles/" + article.slug + "/lab-cover.webp"} alt="" width="1774" height="887" fetchpriority="high" />
+      </header>
+    ) : (
     <header class:list={["article-header", { "article-header--with-image": showHeroImage, "article-header--illustrated": hasIllustratedHero }]} data-pagefind-body>
       <div class="article-heading">
         {isGithubEditorial ? <p class="github-cover-label" data-pagefind-ignore="all">AIでつくる開発のはじめの一歩</p> : isAssistantEditorial ? <p class="assistant-cover-label" data-pagefind-ignore="all">すまラボ｜AI入門シリーズ</p> : <div class="meta-row" data-pagefind-ignore="all">
@@ -295,6 +318,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
         </figure>
       )}
     </header>
+    )}
 
     {article.featureArticle?.takeaway && (
       <aside class="feature-takeaway" aria-label="この記事の要点" data-pagefind-ignore="all">
@@ -464,6 +488,13 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     <div class="lightbox-hint">タップでズーム / 背景タップか ✕ で閉じる</div>
   </div>
 </BaseLayout>
+
+<script>
+  const mobileArticle = document.querySelector<HTMLElement>("article[data-mobile-brands]");
+  if (mobileArticle) {
+    import("../lib/mobile-brands").then(({ initMobileBrands }) => initMobileBrands(mobileArticle));
+  }
+</script>
 
 <script>
   const assistantGuide = document.querySelector(".article-shell--assistant-editorial");

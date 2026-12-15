@@ -1,0 +1,71 @@
+/* Text, not logo artwork. Keep narrow numeric columns and link hit areas unchanged. */
+html body main article[data-mobile-brands] .sl-brand {
+  --light:#284772; --night:#a8cfff; --marker:#779fff;
+  --ink:var(--light);
+  color:var(--ink);
+  font-family:Arial,"Noto Sans JP",sans-serif;
+  font-weight:850;
+  letter-spacing:-.025em;
+  font-kerning:normal;
+  text-decoration:inherit;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  &:is([data-brand=docomo],[data-brand=ymobile],[data-brand=nubia],[data-brand=kyocera]) {
+    --light:#b51c37; --night:#ff96a4; --marker:#fa5869;
+  }
+  &[data-brand=rakuten] {--light:#ac0059; --night:#ff9ace; --marker:#ff4d9f}
+  &[data-brand=ahamo] {--light:#273b73; --night:#b7d5ff; --marker:#04d9b0; letter-spacing:-.045em}
+  &[data-brand=uq] {--light:#095a81; --night:#85e7ff; --marker:#ef5abc}
+  &[data-brand=au], &[data-brand=xiaomi] {--light:#b44400; --night:#ffb36f; --marker:#ff932a}
+  &[data-brand=au] {font-style:italic; letter-spacing:-.055em}
+  &[data-brand=povo] {--light:#554217; --night:#ffe585; --marker:#ffce00}
+  &[data-brand=iij] {--light:#204c9b; --night:#94c5ff; --marker:#f87063}
+  &[data-brand=nihon] {--light:#a02037; --night:#ffb2b8; --marker:#e4737d}
+  &[data-brand=linemo], &[data-brand=mineo], &[data-brand=oppo] {
+    --light:#006540; --night:#67edb6; --marker:#1dd987;
+  }
+  &[data-brand=mineo] {--light:#39650e; --night:#b2e88b; --marker:#8bc445}
+  &[data-brand=softbank], &[data-brand=sony], &[data-brand=apple], &[data-brand=nothing] {
+    --light:#313849; --night:#ecf1ff; --marker:#91a6c6;
+  }
+  &[data-brand=google], &[data-brand=samsung], &[data-brand=kddi] {
+    --light:#1f4ba5; --night:#9ec0ff; --marker:#5d96ff;
+  }
+  &[data-brand=moto], &[data-brand=sharp], &[data-brand=arrows] {
+    --light:#006079; --night:#80e5ee; --marker:#46c2d5;
+  }
+  &:is([data-brand=linemo],[data-brand=oppo],[data-brand=nothing],[data-brand=sony]) {letter-spacing:.025em}
+  &:is([data-brand=ahamo],[data-brand=povo],[data-brand=mineo],[data-brand=au]) {
+    font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;
+    font-weight:900;
+  }
+}
+html.dark body main article[data-mobile-brands] .sl-brand {--ink:var(--night)}
+html body main article[data-mobile-brands] {
+  & :is(.lab-carrier,.mnp-carrier,.sim-name,.plan-row,.watch-result-source,.watch-carrier-heading,
+    .watch-pending,.campaign-company,.watch-history,#reader-title,#gr-title,.watch-table tbody th,
+    .watch-assessment dt,tbody td:first-child,.mnp-finder [data-model]>strong+span) .sl-brand {
+    font-size:1.06em;
+    box-shadow:inset 0 -.22em color-mix(in srgb,var(--marker) 28%,transparent);
+  }
+  & :is(.plan-row,.lab-carrier,.watch-result-source,.watch-carrier-heading,.campaign-company) .sl-brand[data-brand=au] {
+    font-size:1.22em;
+  }
+  & .sim-name:has(.sl-brand)::before {content:none}
+  & .lab-watch .lab-carrier .sl-brand[data-brand=au] {font-size:1.43em}
+  & .lab-watch .lab-carrier .sl-brand[data-brand=ahamo] {font-size:1.22em}
+  & #gr-title {text-wrap:balance}
+  @media (max-width:720px) {
+    & #gr-title .sl-brand-gap {display:none}
+    & #gr-title .sl-brand-carrier {display:block; width:fit-content; margin-bottom:.2em; font-size:.86em}
+  }
+  /* Preserve the contrast of reversed headers, selected controls and linked states. */
+  & :is(thead,button[aria-pressed=true],a:hover,a:focus-visible) .sl-brand {color:inherit; box-shadow:none}
+}
+
+html body main article[data-mobile-brands]:not(.article-shell--comparison) .article-content {
+  & table:has(tbody td:first-child .sl-brand) {table-layout:auto}
+  & tbody td:first-child .sl-brand {
+    color:var(--ink); display:inline-block; white-space:nowrap; overflow-wrap:normal; word-break:normal;
+  }
+}

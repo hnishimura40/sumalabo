@@ -1,3 +1,4 @@
+import { setMobileText } from "../../lib/mobile-guide-wrap";
 import { button } from "./mobileReader";
 import { rewardFor } from "./offerReward.mjs";
 
@@ -50,14 +51,13 @@ export function setupPhoneOffers(section: HTMLElement, saved: HTMLButtonElement,
       filters.append(toggle,search);
       filters.before(field);
       for (const b of field.querySelectorAll<HTMLButtonElement>("button")) shorten(b, labels[b.dataset.audienceFilter!] || b.textContent);
-      for (const {row,note,amount} of entries) {
+      for (const {row,amount} of entries) {
         for (const tag of row.querySelectorAll(".campaign-targets span")) {
           const key = Object.keys(labels).find(k => tag.classList.contains("target-"+k));
           if (key) shorten(tag, labels[key]);
         }
         const link = row.querySelector("th a");
         if (link) shorten(link, "料金");
-        shorten(row.cells[5], note.split("。")[0].replace(/^専用紹介URLから申込、.+$/, "専用紹介URLから申込"));
         originals.set(amount, [...amount.childNodes]);
       }
     } else {
@@ -85,7 +85,7 @@ export function setupPhoneOffers(section: HTMLElement, saved: HTMLButtonElement,
         entry.row.hidden = entry.offer.hidden = true;
       }
       const value = rewardFor(entry.text,entry.detail,audience);
-      if (entry.amount.textContent !== value) entry.amount.textContent = value;
+      if (entry.amount.textContent !== value) setMobileText(entry.amount, value);
     }
   }
   phone.addEventListener("change",adapt);

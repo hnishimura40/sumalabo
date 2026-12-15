@@ -74,12 +74,12 @@ export function themeGuide(root: HTMLElement) {
       }
     }
   });
-  decorateGuide(content);
   for (const p of content.querySelectorAll("p, .campaign-table td:nth-child(6)")) {
     if (p.closest(".character-dialogue,.campaign-offer,pre,.plan-help")) continue;
     highlight(p, caution, "guide-warning");
     highlight(p, keyPhrase, "guide-key");
   }
+  decorateGuide(content);
 }
 
 // Keep section links below the actual header, including wrapped menus and zoom.

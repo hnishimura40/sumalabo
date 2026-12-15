@@ -98,3 +98,22 @@ test("compact guide tables keep their original values, links and column labels",
   assert.ok(!render(table.replace("<table>", '<table class="campaign-table">')).includes("data-stack"));
   assert.ok(!render(table.replace("<th>料金</th>", "").replace("<td>10ドル</td>", "")).includes("data-stack"));
 });
+
+test("mobile comparison pages preserve dates, amounts, phone specs and plan names", () => {
+  const samples = ["2026年12月15日", "21:59", "1万2千円", "6.3インチ", "1,980円", "物理SIM", "楽天ポイント", "故障時負担金", "塗装はがれ", "不具合があれば", "なりうる", "査定ランク", "特典対象外"];
+  const text = samples.join("、") + "。";
+  const markup = preserveJapaneseWords('<article class="article-shell--comparison reading-guide"><div class="article-content"><p>' + text + '</p></div></article>', true);
+  assert.equal(markup.replace(/<[^>]+>/gu, ""), text);
+  for (const sample of samples) assert.ok(markup.includes(sample), sample);
+  assert.ok(markup.includes("<wbr>"));
+});
+
+test("mobile plan notes have phrase boundaries only in the comparison shell", () => {
+  const note = '<span class="sim-note">国内通話は1回10分まで。月4,048円です。</span>';
+  const render = classes => preserveJapaneseWords('<article class="' + classes + '"><div class="article-content">' + note + '</div></article>', true);
+  assert.ok(render("reading-guide").includes(note));
+  const mobile = render("reading-guide article-shell--comparison");
+  assert.ok(mobile.includes("国内通話"));
+  assert.ok(mobile.includes("月4,048円"));
+  assert.ok(mobile.includes("<wbr>"));
+});

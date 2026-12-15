@@ -47,7 +47,7 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
     <div class="watch-lead">
       <h2 id="return-watch-title">次は他社へ</h2>
       {best && <div class="watch-snapshot" data-watch-best={best.offerId}>
-        <div class="watch-result-source"><strong>{best.carrier}</strong><span>確認できたオンラインの範囲</span></div>
+        <div class="watch-result-source"><strong>{best.carrier}</strong><span>確認できた<wbr/>オンラインの範囲</span></div>
         <p class="watch-result"><strong>{best.total!.switchYen.toLocaleString("ja-JP")}<small>円</small></strong></p>
         <p class="watch-rating">すまラボの買い時判定<strong>{priceRating(best.total!.switchYen, best.conditions)}</strong></p>
         <p class="watch-result-note">電話番号を引き継いで他社から乗り換え、期限内に返却して端末の状態確認（査定）に通った場合です。回線料と次に買う端末の代金は別です。</p>
@@ -98,7 +98,10 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
     </li>)}
   </ul>}
 
-  <h2 id="return-breakdown">返却までの端末代から総額まで</h2>
+  <h2 id="return-breakdown" data-watch-best={best?.offerId}>{best ? best.carrier + "の" + yen(best.total!.switchYen) + "、何が入ってる？" : "返却までの端末代から総額まで"}</h2>
+  {best && !best.prices!.cashbackYen && <div class="lab-bar" aria-hidden="true" data-watch-best={best.offerId}>
+    {[best.prices!.retainedInstallmentsYen,best.prices!.returnFeeYen,best.prices!.adminYen,best.prices!.optionsYen + best.prices!.insuranceYen].map((cost,i) => cost > 0 && <span style={{flex:cost}} data-part={i}>{cost / best.total!.switchYen >= .075 && Math.round(cost / best.total!.switchYen * 100) + "%"}</span>)}
+  </div>}
   {best && <div class="watch-formula" data-watch-best={best.offerId} aria-label="確認できた最小の総額の内訳">
     <div><small>返却までの端末代</small><strong>{yen(best.prices!.retainedInstallmentsYen)}</strong></div>
     <span aria-hidden="true">＋</span>
@@ -110,6 +113,7 @@ const date = (value: string, short = false) => new Intl.DateTimeFormat("ja-JP", 
     <span aria-hidden="true">＝</span>
     <div class="watch-formula-total"><small>次は他社へ</small><strong>{yen(best.total!.switchYen)}</strong></div>
   </div>}
+  {best && best.total!.sameYen < best.total!.switchYen && <p class="lab-hint" data-watch-best={best.offerId}>同じ会社で指定の買い替え条件を満たすと、{yen(best.total!.switchYen - best.total!.sameYen)}下がって<strong>{yen(best.total!.sameYen)}</strong>です。</p>}
   <p>端末値引きは分割額に反映済みです。合計には、選んだ返却方式で必須のオプションや補償を含め、条件を満たせば受け取れる現金値引き・還元がある場合は差し引きます。任意の補償、条件付きポイント、査定による追加負担は別です。</p>
 
   <h2 id="return-carrier-terms">キャリア別の条件</h2>

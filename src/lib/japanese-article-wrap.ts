@@ -1,3 +1,4 @@
+import { mobilePhrases } from "./mobile-guide-wrap.ts";
 import { defaultTreeAdapter as tree, html, parseFragment, serialize, type DefaultTreeAdapterTypes } from "parse5";
 
 type Parent = DefaultTreeAdapterTypes.ParentNode;
@@ -72,8 +73,8 @@ function joinsGuideWord(previous: string, segment: string) {
   return /^\p{Script=Han}+$/u.test(previous) && /^[額量料費先日後前中時者用版台年月数別性法局省]$/u.test(segment);
 }
 
-function groupWords(text: string, compact: boolean, guide: boolean) {
-  const patterns = guide ? [fixedPhrases, ...guidePhrases] : [fixedPhrases];
+function groupWords(text: string, compact: boolean, guide: boolean, mobile: boolean) {
+  const patterns = guide ? [fixedPhrases, ...guidePhrases, ...(mobile ? mobilePhrases : [])] : [fixedPhrases];
   const fixed = patterns.flatMap(re => [...text.matchAll(re)]).map(match => ({
     start: match.index,
     end: match.index + match[0].length,
@@ -127,10 +128,10 @@ function labelTextTable(table: Element) {
   }
 }
 
-function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inText = false, prompt = false, guide = false, textTables = false) {
+function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inText = false, prompt = false, guide = false, textTables = false, mobile = false) {
   for (const child of [...parent.childNodes]) {
     if (tree.isTextNode(child) && inRegion && inText && (japanese.test(child.value) || englishNames.test(child.value) || (guide && guideLabel.test(child.value)))) {
-      const groups = groupWords(child.value, compact, guide);
+      const groups = groupWords(child.value, compact, guide, mobile);
       // Keep each original text node as a single inline box, including in flex layouts.
       const wrapper = compact ? tree.createElement("span", html.NS.HTML, [{ name: "class", value: "article-reading-text" }]) : undefined;
       const insert = (node: Child) => wrapper ? tree.appendChild(wrapper, node) : tree.insertBefore(parent, node, child);
@@ -170,12 +171,15 @@ function wrapChildren(parent: Parent, compact: boolean, inRegion = !compact, inT
       tree.appendChild(child, textContainer);
     }
     const inGuide = guide || hasClass(child, "staple-guide") || hasClass(child, "staple-card") || hasClass(child, "reading-guide") || hasClass(child, "article-shell--campaign-guide");
-    const guideText = inGuide && ["dt", "dd", "caption"].includes(child.tagName);
+    const inMobile = mobile || hasClass(child,"article-shell--comparison");
+    const guideText = inGuide && (["dt", "dd", "caption"].includes(child.tagName) ||
+      (inMobile && (hasClass(child,"sim-note") || hasClass(child,"campaign-offer-title") ||
+        child.attrs.some(a=>a.name==="data-sim-support" || a.name==="data-sim-fee"))));
     const navigationText = inGuide && (hasClass(child, "same-category__name") || hasClass(child, "article-navigation-card"));
     const childRegion = inRegion || navigationText || (inGuide && (child.tagName === "figcaption" || hasClass(child, "article-ai-note")))
       || child.attrs.find(attr => attr.name === "class")?.value.split(/\s+/u).some(name => articleRegions.has(name)) === true;
     wrapChildren(child, compact, childRegion, inText || guideText || navigationText || textTags.has(child.tagName) || hasClass(child, "note")
-      || hasClass(child, "prompt-toolbar"), isPrompt, inGuide, textTables || hasClass(child, "staple-text-tables"));
+      || hasClass(child, "prompt-toolbar"), isPrompt, inGuide, textTables || hasClass(child, "staple-text-tables"), inMobile);
     if (textTables && child.tagName === "table" && !child.attrs.length) labelTextTable(child);
   }
 }
