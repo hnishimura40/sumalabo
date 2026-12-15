@@ -1,3 +1,5 @@
+import { decorateAssessment } from "./guideMarks";
+import { setMobileText } from "../../lib/mobile-guide-wrap";
 import { button, swipe } from "./mobileReader";
 
 type Row = HTMLTableRowElement;
@@ -42,6 +44,7 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
     dialog.classList.toggle("gr-dual",dual);
     progress.textContent=dual?"":(options.indexOf(selected[0])+1)+" / "+options.length;
     title.textContent=dual?(current.matches(".watch-table")?"2社を比較":current.matches(".mnp-table")?"2機種を比較":current.matches(".r-table")?"2製品を比較":"2件を比較"):label(selected[0]);
+    if (!dual && current.closest(".watch-assessment")) decorateAssessment(title);
     prev.disabled=next.disabled=options.length<=selected.length;
     pair.disabled=options.length<2;
     pair.textContent=dual?"1件ずつ見る":"並べて比較";
@@ -50,7 +53,10 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
       const select=document.createElement("select");
       select.setAttribute("aria-label",(i+1)+"件目の選択");
       options.forEach((candidate,j)=>{
-        const opt=new Option(label(candidate),String(j),false,candidate===row);
+        const name = current.matches(".mnp-table")
+          ? candidate.querySelector(".mnp-model")!.textContent + " " + candidate.dataset.storage + " ／ " + candidate.querySelector(".mnp-carrier")!.textContent
+          : label(candidate);
+        const opt=new Option(name,String(j),false,candidate===row);
         opt.disabled=candidate===selected[1-i];
         select.append(opt);
       });
@@ -76,6 +82,21 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
       for(const row of selected){
         const value=copy(row.cells[index]);
         if(isPhone){
+          if (dual && index===0) {
+            const phone=value.querySelector(".mnp-device")!;
+            const photo=phone.querySelector("figure");
+            if (photo) {
+              phone.append(photo);
+              const credit=photo.querySelector("figcaption");
+              if(credit){
+                const details=document.createElement("details");
+                const summary=document.createElement("summary");
+                summary.textContent="写真の出典";
+                details.append(summary,...credit.childNodes);
+                credit.append(details);
+              }
+            }
+          }
           if(!dual && index===0) {
             value.querySelectorAll(".mnp-carrier,.mnp-model").forEach(n=>n.remove());
             key.textContent="公式仕様・写真";
@@ -149,14 +170,15 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
     const mnp=table.matches(".mnp-table");
     const watch=table.matches(".watch-table");
     const product=table.matches(".r-table");
+    const lab = mnp || watch;
     const frame=table.closest<HTMLElement>(".mnp-table-frame,.guide-scroll,.r-tablewrap,.tbl-scroll")||table;
     const panel=document.createElement("div");
-    panel.className="gr-panel";
+    panel.className="gr-panel" + (lab ? " lab-panel " + (mnp ? "lab-devices" : "lab-watch") : "");
     panel.dataset.pagefindIgnore="all";
     const bar=document.createElement("div");
     bar.className="gr-switch";
-    const compact=button("項目別",()=>mode(true));
-    const full=button("一覧表",()=>mode(false));
+    const compact=button(lab ? "早見表" : "項目別",()=>mode(true));
+    const full=button(lab ? "全項目" : "一覧表",()=>mode(false));
     const compare=button(product?"2製品を比較":mnp?"2機種を比較":watch?"2社を比較":"2件を比較",()=>{
       const rows=rowsOf(table); if(rows.length>1)open(table,rows[0],true);
     });
@@ -166,24 +188,52 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
     tabs.className="gr-metrics";
     const results=document.createElement("div");
     results.className="gr-results";
-    let metric=mnp?2:1;
-    const columns=mnp?[2,3,1]:headers.map((_,i)=>i).slice(1);
-    if(watch||mnp){
-      for(const i of columns) {
-        const b=button(headers[i],()=>{metric=i;refresh()});
-        if (watch && (i===1 || i===2)) {
-          b.replaceChildren(i===1?"返却までの":"指定の",document.createElement("br"),i===1?"端末代":"買い替えあり");
+    let metric = watch ? 3 : mnp ? 2 : 1;
+    const heading = document.createElement("div");
+    heading.className="lab-columns";
+    const text = (cls:string, value:string) => {
+      const s=document.createElement("span");
+      s.className="lab-"+cls;
+      if (cls==="plan" || cls==="column" || cls==="spec" || cls==="model") setMobileText(s,value);
+      else s.textContent=value;
+      return s;
+    };
+    const addHeading = (...items:string[]) => heading.replaceChildren(...items.map(h=>text("column",h)));
+    if (lab) {
+      body.classList.add("lab-body");
+      if (watch) {
+        for (const i of [2,3]) {
+          const b = button(i===2 ? "指定の買い替え" : "次は他社へ",()=>{metric=i;refresh()});
+          b.dataset.column=String(i);
+          tabs.append(b);
         }
-        b.dataset.column=String(i);tabs.append(b);
+      } else {
+        tabs.hidden=true;
       }
-    } else {
+    }
+    if (!lab) {
       const select=document.createElement("select");
       select.setAttribute("aria-label","比較する項目");
-      for(const i of columns)select.append(new Option(headers[i],String(i)));
+      headers.slice(1).forEach((name,i)=>select.append(new Option(name,String(i+1))));
       select.onchange=()=>{metric=Number(select.value);refresh()};
       tabs.append(select);
+    } else {
+      body.append(tabs,heading);
     }
-    body.append(tabs,results);
+    body.append(...(lab ? [results] : [tabs, results]));
+    if (lab) {
+      const note=document.createElement("p");
+      note.className="lab-key";
+      const phrases=mnp
+        ? ["機種を選ぶと、","返却条件・仕様・","写真の出典を","確認できます。","回線料金と手数料は別です。"]
+        : ["費用込みは","返却料・契約料などを","含む端末負担額です。","回線料金は別です。"];
+      for (const phrase of phrases) {
+        if(note.childNodes.length)note.append(document.createElement("wbr"));
+        note.append(phrase);
+      }
+      body.insertBefore(note,heading);
+    }
+
     panel.append(bar,body);
     frame.before(panel);
     function mode(useItems:boolean) {
@@ -199,22 +249,84 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
       compare.disabled=rows.length<2;
       if(body.hidden)return;
       for(const b of tabs.querySelectorAll("button")) b.setAttribute("aria-pressed",String(Number(b.dataset.column)===metric));
+      if (watch) panel.classList.toggle("lab-renew",metric===2);
+      if(mnp) addHeading("機種・容量","携帯会社","値引き前","乗り換え一括","返却時の負担額","対象プラン");
+      if(watch) addHeading("携帯会社","返却までの端末代","返却料（通常）","契約料",metric===2?"買い替え・費用込み":"他社へ・費用込み");
       results.replaceChildren();
-      rows.forEach(row=>{
+      rows.forEach((row,index)=>{
         const control=button("",()=>open(table,row));
-        const name=document.createElement("span");
         const model=row.querySelector(".mnp-model");
-        if(model){
-          const carrier=document.createElement("small");
-          carrier.textContent=row.querySelector(".mnp-carrier")!.textContent;
-          name.append(carrier,model.textContent);
-        } else name.textContent=label(row);
-        for(const flag of row.cells[0].querySelectorAll(".mnp-flag:not([hidden]),small:not([hidden])"))name.append(flag.cloneNode(true));
+        if(lab){
+          control.className="lab-offer";
+          const amount=(i:number)=>row.cells[i].querySelector(".mnp-yen")?.textContent.trim() ?? row.cells[i].textContent.trim();
+          if (mnp) {
+            const first = row.cells[0];
+            const photo=first.querySelector<HTMLImageElement>(".mnp-photo img");
+            const device=text("model",model!.textContent.trim());
+            const info=row.querySelector(".mnp-specs")!;
+            const spec=info.querySelectorAll("dd");
+            device.append(text("spec",[row.dataset.storage,spec[2]?.textContent].filter(Boolean).join(" ・ ")));
+            if(photo){
+              const thumb=photo.cloneNode() as HTMLImageElement;
+              thumb.alt="";
+              thumb.className="lab-thumb";
+              device.prepend(thumb);
+            }
+            const carrier=text("carrier",first.querySelector(".mnp-carrier")!.textContent.trim());
+            const buy=text("buy",amount(2));
+            buy.prepend(text("mini","乗り換え一括"));
+            const returning=text("return",row.dataset.return==="1"?amount(3):"―");
+            returning.prepend(text("mini","返却時の負担額"));
+            if(row.dataset.installments) returning.append(text("sub",row.dataset.installments+"回払い・要返却"));
+            else returning.append(text("sub","返却額の掲載なし"));
+            const plan=text("plan",row.cells[5].querySelector("dd")!.textContent.trim());
+            plan.prepend(text("mini","プラン"));
+            for(const flag of first.querySelectorAll(".mnp-flag:not([hidden])"))device.append(text("flag",flag.textContent));
+            const before=text("before",amount(1));
+            before.prepend(text("mini","値引き前"));
+            control.append(device,carrier,before,buy,returning,plan);
+            control.setAttribute("aria-label",[carrier.textContent,device.textContent,"値引き前"+amount(1),"一括"+amount(2),row.dataset.return==="1"?"返却時"+amount(3):"返却額の掲載なし",plan.textContent,"詳細を見る"].join("、"));
+          } else {
+            const carrier=text("carrier",label(row));
+            const stale=row.querySelector("[data-watch-stale]:not([hidden])");
+            if(stale) carrier.append(text("flag",stale.textContent));
+            control.append(carrier,text("cost",amount(1)),text("fee",amount(4)),text("admin",amount(5)),text("total",amount(metric)));
+            control.setAttribute("aria-label",carrier.textContent+"、返却までの端末代"+amount(1)+"、"+(metric===2?"指定の買い替え":"次は他社へ")+"、費用込み"+amount(metric)+"。条件を見る");
+          }
+          const arrow=text("arrow","›");
+          arrow.setAttribute("aria-hidden","true");
+          control.append(arrow);
+          results.append(control);
+          if (mnp && rows.length>=5 && ((index+1)%6===0 || index===rows.length-1)) {
+            const checkpoint=document.createElement("div");
+            checkpoint.className="lab-checkpoint";
+            const resetView=button("↑ 絞り込みに戻る",()=>{
+              const toolbar=table.closest("[data-mnp-prices]")!.querySelector<HTMLElement>(".mnp-toolbar")!;
+              toolbar.scrollIntoView({block:"start"});
+              toolbar.querySelector<HTMLElement>("button")?.focus({preventScroll:true});
+            });
+            resetView.className="lab-back";
+            checkpoint.append(text("progress",(index+1)+" / "+rows.length+"件"), resetView);
+            results.append(checkpoint);
+          }
+          return;
+        }
+        const name=document.createElement("span");
+        name.textContent=label(row);
+        for(const flag of row.cells[0].querySelectorAll("small:not([hidden])"))name.append(flag.cloneNode(true));
         const value=document.createElement("strong");
         const cell=row.cells[metric];
         value.textContent=(cell.querySelector(".mnp-yen,.mnp-return-note")||cell).textContent.trim();
-        if(mnp && metric===3 && !cell.querySelector(".mnp-yen"))value.className="gr-note";
         if(value.textContent.length>18)value.className="gr-note";
+        if (article.closest(".article-shell--price-watch")) {
+          // Retain the line breaks from the original assessment table without copying links.
+          for (const [source,dest] of [[row.cells[0],name],[cell,value]] as const) {
+            const wrapped=source.querySelector(":scope > .article-reading-text");
+            if (wrapped && wrapped.textContent===dest.textContent) dest.replaceChildren(wrapped.cloneNode(true));
+            else setMobileText(dest,dest.textContent);
+          }
+        }
+        if (table.closest(".watch-assessment")) decorateAssessment(name);
         const arrow=document.createElement("span");
         arrow.textContent="›";
         arrow.setAttribute("aria-hidden","true");
@@ -236,7 +348,7 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
     }
     if(mnp)table.closest("[data-mnp-prices]")!.addEventListener("mnp-catalog-refresh",sync);
     if(watch || product)new MutationObserver(sync).observe(table,{subtree:true,attributes:true,attributeFilter:["hidden"]});
-    narrow.addEventListener("change",()=>mode(narrow.matches));
-    mode(narrow.matches);
+    if (!lab) narrow.addEventListener("change",()=>mode(narrow.matches));
+    mode(lab || narrow.matches);
   }
 }

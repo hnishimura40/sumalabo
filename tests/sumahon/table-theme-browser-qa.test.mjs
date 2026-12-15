@@ -30,7 +30,7 @@ function fixture(t) {
   }));
   const css = path.join(dist, "table.css");
   writeFileSync(css, "body{background:#fff;color:#000}.dark body{background:#101721;color:#e7eaf0}");
-  const page = (content) => writeFileSync(path.join(articleDir, "index.html"), `<!doctype html>
+  const page = (content) => writeFileSync(path.join(articleDir, "index.html"), `<!doctype html><meta charset="utf-8">
     <link rel="stylesheet" href="/table.css">
     <button id="theme-toggle">Theme</button>
     <script>document.querySelector("#theme-toggle").onclick=()=>document.documentElement.classList.toggle("dark")</script>
@@ -85,4 +85,43 @@ test("evergreen guide slugs are valid but paths are not", async t => {
   for (const invalid of ["../other", "a/b", "a\\b", "a..b", "a?query", "", null]) {
     await assert.rejects(checkBuiltArticleTables({ root, slug: invalid }), /invalid_slug/);
   }
+});
+
+test("opens the full price table and distinguishes reader labels from clipped data", async t => {
+  const {root,page} = fixture(t);
+  const clip = 'style="position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px"';
+  const content = `<div class="gr-switch"><button aria-pressed="false"
+    onclick="document.querySelector('table').hidden=false">全項目</button></div>
+    <table hidden class="mnp-table"><caption ${clip}>端末価格</caption><thead ${clip}>
+    <tr><th>会社</th><th>価格</th></tr></thead><tbody><tr><th>会社A</th><td>12,345円</td></tr></tbody></table>`;
+  page(content);
+  const result = await checkBuiltArticleTables({ root,slug:SLUG });
+  assert.equal(result.ok,true,JSON.stringify(result));
+  assert.ok(result.checks.every(c=>c.tables[0].readerLabels.join(",")==="caption,thead" && c.tables[0].textRuns===2));
+  page(content.replace("<td>",`<td ${clip}>`));
+  const clipped = await checkBuiltArticleTables({ root,slug:SLUG });
+  assert.ok(clipped.checks.every(c=>c.findings.some(f=>f.check==="clipped_table_text" && f.text==="12,345円")));
+});
+
+test("responsive cards must match every row, have visible labels and pass contrast", async t => {
+  const {root,page} = fixture(t);
+  const content = `<p>査定の比較</p><div class="cmp-wrap--responsive">
+    <table hidden><thead><tr><th>項目</th><th>会社A</th></tr></thead>
+    <tbody><tr><td>返却</td><td>23カ月</td></tr></tbody></table>
+    <div class="cmp-responsive-cards" data-cmp-view="cards"><div class="cmp-card">
+      <div class="cc-title">返却</div><dl><dt>会社A</dt><dd>23カ月</dd></dl>
+    </div></div></div>`;
+  page(content);
+  const result = await checkBuiltArticleTables({ root,slug:SLUG });
+  assert.equal(result.ok,true,JSON.stringify(result));
+  assert.ok(result.checks.every(c=>c.tables[0].view==="cards" && c.tables[0].textRuns===3));
+  page(content.replace("<dd>23","<dd style='background:#111;color:#151515'>24"));
+  const bad = await checkBuiltArticleTables({ root,slug:SLUG });
+  for(const c of bad.checks) {
+    assert.ok(c.findings.some(f=>f.check==="card_content"));
+    assert.ok(c.findings.some(f=>f.check==="text_contrast"));
+  }
+  page(content.replace('class="cmp-responsive-cards"', 'hidden class="cmp-responsive-cards"'));
+  const hidden = await checkBuiltArticleTables({ root,slug:SLUG });
+  assert.ok(hidden.checks.every(c=>c.findings.some(f=>f.check==="unmeasured_tables")));
 });

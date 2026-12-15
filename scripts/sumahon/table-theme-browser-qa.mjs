@@ -82,17 +82,59 @@ function inspectTables({ theme, width }) {
   if (document.documentElement.classList.contains("dark") !== (theme === "dark")) findings.push({ check: "theme_toggle" });
   if (document.documentElement.scrollWidth > width + 1) findings.push({ check: "document_overflow", scrollWidth: document.documentElement.scrollWidth });
 
+  // Only the dedicated, fully clipped 1px labels are for assistive technology.
+  // Do not exempt a clipped data cell, a regular heading, or a partly hidden caption.
+  function isReaderLabel(node) {
+    if (!node || !node.closest("table:is(.campaign-table,.watch-table,.mnp-table)")) return false;
+    const css = getComputedStyle(node);
+    return css.position === "absolute" && css.clipPath === "inset(50%)" &&
+      css.overflow === "hidden" && node.offsetWidth === 1 && node.offsetHeight === 1 &&
+      !node.closest('[aria-hidden="true"]') && css.visibility === "visible";
+  }
+
+  // ComparisonTable switches to a definition list per row on small screens.
+  // Require a one-to-one match before measuring the actual visible card text.
+  function checkCards(table, stack, index) {
+    const rows = [...table.tBodies[0].rows];
+    const cards = [...stack.querySelectorAll(":scope > .cmp-card")];
+    const headers = [...table.tHead.rows[0].cells].slice(1);
+    const matches = (node, source) => node && node.getClientRects().length &&
+      getComputedStyle(node).visibility === "visible" && node.textContent.trim() === source.textContent.trim();
+    if (!cards.length || cards.length !== rows.length) findings.push({ check:"card_count", table:index+1 });
+    rows.forEach((source, n) => {
+      const card = cards[n];
+      const terms = card?.querySelectorAll("dl > dt");
+      const values = card?.querySelectorAll("dl > dd");
+      if (!card || !matches(card.querySelector(".cc-title"),source.cells[0]) ||
+          terms.length !== headers.length || values.length !== headers.length ||
+          source.cells.length !== headers.length+1 || !headers.every((h,i) =>
+            matches(terms[i],h) && matches(values[i],source.cells[i+1]))) {
+        findings.push({ check:"card_content", table:index+1, row:n+1 });
+      }
+    });
+  }
+
   const visible = [];
   for (const [index, table] of tables.entries()) {
-    if (!table.getClientRects().length) continue;
+    let surface = table;
+    if (!table.getClientRects().length) {
+      const cards = table.closest(".cmp-wrap--responsive")?.querySelector(':scope > .cmp-responsive-cards[data-cmp-view="cards"]');
+      if (!cards?.getClientRects().length || !table.tHead?.rows.length || !table.tBodies.length) continue;
+      checkCards(table, cards, index);
+      surface = cards;
+    }
+    const readerLabels = surface === table ? [table.caption,table.tHead].filter(isReaderLabel) : [];
     const label = table.caption?.textContent.trim() || table.rows[0]?.textContent.trim().replace(/\s+/g, " ").slice(0, 120) || `table ${index + 1}`;
     const row = { index: index + 1, label, minContrast: null, textRuns: 0 };
+    row.view = surface === table ? "table" : "cards";
+    row.readerLabels = readerLabels.map(el => el.localName);
     visible.push(row);
-    const walker = document.createTreeWalker(table, NodeFilter.SHOW_TEXT);
+    const walker = document.createTreeWalker(surface, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const text = walker.currentNode;
       const element = text.parentElement;
-      if (!text.textContent.trim() || !element?.closest("th, td, caption")) continue;
+      if (!text.textContent.trim() || !element?.closest(surface === table ? "th, td, caption" : ".cc-title,dt,dd")) continue;
+      if (readerLabels.some(el => el.contains(element))) continue;
       const style = getComputedStyle(element);
       const range = new Range();
       range.selectNodeContents(text);
@@ -180,7 +222,8 @@ export async function checkBuiltArticleTables({ slug, root = ROOT }) {
         // モバイルの項目別表示では元の表が閉じている。一覧表を開いて全セルを検査する。
         const openLists = async () => {
           for (const button of await article.locator('.gr-switch button').all()) {
-            if (await button.isVisible() && await button.getAttribute("aria-pressed") === "false" && (await button.textContent())?.trim() === "一覧表") {
+            if (await button.isVisible() && await button.getAttribute("aria-pressed") === "false" &&
+                ["一覧表","全項目"].includes((await button.textContent())?.trim())) {
               await button.click();
             }
           }
