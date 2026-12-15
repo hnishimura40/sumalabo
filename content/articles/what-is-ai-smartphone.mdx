@@ -1,10 +1,10 @@
 ---
-title: "AIスマホとは何か。何が便利で何がまだ微妙？"
+title: "AIスマホの選び方｜iPhone・Pixel・Galaxyのおすすめ機能を日本語で比較"
 slug: "what-is-ai-smartphone"
 type: "foundation"
 category: "ニュースをかみくだく"
 allowGoogleIndex: true
-description: "AIスマホでできること、便利になりやすい場面、まだ期待しすぎないほうがよい点を初心者向けに整理します。"
+description: "メールの書き直し、スクリーンショットの検索、旅行先の通訳。日本語で使えるAI機能をiPhone・Pixel・Galaxyの対応機種や設定とともに比較します。"
 thumbnail: "/images/thumbnails/what-is-ai-smartphone.webp"
 thumbnailAlt: "AIスマホの便利な機能と注意点を、ひまりとらぼまるがスマホ画面を見ながらやさしく整理しているイメージ"
 status: "ready"
@@ -17,37 +17,63 @@ characterUse:
 related:
   - "iphone-vs-android"
   - "smartphone-under-30000-guide"
-  - "smartphone-under-30000-comparison"
-updated: "2026-05-01"
+  - "202608-galaxy-web-try-galaxy-galaxy-ai"
+pubDate: "2026-05-01"
+publishAt: "2026-05-01T00:00:00+09:00"
+updated: "2026-12-14"
 ---
 
+import Summary30 from "../../src/components/article/Summary30.astro";
 import CharacterCallout from "../../src/components/characters/CharacterCallout.astro";
 import CharacterDialogue from "../../src/components/characters/CharacterDialogue.astro";
 import CharacterGuideCard from "../../src/components/characters/CharacterGuideCard.astro";
 
-AIスマホという言葉を見かける機会が増えています。
-ただ、「普通のスマホと何が違うの？」「今すぐ買い替えるほど便利なの？」と感じる人も多いはずです。
+<Summary30>
+  <ol>
+    <li data-summary-point="subject">AIスマホとは、文章の書き直しや会話の翻訳などにAIを使う機能を備えたスマホです。</li>
+    <li data-summary-point="context">同じシリーズでも、型番によって日本語で使える機能が違います。</li>
+    <li data-summary-point="audience"><p data-reader-scope="relevant">買い替えるなら、文章の修正はiPhone、保存した画面の検索はPixel、対面通訳はGalaxyが候補です。</p><p data-reader-scope="unaffected">たまにメールの下書きを作る人は、今のスマホでAIアプリを試してみましょう。</p></li>
+    <li data-summary-point="answer">購入前に、欲しい機能の対応機種と日本語の利用条件を確認してください。</li>
+  </ol>
+</Summary30>
 
-AIスマホは、何でも自動でやってくれる魔法のスマホではありません。
-写真編集、翻訳、要約、検索、文章作成などを、スマホ上で使いやすくする流れと考えると分かりやすいです。
+## 日本語で使えるおすすめ機能を3つの場面で比較
 
-<div class="summary-box">
-  <p class="box-label">30秒でわかる結論</p>
-  <ul>
-    <li>AIスマホは、写真編集・翻訳・要約・検索などをスマホ上で使いやすくする流れ</li>
-    <li>便利になる場面はあるが、すべての人が今すぐ買い替える必要はない</li>
-    <li>対応機種や使える機能は、メーカー・OS・地域・言語によって変わる</li>
-    <li>初心者は「自分がよく使う機能にAIが役立つか」で考えると選びやすい</li>
-  </ul>
-</div>
+たとえば旅行の準備。ホテルにメールを送るとき、予約した店を探すとき、現地で店員さんと話すときでは、あるとうれしい機能が変わります。
+
+| こんなとき | 機能と対応機種の例 | 買う前に確認すること |
+|---|---|---|
+| ホテルへの依頼文を丁寧に書き直したい | iPhone 15 ProやiPhone 16の作文ツール | 日本語はiOS 18.4から。通常のiPhone 15は対象外 |
+| 保存した画面から店名を探したい | Pixel 9やPixel 10の「Pixel スクリーンショット」 | 日本語に対応。対象のGoogleアカウントでAI機能をオンにする。9aは公式の対応一覧に記載なし |
+| 旅先で相手と画面を挟んで話したい | Galaxy S24やS24 FEの「通訳」 | 日本語と相手の言語のパックを準備。講演を聴くリスニングモードはOne UI 6.1.1以降 |
+
+各社の公式資料を基にすまラボで選んだ利用例です。実機での翻訳精度や速度を比べた結果ではありません。機能は各社に似たものもあるので、まずは今の機種に欲しい機能があるかを調べましょう。
+
+[Googleマップの「マップに相談」](/articles/202608-google-maps-ask-maps-gemini-japan/)では、駅からの距離と予算を一度に伝えて店を探せます。旅行の前に、いまのスマホで試してみましょう。
+
+### 同じシリーズでも、型番の末尾まで見る
 
 <CharacterDialogue
   image="/images/characters/duo_talk_half.webp"
   lines={[
-    { speaker: "ひまり", text: "AIスマホって、普通のスマホより何がすごいの？" },
-    { speaker: "らぼまる", text: "写真編集や翻訳、要約などを、スマホの中で手伝ってくれる場面が増えるイメージです。" },
+    { speaker: "ひまり", text: "中古のiPhone 15を見つけたよ。文章を直す機能も使える？" },
+    { speaker: "らぼまる", text: "15世代でAppleの作文ツールを使えるのはProとPro Maxだよ。値札の機種名を最後まで見てみよう。" },
   ]}
 />
+
+店頭では、自分で作った短い例文を使うと違いが分かります。「到着は午後8時、夕食は2人分」を丁寧な文章に直したら、時間や人数まで変わっていないかを見ます。翻訳でも同じ数字を使ってみましょう。
+
+[Pixelの詐欺検知の対応機種と設定](/articles/202609-pixel-scam-detection-japan/)も、家族のスマホを選ぶときに確認しておきたいポイントです。日本で通話中の警告が使えるかは、型番の末尾によっても変わります。
+
+### 追加料金と設定はどこで確かめる？
+
+下の案内では、表に挙げた機能の利用条件に有料AIプランの契約は記載されていません。通信料や別サービスの有料機能は別途確認してください。特に旅行前は、言語データやアプリの準備を自宅のWi-Fiで済ませておくと安心です。
+
+- [Appleの日本語対応](https://www.apple.com/jp/newsroom/2025/03/apple-intelligence-features-are-now-available-in-more-languages/)と[iOS 18.4の対応機種](https://support.apple.com/ja-jp/121161)
+- [GoogleのPixel スクリーンショット対応機種・地域・設定](https://support.google.com/pixelphone/answer/15312581?hl=ja)
+- [サムスンの通訳アプリ対応機種・言語と操作方法](https://www.samsung.com/jp/support/mobile-devices/how-to-set-up-and-use-the-interpreter-app-on-the-galaxy-s24/)
+
+公式資料の確認日は2026年12月14日です。Galaxyの画面を手元のスマホで見たい場合は、[Try Galaxyで試せることと、実機で確かめたいこと](/articles/202608-galaxy-web-try-galaxy-galaxy-ai/)も参考にしてください。
 
 ## AIスマホとは何か
 
@@ -62,27 +88,9 @@ Apple Intelligence、Galaxy AI、Google Gemini、PixelのAI機能などは代表
 
 ## 普通のスマホと何が違うのか
 
-普通のスマホでも、検索、翻訳、写真編集、音声入力などは以前から使えました。
-AIスマホでは、それらの機能がより自然に、スマホの画面やアプリの中で使いやすくなる方向に進んでいます。
+文章を直すだけなら、今のスマホでAIアプリを開いて、下書きを貼り付ける方法があります。対応するiPhoneなら、メールを書いている途中で文章を選び、その場で作文ツールを呼び出せます。
 
-違いは「AIが入っているかどうか」だけではありません。
-どの機能がどこまで使えるか、端末内で処理するのか、クラウドにつなぐのか、個人情報をどう扱うのかも大切なポイントです。
-
-## まずはここだけ見ればOK：AIスマホでできること比較表
-
-AIスマホを見るときは、派手な宣伝文句より「自分の毎日の使い方で役に立つか」を見たほうが判断しやすいです。
-まずは、従来のスマホとの違いを大きく整理します。
-
-| 比較項目 | 従来のスマホ | AIスマホ |
-|---|---|---|
-| 写真編集 | 手動で調整することが多い | 不要なものを消す、補正するなどを支援 |
-| 翻訳 | アプリを開いて使う | 会話や画面上の言葉を補助できる場合がある |
-| 要約 | 自分で読む必要がある | 長文や録音の要点整理を支援 |
-| 検索 | キーワードで探す | 画像や文脈から探しやすくなる場合がある |
-| 注意点 | 機能差は少なめ | 対応機種・対応地域・精度に差がある |
-
-この表で大事なのは、AIスマホが「全部を自動化する」わけではないことです。
-あくまで、これまで手作業だった部分を手伝ってくれる場面が増える、と考えると期待しすぎを避けられます。
+この数回の操作を一日に何度も繰り返すなら、スマホに組み込まれた機能を選ぶ理由になります。月に一度しか使わないなら、電池持ちや価格を優先してもよいでしょう。
 
 ## AIスマホで便利になりやすいこと
 

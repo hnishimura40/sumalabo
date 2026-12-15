@@ -52,3 +52,17 @@
 - https://www.anthropic.com/learn/build-with-claude
 - https://www.anthropic.com/learn/claude-for-work
 
+## 2026年12月14日改稿
+
+公開講座の受講料と実習費用を区別。日本語版の時間と前提条件、公式FAQのバッジ要件と旧履歴の扱いを照合。買い物の練習は独自の例。
+
+2026年12月14日に公式の教材ページとヘルプを確認しました。所要時間は目安で、実習や復習の時間は人によって異なります。
+
+- [Claude Academy 日本語トップ](https://academy.claude.com/ja) ／ [コース一覧](https://academy.claude.com/ja/courses)
+- [公式FAQ（英語）　料金、サインイン、修了バッジ、旧サイトからの移行](https://academy.claude.com/help/faq)
+- [Claude 101の教材と前提条件](https://academy.claude.com/ja/courses/claude-101) ／ [Claude Code 101の実習条件](https://academy.claude.com/ja/courses/claude-code-101)
+- [ClaudeのプランとAPIの料金](https://claude.com/ja/pricing)
+
+画像利用の確認先　https://www.anthropic.com/news
+
+発表や案内ページにある画像について、この媒体で転載できる条件を確認できなかった。既存の自社図解と今回作成した表を使用。

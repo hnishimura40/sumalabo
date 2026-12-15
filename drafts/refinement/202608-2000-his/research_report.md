@@ -36,3 +36,18 @@
 - https://www.itmedia.co.jp/mobile/articles/2608/28/news087.html
 - https://www.itmedia.co.jp/mobile/articles/2608/28/news079.html
 
+## 2026年12月14日改稿
+
+日本の音声プランの対象既存回線。9月17日の発表で対象請求を確認。100MB未満は1GBのみ。30秒9円、3分54円、7回378円、8回432円。1GB追加200円。基本料の起算日と通話料金の請求月を分けた。
+
+2026年12月14日に日本国内の料金と手続きを確認しました。
+
+- [HISモバイルの提供開始発表と既存契約への適用条件](https://www.atpress.ne.jp/news/633141)
+- [自由自在3.0の料金と通話オプション](https://his-mobile.com/domestic/planlp_vc?lp=lp1) ／ [1GB契約での少量利用時の条件](https://his-mobile.com/domestic/sub_account)
+- [料金月と決済日の説明](https://his-mobile.com/domestic/service/jiyujizai290)
+- [旧プラン名で表示される場合の案内](https://support.his-mobile.com/hc/ja/articles/12468087538831--%E8%87%AA%E7%94%B1%E8%87%AA%E5%9C%A82-0%E3%83%97%E3%83%A9%E3%83%B3-%E3%81%A8-%E8%87%AA%E7%94%B1%E8%87%AA%E5%9C%A83-0%E3%83%97%E3%83%A9%E3%83%B3-%E3%81%AE%E9%81%95%E3%81%84%E3%81%AF%E4%BD%95%E3%81%A7%E3%81%99%E3%81%8B)
+- [契約容量の変更と追加チャージの違い](https://support.his-mobile.com/hc/ja/articles/10587476306959-%E3%83%87%E3%83%BC%E3%82%BF%E9%80%9A%E4%BF%A1%E3%81%AE%E4%B8%8A%E9%99%90%E5%80%A4%E3%82%92%E8%B6%85%E3%81%88%E3%81%9F%E5%A0%B4%E5%90%88-%E3%83%87%E3%83%BC%E3%82%BF%E9%87%8F%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B)
+
+画像利用の確認先　https://his-mobile.com/summary/media_contact
+
+発表や案内ページにある画像について、この媒体で転載できる条件を確認できなかった。既存の自社図解と独自の試算表を使用。

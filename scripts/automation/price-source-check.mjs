@@ -51,7 +51,7 @@ async function readSource(url) {
   return { status: response.status, location: response.headers.get("location"), body, via, fallbackFrom };
 }
 
-async function checkTarget(address, hosts) {
+async function checkTarget(address, hosts, includeText) {
   let url = address;
   let via;
   let fallbackFrom;
@@ -81,6 +81,7 @@ async function checkTarget(address, hosts) {
       if (!result.body?.length || /<title[^>]*>[^<]*(?:Access Denied|Just a moment|メンテナンス中)/i.test(result.body.subarray(0, 8192).toString()))
         throw Error("No public source content");
       return { address, url, status, via, fallbackFrom, retried, transport: "ok",
+        ...(includeText ? { text: result.body.toString("utf8") } : {}),
         sha256: createHash("sha256").update(result.body).digest("hex") };
     }
     throw Error("Too many redirects");
@@ -90,11 +91,11 @@ async function checkTarget(address, hosts) {
   }
 }
 
-export async function sweepOfficialSources(targets) {
+export async function sweepOfficialSources(targets, { includeText = false } = {}) {
   const results = [];
   for (let start = 0; start < targets.length; start += 4) {
     results.push(...await Promise.all(targets.slice(start, start + 4)
-      .map(({ url, hosts }) => checkTarget(url, new Set(hosts)))));
+      .map(({ url, hosts }) => checkTarget(url, new Set(hosts), includeText))));
   }
   return results;
 }

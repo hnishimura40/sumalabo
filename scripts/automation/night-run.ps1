@@ -22,7 +22,9 @@ Set-Location $RepoRoot
 
 $NightDir = Join-Path $RepoRoot "logs\night"
 New-Item -ItemType Directory -Force $NightDir | Out-Null
+$MobileSlot = $env:SUMALABO_SLOT -eq 'mobile'
 $DateStr = (Get-Date).ToString("yyyy-MM-dd")
+if ($MobileSlot) { $DateStr += '.mobile' }
 $LogFile = Join-Path $NightDir "$DateStr.log"
 $LockFile = Join-Path $NightDir "run.lock"
 $HeartbeatFile = Join-Path $NightDir "$DateStr.heartbeat.json"
@@ -37,6 +39,10 @@ $HygieneRecoveryScript = Join-Path $RepoRoot "scripts\automation\runner-hygiene-
 $ContractFile = Join-Path $NightDir "run-contract\$RunId.json"
 $env:SUMALABO_NIGHT_RUN_ID = $RunId
 $env:SUMALABO_NIGHT_RUN_STARTED_AT = $RunStartedAt
+if ($MobileSlot) {
+  $AcceptanceRequestFile = Join-Path $NightDir 'mobile-acceptance.request.json'
+  $AcceptanceResultFile = Join-Path $NightDir 'mobile-acceptance.result.json'
+}
 $script:SkipContractFinalizer = [bool]$RunnerSelfTest
 $script:NextPreflight = $null
 $script:NotifyResult = $null
@@ -112,7 +118,7 @@ if (-not $RunnerSelfTest) {
     }
     Remove-Item $LockFile -Force -Confirm:$false
   }
-  @{ runId=$RunId; pid=$PID; parentPid=$PID; startedAt=$RunStartedAt; heartbeatAt=(Get-Date).ToString("o"); status="starting"; selfTest=[bool]$RunnerSelfTest } |
+  @{ runId=$RunId; slot=$env:SUMALABO_SLOT; pid=$PID; parentPid=$PID; startedAt=$RunStartedAt; heartbeatAt=(Get-Date).ToString("o"); status="starting"; selfTest=[bool]$RunnerSelfTest } |
     ConvertTo-Json | Set-Content $LockFile -Encoding utf8
 }
 
@@ -125,8 +131,9 @@ function Invoke-CodexIsolated([string]$PromptText, [string[]]$CodexArgs, [string
   $CodexArgs | ConvertTo-Json | Set-Content -LiteralPath $ArgsPath -Encoding utf8
   $nodeExe = (Get-Command node -ErrorAction Stop).Source
   $launcher = Join-Path $RepoRoot "scripts\automation\night-process-runner.mjs"
-  $EnvironmentFile = Join-Path $RepoRoot "config\night-environment.json"
-  $CodexExe = [string](Get-Content -LiteralPath $EnvironmentFile -Raw -Encoding utf8 | ConvertFrom-Json).codex.executable
+  $ResolvedCli = & node scripts/automation/night-cli.mjs
+  if ($LASTEXITCODE -ne 0 -or -not $ResolvedCli) { throw 'night_cli_unavailable' }
+  $CodexExe = '"' + $ResolvedCli + '"'
   $launcherArgs = @($launcher, "--prompt-file", $PromptPath, "--args-file", $ArgsPath, "--output-file", $OutputFile, "--state-file", $LockFile, "--agent-exe", $CodexExe, "--heartbeat-ms", "15000")
   $proc = Start-Process -FilePath $nodeExe -ArgumentList $launcherArgs -RedirectStandardOutput $RunnerOut -RedirectStandardError $RunnerErr -WindowStyle Hidden -Wait -PassThru
   if (Test-Path $RunnerErr) { Get-Content $RunnerErr -ErrorAction SilentlyContinue | Add-Content $RunnerOut -Encoding utf8 }
@@ -188,6 +195,39 @@ try {
 
   }
 
+  # 実タスクの通常コマンドラインを schtasks /Run で通す一回限りの受入。
+  # フラグを登録へ混ぜず、本番と同じ経路を記事生成直前まで通して安全終了する。
+  if ($env:SUMALABO_VALIDATION_ONLY -eq '1' -or (Test-Path $AcceptanceRequestFile)) {
+    $HeartbeatFile = Join-Path $NightDir "$DateStr.$RunId.acceptance-heartbeat.json"
+    $script:SkipContractFinalizer = $true
+    $acceptance = $null
+    try { $acceptance = Get-Content $AcceptanceRequestFile -Raw -Encoding utf8 | ConvertFrom-Json } catch {}
+    $fresh = $false
+    if ($acceptance -and $acceptance.requestedAt) {
+      try {
+        $age = ((Get-Date) - [datetime]$acceptance.requestedAt).TotalMinutes
+        $fresh = ($age -ge 0 -and $age -le 15)
+      } catch {}
+    }
+    Remove-Item -LiteralPath $AcceptanceRequestFile -Force -ErrorAction SilentlyContinue
+    if ($fresh) {
+      @{ ok=$true; mode="scheduled_production_path_without_article"; taskName=$(if ($MobileSlot) {"Sumalabo Mobile Driver"} else {"Sumalabo Night Driver"}); completedAt=(Get-Date).ToString("o"); pid=$PID; preflight="passed"; chromeTouched=$false; xChecksExecuted=$false; commandLineFlags="none"; articlePipelineStarted=$false } |
+        ConvertTo-Json | Set-Content -LiteralPath $AcceptanceResultFile -Encoding utf8
+      Log "SCHEDULED ACCEPTANCE OK: 実タスクの通常コマンドで起動し、記事生成直前まで本番同等パスを通過。"
+      $exitCode = Record-ContractOutcome "stop" "scheduled_acceptance" "articlePipelineStarted=false"
+      # The contract remains STOPPED so this synthetic acceptance can never be
+      # mistaken for a production success.  Task Scheduler, however, needs a
+      # zero process exit to prove that the unattended wrapper itself completed
+      # normally.  A contract write failure must still fail closed.
+      if ($exitCode -ne 20) { exit $exitCode }
+      exit 0
+    }
+    @{ ok=$false; mode="scheduled_production_path_without_article"; taskName=$(if ($MobileSlot) {"Sumalabo Mobile Driver"} else {"Sumalabo Night Driver"}); completedAt=(Get-Date).ToString("o"); pid=$PID; reason="invalid_or_expired_acceptance_request"; articlePipelineStarted=$false } |
+      ConvertTo-Json | Set-Content -LiteralPath $AcceptanceResultFile -Encoding utf8
+    Log "SCHEDULED ACCEPTANCE REJECTED: 期限切れまたは不正な request。記事工程を開始せず停止。"
+    $exitCode = Record-ContractOutcome "fail" "invalid_or_expired_acceptance_request" "articlePipelineStarted=false"
+    exit $exitCode
+  }
   $stockReason = $null
   $stockHandoff = $null
   $failedSlug = ""
@@ -227,46 +267,16 @@ try {
     exit 0
   }
 
-  # 実タスクの通常コマンドラインを schtasks /Run で通す一回限りの受入。
-  # フラグを登録へ混ぜず、本番と同じ経路を記事生成直前まで通して安全終了する。
-  if (Test-Path $AcceptanceRequestFile) {
-    $script:SkipContractFinalizer = $true
-    $acceptance = $null
-    try { $acceptance = Get-Content $AcceptanceRequestFile -Raw -Encoding utf8 | ConvertFrom-Json } catch {}
-    $fresh = $false
-    if ($acceptance -and $acceptance.requestedAt) {
-      try {
-        $age = ((Get-Date) - [datetime]$acceptance.requestedAt).TotalMinutes
-        $fresh = ($age -ge 0 -and $age -le 15)
-      } catch {}
-    }
-    Remove-Item -LiteralPath $AcceptanceRequestFile -Force -ErrorAction SilentlyContinue
-    if ($fresh) {
-      @{ ok=$true; mode="scheduled_production_path_without_article"; taskName="Sumalabo Night Driver"; completedAt=(Get-Date).ToString("o"); pid=$PID; preflight="passed"; chromeTouched=$false; xChecksExecuted=$false; commandLineFlags="none"; articlePipelineStarted=$false } |
-        ConvertTo-Json | Set-Content -LiteralPath $AcceptanceResultFile -Encoding utf8
-      Log "SCHEDULED ACCEPTANCE OK: 実タスクの通常コマンドで起動し、記事生成直前まで本番同等パスを通過。"
-      $exitCode = Record-ContractOutcome "stop" "scheduled_acceptance" "articlePipelineStarted=false"
-      # The contract remains STOPPED so this synthetic acceptance can never be
-      # mistaken for a production success.  Task Scheduler, however, needs a
-      # zero process exit to prove that the unattended wrapper itself completed
-      # normally.  A contract write failure must still fail closed.
-      if ($exitCode -ne 20) { exit $exitCode }
-      exit 0
-    }
-    @{ ok=$false; mode="scheduled_production_path_without_article"; taskName="Sumalabo Night Driver"; completedAt=(Get-Date).ToString("o"); pid=$PID; reason="invalid_or_expired_acceptance_request"; articlePipelineStarted=$false } |
-      ConvertTo-Json | Set-Content -LiteralPath $AcceptanceResultFile -Encoding utf8
-    Log "SCHEDULED ACCEPTANCE REJECTED: 期限切れまたは不正な request。記事工程を開始せず停止。"
-    $exitCode = Record-ContractOutcome "fail" "invalid_or_expired_acceptance_request" "articlePipelineStarted=false"
-    exit $exitCode
-  }
   # ---- 3. 非対話 Codex 起動 ----
   $PromptFile = Join-Path $RepoRoot "docs\night_driver_prompt.md"
   $Prompt = Get-Content $PromptFile -Raw -Encoding utf8
+  if ($MobileSlot) { $Prompt += "`nスマホ・通信枠。docs/mobile-press-editorial.md の独自取材・実機レビュー除外と一次資料確認を適用。スマホ記事にAIの切り口を強制しない。" }
   # Codexはworkspace内の生成と検証だけを担当する。Git/PR/公開は終了後に
   # このラッパーが専用GH_TOKENで実行し、.gitやCLI資格情報をCodexへ渡さない。
   # Codex の出力は専用ファイルへ（runner 本体ログや tail との Add-Content ロック競合を避ける。
   # 2026-07-05 の初回実走で Add-Content が sharing violation で全損した対策）
-  $codexArgs = @("exec", "--ephemeral", "--sandbox", "workspace-write", "--add-dir", "D:\downloads\sumalabo-codex", "--skip-git-repo-check", "--color", "never", "--model", "gpt-6.2-sol", "-c", 'model_reasoning_effort="high"', "-C", $RepoRoot, "-")
+  $NightConfig = Get-Content -LiteralPath 'config/night-environment.json' -Raw -Encoding utf8 | ConvertFrom-Json
+  $codexArgs = @("exec", "--ephemeral", "--sandbox", "workspace-write", "--add-dir", "D:\downloads\sumalabo-codex", "--skip-git-repo-check", "--color", "never", "--model", [string]$NightConfig.codex.model, "-c", ('model_reasoning_effort="' + $NightConfig.codex.reasoningEffort + '"'), "-C", $RepoRoot, "-")
   # GH_TOKENは外側publisher専用。Codex子プロセスへ継承させない。
   $publisherToken = $env:GH_TOKEN
   $publisherExpiry = $env:GH_TOKEN_EXPIRES_AT
@@ -362,7 +372,7 @@ try {
         $stockReason = "phase_a_output_missing"
       }
     }
-    if ($stockReason -and -not $ResumeSlug -and -not $RunnerSelfTest -and -not (Test-Path $ContractFile) -and -not (Test-Path $AcceptanceRequestFile)) {
+    if ($stockReason -and -not $ResumeSlug -and -not $RunnerSelfTest -and -not $MobileSlot -and -not (Test-Path $ContractFile) -and -not (Test-Path $AcceptanceRequestFile)) {
       Log "Phase A error: $stockReason $failedSlug $detail. Checking verified stock."
       $stockArgs = @("scripts/automation/night-stock.mjs", "--prepare", $stockReason)
       if ($failedSlug) { $stockArgs += @("--failed-slug", $failedSlug) }
@@ -390,6 +400,7 @@ try {
     if ($handoff.slug) {
       $publishSlug = [string]$handoff.slug
       Log "Outer publish: $publishSlug の図解と表を公開前に検品し、専用GH_TOKEN経路でcommit/push/PR/finalizeする。"
+      $env:SUMALABO_PRESS_REQUIRED = if ($stockHandoff -or $ResumeSlug) { '0' } else { '1' }
       node scripts/automation/phase-a-outer-publish.mjs --slug $publishSlug --require-eight-body-figures 2>&1 | Out-File -FilePath $CodexLog -Encoding utf8 -Append
       $outerPublishExit = $LASTEXITCODE
     }

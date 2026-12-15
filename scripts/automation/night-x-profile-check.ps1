@@ -7,6 +7,10 @@ param(
 
 $ErrorActionPreference = 'Continue'
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$NightConfig = Get-Content -LiteralPath (Join-Path $RepoRoot 'config\night-environment.json') -Raw -Encoding utf8 | ConvertFrom-Json
+$ResolvedCli = & node (Join-Path $RepoRoot 'scripts\automation\night-cli.mjs')
+if ($LASTEXITCODE -ne 0 -or -not $ResolvedCli) { throw 'night_cli_unavailable' }
+$CodexExe = '"' + $ResolvedCli + '"'
 Set-Location $RepoRoot
 if (-not $NightDir) { $NightDir = Join-Path $RepoRoot 'logs\night' }
 New-Item -ItemType Directory -Path $NightDir -Force | Out-Null
@@ -23,7 +27,7 @@ function Write-ProfileResult([bool]$Ok, [string]$Reason, [int]$ExitCode, [object
 }
 
 $EnvironmentFile = Join-Path $RepoRoot 'config\night-environment.json'
-$Environment = Get-Content -LiteralPath $EnvironmentFile -Raw -Encoding utf8 | ConvertFrom-Json
+$Environment = $NightConfig
 $ChromeProfileDirectory = [string]$Environment.chrome.profileDirectory
 $ChromeUserDataDirectory = [string]$Environment.chrome.userDataDirectory
 $ChromeProfileRoot = Join-Path $ChromeUserDataDirectory $ChromeProfileDirectory
@@ -38,12 +42,12 @@ $env:CODEX_CHROMIUM_PREFERENCES_PATH = Join-Path $ChromeProfileRoot 'Preferences
 $launchArgs = @(
   "--user-data-dir=`"$ChromeUserDataDirectory`"",
   "--profile-directory=`"$ChromeProfileDirectory`"",
-  '--new-window', 'https://x.com/home',
-  '--no-first-run', '--no-default-browser-check', '--start-maximized'
+  '--no-startup-window', # Open https://x.com/home only via the dedicated background connector.
+  '--no-first-run', '--no-default-browser-check', '--start-minimized'
 )
 
 try {
-  Start-Process -FilePath $ChromeExe -ArgumentList $launchArgs | Out-Null
+  Start-Process -FilePath $ChromeExe -ArgumentList $launchArgs -WindowStyle Hidden | Out-Null
   Start-Sleep -Seconds $LaunchWaitSeconds
 } catch {
   Write-ProfileResult $false "x_chrome_launch_failed:$($_.Exception.Message)" 20
@@ -57,7 +61,8 @@ $matchingProcesses = @(Get-CimInstance Win32_Process -Filter "Name='chrome.exe'"
     $_.CommandLine -match "--profile-directory=(?:`"$escapedProfile`"|$escapedProfile)(?:\s|$)"
   })
 $visibleMatching = @($matchingProcesses | ForEach-Object { Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue } | Where-Object { $_.MainWindowHandle -ne 0 })
-$ProfileMatched = $matchingProcesses.Count -gt 0 -and $visibleMatching.Count -gt 0
+if ($visibleMatching.Count -gt 0) { Write-ProfileResult $false 'x_profile_window_visible' 20 }
+$ProfileMatched = $matchingProcesses.Count -gt 0
 if (-not $ProfileMatched) { Write-ProfileResult $false 'x_chrome_exact_profile_process_missing' 20 }
 
 $PromptFile = Join-Path $NightDir "$RunId.x-profile.prompt.md"
@@ -68,13 +73,13 @@ $RunnerOut = Join-Path $NightDir "$RunId.x-profile.runner.log"
 $RunnerErr = Join-Path $NightDir "$RunId.x-profile.runner.err.log"
 $ProfileState = Join-Path $NightDir "$RunId.x-profile.state.json"
 $Prompt = Get-Content -LiteralPath (Join-Path $RepoRoot 'docs\night_environment_dom_probe.md') -Raw -Encoding utf8
-$CodexArgs = @('exec', '--ephemeral', '--sandbox', 'workspace-write', '--skip-git-repo-check', '--color', 'never', '--output-last-message', $EvidenceFile, '-C', $RepoRoot, '-')
+$CodexArgs = @('exec', '--model', [string]$NightConfig.codex.model, '--ephemeral', '--sandbox', 'workspace-write', '--skip-git-repo-check', '--color', 'never', '--output-last-message', $EvidenceFile, '-C', $RepoRoot, '-')
 Set-Content -LiteralPath $PromptFile -Value $Prompt -Encoding utf8
 $CodexArgs | ConvertTo-Json | Set-Content -LiteralPath $ArgsFile -Encoding utf8
 
 $Launcher = Join-Path $RepoRoot 'scripts\automation\night-process-runner.mjs'
 $NodeExe = (Get-Command node -ErrorAction Stop).Source
-$LauncherArgs = @($Launcher, '--prompt-file', $PromptFile, '--args-file', $ArgsFile, '--output-file', $OutputFile, '--state-file', $ProfileState, '--agent-exe', ([string]$Environment.codex.executable), '--heartbeat-ms', '15000')
+$LauncherArgs = @($Launcher, '--prompt-file', $PromptFile, '--args-file', $ArgsFile, '--output-file', $OutputFile, '--state-file', $ProfileState, '--agent-exe', $CodexExe, '--heartbeat-ms', '15000')
 $publisherToken = $env:GH_TOKEN
 $publisherExpiry = $env:GH_TOKEN_EXPIRES_AT
 Remove-Item Env:GH_TOKEN -ErrorAction SilentlyContinue

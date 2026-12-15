@@ -33,3 +33,14 @@
 - LINEヘルプセンター「ミュートメッセージとは？」 https://help.line.me/line/smartphone?contentId=20023607&lang=ja
 - LINEヘルプセンター「LYPプレミアムとは？」 https://help.line.me/line/smartphone/?contentId=20027124&lang=ja
 - ITmedia Mobile「LINEの『ミュートメッセージ』有料化へ」 https://www.itmedia.co.jp/mobile/articles/2608/10/news075.html
+
+## 2026年12月14日の再確認
+
+2026年8月26日にLINEラボでの無料提供が終わり、日本ではLYPプレミアムの対象プランに移りました。
+
+2026年12月14日に日本向けのLINEヘルプで確認しました。
+
+- [LINEラボでの提供終了日と対象プラン](https://help.line.me/line/smartphone/?contentId=200002987&lang=ja)
+- [送信の操作と月マーク、相手側の表示](https://help.line.me/line/smartphone?contentId=20023607&lang=ja)
+- [LYPプレミアムの特典一覧、アプリ内料金と重複請求の注意点](https://help.line.me/line/smartphone/?contentId=20027124&lang=ja)
+- [登録情報と請求金額の確認方法](https://help.line.me/line/smartphone?contentId=20027292&lang=ja)

@@ -33,6 +33,8 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { measureGuides } from './search-guide-performance.mjs';
+
 import { updateIndexCoverage } from './search-index-coverage.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1029,6 +1031,16 @@ async function main() {
   const inspect = sumalaboProperty
     ? async (url) => (await sc.inspectIndex(sumalaboProperty, url))?.verdict
     : null;
+  let guidePerformance = null;
+  if (sc && sumalaboProperty) {
+    try {
+      const route = '/sites/' + encodeURIComponent(sumalaboProperty) + '/searchAnalytics/query';
+      guidePerformance = await measureGuides(body => sc.request(route, body));
+    } catch {
+      warnings.push('Sumalabo article search comparison unavailable');
+    }
+  }
+
   let indexCoverage = null;
   try {
     indexCoverage = await updateIndexCoverage(inspect);
@@ -1159,6 +1171,7 @@ async function main() {
     // 追加のみ (既存キーには触れない)。取得できなかったときは null
     simulator,
     indexCoverage,
+    guidePerformance,
     priceMaintenance,
   };
 

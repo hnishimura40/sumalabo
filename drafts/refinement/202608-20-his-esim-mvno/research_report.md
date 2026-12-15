@@ -47,3 +47,19 @@
 - https://www.j-com.co.jp/ir/vision2030.html
 - https://www.itmedia.co.jp/mobile/articles/2608/29/news020.html
 - https://www.itmedia.co.jp/mobile/articles/2608/29/news020_2.html
+
+## 2026年12月14日改稿
+
+自由自在3.0の音声契約を想定。旅行eSIMは特典ページで提供を確認。販売全体の国数と特典対象の国数を区別。国ごとの特典適用は公開情報で確定できないため、特典画面での確認方法を記載。国内データ通信の海外利用不可は提供条件のデータ通信欄で確認。1GBを1,000MBとした。
+
+2026年12月14日に日本の個人向けプランと各社の設定手順を確認しました。
+
+- [自由自在3.0の海外特典](https://his-mobile.com/domestic/planlp_vc) ／ [音声通話とデータ通信の提供条件](https://his-mobile.com/domestic/service/jiyujizai290)
+- [HISの発表にある電話番号ごとの利用回数](https://www.his.co.jp/news/20940.html)
+- [旅行用eSIMの対象地域・事前準備・有効期間](https://his-mobile.com/overseas/histravelesim)
+- [海外での音声通話とSMS受信の条件](https://support.his-mobile.com/hc/ja/articles/7739270748943)
+- [Appleの旅行用eSIMの設定](https://support.apple.com/ja-jp/118227) ／ [Google Pixelの2回線の設定](https://support.google.com/pixelphone/answer/9449293?hl=ja)
+
+画像利用の確認先　https://his-mobile.com/summary/media_contact
+
+発表や案内ページにある画像について、この媒体で転載できる条件を確認できなかった。既存の自社図解と今回作成した表を使用。

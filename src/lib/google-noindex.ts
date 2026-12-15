@@ -1,17 +1,33 @@
-import { siteConfig } from "../config/site";
+import { siteConfig } from "../config/site.ts";
 
-/**
- * 記事に Google 限定の noindex（<meta name="googlebot" content="noindex">）を付けるか。
- * - siteConfig.googlebotNoindexNews が false なら常に付けない（全体オフ）
- * - カテゴリが siteConfig.googlebotNoindexCategory の記事だけが対象
- * - frontmatter の allowGoogleIndex: true は例外として付けない
- * - frontmatter の articleTemplate: "guide"（ガイドの型）も付けない
- * robots 全体の noindex や X-Robots-Tag は使わない（Bing などには今までどおり見せる）。
- */
-export function isGooglebotNoindexArticle(article: { category: string; allowGoogleIndex?: boolean; articleTemplate?: "news" | "guide" }): boolean {
-  if (!siteConfig.googlebotNoindexNews) return false;
-  if (article.allowGoogleIndex) return false;
-  // ガイドの型は定番記事として Google にも見せる（2026-11-30）
-  if (article.articleTemplate === "guide") return false;
-  return article.category === siteConfig.googlebotNoindexCategory;
+type Article = {
+  category: string;
+  allowGoogleIndex?: boolean;
+  articleTemplate?: "news" | "guide";
+  newsCoverage?: "brief" | "analysis" | "test";
+  originalFinding?: string;
+  handsOnEvidence?: string;
+};
+
+// 独自性と一次資料の内容は編集レビューで判定。最終稿に判断材料が残っているかを再確認する。
+export function isGooglebotNoindexArticle(article: Article, body = ""): boolean {
+  if (!siteConfig.googlebotNoindexNews || article.category !== siteConfig.googlebotNoindexCategory) return false;
+  if (article.allowGoogleIndex || article.articleTemplate === "guide") return false;
+  if (article.newsCoverage !== "analysis" && article.newsCoverage !== "test") return true;
+  if (article.newsCoverage === "test" && !article.handsOnEvidence?.trim()) return true;
+
+  const finding = article.originalFinding?.trim();
+  if (!finding) return true;
+  const visible = body.replace(/<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}|^import .*$/gm, " ")
+    .replace(/^```[\s\S]*?^```.*$|^~~~[\s\S]*?^~~~.*$/gm, " ");
+  const prose = visible.replace(/<[^>]+>|!\[[^\]]*\]\([^)]*\)|\]\([^)]*\)/g, " ");
+  if (!prose.includes(finding)) return true;
+  // 自前の実測は検証記録、解説は外部資料のリンクを伴うこと。
+  if (article.newsCoverage === "test") return false;
+  const sources = visible.matchAll(/(?:(?<!!)\[[^\]\n]+\]\(<?|<a\b[^>]*?\shref\s*=\s*["'])(https?:\/\/[^\s"')>]+)/gi);
+  for (const [, url] of sources) {
+    const source = URL.parse(url);
+    if (source && !/(^|\.)sumalabo\.com$/i.test(source.hostname)) return false;
+  }
+  return true;
 }

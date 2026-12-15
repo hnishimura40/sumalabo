@@ -1,0 +1,31 @@
+---
+import "../../styles/guide-reader.css";
+import "../../styles/guide-sections.css";
+import GuideIcon from "./GuideIcon.astro";
+---
+<div class="gr-launch" hidden data-pagefind-ignore="all">
+  <button type="button" data-index><GuideIcon icon="list"/> 目次を開く</button>
+  <button type="button" data-read>全画面で読む <span aria-hidden="true">⛶</span></button>
+</div>
+<dialog class="gr-room" aria-label="ガイドを全画面で読む">
+  <header><button type="button" data-back>× 閉じる</button><span data-progress></span></header>
+  <div class="gr-page" tabindex="0"></div>
+  <footer><button type="button" data-prev>‹ 前の章</button><button type="button" data-index>☰ 目次</button><button type="button" data-next>次の章 ›</button></footer>
+</dialog>
+<dialog class="gr-index" aria-label="章を選ぶ" data-pagefind-ignore="all">
+  <header><strong>目次</strong><button type="button" data-back>× 閉じる</button></header>
+  <div class="gr-list"></div>
+</dialog>
+<dialog class="gr-detail" aria-labelledby="gr-title" data-pagefind-ignore="all">
+  <header><button type="button" data-back>× 一覧に戻る</button><span data-progress></span></header>
+  <div class="gr-summary"><h2 id="gr-title"></h2><div class="gr-choices"></div></div>
+  <div class="gr-fields" tabindex="0"></div>
+  <footer><button type="button" data-prev>‹ 前へ</button><button type="button" data-pair>並べて比較</button><button type="button" data-next>次へ ›</button></footer>
+</dialog>
+<script>
+  import { themeGuide } from "./guideSections";
+  import { startGuide } from "./guideReader";
+  const guide = document.querySelector<HTMLElement>(".reading-guide");
+  if (guide && typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal) startGuide(guide);
+  if (guide) themeGuide(guide);
+</script>

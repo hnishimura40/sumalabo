@@ -20,7 +20,7 @@ html.reading-offer body { overflow: hidden; }
 }
 #mobile-reader::backdrop { background: rgb(2 12 25 / 70%); }
 #mobile-reader[open] { display: flex; flex-direction: column; }
-#mobile-reader :is(button,select), .sim-guide .plan-actions button, .sim-guide .plan-picker button, .sim-guide .plan-star, .reader-saved {
+#mobile-reader :is(button,select), .sim-guide .plan-actions button, .sim-guide .plan-star, .reader-saved {
   cursor: pointer; font: inherit; font-weight: 700; border: 0; background: transparent; color: inherit; min-height: 44px;
 }
 #mobile-reader button:hover, .sim-guide .plan-star:hover { color: var(--guide-accent); }
@@ -48,7 +48,7 @@ html.dark #mobile-reader [data-save] { color: #ffde57; }
 #mobile-reader [data-navigation], .reader-foot { display: flex; padding-inline: var(--edge); }
 #mobile-reader [data-navigation] { border-bottom: 1px solid var(--line); }
 #mobile-reader [role=tab] { flex: 1; padding: 0; border-bottom: 3px solid transparent; }
-#mobile-reader [role=tab][aria-selected=true], .sim-guide .plan-picker button[aria-selected=true] {
+#mobile-reader [role=tab][aria-selected=true] {
   color: var(--guide-accent); border-bottom: 3px solid currentColor;
 }
 #mobile-reader .reader-content {
@@ -93,12 +93,7 @@ html.dark #mobile-reader .reader-reward { background: #1c303f; border: 1px solid
 .reader-content [data-sim-tier][aria-current] { color: var(--guide-accent); background: var(--guide-wash); font-weight: 750; }
 .reader-content [data-sim-tier] span:last-child { display: inline-block; }
 .reader-content .sim-sources { display: flex; flex-wrap: wrap; gap: .55rem; }
-.plan-picker, .plan-actions { display: flex; align-items: center; gap: .5rem; }
-.plan-picker { display: none; }
-.sim-guide .plan-picker [role=tablist] { position: relative; display: flex; overflow-x: auto; flex: 1; scrollbar-width: thin; }
-.sim-guide .plan-picker button { flex: none; white-space: nowrap; padding-inline: .85rem; border-bottom: 3px solid transparent; }
-.sim-guide .plan-picker > button { font-size: 1.6rem; }
-.sim-guide .plan-picker button[aria-selected=true] { background: var(--guide-wash); }
+.plan-actions { display: flex; align-items: center; gap: .5rem; }
 .sim-guide .plan-actions { justify-content: flex-end; margin: .5rem 0; }
 .sim-guide .plan-actions .plan-compare { padding: .5em 1.3em; border-radius: 2rem; background: var(--sim-selected); color: var(--sim-on-selected); }
 .sim-guide .sim-name .plan-star { font-size: .84rem; color: var(--guide-accent); padding: .18rem .4rem; margin-left: auto; white-space: nowrap; }
@@ -111,8 +106,6 @@ html.dark #mobile-reader .reader-reward { background: #1c303f; border: 1px solid
   #mobile-reader { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; }
   #mobile-reader [data-navigation] { font-size: .93rem; }
   .reader-content section { font-size: .91rem; }
-  .sim-guide .plan-picker { display: flex; }
-  .sim-guide .sim-carrier.inactive-plan { display: none; }
   .sim-guide .sim-results .sim-carrier .sim-cost { justify-content: start; font-size: 1rem; }
   .sim-guide .sim-results .sim-carrier .sim-name { padding-block: .25rem; }
   .sim-guide .sim-results .sim-carrier { border-top: 0; margin-bottom: .55rem; }
@@ -120,7 +113,6 @@ html.dark #mobile-reader .reader-reward { background: #1c303f; border: 1px solid
     position: sticky; bottom: 0; z-index: 2; margin: 0; justify-content: center; font-size: .96rem;
     background: var(--guide-paper); padding: .55rem 0 max(.55rem,env(safe-area-inset-bottom)); border-top: 1px solid var(--guide-rule);
   }
-  .plan-comparison .sim-results { scroll-margin-bottom: 5rem; }
   .sim-guide .plan-actions .plan-clear { font-size: .84rem; }
   .sim-guide .plan-compare { flex: 1; }
   .sim-guide .sim-name .plan-star { border: 1px solid var(--guide-rule); border-radius: .4rem; padding-inline: .7rem; }
@@ -176,6 +168,9 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   & :is(.article-section-links a,.editorial-opening li):nth-child(4) svg { color: var(--purple-icon); }
   & .comparison-intro { border: 0; }
   & .article-content .editorial-opening > div:first-child h2 { max-width: none; font-size: clamp(1.27rem,2.4vw,2.18rem); color: var(--fg); }
+  & .article-content .editorial-opening { margin-bottom: 0; padding-block: clamp(1rem, 1.8vw, 1.5rem); }
+  & .article-content .editorial-opening .summary ul { margin-block: 0; }
+  & .article-content .editorial-opening + .sim-guide { margin-top: clamp(1rem, 1.8vw, 1.5rem); }
   & .article-content .editorial-opening .summary-head { display: block; margin: 0; font-size: clamp(1.24rem,2vw,1.84rem); }
   & .article-content .editorial-opening li { position: relative; padding: .82rem 0 .82rem 3.2rem; margin: 0; font-size: 1rem; }
   & .article-content .editorial-opening li + li { border-top: 1px solid var(--subtle); }
@@ -184,7 +179,8 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   & .article-content > h2, & .campaign-reader-checks h2, & .offer-faq h2 {
     border-left: .18em solid var(--guide-accent); padding-left: .55em; line-height: 1.36; text-wrap: balance; color: var(--fg);
   }
-  & .article-content > p { max-width: 62rem; }
+  /* Standalone sections follow the same column as the comparison and activation steps. */
+  & .article-content > :is(p, .campaign-spending, .character-dialogue, .offer-faq) { max-width: none; }
   & .bill-example { margin: 1.2rem 0; padding: 1.25rem 0; border-block: 1px solid var(--subtle); }
   & .bill-example > strong { font-size: 1.25rem; }
   & .bill-example dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin: 1.35rem 0 0; }
@@ -196,15 +192,19 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   & .bill-example dd strong { font-size: clamp(1.8rem,4.1vw,3.5rem); line-height: 1.4; margin-inline: .1em; }
   & .bill-example dl > div:first-child strong { color: var(--gold-icon); }
   & .bill-example dl > div:last-child dd, & .campaign-spending dd { color: var(--guide-accent); }
-  & .article-content .campaign-spending { max-width: 58rem; margin-block: 1.4rem; }
+  & .article-content .campaign-spending { margin-block: 1.4rem; }
   & .campaign-spending dt { border: 0; padding-top: 1rem; }
   & .campaign-spending svg { display: block; margin: auto auto .5rem; width: 2rem; height: 2rem; }
   & .campaign-spending dd { padding-top: 0; font-size: clamp(1.15rem,4.8vw,2rem); }
-  & .article-content .character-dialogue { display: block; background: none; border: none; border-bottom: 1px solid var(--subtle); border-radius: 0; box-shadow: none; padding: 1rem 0; max-width: 58rem; }
+  & .article-content .mobile-campaigns { margin-bottom: 0; }
+  & .mobile-campaigns .campaign-history { padding-top: 0; }
+  & .article-content .character-dialogue + h2 { margin-top: clamp(1rem, 1.8vw, 1.5rem); }
+  & .article-content .character-dialogue { display: block; margin: 0; background: none; border: none; border-bottom: 1px solid var(--subtle); border-radius: 0; box-shadow: none; padding: .35rem 0 1rem; }
   & .character-dialogue > img { display: none; }
-  & .character-dialogue .dialogue-lines p { position: relative; margin: .5rem 0; padding-left: 5rem; min-height: 4.2rem; color: var(--fg); }
-  & .character-dialogue .dialogue-lines p::before { position: absolute; content: ""; top: 0; left: 0; width: 4rem; height: 4rem; background: url("/images/characters/himari_question_icon.webp") center/contain no-repeat; }
-  & .character-dialogue .dialogue-lines p + p::before { background-image: url("/images/characters/labomaru_normal_icon.webp"); }
+  & .character-dialogue .dialogue-lines { gap: 1rem; }
+  & .character-dialogue .dialogue-lines p { position: relative; margin: 0; padding-left: 5rem; min-height: 4.2rem; color: var(--fg); }
+  & .character-dialogue .dialogue-lines p::before { position: absolute; content: ""; top: 0; left: 0; width: 4rem; height: 4rem; background: url("/images/characters/faces/himari-curious-agent-guide.webp") center/contain no-repeat; }
+  & .character-dialogue .dialogue-lines p + p::before { background-image: url("/images/characters/faces/labo-point-agent-guide.webp"); }
   & .character-dialogue .dialogue-lines strong { background: none; color: var(--fg); padding: 0; font-size: 1.1rem; }
   & .article-content .mobile-carrier-cta { margin: 0; border: 0; border-bottom: 1px solid var(--subtle); border-radius: 0; box-shadow: none; background: none; padding: 1.2rem .4rem; text-align: left; }
   & .mobile-carrier-cta .mobile-carrier-cta__title { margin: 0; font-size: 1.23rem; }
@@ -231,8 +231,8 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   & .reader-faq p { position: relative; margin: .65rem 0 0; padding-left: 1.65rem; font-size: 1rem; }
   & .reader-faq p::before { content: "A"; font-weight: 750; position: absolute; left: 0; color: var(--fg-mid); }
   & .offer-faq p a { display: block; margin-top: .45rem; }
-  & .offer-faq, & .article-content > ol, & #まとめ + ul { max-width: 60rem; }
-  & .article-content > ol, & #まとめ + ul, & #参考情報 + ul { padding: 0; list-style: none; counter-reset: item; }
+  & .article-content .reader-faq :is(summary, p) { text-wrap: balance; }
+  & .article-content > ol, & #まとめ + ul, & #参考情報 + ul { max-width: none; padding: 0; list-style: none; counter-reset: item; }
   & .article-content > ol li, & #まとめ + ul li { position: relative; padding: .35rem 0 1.1rem 2.75rem; counter-increment: item; margin: 0; }
   & .article-content > ol li::before, & #まとめ + ul li::before {
     content: counter(item); position: absolute; left: 0; top: .35rem; width: 1.85rem; height: 1.85rem;
@@ -240,9 +240,10 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   }
   & #mobile-activation + ol li:not(:last-child)::after { content: ""; position: absolute; left: .9rem; top: 2.2rem; bottom: -.35rem; border-left: 1px solid var(--guide-accent); }
   & #mobile-activation + ol strong { display: block; font-size: 1.15rem; }
+  & #mobile-activation + ol li > .article-reading-text { display: block; text-wrap: balance; }
   & #まとめ + ul li::before { content: "✓"; }
-  & #参考情報 + ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,25rem),1fr)); gap: 0 2rem; }
-  & #参考情報 + ul li { margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--subtle); }
+  & #参考情報 + ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,max(25rem,40%)),1fr)); gap: 0 2rem; }
+  & #参考情報 + ul li { text-wrap: balance; margin: 0; padding: .55rem 0; border-bottom: 1px solid var(--subtle); }
 }
 @media(max-width:959px) {
   main .article-shell.article-shell--campaign-guide.mobile-guide {
@@ -258,7 +259,8 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
     & .article-section-links a:nth-child(odd) { border-left: 0; }
     & .article-section-links svg { width: 1.55em; }
     & .editorial-opening, & .campaign-reader-checks { grid-template-columns: 1fr; gap: 1.4rem; }
-    & .editorial-opening .summary { border: 0; border-top: 1px solid var(--subtle); padding: 1.5rem 0 0; }
+    & .article-content .editorial-opening { gap: 1rem; padding-bottom: 0; }
+    & .editorial-opening .summary { border: 0; border-top: 1px solid var(--subtle); padding: 0; }
     & .bill-example dl { display: block; }
     & .bill-example dl > div { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-block: .5rem; }
     & .bill-example dl > div + div::before { content: none; }
@@ -270,8 +272,8 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
   }
 }
 @media (max-width:959px) {
-  main .article-shell--campaign-guide .sim-guide .sim-results .inactive-plan { display: none; }
   main .article-shell--campaign-guide .sim-guide .sim-results .sim-carrier { border: none; }
+  main .article-shell.mobile-guide.article-shell--campaign-guide .article-content > h2 { font-size: clamp(1.25rem, 6.1vw, 1.5rem); }
   main .article-shell--campaign-guide .article-content .editorial-opening > div:first-child h2 { font-size: clamp(1.1rem,5.1vw,1.5rem); }
   main .article-shell--campaign-guide .article-section-links a:nth-child(n+3) { border-top: 1px solid var(--subtle); }
   main .article-shell--campaign-guide .article-content .mobile-campaigns.with-reader .guide-scroll { max-height: none; }
@@ -288,7 +290,6 @@ main .article-shell.article-shell--campaign-guide.mobile-guide {
 
 .mobile-campaigns .reader-more { display: none; }
 .with-reader .campaign-table tbody tr { cursor: pointer; }
-main .article-shell--campaign-guide .article-section-links a .guide-jump-label { font: inherit; color: inherit; word-break: keep-all; }
 main .article-shell--campaign-guide .article-content .editorial-opening > div:first-child h2 { max-inline-size: none; text-wrap: wrap; }
 @media(max-width:959px) {
   .mobile-campaigns .reader-more:not([hidden]) {

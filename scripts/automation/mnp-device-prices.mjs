@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import { hosts, reconcilePrices, validateCatalog } from "../../src/lib/mnp-device-prices.mjs";
 import { sweepOfficialSources } from "./price-source-check.mjs";
 
+import { discoverDevices } from "./mobile-discovery.mjs";
+
 const path = fileURLToPath(new URL("../../data/mnp-device-prices.json", import.meta.url));
 const read = async name => JSON.parse((await readFile(name, "utf8")).replace(/^\uFEFF/, ""));
 const write = async (name, value) => {
@@ -29,13 +31,14 @@ if (command === "validate") {
     .flatMap(row => [row.officialUrl, row.termsUrl].map(url => ({ url, carrier: row.carrier })));
   const targets = [...new Map([...discovery, ...sourceEntries].map(({ url, carrier }) => [url, { url, hosts: hosts[carrier] }])).values()];
   const pages = await sweepOfficialSources(targets);
-  const report = { checkedAt: new Date().toISOString(), pages, discovery,
+  const scan = await discoverDevices();
+  const report = { checkedAt: new Date().toISOString(), pages, discovery, scan,
     rows: published.rows.map(({ id, officialUrl, termsUrl }) => ({ id, officialUrl, termsUrl })),
     requiresOfficialConditionsReview: true };
   await write(resolve(source), report);
   const failures = pages.filter(page => page.transport !== "ok").length;
-  console.log(JSON.stringify({ sources: pages.length, failures, verifyRenderedPrices: true }));
-  if (failures) process.exitCode = 2;
+  console.log(JSON.stringify({ sources: pages.length, failures, candidates: scan.candidates.length, discoveryIssues: scan.problems.length, verifyRenderedPrices: true }));
+  if (failures || scan.problems.length) process.exitCode = 2;
 } else if (command === "reconcile" && source && destination) {
   const compared = reconcilePrices(published, await read(source));
   await write(resolve(destination), compared);

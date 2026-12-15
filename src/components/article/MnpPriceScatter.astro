@@ -1,17 +1,19 @@
 <section class="scatter" aria-labelledby="mnp-scatter-title" data-mnp-scatter hidden>
   <h2 id="mnp-scatter-title">価格とスペックの散布図</h2>
-  <p>右ほど乗り換え一括価格が高く、上ほど選んだ数値が大きくなります。機種を選ぶと価格と数値を確認できます。</p>
+  <p>右ほど乗り換え一括価格が高く、上ほど選んだ数値が大きくなります。点が重なるときは、図の下の「機種から探す」で価格と数値を確認できます。</p>
   <div class="scatter-controls">
     <label>縦軸
       <select data-scatter-metric>
         <option value="cpu">CPU性能（Geekbench 7 マルチ）</option>
+        <option value="cpu6">CPU性能（Geekbench 6 マルチ）</option>
+        <option value="antutu">総合性能（AnTuTu v10・3D Lite）</option>
         <option value="weight">重さ</option>
         <option value="screen">画面サイズ</option>
       </select>
     </label>
     <p data-scatter-count role="status"></p>
   </div>
-  <p class="scatter-note">CPUの点数は機種別集計または公開測定の参考値です。測定条件で変動します。点数が未確認でも、重さ・画面サイズは比較できます。</p>
+  <p class="scatter-note">同じ機種でも測定条件で点数は変わります。Geekbench 7と6、AnTuTuの点数はそれぞれ別の尺度です。比べるときは同じ縦軸で見てください。</p>
   <p class="scatter-note" data-scatter-stale hidden>点線の丸は、確認から2日以上経過した価格です。現在の金額は表の公式リンクで確認してください。</p>
   <div class="scatter-frame" data-scatter-frame>
     <div class="scatter-y" data-scatter-y aria-hidden="true"></div>
@@ -19,17 +21,24 @@
     <div class="scatter-x" data-scatter-x aria-hidden="true"></div>
   </div>
   <p class="scatter-x-title" data-scatter-horizontal>乗り換え一括（円）</p>
-  <p data-scatter-selection class="scatter-selection" aria-live="polite">点を選ぶと詳細を表示します。</p>
+  <div class="scatter-inspect" data-scatter-inspect>
+    <label>機種から探す
+      <select data-scatter-device></select>
+    </label>
+    <div data-scatter-selection class="scatter-selection" aria-live="polite"></div>
+  </div>
   <slot />
   <p data-scatter-empty hidden>この絞り込みと縦軸で表示できる機種はありません。</p>
 </section>
 
 <script>
-  type Point = { id: string; name: string; carrier: string; yen: number; cpu: number | null; weight: number | null; screen: number | null; reference: boolean };
+  type Point = { id: string; name: string; carrier: string; yen: number; cpu: number | null; cpu6: number | null; antutu: number | null; weight: number | null; screen: number | null; reference: boolean };
   type Rect = { left: number; top: number; width: number; height: number };
   type Marker = { button: HTMLButtonElement; label: HTMLSpanElement; line: HTMLSpanElement };
   const metrics = {
     cpu: { unit: "点", step: 2000 },
+    cpu6: { unit: "点", step: 500 },
+    antutu: { unit: "点", step: 100000 },
     weight: { unit: "g", step: 50 },
     screen: { unit: "インチ", step: 2 },
   };
@@ -49,17 +58,48 @@
     const selection = section.querySelector<HTMLElement>("[data-scatter-selection]")!;
     const empty = section.querySelector<HTMLElement>("[data-scatter-empty]")!;
     const staleNotice = section.querySelector<HTMLElement>("[data-scatter-stale]")!;
+    const inspect = section.querySelector<HTMLElement>("[data-scatter-inspect]")!;
+    const device = section.querySelector<HTMLSelectElement>("[data-scatter-device]")!;
+    const sourceRows = new Map([...parent.querySelectorAll<HTMLElement>("[data-mnp-id]")]
+      .map(row => [row.dataset.mnpId, row]));
+    device.onchange = () => markers[device.selectedIndex]?.button.click();
     let previous = "";
     let markers: Marker[] = [];
 
     function placeLabels() {
       const width = area.clientWidth;
       const height = area.clientHeight;
-      if (width < 640 || !height) {
+      if (!width || !height) return;
+      if (width < 640) {
         area.classList.remove("scatter-named");
+        // Keep exact data coordinates. Offset only the numbered callout if two tap targets overlap.
+        const taken: {x:number; y:number}[] = [];
+        for (const {button, line} of markers) {
+          const x = width * parseFloat(button.style.left) / 100;
+          const y = height * (1 - parseFloat(button.style.bottom) / 100);
+          let bx = x, by = y;
+          search: for (let radius = 0; radius <= Math.hypot(width, height); radius += 28) {
+            for (let i = 0; i < 16; i++) {
+              const angle = i * Math.PI / 8;
+              const tx = x + Math.cos(angle) * radius, ty = y + Math.sin(angle) * radius;
+              if (tx < -1 || tx > width + 1 || ty < -1 || ty > height + 1) continue;
+              if (taken.some(p => Math.hypot(p.x - tx, p.y - ty) < 27)) continue;
+              bx = tx; by = ty;
+              break search;
+            }
+          }
+          taken.push({x:bx, y:by});
+          button.style.translate = `${bx-x}px ${by-y}px`;
+          line.hidden = bx === x && by === y;
+          line.style.left = button.style.left;
+          line.style.top = `${y}px`;
+          line.style.width = `${Math.hypot(bx-x,by-y)}px`;
+          line.style.transform = `rotate(${Math.atan2(by-y,bx-x)}rad)`;
+        }
         return;
       }
       area.classList.add("scatter-named");
+      for (const {button} of markers) button.style.removeProperty("translate");
 
       const plot = area.getBoundingClientRect();
       const positions = markers.map(({ button }) => {
@@ -84,7 +124,9 @@
         const labelHeight = label.offsetHeight;
         const candidates: Rect[] = [];
         // First try beside the marker, then further lanes above and below it.
-        for (const distance of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) {
+        // Equal prices often cluster at the left edge. Try extra label columns before dropping a name.
+        for (let lane = 0; lane <= 2 * Math.ceil(height / (labelHeight + 6)); lane++) {
+          const distance = Math.ceil(lane / 2) * (lane % 2 ? -1 : 1);
           const top = y - labelHeight / 2 + distance * (labelHeight + 6);
           for (const left of [x + 13, x - labelWidth - 13, x - labelWidth / 2]) {
             candidates.push({
@@ -95,7 +137,17 @@
             });
           }
         }
-        const box = candidates.find(candidate => !occupied.some(other => overlaps(candidate, other)));
+        for (let left = x + 16 + labelWidth; left + labelWidth <= width; left += labelWidth + 8) {
+          for (let top = 3; top + labelHeight <= height; top += labelHeight + 6)
+            candidates.push({ left, top, width: labelWidth, height: labelHeight });
+        }
+        // Prefer short leaders over a long vertical stack for similarly priced phones.
+        const distanceToPoint = (box: Rect) => Math.hypot(
+          Math.max(0, box.left - x, x - box.left - box.width),
+          Math.max(0, box.top - y, y - box.top - box.height)
+        );
+        const box = candidates.sort((a,b) => distanceToPoint(a) - distanceToPoint(b))
+          .find(candidate => !occupied.some(other => overlaps(candidate, other)));
         if (!box) {
           label.hidden = true;
           return;
@@ -126,16 +178,19 @@
       if (signature === previous) return;
       previous = signature;
       count.textContent = `${shown.length} / ${visible.length}件`;
-      frame.hidden = horizontal.hidden = selection.hidden = shown.length === 0;
+      frame.hidden = horizontal.hidden = inspect.hidden = shown.length === 0;
       empty.hidden = shown.length !== 0;
       staleNotice.hidden = !shown.some(point => included.get(point.id));
-      selection.textContent = "点を選ぶと詳細を表示します。";
+      const priorId = device.value;
+      device.replaceChildren();
+      selection.replaceChildren();
       area.replaceChildren();
       markers = [];
       if (!shown.length) return;
-      const maxX = Math.max(50000, Math.ceil(Math.max(...shown.map(point => point.yen)) / 50000) * 50000);
+      const highest = Math.max(...shown.map(point => point.yen));
+      const maxX = highest <= 10000 ? 10000 : Math.ceil(highest / 50000) * 50000;
       const maxY = Math.max(step, Math.ceil(Math.max(...shown.map(point => point[axis]!)) / step) * step);
-      const divisionsX = Math.max(2, Math.min(6, maxX / 50000));
+      const divisionsX = maxX === 10000 ? 4 : Math.max(2, Math.min(6, maxX / 50000));
       const divisionsY = Math.max(2, Math.min(6, maxY / step));
       function drawAxis(labels: HTMLElement, divisions: number, limit: number, vertical: boolean) {
         labels.replaceChildren();
@@ -160,7 +215,7 @@
       shown.forEach((point, index) => {
         const button = document.createElement("button");
         const stale = included.get(point.id);
-        const detail = `${point.name}（${point.carrier}） ${format(point.yen)}円${stale ? "（確認から2日以上）" : ""} ／ ${format(point[axis]!)}${unit}`;
+        const detail = `${point.name}（${point.carrier}） ${format(point.yen)}円${stale ? "（確認から2日以上）" : ""} ／ ${axis === "antutu" ? "約" : ""}${format(point[axis]!)}${unit}`;
         button.type = "button";
         button.className = "scatter-dot";
         button.classList.toggle("scatter-dot--stale", Boolean(stale));
@@ -170,7 +225,34 @@
         button.setAttribute("aria-label", detail);
         button.title = detail;
         button.textContent = String(index + 1);
-        const show = () => { selection.textContent = detail; };
+        device.add(new Option(`${index + 1}. ${point.name}（${point.carrier}）`, point.id));
+        const show = () => {
+          device.value = point.id;
+          for (const marker of markers) marker.button.setAttribute("aria-pressed", String(marker.button === button));
+          selection.replaceChildren();
+          const row = sourceRows.get(point.id)!;
+          const photo = row.querySelector("figure");
+          if (photo) {
+            const copy = photo.cloneNode(true) as HTMLElement;
+            copy.removeAttribute("class");
+            selection.append(copy);
+          }
+          const info = document.createElement("div");
+          const summary = document.createElement("strong");
+          summary.textContent = detail;
+          info.append(summary);
+          const test = { cpu: "Geekbench 7", cpu6: "Geekbench 6", antutu: "AnTuTu v10", weight: "", screen: "" }[axis];
+          const link = [...row.querySelectorAll<HTMLAnchorElement>(".mnp-bench a")].find(a => a.textContent === test);
+          const spec = row.querySelector<HTMLAnchorElement>(".mnp-device-link");
+          for (const source of [link, spec]) {
+            if (!source) continue;
+            const anchor = document.createElement("a");
+            anchor.href = source.href;
+            anchor.textContent = source === link ? test + "の測定結果" : "公式の外観・仕様";
+            info.append(anchor);
+          }
+          selection.append(info);
+        };
         button.addEventListener("click", show);
         button.addEventListener("focus", show);
         const label = document.createElement("span");
@@ -185,6 +267,7 @@
         area.append(line, button, label);
         markers.push({ button, label, line });
       });
+      markers[Math.max(0, shown.findIndex(p => p.id === priorId))].button.click();
       placeLabels();
     }
 
@@ -206,6 +289,7 @@
   .scatter-controls select { font: inherit; max-width: 100%; min-height: 36px; background: var(--bg-elev); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; }
   .scatter-note, .scatter-x-title, .scatter-controls p { font-size: .85rem; }
   .scatter-frame { display: grid; grid-template-columns: 3.2rem minmax(0,1fr); gap: .15rem .45rem; margin-top: 1rem; }
+  .scatter:has(option[value="antutu"]:checked) .scatter-frame { grid-template-columns: 4.1rem minmax(0,1fr); }
   .scatter-y, .scatter-x { position: relative; color: var(--fg); font-size: .78rem; font-variant-numeric: tabular-nums; }
   .scatter-y :global(span) { position: absolute; inset: var(--scatter-at) 0 auto auto; transform: translateY(-50%); }
   .scatter-x { grid-column: 2; min-height: 1.3em; }
@@ -218,6 +302,11 @@
   .scatter-area :global(.scatter-dot) { position: absolute; z-index: 1; transform: translate(-50%, 50%); width: 1.25rem; height: 1.25rem; border: 1px solid currentColor; border-radius: 50%; color: var(--fg); background: var(--bg-elev); font: 700 .7rem/1 system-ui; padding: 0; cursor: pointer; }
   .scatter-area :global(.scatter-dot:is(:hover,:focus-visible)) { z-index: 2; outline: 2px solid currentColor; outline-offset: 2px; }
   .scatter-area :global(.scatter-name), .scatter-area :global(.scatter-leader) { display: none; }
+  .scatter-area:not(.scatter-named) :global(.scatter-leader) { display: block; position: absolute; border-top: 1px solid currentColor; transform-origin: left center; pointer-events: none; }
+  .scatter-area:not(.scatter-named) :global(.scatter-leader)::before { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: currentColor; left: -2px; top: -3px; }
+  .scatter-area:not(.scatter-named) :global(.scatter-dot) { width: 24px; height: 24px; padding: 0; }
+  .scatter-y :global(span) { margin-right: .62rem; }
+  .scatter-frame { padding-right: .4rem; }
   .scatter-area.scatter-named { min-height: 420px; }
   .scatter-area.scatter-named :global(.scatter-dot) { font-size: 0; width: .78rem; height: .78rem; background: var(--guide-navy); border-color: var(--guide-sheet); }
   .scatter-area.scatter-named :global(.scatter-dot--reference) { background: var(--guide-mint); }
@@ -227,10 +316,19 @@
   .scatter-area.scatter-named :global(.scatter-leader) { display: block; position: absolute; border-top: 1px solid currentColor; opacity: .45; transform-origin: left center; pointer-events: none; }
   .scatter-area :global(.scatter-dot--stale), .scatter-area.scatter-named :global(.scatter-dot--stale) { border-style: dashed; border-color: currentColor; background: var(--bg-elev); }
   .scatter-x-title { text-align: right; }
+  .scatter-inspect label { font-size: .9rem; font-weight: 700; }
+  .scatter-inspect select { display: block; width: 100%; min-height: 2.75rem; margin: .35rem 0 .65rem; padding-inline: .6rem; font: inherit; color: var(--fg); border: 1px solid var(--line); border-radius: 5px; background: var(--bg-elev); }
+  .scatter-selection { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem; background: var(--bg-elev); }
+  .scatter-selection :global(div) { flex: 1 1 10rem; min-width: 0; }
+  .scatter-selection :global(figure) { margin: 0; flex: 0 0 8rem; text-align: center; }
+  .scatter-selection :global(figure img) { width: auto; height: 7rem; max-width: 100%; margin: 0 auto; object-fit: contain; }
+  .scatter-selection :global(figcaption) { margin: .25rem 0 0; font-size: .72rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .scatter-selection :global(div a) { display: block; font-size: .86rem; margin-top: .4rem; }
+  .scatter-area :global(.scatter-dot[aria-pressed="true"]) { outline: 2px solid var(--guide-mint); outline-offset: 2px; z-index: 3; }
   .scatter-selection { padding: .45rem .7rem; border-inline-start: 2px solid currentColor; min-height: 2.3rem; }
   .scatter [hidden], .scatter-area :global([hidden]) { display: none !important; }
   @media (max-width: 560px) {
-    .scatter-frame { grid-template-columns: 2.65rem minmax(0,1fr); }
+    .scatter-frame { grid-template-columns: 3.05rem minmax(0,1fr); }
     .scatter-frame :global(.scatter-tick--minor) { display: none; }
   }
 </style>

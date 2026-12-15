@@ -22,7 +22,7 @@ const { video, srcset, sizes } = Astro.props;
   </a>
   <template>
     <iframe
-      src={youtubeEmbedUrl(video)}
+      src={youtubeEmbedUrl(video, true)}
       title={video.title}
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
       referrerpolicy="strict-origin-when-cross-origin"

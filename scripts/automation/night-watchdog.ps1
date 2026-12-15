@@ -8,11 +8,14 @@ $NightDir = if ($NightDirOverride) { $NightDirOverride } else { Join-Path $RepoR
 New-Item -ItemType Directory -Force $NightDir | Out-Null
 
 $DateStr = $Now.ToString('yyyy-MM-dd')
-$HeartbeatFile = Join-Path $NightDir "$DateStr.heartbeat.json"
+$FileDay = $DateStr
+if ($env:SUMALABO_SLOT -eq 'mobile') { $FileDay += '.mobile' }
+$HeartbeatFile = Join-Path $NightDir "$FileDay.heartbeat.json"
 $LockFile = Join-Path $NightDir 'run.lock'
 $LatestEntryFile = Join-Path $NightDir 'latest-entry.json'
-$WatchFile = Join-Path $NightDir "$DateStr.watchdog.json"
-$CompletionFile = Join-Path $NightDir "$DateStr.completion.json"
+if ($env:SUMALABO_SLOT -eq 'mobile') { $LatestEntryFile = Join-Path $NightDir 'latest-entry.mobile.json' }
+$WatchFile = Join-Path $NightDir "$FileDay.watchdog.json"
+$CompletionFile = Join-Path $NightDir "$FileDay.completion.json"
 $ContractScript = Join-Path $RepoRoot 'scripts\automation\night-run-contract.mjs'
 
 # Daily external X ledger backup. A backup failure is warning-only and never
@@ -44,6 +47,8 @@ foreach ($candidate in @($LockFile, $HeartbeatFile, $LatestEntryFile)) {
   if (Test-Path $candidate) {
     try {
       $candidateState = Get-Content $candidate -Raw -Encoding utf8 | ConvertFrom-Json
+      if ($candidateState.startedAt -and ([DateTimeOffset]::Parse($candidateState.startedAt).ToOffset([timespan]::FromHours(9)).ToString('yyyy-MM-dd') -ne $DateStr)) { continue }
+      if ($candidate -eq $LockFile -and (($candidateState.slot -eq 'mobile') -ne ($env:SUMALABO_SLOT -eq 'mobile'))) { continue }
       if ($candidateState.runId -and $candidateState.startedAt) { $stateCandidates += $candidateState }
     } catch {}
   }

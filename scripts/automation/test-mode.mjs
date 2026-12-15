@@ -49,8 +49,9 @@ import { pathToFileURL } from "node:url";
 import process from "node:process";
 import { loadAutonomy, saveAutonomy, autonomyPath } from "./autonomy.mjs";
 
-const LAST_RUN_PATH = path.join("logs", "night", "last-run.json");
-const RUN_HISTORY_PATH = path.join("logs", "night", "run-history.jsonl");
+const mobileSlot = process.env.SUMALABO_SLOT === "mobile";
+const LAST_RUN_PATH = path.join("logs", "night", mobileSlot ? "last-run.mobile.json" : "last-run.json");
+const RUN_HISTORY_PATH = path.join("logs", "night", mobileSlot ? "run-history.mobile.jsonl" : "run-history.jsonl");
 const PHASE_TIMINGS_PATH = path.join("logs", "night", "phase-timings.jsonl");
 
 export const NIGHT_RUN_DEFAULT = Object.freeze({

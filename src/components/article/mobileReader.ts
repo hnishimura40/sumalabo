@@ -13,7 +13,7 @@ export function createReader() {
   let direct = false;
   let previousURL = "";
   let savedState: unknown;
-  function show(mode: "offers" | "plans", hash: string, linked = false) {
+  function show(mode: "offers" | "plans" | "carrier", hash: string, linked = false) {
     if (!dialog.open) {
       returnTo = document.activeElement as HTMLElement;
       position = window.scrollY;
@@ -23,7 +23,9 @@ export function createReader() {
       if (!linked) history.pushState({ reader: mode }, "", hash || location.href);
       dialog.showModal();
       document.documentElement.classList.add("reading-offer");
-    } else if (hash) history.replaceState(history.state, "", hash);
+    } else if (hash || history.state?.reader !== mode) {
+      history.replaceState({ ...history.state, reader: mode }, "", hash || location.href);
+    }
     dialog.dataset.mode = mode;
     content.scrollTop = 0;
   }

@@ -4,6 +4,7 @@ import {siteConfig} from "../../config/site";
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import ArticleAffiliatePlacements from "../../components/article/ArticleAffiliatePlacements.astro";
 import { getAdjacentArticles, getSortedVisibleArticles } from "../../lib/articles";
+import { isGooglebotNoindexArticle } from "../../lib/google-noindex";
 
 export async function getStaticPaths() {
   const articles = getSortedVisibleArticles(await getCollection("articles"));
@@ -23,12 +24,17 @@ export async function getStaticPaths() {
 }
 
 const { article, previousArticle, nextArticle } = Astro.props;
+const googlebotNoindex = isGooglebotNoindexArticle(article.data, article.body);
+if (googlebotNoindex && ["analysis", "test"].includes(article.data.newsCoverage ?? "")) {
+  console.warn(`[google-noindex] ${article.data.slug}: 結論・出典・検証記録を確認できないため除外を維持します。`);
+}
 const { Content, headings } = await render(article);
 const renewal=siteConfig.renewalArticleLayout && /data-renewal-kind=|<AiArticleV2\b/.test(article.body || "");
 ---
 
 <ArticleLayout
   article={article.data}
+  googlebotNoindex={googlebotNoindex}
   previousArticle={previousArticle}
   nextArticle={nextArticle}
   headings={headings}

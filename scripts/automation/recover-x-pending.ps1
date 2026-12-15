@@ -2,6 +2,10 @@ param([Parameter(Mandatory = $true)][string]$Slug)
 
 $ErrorActionPreference = 'Stop'
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$NightConfig = Get-Content -LiteralPath (Join-Path $RepoRoot 'config\night-environment.json') -Raw -Encoding utf8 | ConvertFrom-Json
+$ResolvedCli = & node (Join-Path $RepoRoot 'scripts\automation\night-cli.mjs')
+if ($LASTEXITCODE -ne 0 -or -not $ResolvedCli) { throw 'night_cli_unavailable' }
+$CodexExe = '"' + $ResolvedCli + '"'
 Set-Location $RepoRoot
 $Environment = Get-Content -LiteralPath (Join-Path $RepoRoot 'config\night-environment.json') -Raw -Encoding utf8 | ConvertFrom-Json
 $manifestFile = Get-ChildItem -LiteralPath (Join-Path $RepoRoot 'logs\social') -Filter "$Slug.*.x-pending.json" -File -ErrorAction SilentlyContinue |
@@ -32,9 +36,6 @@ if ($profileExit -ne 0) {
 
 $imagePaths = @($manifest.images | Sort-Object index | ForEach-Object { Join-Path $RepoRoot ([string]$_.path) })
 if ($imagePaths.Count -ne 4) { throw "x_attachment_plan_invalid:$($imagePaths.Count)" }
-& (Join-Path $RepoRoot 'scripts\automation\x-post-chrome.ps1') -PostText 'x' -ImagePaths ($imagePaths -join ',') -ClipboardOnly
-if ($LASTEXITCODE -ne 0) { exit 30 }
-
 $recoveryRunId = 'recovery' + (Get-Date).ToString('yyyyMMddTHHmmss.fff')
 $logDir = Join-Path $RepoRoot 'logs\social'
 $promptFile = Join-Path $logDir "$Slug.$recoveryRunId.recovery.prompt.md"
@@ -45,13 +46,13 @@ $stateFile = Join-Path $logDir "$Slug.$recoveryRunId.recovery.state.json"
 $runnerOut = Join-Path $logDir "$Slug.$recoveryRunId.recovery.runner.log"
 $runnerErr = Join-Path $logDir "$Slug.$recoveryRunId.recovery.runner.err.log"
 $prompt = (Get-Content -LiteralPath (Join-Path $RepoRoot 'docs\x-post-codex-night-prompt.md') -Raw -Encoding utf8).Replace('{{SLUG}}', $Slug)
-$args = @('exec','--ephemeral','--sandbox','workspace-write','--add-dir','D:\downloads\sumalabo-codex','--add-dir',$StateDirectory,'--skip-git-repo-check','--color','never','--output-last-message',$lastMessageFile,'-C',$RepoRoot,'-')
+$args = @('exec','--model',[string]$NightConfig.codex.model,'--ephemeral','--sandbox','workspace-write','--add-dir','D:\downloads\sumalabo-codex','--add-dir',$StateDirectory,'--skip-git-repo-check','--color','never','--output-last-message',$lastMessageFile,'-C',$RepoRoot,'-')
 Set-Content -LiteralPath $promptFile -Value $prompt -Encoding utf8
 $args | ConvertTo-Json | Set-Content -LiteralPath $argsFile -Encoding utf8
 $launcherArgs = @(
   (Join-Path $RepoRoot 'scripts\automation\night-process-runner.mjs'), '--prompt-file', $promptFile,
   '--args-file', $argsFile, '--output-file', $outputFile, '--state-file', $stateFile,
-  '--agent-exe', ([string]$Environment.codex.executable), '--heartbeat-ms', '15000'
+  '--agent-exe', $CodexExe, '--heartbeat-ms', '15000'
 )
 $nodeExe = (Get-Command node -ErrorAction Stop).Source
 $publisherToken = $env:GH_TOKEN

@@ -1,4 +1,5 @@
 ---
+import { videos, videoPath } from "../../data/videos";
 interface Props {
   videoId: string;
   poster: string;
@@ -6,6 +7,7 @@ interface Props {
 }
 
 const { videoId, poster, title } = Astro.props;
+const episode = videos.find(video => video.youtubeId === videoId);
 const watchUrl = new URL("https://www.youtube.com/watch");
 watchUrl.searchParams.set("v", videoId);
 const embedUrl = new URL("https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId));
@@ -27,6 +29,7 @@ embedUrl.search = "autoplay=1&playsinline=1";
     ></iframe>
   </template>
 </article-youtube-video>
+{episode && <a class="watch-link" href={videoPath(episode)}>動画の再生ページを開く →</a>}
 
 <script>
   class ArticleYouTubeVideo extends HTMLElement {
@@ -50,6 +53,7 @@ embedUrl.search = "autoplay=1&playsinline=1";
 </script>
 
 <style>
+  .watch-link { display: block; text-align: right; font-size: .875rem; margin: -.5rem 0 1rem; }
   .video-player {
     display: block;
     width: 100%;

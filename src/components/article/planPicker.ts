@@ -1,81 +1,106 @@
-import { button, swipe, tabKeys, type Reader } from "./mobileReader";
+import { button, type Reader } from "./mobileReader";
+import { carrierName as name, carrierView, price, fee } from "./carrierView";
+import { followCampaign } from "./guideSections";
+import { compactIntro } from "./compactIntro";
 
 export function setupPlans(reader: Reader, guide: HTMLElement) {
   const cards = [...guide.querySelectorAll<HTMLElement>("[data-sim-carrier]")];
   const results = guide.querySelector<HTMLElement>("[data-sim-results]")!;
   const mobile = matchMedia("(max-width:959px)");
-  const available = () => cards.filter(card => !card.hidden);
-  const name = (card: HTMLElement) => card.querySelector(".sim-name")!.firstElementChild!.textContent;
+  const links = compactIntro(guide);
+  const track = followCampaign(guide.closest<HTMLElement>(".article-shell")!, guide, links);
+  const shops = guide.querySelector(".sim-shop-filter")!;
+  const status = guide.querySelector<HTMLElement>("[data-sim-status]")!;
+  const amount = (c: HTMLElement) => Number(c.querySelector<HTMLElement>("[data-sim-tier][aria-current]")?.dataset.yen);
+  const available = () => cards.filter(c => !c.hidden).sort((a,b) => amount(a)-amount(b));
   const limit = () => mobile.matches ? 2 : 3;
   let chosen: HTMLElement[] = [];
-  let active = cards[0];
-  const strip = document.createElement("div");
-  strip.className = "plan-picker";
-  const tabs = document.createElement("div");
-  tabs.setAttribute("role", "tablist");
-  tabs.setAttribute("aria-label", "携帯会社を切り替え");
-  tabKeys(tabs);
-  const action = button("料金を比較", () => compare(false));
+  let expanded = false;
+  let upfront = false;
+  const overview = document.createElement("div");
+  overview.className = "plan-overview";
+  const more = button("", () => { expanded = !expanded; refresh(); });
+  more.className = "plan-more";
+  const action = button("", () => compare(false));
   action.className = "plan-compare";
   const reset = button("選択解除", () => { chosen = []; refresh(); });
   reset.className = "plan-clear";
   const actions = document.createElement("div");
   actions.className = "plan-actions";
   actions.append(action, reset);
-  const next = button("›", () => step(1));
-  next.setAttribute("aria-label", "次の会社");
-  strip.append(tabs, next);
-  const comparison = document.createElement("div");
-  comparison.className = "plan-comparison";
-  results.before(comparison);
-  comparison.append(strip, results);
-  function placeActions() {
-    if (mobile.matches) results.after(actions);
-    else results.before(actions);
+  const tools = document.createElement("div");
+  tools.className = "plan-tools";
+  tools.append(shops, actions);
+  results.before(overview, more, tools);
+
+  function toggle(card: HTMLElement) {
+    if (chosen.includes(card)) chosen = chosen.filter(c => c !== card);
+    else if (chosen.length < limit()) chosen.push(card);
+    refresh();
   }
-  placeActions();
-  const stars = cards.map((card, i) => {
-    const tab = button(name(card), () => activate(card));
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", card.id);
-    tab.id = "plan-tab-" + i;
-    tabs.append(tab);
-    const star = button("", () => {
-      chosen = chosen.includes(card) ? chosen.filter(c => c !== card) : [...chosen, card];
-      refresh();
-    });
+  const showCard = carrierView(reader, available, () => chosen, toggle, () => compare(false), limit);
+  const stars = cards.map(card => {
+    const star = button("", () => toggle(card));
     star.className = "plan-star";
     card.querySelector(".sim-name")!.append(star);
     return star;
   });
-  function activate(card: HTMLElement) {
-    active = card;
-    cards.forEach((c,i) => {
-      const tab = tabs.children[i] as HTMLButtonElement;
-      tab.hidden = c.hidden;
-      tab.tabIndex = c === active ? 0 : -1;
-      tab.setAttribute("aria-selected", String(c === active));
-      c.classList.toggle("inactive-plan", c !== active);
-      if (mobile.matches) c.setAttribute("role", "tabpanel");
-      else c.removeAttribute("role");
-      if (c === active && mobile.matches) tabs.scrollLeft = tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2;
-    });
-  }
-  function step(direction: number) {
-    const list = available();
-    if (mobile.matches && list.length > 1) activate(list[(list.indexOf(active) + direction + list.length) % list.length]);
-  }
-  swipe(results, step);
+  const rows = new Map(cards.map(card => {
+    const row = button("", () => showCard(card));
+    row.className = "plan-row";
+    row.setAttribute("aria-haspopup","dialog");
+    return [card, row] as const;
+  }));
   function refresh() {
     const list = available();
+    const compact = mobile.matches || upfront;
+    results.hidden = compact;
+    overview.hidden = !compact;
+    overview.classList.toggle("upfront", upfront);
+    guide.dataset.tone = upfront ? "peach" : "mint";
+    guide.querySelector<HTMLElement>(".monthly-label")!.hidden = upfront;
+    guide.querySelector<HTMLElement>(".fee-label")!.hidden = !upfront;
+    more.hidden = !compact || list.length <= 4 || !mobile.matches;
+    more.textContent = expanded ? "4社に戻す" : "残り"+Math.max(0,list.length-4)+"社を見る";
+    more.setAttribute("aria-expanded", String(expanded));
+    if (list.length) status.textContent = list.length+"社・税込";
     chosen = chosen.filter(c => list.includes(c)).slice(0, limit());
-    strip.hidden = !list.length;
-    next.hidden = list.length < 2;
+    overview.replaceChildren();
+    if (compact) list.forEach((card,i) => {
+      const row = rows.get(card)!;
+      const label = document.createElement("span");
+      label.textContent = (chosen.includes(card) ? "★ " : "") + name(card);
+      const value = document.createElement("span");
+      if (upfront) {
+        const [base] = fee(card).split(/[＋（／]/u, 1);
+        const suffix = fee(card).slice(base.length);
+        value.append(base);
+        if (suffix) {
+          const note = document.createElement("small");
+          // Preserve the qualification from the source even when the amount changes.
+          const exception = suffix.match(/^（(.+?累計)(\d+回線目から[\d,]+円)）$/u);
+          if (exception) {
+            const warning = document.createElement("strong");
+            warning.className = "guide-warning";
+            warning.textContent = exception[2];
+            note.append(warning, document.createElement("br"), exception[1].replace("で過去","・過去"));
+          } else for (const part of suffix.split(/(（eSIM発行[\d,]+円）|[\d,.]+(?:〜[\d,.]+)?円|\d+回線目)/u)) {
+            const span = document.createElement("span");
+            span.textContent = part;
+            note.append(/^(?:\d|（eSIM)/.test(part) ? span : part);
+          }
+          value.append(note);
+        }
+      } else value.append(price(card));
+      row.replaceChildren(label, value);
+      row.hidden = mobile.matches && !expanded && i >= 4;
+      overview.append(row);
+    });
     actions.hidden = list.length < 2;
     reset.hidden = !chosen.length;
     const count = Math.min(limit(), list.length);
     action.textContent = chosen.length > 1 ? "選んだ" + chosen.length + "社を比較　›" :
-      chosen.length ? "比較する会社を選ぶ　›" : count + "社を並べて比較　›";
+      chosen.length ? name(chosen[0])+"と比較　›" : count + "社を並べて比較　›";
     cards.forEach((card,i) => {
       const added = chosen.includes(card);
       const star = stars[i];
@@ -85,14 +110,22 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
       star.hidden = list.length < 2;
       star.disabled = !added && chosen.length >= limit();
     });
-    activate(list.includes(active) ? active : list[0]);
+    track();
   }
+  links.slice(0,2).forEach((link,i) => link.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    upfront = i === 1;
+    refresh();
+    if (guide.getBoundingClientRect().top < link.getBoundingClientRect().bottom - 5) guide.scrollIntoView({block:"start",behavior:"instant"});
+    track();
+  }));
   const { navigation, heading, content, dialog } = reader;
   function compare(linked: boolean) {
     const list = available();
     if (list.length < 2) return;
     if (chosen.length < 2) {
-      chosen = [...new Set([...chosen, ...(mobile.matches ? [active] : []), ...list])].slice(0,limit());
+      chosen = [...new Set([...chosen, ...list])].slice(0,limit());
     }
     refresh();
     reader.show("plans", "", linked);
@@ -143,25 +176,27 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
       guide.querySelector<HTMLInputElement>("[data-sim-shop]")!.checked = false;
       usage.dispatchEvent(new Event("change"));
     }
-    activate(card);
-    card.scrollIntoView({ block: "start" });
+    if (mobile.matches || upfront) {
+      expanded = true;
+      refresh();
+      rows.get(card)!.scrollIntoView({ block:"center", behavior:"instant" });
+      showCard(card);
+    } else card.scrollIntoView({ block:"start" });
   }
   window.addEventListener("hashchange", event => {
-    const eventFromReader = new URL(event.oldURL).hash.startsWith("#offer-");
-    if (location.hash !== "#" + active?.id && !eventFromReader) reveal(location.hash);
+    if (!new URL(event.oldURL).hash.startsWith("#offer-")) reveal(location.hash);
   });
   document.addEventListener("click", event => {
     if (!(event.target instanceof Element) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest<HTMLAnchorElement>('a[href^="#sim-plan-"]');
-    if (link) reveal(link.hash);
+    if (link) { event.preventDefault(); reveal(link.hash); }
   });
   mobile.addEventListener("change", () => {
-    placeActions();
     refresh();
     if (dialog.open && dialog.dataset.mode === "plans") compare(false);
   });
   window.addEventListener("popstate", event => { if (event.state?.reader === "plans") compare(true); });
-  guide.addEventListener("plans-updated", refresh);
+  guide.addEventListener("plans-updated", () => { expanded = false; refresh(); });
   refresh();
   reveal(location.hash);
 }

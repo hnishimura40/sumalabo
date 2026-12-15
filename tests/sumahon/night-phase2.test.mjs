@@ -286,7 +286,7 @@ test("night parent actor is Codex while Git and X stay outside its sandbox", () 
   const wrapper = read("scripts/automation/night-run.ps1");
   const prompt = read("docs/night_driver_prompt.md");
   const outer = read("scripts/automation/phase-a-outer-publish.mjs");
-  assert.match(wrapper, /codex\.exe/);
+  assert.match(wrapper, /night-cli\.mjs/);
   assert.match(wrapper, /"--agent-exe"/);
   assert.doesNotMatch(wrapper, /\$GitMetadataDir|\$GitHubCliConfigDir|"--add-dir", \$GitMetadataDir/);
   assert.match(wrapper, /phase-a-outer-publish\.mjs/);
@@ -386,19 +386,15 @@ test("night Phase C uses a fresh Codex-owned Chrome tab without GitHub credentia
   assert.match(prompt, /N→N\+1/);
   assert.match(prompt, /route: codex/);
   assert.match(prompt, /GH_TOKEN.*読まない/);
-  assert.match(wrapper, /x-post-chrome\.ps1/);
-  assert.match(wrapper, /x_clipboard_prestage_failed/);
+  assert.doesNotMatch(wrapper, /x-post-chrome\.ps1|ClipboardOnly|Set-Clipboard/);
   assert.match(wrapper, /XImages\.Count -ne 4/);
-  assert.match(wrapper, /XImageArg = \$XImages -join ','/);
   assert.match(wrapper, /night-x-profile-check\.ps1/);
   assert.match(wrapper, /x_profile_check_failed/);
-  assert.doesNotMatch(wrapper, /Select-Object -First 1[\s\S]{0,200}x_visible_window_missing_before_prestage/);
-  assert.ok(wrapper.indexOf("night-x-profile-check.ps1") < wrapper.indexOf("-ImagePaths $XImageArg -ClipboardOnly"));
-  assert.match(wrapper, /-ImagePaths \$XImageArg -ClipboardOnly/);
+  assert.match(wrapper, /Preserve-XPending 'x_direct_upload_unavailable'/);
   assert.match(wrapper, /--add-dir', \$StateDirectory/);
-  assert.match(prompt, /外側工程.*CF_HDROP/);
-  assert.match(prompt, /file chooser.*使わない/);
-  assert.match(prompt, /Ctrl\+V.*1回だけ/);
+  assert.match(prompt, /直接ファイル添付/);
+  assert.match(prompt, /file chooser.*クリップボード.*使わない/);
+  assert.doesNotMatch(prompt, /Ctrl\+V|CF_HDROP/);
   assert.match(prompt, /添付数が4/);
 });
 

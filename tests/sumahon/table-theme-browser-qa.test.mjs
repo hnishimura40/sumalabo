@@ -74,3 +74,15 @@ test("table markup in code examples does not need Chromium", async t => {
   assert.equal(result.status, "no_tables");
   assert.equal(result.ok, true);
 });
+
+test("evergreen guide slugs are valid but paths are not", async t => {
+  const { root } = fixture(t);
+  const slug = "what-is-ai-smartphone";
+  const dir = path.join(root, "dist", "articles", slug);
+  mkdirSync(dir);
+  writeFileSync(path.join(dir, "index.html"), "<p>Guide</p>");
+  assert.equal((await checkBuiltArticleTables({ root, slug })).status, "no_tables");
+  for (const invalid of ["../other", "a/b", "a\\b", "a..b", "a?query", "", null]) {
+    await assert.rejects(checkBuiltArticleTables({ root, slug: invalid }), /invalid_slug/);
+  }
+});

@@ -8,6 +8,10 @@ param(
 
 $ErrorActionPreference = 'Continue'
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$NightConfig = Get-Content -LiteralPath (Join-Path $RepoRoot 'config\night-environment.json') -Raw -Encoding utf8 | ConvertFrom-Json
+$ResolvedCli = & node (Join-Path $RepoRoot 'scripts\automation\night-cli.mjs')
+if ($LASTEXITCODE -ne 0 -or -not $ResolvedCli) { throw 'night_cli_unavailable' }
+$CodexExe = '"' + $ResolvedCli + '"'
 Set-Location $RepoRoot
 $XPostInputFile = Join-Path $RepoRoot "logs\social\$Slug.x-post.json"
 $XLog = Join-Path $NightDir "$RunId.x-step.log"
@@ -63,16 +67,6 @@ if ($profileExit -ne 0) {
   Preserve-XPending $profileReason
 }
 
-$ClipboardHelper = Join-Path $RepoRoot 'scripts\automation\x-post-chrome.ps1'
-$XImageArg = $XImages -join ','
-try {
-  & $ClipboardHelper -PostText 'x' -ImagePaths $XImageArg -ClipboardOnly 2>&1 |
-    Out-File -FilePath $XLog -Encoding utf8 -Append
-  if ($LASTEXITCODE -ne 0) { Preserve-XPending "x_clipboard_prestage_failed:exit=$LASTEXITCODE" }
-} catch {
-  Preserve-XPending "x_clipboard_prestage_failed:$($_.Exception.Message)"
-}
-
 $XPromptFile = Join-Path $RepoRoot 'docs\x-post-codex-night-prompt.md'
 $XPrompt = (Get-Content $XPromptFile -Raw -Encoding utf8).Replace('{{SLUG}}', $Slug)
 $PromptPath = Join-Path $NightDir "$RunId.codex-phase-c.prompt.md"
@@ -82,12 +76,10 @@ $RunnerOut = Join-Path $NightDir "$RunId.codex-phase-c.runner.log"
 $RunnerErr = Join-Path $NightDir "$RunId.codex-phase-c.runner.err.log"
 $LedgerPath = (& node -e "import('./scripts/sumahon/x-posted-path.mjs').then(m=>console.log(m.X_POSTED_LEDGER_PATH))" | Out-String).Trim()
 $StateDirectory = Split-Path -Parent $LedgerPath
-$xCodexArgs = @('exec', '--ephemeral', '--sandbox', 'workspace-write', '--add-dir', 'D:\downloads\sumalabo-codex', '--add-dir', $StateDirectory, '--skip-git-repo-check', '--color', 'never', '-C', $RepoRoot, '-')
+$xCodexArgs = @('exec', '--model', [string]$NightConfig.codex.model, '--ephemeral', '--sandbox', 'workspace-write', '--add-dir', 'D:\downloads\sumalabo-codex', '--add-dir', $StateDirectory, '--skip-git-repo-check', '--color', 'never', '-C', $RepoRoot, '-')
 Set-Content -LiteralPath $PromptPath -Value $XPrompt -Encoding utf8
 $xCodexArgs | ConvertTo-Json | Set-Content -LiteralPath $ArgsPath -Encoding utf8
 
-$EnvironmentFile = Join-Path $RepoRoot 'config\night-environment.json'
-$CodexExe = [string](Get-Content -LiteralPath $EnvironmentFile -Raw -Encoding utf8 | ConvertFrom-Json).codex.executable
 $Launcher = Join-Path $RepoRoot 'scripts\automation\night-process-runner.mjs'
 $NodeExe = (Get-Command node -ErrorAction Stop).Source
 $LauncherArgs = @($Launcher, '--prompt-file', $PromptPath, '--args-file', $ArgsPath, '--output-file', $OutputFile, '--state-file', $StateFile, '--agent-exe', $CodexExe, '--heartbeat-ms', '15000')
@@ -105,6 +97,10 @@ if (Test-Path $RunnerErr) { Get-Content $RunnerErr -ErrorAction SilentlyContinue
 if (-not $process -or $process.ExitCode -ne 0) {
   $code = if ($process) { $process.ExitCode } else { -1 }
   Preserve-XPending "codex_phase_c_failed:exit=$code"
+}
+
+if (Select-String -LiteralPath $OutputFile -Pattern '^x_direct_upload_unavailable$' -Quiet) {
+  Preserve-XPending 'x_direct_upload_unavailable'
 }
 
 # Codex may correctly report a failed browser operation while its report process

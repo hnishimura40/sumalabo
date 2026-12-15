@@ -32,7 +32,7 @@ import CharacterBubble from "../../src/components/article/CharacterBubble.astro"
 import Note from "../../src/components/article/Note.astro";
 import ProductCard from "../../src/components/article/ProductCard.astro";
 
-「AIを本格的に使うなら、GPUを積んだ高いPCが必要」と思っていませんか。
+「AIを本格的に使うなら、高性能なGPU（画像処理を担う部品）を積んだ高いPCが必要」と思っていませんか。
 
 ChatGPTやClaudeのチャット、CodexのAIモデル、サブスク型の画像・音楽生成の多くは、重い推論処理をサービス側のコンピューターで行います。手元のPCは、指示を送り、結果を表示し、ファイルを扱う窓口です。
 
@@ -43,12 +43,16 @@ ChatGPTやClaudeのチャット、CodexのAIモデル、サブスク型の画像
 
 <Summary30>
   <ol>
-    <li><strong>クラウド型AIが中心なら、10万円台のPCで十分使い切れる人が多い</strong></li>
-    <li>効きやすい順は、メモリ、画面、ネット回線、SSD。まず16GB、余裕を持つなら32GBが目安</li>
-    <li>高性能GPUが必要なのは、ローカル画像・動画生成や重い動画編集など一部の用途</li>
-    <li>2026年7月時点はPC相場が高値圏。大幅な値下がりを待つより、必要になった時に条件を絞って選ぶ</li>
+    <li><strong>これは何？</strong> ChatGPTなどを使うとき、どんなパソコンを選べばいいかを用途別に整理しました。</li>
+    <li><strong>何があった？</strong> 「AI PC」と呼ばれる製品が登場しました。ChatGPTのようなクラウド型（サービス側で計算する方式）のAIなら、手元のPCにかかる負担は小さくなります。</li>
+    <li><strong>誰に関係ある？</strong> パソコンを買い替える人や、手元のパソコンで画像や動画を生成したい人です。</li>
+    <li><strong>結局どうなの？</strong> 文章作成や調べ物が中心なら、10万円台でメモリ16GBの機種が目安です。手元のパソコンで計算するローカル型のAIで画像や動画を作る場合は、GPU（画像処理を担う部品）の性能も確認しましょう。</li>
   </ol>
 </Summary30>
+
+**関係がある人**は、ブラウザと資料を同時に開くと動作が重くなる人や、動画の書き出しに時間がかかる人です。
+
+**あまり関係がない人**は、今のパソコンで文章作成や調べ物を快適にこなせている人です。AIを使い始めるためだけに買い替える必要はありません。
 
 <CharacterBubble speaker="himari" mood="curious">AI PCって書いてある高いモデルじゃないと、ChatGPTも遅くなるの？</CharacterBubble>
 
@@ -80,7 +84,7 @@ OpenAIのWindows版ChatGPTはWindows 10以降、AnthropicのClaude DesktopもWin
     <figcaption>図解：重い計算をどこで行うかが違う</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
+    <p><strong>AIの計算はどこで行う？</strong></p>
     <ul>
       <li><strong>クラウド型</strong>：手元のPCは指示と表示を担当。重い計算はサービス側</li>
       <li><strong>ローカル型</strong>：モデルを手元へ置き、自分のGPU・メモリで計算</li>
@@ -110,7 +114,7 @@ Codexには手元でファイルを読み、コマンドやビルドを実行す
     <figcaption>図解：クラウド利用と手元の処理を分けて考える</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
+    <p><strong>用途とパソコンの性能</strong></p>
     <ul>
       <li><strong>通常PCで十分</strong>：チャット、文章、ブログ、クラウド画像・音楽生成</li>
       <li><strong>作業内容しだい</strong>：Codexの大規模ビルド、動画編集</li>
@@ -148,7 +152,7 @@ Codexには手元でファイルを読み、コマンドやビルドを実行す
     <figcaption>図解：GPUより先に、毎日触る部分へ投資する</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
+    <p><strong>買う前に確認する順番</strong></p>
     <ul>
       <li><strong>1位 メモリ</strong>：16GBが基準、32GBなら同時作業に余裕</li>
       <li><strong>2位 画面</strong>：広さとデュアルモニターが作業の往復を減らす</li>
@@ -187,7 +191,7 @@ AIの回答、元資料、執筆画面を並べると、1画面では切り替�
     <figcaption>図解：AIという名前だけでGPU・NPUを足さない</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
+    <p><strong>GPUが役立つ作業</strong></p>
     <ul>
       <li><strong>GPUが効く</strong>：重い動画編集、3D、ローカル画像・動画生成</li>
       <li><strong>NPUが効く</strong>：NPU向けに作られたオンデバイス機能</li>
@@ -227,7 +231,7 @@ MicrosoftはCopilot+ PCの要件として、40 TOPS以上のNPU、16GB以上の�
     <figcaption>図解：壁が出たのは、手元で重い計算をした時</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
+    <p><strong>普段の作業での使い勝手</strong></p>
     <ul>
       <li><strong>問題なし</strong>：ブログ、クラウド画像生成、AIでの調査・執筆</li>
       <li><strong>壁1</strong>：ローカルでの動画生成</li>
@@ -258,7 +262,7 @@ MicrosoftはCopilot+ PCの要件として、40 TOPS以上のNPU、16GB以上の�
     <figcaption>図解：AIではなく、普段の用途でOSを選ぶ</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
+    <p><strong>MacとWindowsの選び方</strong></p>
     <ul>
       <li><strong>MacBook Air</strong>：操作の一貫性、静かさ、持ち運びやすさ</li>
       <li><strong>Windows</strong>：価格と機種の幅、ゲーム、業務ソフト</li>
@@ -284,7 +288,7 @@ Windowsは、同じ予算でも画面サイズ、端子、重量、修理性、�
     <figcaption>図解：値下がり待ちより、必要性と条件で決める</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
+    <p><strong>買い時を考える目安</strong></p>
     <ul>
       <li><strong>相場</strong>：2026年春から国内PCの平均単価は高値圏</li>
       <li><strong>背景</strong>：メモリ・SSDの供給逼迫とメーカーの価格改定</li>
@@ -334,28 +338,27 @@ PC選びそのものを商品ランキングにしないため、カードは本
 
 <ProductCard
   name="Apple MacBook Air 13インチ（M4・メモリ16GB・SSD 256GB）MW0Y3J/A"
-  rakutenImageUrl="https://tshop.r10s.jp/auc-gion/cabinet/shopping308/mw0y3ja.jpg"
   points={[
     "M4チップ・13.6インチ・メモリ16GBの2025年モデル",
     "クラウド型AI、文章作成、ブログ、軽い画像編集に十分な構成",
     "M2/M3や8GB構成ではなく、型番MW0Y3J/Aを確認"
   ]}
-  rakutenUrl="https://item.rakuten.co.jp/auc-gion/mw0y3ja/"
-  officialUrl="https://www.apple.com/jp/macbook-air/"
-  note="M4は2025年モデルです。価格・在庫・保証条件は2026年7月20日時点でも変動するため、販売ページでご確認ください。販売元と保証条件を確認してください。"
+  rakutenUrl="https://search.rakuten.co.jp/search/mall/MW0Y3J%2FA/"
+  officialUrl="https://support.apple.com/ja-jp/122209"
+  note="楽天市場の検索結果には中古品や別のモデルも含まれます。型番MW0Y3J/Aと商品の状態、保証期間を確認してください。"
 />
 
 <ProductCard
-  name="Dell 24 Plus モニター S2425HSM-R（23.8インチ）"
-  rakutenImageUrl="https://tshop.r10s.jp/jism/cabinet/0057/4573661274708.jpg"
+  name="Dell 24 Plus モニター S2425HSM（23.8インチ）"
+  rakutenImageUrl="https://tshop.r10s.jp/firstlove/cabinet/g/3/e9dchciowc-1.jpg"
   points={[
-    "23.8インチ・フルHD・IPSの現行24インチ級モデル",
+    "23.8インチのフルHD対応IPSモニター",
     "高さ・左右・縦横・角度を調整でき、2画面作業の入口にしやすい",
     "144Hz対応だが、AI作業では画面の広さと調整しやすさを重視"
   ]}
-  rakutenUrl="https://item.rakuten.co.jp/jism/4573661274708-44-25528-n/"
-  officialUrl="https://www.dell.com/ja-jp/shop/dell-24-plus-s2425hsm/apd/210-bsqf/-"
-  note="価格・在庫は2026年7月20日時点でも変動します。PC側の映像出力端子もご確認ください。"
+  rakutenUrl="https://item.rakuten.co.jp/firstlove/gr-e9dchciowc/"
+  officialUrl="https://www.dell.com/ja-jp/shop/product/apd/210-bsqf/"
+  note="接続するPCの映像出力端子と、モニターの入力端子を確認してください。"
 />
 
 <ProductCard
@@ -380,7 +383,7 @@ PC選びそのものを商品ランキングにしないため、カードは本
     <figcaption>図解：AIという言葉ではなく、困っている場面から決める</figcaption>
   </figure>
   <div class="slide-reading-note">
-    <p><strong>図のポイント（コピー可能）</strong></p>
+    <p><strong>買い替え前のチェック項目</strong></p>
     <ul>
       <li>遅いのはAIの回答か、ブラウザ・編集・書き出しか</li>
       <li>使うAIはクラウド型か、ローカル型か</li>
@@ -423,5 +426,5 @@ PCではなくAIサービス側の選び方は、[AIモデル・ベンチマー�
 - TrendForce「[Memory Price Outlook for 1Q26](https://www.trendforce.com/presscenter/news/20260202-12911.html)」— メモリ供給逼迫
 - TrendForce「[Agentic AI Drives Structural Expansion in Memory Demand](https://www.trendforce.com/presscenter/news/20260529-13068.html)」— 2027年までの需給見通し
 - Apple「[M4搭載MacBook Air発表](https://www.apple.com/jp/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/)」— 16GBメモリと外部ディスプレイ対応
-- Dell「[Dell 24 Plus モニター S2425HSM](https://www.dell.com/ja-jp/shop/dell-24-plus-s2425hsm/apd/210-bsqf/-)」— 画面・調整機能
+- Dell「[Dell 24 Plus モニター S2425HSM](https://www.dell.com/ja-jp/shop/product/apd/210-bsqf/)」— 画面・調整機能
 - サンワダイレクト「[600-USSH1TB](https://direct.sanwa.co.jp/ItemPage/600-USSH1TB)」— USB Type-C外付けSSDの仕様

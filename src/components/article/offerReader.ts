@@ -1,3 +1,5 @@
+import { decorate } from "./guideMarks";
+import { setupPhoneOffers } from "./phoneOffers";
 import { button, swipe, tabKeys, type Reader } from "./mobileReader";
 
 // Leave the original HTML intact for indexing, no-script clients and annual updates.
@@ -15,6 +17,7 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
   const showSaved = button("", () => { onlySaved = !onlySaved; update(); });
   showSaved.className = "reader-saved";
   section.querySelector(".campaign-count")!.before(showSaved);
+  const phone = setupPhoneOffers(section, showSaved, update);
   // Limit only the mobile overview. All matching details remain in the reader.
   const rows = [...table.querySelectorAll("tbody tr")];
   let shown = 6;
@@ -28,8 +31,9 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
     more.textContent = "さらに" + Math.max(0, Math.min(6, results.length - shown)) + "件を見る（全" + results.length + "件）";
   }
   function refreshSaved() {
+    phone.refresh();
     const count = offers.filter(o => !o.closest(".campaign-history") && saved.has(o.id)).length;
-    showSaved.textContent = (onlySaved ? "★ " : "☆ ") + "保存済み " + count;
+    showSaved.textContent = (onlySaved ? "★ " : "☆ ") + (phone.active ? "保存 " : "保存済み ") + count;
     showSaved.setAttribute("aria-pressed", String(onlySaved));
     for (const link of table.querySelectorAll<HTMLAnchorElement>(".offer-link")) {
       const row = link.closest("tr")!;
@@ -59,9 +63,23 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
     content.replaceChildren();
     content.setAttribute("role", "tabpanel");
     content.setAttribute("aria-labelledby", "offer-tab-" + tab);
+    const entry = phone.active ? phone.find(current) : undefined;
     if (tab === 3) {
+      if (entry) {
+        const title = document.createElement("strong");
+        title.textContent = current.querySelector(".campaign-offer-title")!.textContent;
+        content.append(title);
+      }
       for (const node of current.querySelectorAll(".campaign-verified,.campaign-sources")) content.append(node.cloneNode(true));
     } else {
+      if (entry && tab === 0) {
+        const note = document.createElement("aside");
+        note.className = "offer-note";
+        const label = document.createElement("strong");
+        label.textContent = "先に確認する条件";
+        note.append(label,entry.note);
+        content.append(note);
+      }
       const list = document.createElement("dl");
       for (const pair of current.querySelectorAll<HTMLElement>("dl > div")) {
         const key = pair.querySelector("dt")!.textContent.trim();
@@ -71,17 +89,25 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
         if (key === "特典" && current.dataset.carrier === "povo") showRewards(item.querySelector("dd")!);
         if (key === "必須条件" || key === "対象外・併用条件" || key === "受取時期・方法") {
           const dd = item.querySelector("dd")!;
-          const parts = dd.textContent.split(/(?<=。)(?=.)/);
-          if (!dd.childElementCount && parts.length > 1) {
+          const prose = dd.querySelector(":scope > .article-reading-text:only-child");
+          if (prose && prose.textContent === dd.textContent && /。./.test(prose.textContent)) {
+            // Move the cloned words (including wbr and inline units) into the bullets.
             const bullets = document.createElement("ul");
-            for (const part of parts) {
-              const li = document.createElement("li");
-              li.textContent = part;
-              bullets.append(li);
+            let li = document.createElement("li");
+            for (const word of [...prose.childNodes]) {
+              if (!li.hasChildNodes() && word.nodeName === "WBR") continue;
+              li.append(word);
+              if (word.textContent.endsWith("。")) {
+                bullets.append(li);
+                li = document.createElement("li");
+              }
             }
+            if (li.hasChildNodes()) bullets.append(li);
+            bullets.className = "article-reading-text";
             dd.replaceChildren(bullets);
           }
         }
+        decorate(item.querySelector("dt")!);
         list.append(item);
       }
       content.append(list);
@@ -111,8 +137,18 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
       item.querySelector(".campaign-heading,.campaign-offer-title:not(:has(+ .campaign-heading))")!.textContent;
     heading.dataset.carrier = item.dataset.carrier;
     benefit.replaceChildren();
-    const highlight = item.querySelector(".campaign-benefit");
-    if (highlight) benefit.append(highlight.cloneNode(true));
+    const entry = phone.active ? phone.find(item) : undefined;
+    if (entry) {
+      heading.textContent = item.querySelector(".campaign-company")!.textContent + "　" + entry.name;
+      const amount = document.createElement("strong");
+      amount.textContent = entry.amount.textContent;
+      const expiry = document.createElement("span");
+      expiry.textContent = entry.deadline;
+      benefit.append(amount,expiry);
+    } else {
+      const highlight = item.querySelector(".campaign-benefit");
+      if (highlight) benefit.append(highlight.cloneNode(true));
+    }
     const status = item.querySelector(".campaign-status")!.cloneNode(true);
     benefit.append(status);
     counter.textContent = (i + 1) + " / " + group.length;
@@ -132,7 +168,7 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
   swipe(content, step);
   tabKeys(navigation);
   function open(item: HTMLDetailsElement, linked: boolean) {
-    if (item.hidden) { onlySaved = false; reset(); }
+    if (item.hidden) { onlySaved = false; phone.clear(); reset(); }
     group = offers.filter(o => !o.hidden && o.parentElement === item.parentElement);
     tab = 0;
     navigation.replaceChildren();
@@ -175,6 +211,7 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
   list.before(index);
   index.append(list);
   section.classList.add("with-reader");
+  phone.start();
   refreshSaved();
   linkedOffer();
   return refreshSaved;

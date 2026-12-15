@@ -1,6 +1,13 @@
 ---
 import "../../styles/mobile-reader.css";
+import "../../styles/plan-overview.css";
+import "../../styles/guide-sections.css";
+import "../../styles/phone-offers.css";
+import GuideIcon from "./GuideIcon.astro";
 ---
+<template id="carrier-icons">
+  {["coins","phone","wallet","person"].map(icon => <span class={icon}><GuideIcon icon={icon}/></span>)}
+</template>
 <dialog id="mobile-reader" aria-labelledby="reader-title" data-pagefind-ignore="all">
   <div class="reader-bar">
     <button type="button" data-close>× 一覧に戻る</button>
@@ -20,6 +27,7 @@ import "../../styles/mobile-reader.css";
   </div>
 </dialog>
 <script>
+  import { themeGuide } from "./guideSections";
   import { createReader } from "./mobileReader";
   import { setupPlans } from "./planPicker";
   import { setupOffers } from "./offerReader";
@@ -75,7 +83,7 @@ import "../../styles/mobile-reader.css";
       }
       applySaved?.();
       const count = rows.filter(row => !row.hidden).length;
-      if (status) status.textContent = `${count}件を表示`;
+      if (status) status.textContent = count + (status.closest(".guide-lead") ? "件" : "件を表示");
       if (empty) empty.hidden = count > 0;
     };
 
@@ -89,13 +97,14 @@ import "../../styles/mobile-reader.css";
     carrier?.addEventListener("change", update);
     if (filters) filters.hidden = false;
 
-    for (const header of document.querySelectorAll<HTMLElement>(".campaign-reader-checks section:last-child h3, .offer-faq h3")) {
+    for (const header of document.querySelectorAll<HTMLElement>(".campaign-reader-checks h3, .offer-faq h3")) {
       const answer = header.nextElementSibling;
       if (!answer?.matches("p")) continue;
       const details = document.createElement("details");
       const summary = document.createElement("summary");
       details.className = "reader-faq";
-      details.open = !matchMedia("(max-width: 767px)").matches || location.hash === "#" + encodeURIComponent(header.id);
+      const check = header.closest(".campaign-reader-checks section:first-child");
+      details.open = !!(check && check.querySelectorAll("details").length < 2) || !matchMedia("(max-width: 767px)").matches || location.hash === "#" + encodeURIComponent(header.id);
       details.id = header.id;
       summary.append(...header.childNodes);
       header.replaceWith(details);
@@ -109,6 +118,7 @@ import "../../styles/mobile-reader.css";
         buttons[0].click();
       });
       update();
+      themeGuide(section.closest<HTMLElement>(".article-shell")!);
     }
   }
 </script>

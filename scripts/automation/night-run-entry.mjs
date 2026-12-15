@@ -11,13 +11,15 @@ import { runNpmSync, processFailureDetail } from "./npm-process.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ENVIRONMENT_FILE = path.join(ROOT, "config", "night-environment.json");
-const LATEST_ENTRY_FILE = path.join(ROOT, "logs", "night", "latest-entry.json");
+const LATEST_ENTRY_FILE = path.join(ROOT, "logs", "night", process.env.SUMALABO_SLOT === "mobile" ? "latest-entry.mobile.json" : "latest-entry.json");
 
 function run(command, args) {
   return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", windowsHide: true });
 }
 
+let validationOnly = false;
 function writeLatestEntry(value) {
+  if (validationOnly || value.reason === 'scheduled_acceptance' || value.reason === 'invalid_or_expired_acceptance_request') return;
   mkdirSync(path.dirname(LATEST_ENTRY_FILE), { recursive: true });
   const temporary = `${LATEST_ENTRY_FILE}.${process.pid}.tmp`;
   writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, "utf8");
@@ -76,7 +78,22 @@ async function main() {
   const runId = runIdFor(started);
   process.env.SUMALABO_NIGHT_RUN_ID = runId;
   process.env.SUMALABO_NIGHT_RUN_STARTED_AT = startedAt;
-  writeLatestEntry({ runId, startedAt, status: "entry_started" });
+  // A repeated trigger must not replace a completed slot's watchdog evidence.
+  const slot = process.env.SUMALABO_SLOT === "mobile" ? "mobile" : "morning";
+  const folder = path.dirname(LATEST_ENTRY_FILE);
+  const acceptance = path.join(folder, slot === "mobile" ? "mobile-acceptance.request.json" : "scheduled-acceptance.request.json");
+  validationOnly = existsSync(acceptance);
+  if (validationOnly) process.env.SUMALABO_VALIDATION_ONLY = "1";
+  if (!validationOnly) {
+    const day = new Date(started.getTime()+9*3600000).toISOString().slice(0,10);
+    const key = day + (slot === "mobile" ? ".mobile" : "");
+    const claim = path.join(folder, key + ".claimed");
+    mkdirSync(folder,{recursive:true});
+    if (existsSync(path.join(folder, key + ".completion.json"))) { process.exitCode=20; return; }
+    try { writeFileSync(claim, runId, {flag:"wx"}); }
+    catch (e) { if (e.code !== "EEXIST") throw e; process.exitCode=20; return; }
+    writeLatestEntry({ runId, startedAt, status: "entry_started" });
+  }
 
   try { JSON.parse(readFileSync(ENVIRONMENT_FILE, "utf8").replace(/^\uFEFF/u, "")); }
   catch (error) { fail(runId, startedAt, "runner_environment_definition_invalid", error.message); }

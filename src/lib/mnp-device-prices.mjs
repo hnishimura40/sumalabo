@@ -117,6 +117,8 @@ export function reconcilePrices(previous, input, { now = new Date().toISOString(
       return { ...old, status: "ended", checkedAt };
     }
     if (!values || !Object.hasOwn(values, "real")) return hold("一括・実質価格の照合が不足しています");
+    if (['id','carrier','model','storage'].some(key=>Object.hasOwn(values,key) && values[key]!==old[key]))
+      return hold('機種・容量・会社が掲載行と一致しません');
     const candidate = {
       ...old, status: "verified", checkedAt,
       ...Object.fromEntries(

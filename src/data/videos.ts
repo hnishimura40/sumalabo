@@ -8,7 +8,9 @@
 //   blurb       … ひとこと（棚の札に出す。全角30字前後まで）
 //   thumbnail   … 16:9 のサムネイル（幅640px程度のWebP。棚と記事の両方で使う）
 //   poster      … 任意。記事の埋め込みで高精細画面向けに使う大きいサムネイル（幅1280px）
-//   publishedAt … YouTubeでの公開日（YYYY-MM-DD）
+//   publishedAt … YouTubeでの公開日時（時差を含むISO 8601）
+//   durationSeconds … 動画の長さ（秒）
+//   inlinePlayer … 本文に直接プレーヤーを置く場合だけ true。記事冒頭への重複配置を防ぐ。
 //   hasAdLinks  … 動画の説明欄などに広告リンクを含む回は true
 //   articles    … この動画を記事の中に埋め込む記事のslug（無ければ省略）
 //
@@ -26,6 +28,8 @@ export type SumalaboVideo = {
   thumbnail: string;
   poster?: string;
   publishedAt: string;
+  durationSeconds?: number;
+  inlinePlayer?: boolean;
   hasAdLinks?: boolean;
   articles?: string[];
 };
@@ -43,8 +47,22 @@ export const sumalaboChannel = {
 };
 
 const videoList: VideoEntry[] = [
-  { id: "spacefast", youtubeId: "_DVgFD1jxE0", title: "AIで作ったサイトを無料で公開してみた", blurb: "Spacefastに頼んで28秒。無料プランでネットに出すまでを実測。", thumbnail: "/images/videos/spacefast-thumb-640.webp", poster: "/images/partners/spacefast-video-poster.webp", publishedAt: "2026-12-09", hasAdLinks: true, articles: ["202611-automattic-spacefast-chatgpt-claude", "202611-spacefast-cli-hands-on"] },
-  { id: "nengajo", title: "AIに年賀状を頼んだら、文字はちゃんと書けた？", upcoming: true },
+  {
+    id: "spacefast", youtubeId: "_DVgFD1jxE0",
+    title: "AIで作ったサイトをSpacefastで無料公開してみた",
+    blurb: "AIに頼んでからパン屋の見本サイトが開くまで28秒。1行の修正と、元に戻す作業にかかった時間も測りました。",
+    thumbnail: "/images/videos/spacefast-thumb-640.webp", poster: "/images/partners/spacefast-video-poster.webp",
+    publishedAt: "2026-12-09T21:00:03+09:00", durationSeconds: 390, hasAdLinks: true,
+    articles: ["202611-spacefast-cli-hands-on", "202611-automattic-spacefast-chatgpt-claude"],
+  },
+  {
+    id: "nengajo", youtubeId: "krPjpqhkkBA",
+    title: "AIに年賀状を頼んだら、文字はちゃんと書けた？",
+    blurb: "Nano Banana 3、ChatGPT、Nano Banana 2で同じ年賀状を作り、文字の色やひつじの向きを直した結果を比べました。",
+    thumbnail: "/images/thumbnails/202612-nano-banana-3-new-year-card-comparison.webp",
+    publishedAt: "2026-12-10T21:17:40+09:00", durationSeconds: 230, inlinePlayer: true,
+    articles: ["202612-nano-banana-3-new-year-card-comparison"],
+  },
 ];
 
 const buildTime = Date.now();
@@ -72,6 +90,15 @@ export function youtubeWatchUrl(video: SumalaboVideo): string {
   return `https://www.youtube.com/watch?v=${video.youtubeId}`;
 }
 
-export function youtubeEmbedUrl(video: SumalaboVideo): string {
-  return `https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&playsinline=1`;
+export function youtubeEmbedUrl(video: SumalaboVideo, autoplay = false): string {
+  return `https://www.youtube-nocookie.com/embed/${video.youtubeId}?${autoplay ? "autoplay=1&" : ""}playsinline=1`;
+}
+
+export function videoPath(video: SumalaboVideo): string {
+  return `/videos/${video.id}/`;
+}
+
+export function durationLabel(video: SumalaboVideo): string {
+  const s = video.durationSeconds;
+  return s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
 }

@@ -50,3 +50,14 @@
 5. Google Play「マイナアプリ（旧マイナポータルアプリ）」 https://play.google.com/store/apps/details?id=jp.go.cas.mpa&hl=ja
 6. App Store「マイナアプリ（旧マイナポータルアプリ）」 https://apps.apple.com/jp/app/id1476359069
 7. ITmedia Mobile「『マイナポータルアプリ』が『マイナアプリ』へ刷新されて何が変わった？」 https://www.itmedia.co.jp/mobile/articles/2609/20/news024.html
+
+## 2026年12月14日の再確認
+
+2026年8月25日、旧マイナポータルアプリにデジタル認証アプリの機能が統合されました。
+
+2026年12月14日にデジタル庁の案内を確認しました。
+
+- [マイナアプリの提供開始と旧アプリの統合](https://services.digital.go.jp/mynaapp/news/20260825-01)
+- [旧マイナポータルアプリからの更新と画面ロック](https://services.digital.go.jp/mynaapp/)
+- [初回の利用登録と本人確認の手順](https://services.digital.go.jp/mynaapp/register/)
+- [対応OSとスマホのマイナンバーカードの利用条件](https://services.digital.go.jp/mynaapp/system-requirements/)

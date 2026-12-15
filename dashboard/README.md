@@ -46,9 +46,11 @@ npm run fetch-data   # public/data/dashboard-latest.json を生成 (gitignore済
 
 ### すまラボのGoogle登録状況
 
-既存の Windows タスク `MediaCommandCenterDailyUpdate`（毎朝 06:30 JST）のデータ取得に組み込みます。Google Search Console の URL Inspection API を既存の閲覧用サービスアカウントで使います。対象の41 URLは `scripts/search-index-coverage.mjs` に記載しています。
+既存の Windows タスク `MediaCommandCenterDailyUpdate`（毎朝 06:30 JST）のデータ取得に組み込みます。Google Search Console の URL Inspection API を既存の閲覧用サービスアカウントで使います。対象の49 URLは `scripts/search-index-coverage.mjs` に記載しています。
 
 JSTの月曜日を週の始まりとし、全件の判定を取得できた週は集計結果を再利用します。取得できないURLがある場合は次の日次実行で再確認します。対象の集合が同じで、連続する2週間の全件を取得できた場合に前週比を表示します。画面には集計値・未取得件数・確認日時を出し、URL単位の結果は配備データに含めません。
+
+改善対象12記事は毎日、Search Consoleの確定データを太平洋時間の3日前まで取得し、連続する28日間を比較します。画面にはページ別の合計と表示された記事数だけを出します。記事別のクリック、表示、表示日数はローカルの「~/.sumalabo/state/search-guide-performance.json」に保存します。取得失敗時は当日の比較欄を表示せず、ローカルの前回成功分は保持します。改稿前後の固定期間比較とは異なる移動集計です。
 
 前週値は実行ユーザーの `~/.sumalabo/state/google-index-coverage.json` に保存します。ローカル検証で保存先を分ける場合は `SUMALABO_INDEX_STATE_PATH` で指定できます。
 
