@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12",
+  "checkedAt": "2026-12-15",
   "benchmark": "Artificial Analysis Intelligence Index",
   "version": "5.0.2",
   "dateMeaning": "Source check date, not a shared model evaluation date",
@@ -30,7 +30,7 @@
       "score": 64,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-      "access": "対象の有料Work・Codexへ順次提供。ここでの点数・推論設定・文脈長はAPI評価のもの。通常Chatや無料枠は別。"
+      "access": "対象の有料プランでは統合後のChatGPT、別タブのWork、Codexで選択可能。点数・推論設定・文脈長はAPI評価のもので、無料枠の得点ではありません。"
     },
     {
       "serviceId": "chatgpt",
@@ -48,7 +48,7 @@
       "score": 57,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/gpt-6-2-sol",
-      "access": "Work・Codexの対象有料プランへ提供されるモデルの外部評価。通常Chat向けは会話用の調整版で、ここに掲載したMax設定・1M文脈・点数をそのままChatへ当てはめない。無料枠の点数ではない。"
+      "access": "Work・Codexの対象有料プランへ提供されるモデルの外部評価。ChatとWorkが別タブの場合、Chat向けは会話用の調整版で、ここに掲載したMax設定・1M文脈・点数をそのままChatへ当てはめない。無料枠の点数ではない。"
     },
     {
       "serviceId": "claude",

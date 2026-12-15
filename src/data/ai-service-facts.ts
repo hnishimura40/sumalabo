@@ -1,6 +1,6 @@
 // Primary-source checks: 2026-11-15. App plans are distinct from API billing.
 // Country describes the provider's corporate location, not inference/data residency.
-import { chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
+import { chatgptSharedUsage, chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
 export type ServiceFact = {
   country: string;
   countryNote: string;
@@ -40,7 +40,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
   'chatgpt-work': {
     country: '米国', countryNote: openaiNote,
     price: 'ChatGPT内の機能。Free $0、Go参考$8/月（米国）、Plus $20/月、Pro $100・$200・$500/月。Codexと枠を共有。追加クレジットとAPIの請求は別枠。税・現地通貨は購入画面。' + openaiCreditNote,
-    japan: 'ChatGPT対応国に日本。Workの利用面・機能・段階提供はプラン別。Free/Goの制限付き提供と、有料の拡大枠を区別。', japanStatus: 'conditional',
+    japan: 'ChatGPT対応国に日本。ProからChatとWorkを順次統合。統合後は同じ会話で資料を作成できます。Free/Goの制限付き提供と、有料の拡大枠を区別。', japanStatus: 'conditional',
     sources: [openaiCountry, openaiJapan, openaiPlans, openaiApiCredits, openaiBusinessLimits, s('GPT-5.6系の提供終了予定', chatgptModelReleaseNotesUrl), s('WorkとCodexの料金共有', 'https://learn.chatgpt.com/docs/pricing'), s('WorkとCodexの提供条件', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex')],
   },
   'perplexity-computer': {
@@ -57,9 +57,9 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   chatgpt: {
     country: '米国', countryNote: openaiNote,
-    price: 'Free $0、Go参考$8/月（米国）、Plus $20/月、Pro $100・$200・$500/月。Pro200の新規受付は再開済み。Pro500はUltrafast対象。Pro200もCodexのGPT-6.2 SolのみUltrafast対象（段階提供・利用量の倍率あり）。APIは別枠。税・現地通貨は購入画面。' + openaiCreditNote + ' ' + chatgptAstraApiNote,
-    japan: '日本は公式対応国。通常Chatでは対象の有料プランに会話向けGPT-6.2 Solを提供。Pro推論はGPT-6 Pro。' + chatgptAstraWorkNote + ' ' + chatgptLunaNote + ' Spaceは2026/11/20から18歳以上のPlusへ世界順次展開。共有ページはSpace対応のPlus・Pro等と閲覧権限が必要で、Freeは開けず、一般公開リンクもない。個別のモデル・新機能はプランと段階提供による。', japanStatus: 'available',
-    sources: [openaiCountry, openaiJapan, openaiPlans, openaiApiCredits, openaiSpace, openaiBusinessLimits, s('通常Chatのモデル・推論設定', chatgptChatModelsUrl), s('GPT-6.3 Astraの提供開始', chatgptAstraUrl), s('GPT-6.3 AstraのAPI仕様と単価', chatgptAstraApiUrl), s('GPT-5.6系の提供終了予定', chatgptModelReleaseNotesUrl), s('日本向け料金・機能表', chatgptJapanPricingUrl), s('Work・Codexの現行モデルとUltrafast', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'), s('Plus月払い・API別課金', 'https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus'), s('Go参考価格・世界展開', 'https://openai.com/index/introducing-chatgpt-go/')],
+    price: 'Free $0、Go参考$8/月（米国）、Plus $20/月、Pro $100・$200・$500/月。Pro200の新規受付は再開済み。Pro500はUltrafast対象。Pro 200のUltrafastは統合後のGPT-6.2 Sol Work、または別タブのWorkやCodexのGPT-6.2 Solが対象。APIは別枠。税・現地通貨は購入画面。' + openaiCreditNote + ' ' + chatgptAstraApiNote,
+    japan: '日本は公式対応国。' + chatgptAstraWorkNote + ' ' + chatgptSharedUsage + ' ' + chatgptLunaNote + ' Spaceは2026/11/20から18歳以上のPlusへ世界順次展開。共有ページはSpace対応のPlus・Pro等と閲覧権限が必要で、Freeは開けず、一般公開リンクもない。個別のモデル・新機能はプランと段階提供による。', japanStatus: 'available',
+    sources: [openaiCountry, openaiJapan, openaiPlans, openaiApiCredits, openaiSpace, openaiBusinessLimits, s('統合前後のモデル・推論設定', chatgptChatModelsUrl), s('ChatとWorkの統合・対象プラン', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'), s('Proの利用枠とUltrafast', 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers'), s('GPT-6.3 Astraの提供開始', chatgptAstraUrl), s('GPT-6.3 AstraのAPI仕様と単価', chatgptAstraApiUrl), s('GPT-5.6系の提供終了予定', chatgptModelReleaseNotesUrl), s('日本向け料金・機能表', chatgptJapanPricingUrl), s('Work・Codexの現行モデルとUltrafast', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex'), s('Plus月払い・API別課金', 'https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus'), s('Go参考価格・世界展開', 'https://openai.com/index/introducing-chatgpt-go/')],
   },
   gemini: {
     country: '米国', countryNote: googleNote,
@@ -93,7 +93,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   dots: {
     country: '米国', countryNote: openaiNote,
-    price: '個人のPlus（月$20の公式米ドル表示例）・Proに含まれます。DotsからWorkやCodexに任せた作業は各利用枠を消費します。Business Standard・Premiumは席種やワークスペースの条件があります。' + ' ' + chatgptDotsModelNote + ' ' + chatgptDotsEmailNote,
+    price: '個人のPlus（月$20の公式米ドル表示例）・Proに含まれます。DotsからWorkやCodexに任せた作業も契約の利用枠を使います。Business Standard・Premiumは席種やワークスペースの条件があります。' + ' ' + chatgptDotsModelNote + ' ' + chatgptDotsEmailNote,
     japan: '日本などChatGPTの対応地域の18歳以上が対象。Plusは順次提供。EEA・英国・スイスにも拡大。Enterprise等の組織利用はワークスペース資格や管理者設定を確認。', japanStatus: 'conditional',
     sources: [openaiCountry, openaiJapan, openaiPlans, s('Dotsの年齢・対象プラン・組織条件', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'), s('Plusと提供地域の拡大', 'https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/'), s('PlusのDotsを支えるモデル', chatgptDotsSystemCardUrl), s('Dotsの専用メールと返信先', chatgptDotsEmailUrl)],
   },
