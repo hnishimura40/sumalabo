@@ -20,6 +20,10 @@
     margin-block-end: 0;
   }
 
+  .article-portrait-copy > .talk .bubble > p:last-child {
+    margin-bottom: 0;
+  }
+
   .article-portrait-rail {
     display: grid;
     gap: 16px;

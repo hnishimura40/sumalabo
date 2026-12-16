@@ -116,7 +116,21 @@ export function initArticlePortraitLayout(article: HTMLElement) {
     for (const parent of [article, ...article.querySelectorAll(".feature-section")]) {
       let hasHeading = false;
       let run: Element[] = [];
+      // A standalone speaker's avatar isn't a second illustration. Keep the
+      // dialogue immediately following a portrait with its text on desktop.
+      let afterPortrait = false;
       for (const element of Array.from(parent.children)) {
+        if (afterPortrait && element.matches(".talk, .character-bubble")
+          && !element.matches(".article-wide-block")
+          && !element.querySelector("table, picture, video, iframe, img:not(.face), .article-wide-block")) {
+          run.push(element);
+          continue;
+        }
+        if (run.at(-1)?.matches(".talk, .character-bubble")) {
+          arrange(run);
+          run = [];
+        }
+        afterPortrait = false;
         const slideSection = splitSlideSection(element, keepWide);
         if (element.matches("h2")) {
           arrange(run);
@@ -127,7 +141,10 @@ export function initArticlePortraitLayout(article: HTMLElement) {
           arrange([...run, element]);
           run = [];
         } else if (isPortrait(element) || slideSection) {
-          if (hasHeading) run.push(element);
+          if (hasHeading) {
+            run.push(element);
+            afterPortrait = true;
+          }
           else if (keepWide && element.matches(".article-slide-section.article-wide-block")) arrange([element]);
         } else if (element.matches(fullWidth) || element.matches("figure, section") || element.querySelector(fullWidth)) {
           arrange(run);
