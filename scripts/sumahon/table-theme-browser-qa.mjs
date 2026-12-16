@@ -174,15 +174,10 @@ function inspectTables({ theme, width }) {
   return { theme, width, tableCount: tables.length, tables: visible, findings };
 }
 
-export async function checkBuiltArticleTables({ slug, root = ROOT }) {
+export async function withBuiltArticlePage({ slug, root = ROOT }, inspect, missingStyles = new Set()) {
   if (typeof slug !== "string" || !/^(?:20\d{4}-[a-z0-9]+|[a-z][a-z0-9]*)(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("invalid_slug");
   const url = `${ORIGIN}/articles/${slug}/`;
   const dist = realpathSync(path.join(root, "dist"));
-  const html = path.join(dist, "articles", slug, "index.html");
-  const articleHtml = readFileSync(html, "utf8").replace(/<!--[\s\S]*?-->|<(pre|code|script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
-  if (!/<table(?=[\s>])/i.test(articleHtml)) return { ok: true, status: "no_tables", url, checks: [] };
-
-  const checks = [];
   // Read-only static preview with ephemeral browser state and no external
   // network, extensions, browser sign-in, or inherited publishing credentials.
   const envKeys = ["PATH", "SystemRoot", "WINDIR", "TEMP", "TMP", "LOCALAPPDATA", "USERPROFILE", "HOME", "DISPLAY", "LANG"];
@@ -196,12 +191,28 @@ export async function checkBuiltArticleTables({ slug, root = ROOT }) {
     env,
     args: ["--disable-background-networking"],
   });
-  const missingStyles = new Set();
   try {
     const context = await browser.newContext({ colorScheme: "light", serviceWorkers: "block" });
     await context.route("**/*", route => serveBuiltFile(route, dist, missingStyles));
     const page = await context.newPage();
     page.setDefaultTimeout(5000);
+    return await inspect(page, url);
+  } finally {
+    await browser.close();
+  }
+}
+
+export async function checkBuiltArticleTables({ slug, root = ROOT }) {
+  if (typeof slug !== "string" || !/^(?:20\d{4}-[a-z0-9]+|[a-z][a-z0-9]*)(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("invalid_slug");
+  const url = `${ORIGIN}/articles/${slug}/`;
+  const dist = realpathSync(path.join(root, "dist"));
+  const html = path.join(dist, "articles", slug, "index.html");
+  const articleHtml = readFileSync(html, "utf8").replace(/<!--[\s\S]*?-->|<(pre|code|script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+  if (!/<table(?=[\s>])/i.test(articleHtml)) return { ok: true, status: "no_tables", url, checks: [] };
+
+  const checks = [];
+  const missingStyles = new Set();
+  await withBuiltArticlePage({ slug, root }, async page => {
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 });
       for (const theme of ["light", "dark"]) {
@@ -246,9 +257,7 @@ export async function checkBuiltArticleTables({ slug, root = ROOT }) {
         checks.push({ width, theme, tables: views.flatMap(view => view.tables), findings });
       }
     }
-  } finally {
-    await browser.close();
-  }
+  }, missingStyles);
   const ok = missingStyles.size === 0 && checks.every(check => check.findings.length === 0);
   return { ok, status: ok ? "passed" : "failed", url, missingStyles: [...missingStyles], checks };
 }

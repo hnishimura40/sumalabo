@@ -38,6 +38,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { findProductNameVariants, FORMAL_PRODUCT_NAMES_PATH, loadFormalProductNames } from "./sumahon/formal-product-names.mjs";
 import { scanRepositoryForSecrets } from "./automation/secret-scan.mjs";
+import { checkSlidePlacement } from "./sumahon/slide-placement.mjs";
 import { scanRenderedArticleHtml } from "./sumahon/rendered-markdown-scan.mjs";
 import {
   validatePlainLanguageArticle,
@@ -723,7 +724,7 @@ function finishAudit(fileCount) {
 }
 
 // ---- main ----
-function main() {
+async function main() {
   const args = parseArgs(process.argv.slice(2));
   const slug = (typeof args.slug === "string" ? args.slug : "").trim();
   const stage = (typeof args.stage === "string" ? args.stage : "full").trim();
@@ -759,6 +760,21 @@ function main() {
   if (stage === "workspace" || stage === "full") {
     const mdx = checkMdxStage(slug, patterns, productNames);
     checkImageStage(slug, mdx);
+    if (mdx) {
+      const file = path.join(CONFIG.articlesDir, slug + ".mdx");
+      try {
+        const plan = readTextOrNull(path.join(CONFIG.draftsDir, slug, "slide_plan.md")) ?? "";
+        const { errors, slides } = await checkSlidePlacement({ body: mdx.body, plan, publicDir: path.join(REPO_ROOT, "public") });
+        const built = path.join(CONFIG.distDir, "articles", slug, "index.html");
+        if (!errors.length && slides.length && existsSync(built)) {
+          const { checkSlidePreview } = await import("./sumahon/slide-browser-qa.mjs");
+          errors.push(...await checkSlidePreview({ root: REPO_ROOT, slug, slides }));
+        }
+        for (const message of errors) report("violation", "slide-placement", file, message);
+      } catch (error) {
+        report("violation", "slide-placement", file, "図の配置を検査できません。 " + error.message);
+      }
+    }
     checkAffiliate(slug, mdx);
     checkDistOgp(slug);
     checkDistRawMarkdown(slug);
@@ -783,4 +799,4 @@ function main() {
   process.exit(0);
 }
 
-main();
+await main();
