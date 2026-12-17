@@ -552,7 +552,7 @@ npm run worktree:remove -- <worktree-path> --dry-run   # 判定だけ見る
 
 ### ルール
 
-1. 通常の縦長図解は `<section class="article-slide-section">` とし、対応する本文のh2の下に置く。PCの1024px以上では左に本文、右に図を表示し、1024px未満では従来の順に縦に並べる。画像の実寸を `width` と `height` に入れる。比較項目と値を行・列で読み取る表を画像に描いた場合だけ、図解のsectionに `article-wide-block` を追加して全幅にする。HTMLの比較表は図解sectionの外に置く。
+1. 通常の縦長図解は `<section class="article-slide-section">` とし、対応する本文のh2の下に置く。PCの1024px以上では左に本文、右に図を表示し、1024px未満では従来の順に縦に並べる。画像の実寸を `width` と `height` に入れる。比較項目と値を行・列で読み取る表を画像に描いた場合だけ、図解のsectionに `article-wide-block` を追加して全幅にする。HTMLの比較表は図解sectionの外に置く。図に続く CharacterBubble は section のすぐ後に置く。幅1024px以上では会話も左の本文に含め、右の図は最大400px。確認用HTMLにも共通の配置と画像拡大の処理を残す。sumalabo:gate の workspace / full は、通常図と比較表の全幅指定、実寸、見出しを検査する。ビルド済みなら1280・1024・1023・390pxで図と会話の位置も検査する。
 2. `alt` 属性は必ず入れる（スクリーンリーダー / 画像が表示されない環境のフォールバック）。
 3. `figcaption` も必ず入れる（画像が表示される環境で何の図かを示す）。
 4. `slide-reading-note` の bullet は **2〜5 個**、各 bullet は **1 行で読める長さ** に抑える。
