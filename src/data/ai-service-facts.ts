@@ -40,7 +40,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
   'chatgpt-work': {
     country: '米国', countryNote: openaiNote,
     price: 'ChatGPT内の機能。Free $0、Go参考$8/月（米国）、Plus $20/月、Pro $100・$200・$500/月。Codexと枠を共有。追加クレジットとAPIの請求は別枠。税・現地通貨は購入画面。' + openaiCreditNote,
-    japan: 'ChatGPT対応国に日本。ProからChatとWorkを順次統合。統合後は同じ会話で資料を作成できます。Free/Goの制限付き提供と、有料の拡大枠を区別。', japanStatus: 'conditional',
+    japan: 'ChatGPT対応国に日本。Proと対象のセルフサービス契約のBusinessでChatとWorkが統合され、Plusにも順次提供中。統合後は同じ会話で資料を作成できます。Free/Goの制限付き提供と、有料の拡大枠を区別。', japanStatus: 'conditional',
     sources: [openaiCountry, openaiJapan, openaiPlans, openaiApiCredits, openaiBusinessLimits, s('GPT-5.6系の提供終了予定', chatgptModelReleaseNotesUrl), s('WorkとCodexの料金共有', 'https://learn.chatgpt.com/docs/pricing'), s('WorkとCodexの提供条件', 'https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex')],
   },
   'perplexity-computer': {
@@ -106,7 +106,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
   duet: {
     country: '米国', countryNote: claudeNote,
     price: '個人の対象プランに含まれる。Pro $20/月または年$200、Max $100/月、Ultra $200/月（税別・公式米ドル表示）。Claudeと枠を共有。',
-    japan: claudeDuetAccess + ' Teamは12月17日から順次有効化予定で、管理者は事前に有効化するか無効のままにできます。Enterpriseは申請制の非公開ベータ。', japanStatus: 'available',
+    japan: claudeDuetAccess + ' 対象のTeamでは12月17日が自動有効化の予定日です。管理者が無効にした組織などは対象外です。Enterpriseは申請制の非公開ベータ。', japanStatus: 'available',
     sources: [claudeCountry, claudePlans, s('Duetの正式提供', claudeDuetReleaseUrl), s('Duetの対象契約・日本・利用枠', claudeDuetUrl)],
   },
   codex: {

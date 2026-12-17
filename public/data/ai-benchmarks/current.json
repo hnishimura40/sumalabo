@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15",
+  "checkedAt": "2026-12-16",
   "benchmark": "Artificial Analysis Intelligence Index",
   "version": "5.0.2",
   "dateMeaning": "Source check date, not a shared model evaluation date",
@@ -22,6 +22,15 @@
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/gemini-4-carbon",
       "access": "GeminiアプリではAI Ultraのモデル。無料プランの点数ではない。"
+    },
+    {
+      "serviceId": "gemini",
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Xhigh",
+      "score": 54,
+      "context": "1M",
+      "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+      "access": "日本のGeminiアプリではAI Plus以上に掲載。Xhigh・1M文脈での外部評価で、無料版の自動選択やアプリの利用枠を表す数値ではありません。"
     },
     {
       "serviceId": "chatgpt",

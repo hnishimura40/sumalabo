@@ -85,7 +85,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    research:yes('Plus以上：Deep Researchの枠を拡大',chat),
    image:yes('Plus以上：画像生成の利用枠を拡大',chat),
    voice:yes('Go・Plus以上：音声会話の枠を拡大',chat),
-   automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。専用メールはPro・Businessに順次提供',chatgptDotsEmailUrl),
+   automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。専用メールはPro・Businessに加えPlusにも順次提供',chatgptDotsEmailUrl),
   },
   claude:{...capabilityFacts.claude,
    files:yes('Pro以上：使用量を拡大。Sheets・Whiteboardsも利用可（ベータ）',claude),
