@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import StapleGuideCard from "../../components/StapleGuideCard.astro";
+import ReaderPush from "../../components/ReaderPush.astro";
 import CategoryNav from "../../components/CategoryNav.astro";
 import { isListableArticle, sortArticles } from "../../lib/articles";
 import { categories, getCategoryByName } from "../../lib/categories";
@@ -29,6 +30,8 @@ for (const a of articles) countByCategory.set(a.data.category, (countByCategory.
         スマホ・AI・ガジェットの話を、専門用語をかみくだいて整理した記事一覧です。
       </p>
     </header>
+
+    <ReaderPush />
 
     <section class="article-types" aria-label="記事タイプ">
       <div>

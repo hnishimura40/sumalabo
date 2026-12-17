@@ -1,5 +1,6 @@
 ---
 import "../styles/homepage.css";
+import ReaderPush from "../components/ReaderPush.astro";
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
@@ -203,7 +204,7 @@ const homeCategories = [
     </nav>
 
     {/* ===== 新着記事グリッド ===== */}
-    <section class="section-block">
+    <section class="section-block" id="reader-notifications">
       <div class="section-heading section-heading--with-action">
         <div>
           <h2>新着記事</h2>
@@ -211,6 +212,7 @@ const homeCategories = [
         </div>
         <a class="section-action" href="/articles/">記事一覧を見る</a>
       </div>
+      <ReaderPush />
       <div class="article-list">
         <ArticleReadingFlow enabled>
           {rest.map(({ data }) => (
