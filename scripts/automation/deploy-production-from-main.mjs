@@ -45,6 +45,7 @@
 //   - 設定 hint だけは表示する (存在チェック true/false のみ)。
 //   - Deploy Hook は使わない (P1 で廃止。wrangler が正規経路)。
 
+import { canNotify } from "./reader-notify.mjs";
 import { assertRenewalDist } from "./renewal-release-gate.mjs";
 import { spawnSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -524,6 +525,11 @@ async function main() {
     return;
   }
   assertRenewalDist(join(ROOT, "dist"));
+  // Capture the actual public list before replacing it. Never assume a failed read means an empty site.
+  const before = args.dryRun || args.skipWrangler || args.noVerify || args.skipPostVerify || args.verifyUrl
+    ? null
+    : await httpGetJson("https://sumalabo.com/reader-feed.json?before=" + Date.now(), { timeoutMs: 8000 })
+        .catch(() => null);
   if (!stepWranglerDeploy(result, args.dryRun, args.skipWrangler)) {
     finalize(result, args, 1);
     return;
@@ -567,6 +573,12 @@ async function main() {
   // production HTTP/strict verification and never changes the deploy outcome.
   if (!args.dryRun && !args.skipWrangler && result.errorReason === null) {
     stepSearchNotify(result, args.slug);
+  }
+  if (canNotify(args, result)) {
+    result.steps.readerNotify = stepReaderNotify(before);
+    if (result.steps.readerNotify.status !== "ok") {
+      console.warn("[reader] 新着通知を完了できませんでした。公開結果には影響しません。", result.steps.readerNotify);
+    }
   }
 
   result.ok = result.errorReason === null;
@@ -662,6 +674,19 @@ async function stepPostPublishVerify(result, args) {
   if (r.status !== 0) {
     result.errorReason = "post_publish_verify_hard_fail";
   }
+}
+
+function stepReaderNotify(before) {
+  if (before?.status !== 200 || !before.json?.articles?.length) {
+    return { status: "skipped", reason: "no_previous_reader_feed" };
+  }
+  const run = spawnSync(process.execPath, [join(ROOT, "scripts", "automation", "reader-notify.mjs")], {
+    cwd: ROOT, encoding: "utf8", input: JSON.stringify(before.json), timeout: 120000, windowsHide: true,
+  });
+  if (run.status === 0) {
+    try { return JSON.parse(run.stdout); } catch { /* report a warning */ }
+  }
+  return { status: "warning", reason: run.error?.code === "ETIMEDOUT" ? "timeout" : "reader_notify_failed" };
 }
 
 function stepSearchNotify(result, slug) {
