@@ -1,30 +1,49 @@
 
 import Summary30 from "../../src/components/article/Summary30.astro";
 import Callout from "../../src/components/article/Callout.astro";
-import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
 import CharacterDialogue from "../../src/components/characters/CharacterDialogue.astro";
 import MobileCarrierCTA from "../../src/components/article/MobileCarrierCTA.astro";
-import ComparisonTable from "../../src/components/article/ComparisonTable.astro";
+import GuideIcon from "../../src/components/article/GuideIcon.astro";
+import MobileSimPlanComparison from "../../src/components/article/MobileSimPlanComparison.astro";
 
 <div class="editorial-opening">
 <div>
-  <h2>契約方法から特典を探す</h2>
-  <p>携帯キャンペーンとは、回線の契約や乗り換えなど、決められた条件を満たすとポイントや料金割引を受けられる仕組みです。</p>
-  <p data-reader-scope="relevant">今の料金が気になる人や、毎月の容量が余る人は、早見表で申し込める特典を見て、候補の月額も比べてみてください。</p>
-  <p data-reader-scope="unaffected">今の料金・容量・つながり方に満足している人は、特典のために急いで乗り換える必要はありません。</p>
+  <h2>今のスマホを使い続けるなら、<br />回線の支払いを比べる</h2>
+  <p>今のスマホを使い続ける場合は、SIMだけを契約して携帯会社を替えられます。携帯キャンペーンとは、契約方法などの条件を満たすとポイントや料金割引を受けられる仕組みです。MNPとは、現在の電話番号を変えずに携帯会社を乗り換える仕組みです。</p>
+  <p data-reader-scope="relevant">毎月のデータ使用量から、9社の通常料金・契約時の費用・サポートを比べられます。料金割引が終わる月と、その後の支払いも確認しましょう。</p>
+  <p data-reader-scope="unaffected">回線と一緒にスマホを買う人は、<a href="/articles/mnp-smartphone-price-comparison/">乗り換え時のスマホ価格比較</a>で、一括購入と返却時の負担額を確認できます。</p>
 </div>
-<Summary30 title="早見表で見るところ">
+<Summary30 title="申し込む前に比べること">
   <ul>
-    <li data-summary-point="answer"><strong>契約方法</strong>　MNP（電話番号を変えずに携帯会社を乗り換える手続き）・新しい番号・再契約から選びます。</li>
-    <li data-summary-point="subject"><strong>期限と手続き</strong>　申込期限と、開通やエントリーがいつまでに必要かを確認します。</li>
-    <li data-summary-point="audience"><strong>受け取り方</strong>　PayPayポイント（PayPayの支払いなどに使う特典）は、受取手続きや利用条件を見ておきましょう。</li>
-    <li data-summary-point="context"><strong>確認日</strong>　特典は各項目の公式確認日に、通常料金は8月4日時点に基づきます。</li>
+    <li data-summary-point="answer"><GuideIcon icon="coins" /><strong>毎月の支払い</strong>直近3カ月の使用量を見て、<a href="#plan-diagnosis">必要な容量と通常料金</a>を確認します。</li>
+    <li data-summary-point="subject"><GuideIcon icon="wallet" /><strong>契約時の費用</strong>事務手数料、SIM発行料、店舗での有料サポートを確認します。</li>
+    <li data-summary-point="audience"><GuideIcon icon="phone" /><strong>今のスマホ</strong>乗り換え先の対応端末と、店舗で相談できる範囲を確認します。</li>
+    <li data-summary-point="context"><GuideIcon icon="gift" /><strong>特典の条件</strong><a href="#mobile-campaigns">キャンペーン早見表</a>で、MNP・新しい番号・再契約から選べます。PayPayポイント（PayPayの支払いなどに使える特典）は受け取り方も確認します。</li>
   </ul>
 </Summary30>
 </div>
 
+<MobileSimPlanComparison />
+
+## 料金割引が終わった後の支払いも見る
+
+上の通常料金が、期間限定の値引きが終わった後の目安です。
+
+<div class="bill-example">
+  <strong><GuideIcon icon="phone" /> 例　通常月額1,600円の回線</strong>
+  <dl>
+    <div><dt><GuideIcon icon="calendar" />最初の3カ月</dt><dd>月<strong>800</strong>円</dd></div>
+    <div><dt><GuideIcon icon="calendar" />4カ月目から</dt><dd>月<strong>1,600</strong>円</dd></div>
+    <div><dt><GuideIcon icon="coins" />1年目の回線料金</dt><dd>合計<strong>16,800</strong>円</dd></div>
+  </dl>
+</div>
+
+初期費用や有料オプションは別に足してください。
+
+家族・固定回線・カードの割引は、条件を満たす間の月額を各社で確認します。ポイント特典は進呈時期、受取手続き、有効期限を確認しましょう。
+
 {/* mobile-campaigns:start */}
-<section class="mobile-campaigns" aria-labelledby="mobile-campaigns" data-campaign-version="93577add7de06773936f0ba1">
+<section class="mobile-campaigns" aria-labelledby="mobile-campaigns" data-campaign-version="bbfe2dec28366f6447f8def5">
 <div class="guide-lead">
 <span>すまラボ　｜　乗り換えガイド</span>
 <h2 id="mobile-campaigns">携帯キャンペーンの早見表</h2>
@@ -1049,7 +1068,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <div><dt>申込経路・エントリー</dt><dd>オンラインは先に公式ページでエントリーし、同じ楽天IDで楽天モバイルオンラインか公式楽天市場店で時計を買います。楽天モバイルショップでの購入はエントリー不要です。</dd></div>
 <div><dt>受取時期・方法</dt><dd>購入と申し込みの確認月から4、5、6カ月後の各月末ごろに、300、1,500、1,500ポイントの順で付与。各回とも付与日を含めて6カ月間有効です。</dd></div>
 <div><dt>申込期限</dt><dd>終了日未定。通常品のSeries 9、Series 10、SE 2（2024年発売）、Ultra 2（2024年発売）は2026年12月18日9:59に対象から外れました。</dd></div>
-<div><dt>月額料金</dt><dd>電話番号シェアサービスは月550円。別に回線料金がかかり、楽天最強プランの基本料は割引前で月3GBまで1,078円です。</dd></div>
+<div><dt>月額料金</dt><dd>電話番号シェアサービスは月550円。別に回線料金がかかり、楽天モバイルの通常プランの基本料は割引前で月3GBまで1,078円です。</dd></div>
 <div><dt>手数料</dt><dd>楽天回線をすでに利用している場合で比較しています。端末代金は別で、回線を新たに契約する場合の手数料は含めていません。</dd></div>
 <div><dt>注意点</dt><dd>月550円で6カ月使うと3,300円。ポイントは後から届くため、時計の購入代金から引いていません。</dd></div>
 </dl>
@@ -1514,8 +1533,6 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
   ]}
 />
 
-[回線と一緒にスマホを買う人向けの端末価格比較](/articles/mnp-smartphone-price-comparison/)では、一括価格と返却時の負担額を確認できます。
-
 ## 料金を見直す前に、請求額と使用量を確認しよう
 
 スマホの通信費に、毎月いくら払っていますか。
@@ -1525,16 +1542,14 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <p id="campaign-spending-note">総務省統計局の家計消費状況調査による、2025年のスマートフォン・携帯電話などの通信・通話使用料（1世帯あたり月平均）です。</p>
 
 <dl class="campaign-spending" aria-labelledby="campaign-spending-note">
-  <div><dt>全世帯</dt><dd>9,129円</dd></div>
-  <div><dt>二人以上</dt><dd>11,464円</dd></div>
-  <div><dt>単身</dt><dd>5,383円</dd></div>
+  <div><dt><GuideIcon icon="house" />全世帯</dt><dd>9,129円</dd></div>
+  <div><dt><GuideIcon icon="family" />二人以上</dt><dd>11,464円</dd></div>
+  <div><dt><GuideIcon icon="person" />単身</dt><dd>5,383円</dd></div>
 </dl>
 
 端末代や自宅のインターネット代は別なので、まずは自分の請求書にある「回線料金」を見比べてみてください。
 
-この記事では、データ量・重視すること・現在の契約先という3問から、候補を絞ります。最安ランキングではなく、**自分に合う料金の決まり方を見つけるための診断**です。
-
-平均額は目安であって、「9,129円より高ければ必ず払いすぎ」という意味ではありません。家族の回線数、通話オプション、端末補償などで請求は変わります。
+世帯の請求額は、家族の回線数、通話オプション、端末補償などで変わります。
 
 見る順番は次のとおりです。
 
@@ -1542,136 +1557,19 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 2. 直近3カ月のデータ使用量を見る
 3. 通話オプション、補償、動画サービスなどの追加料金を確認する
 
-<Callout kind="facts" title="診断の出発点">
-  <p><strong>いちばん大事なのは契約容量ではなく実使用量です。</strong>30GBプランを契約していても毎月3GBしか使っていないなら、見直し余地があります。反対に、毎月上限ぎりぎりなら、安さだけで容量を減らすと使いにくくなります。</p>
+<Callout kind="facts" title="実際に使ったデータ量を確認">
+  <p>毎月3GBを使う人が30GBプランを契約しているなら、容量を見直せます。利用量が月によって大きく変わる人は、多く使う月の料金と、上限に達したときの速度も確認してください。</p>
 </Callout>
 
-<h2 id="plan-diagnosis">3問診断：自分に合う回線の方向を決める</h2>
+## SIMだけで申し込める窓口
 
-<div class="campaign-diagnosis-grid">
+<MobileCarrierCTA carrier="iijmio" description="利用量に合うギガプランの容量とSIMの発行費用を確認できます。" />
 
-<section>
+<MobileCarrierCTA carrier="uq" description="トクトクプラン2、コミコミプランバリューの申込条件を確認できます。" />
 
-### Q1. 月に使うデータ量は？
+<MobileCarrierCTA carrier="ymobile" description="正規取扱店Yステーションでシンプル3の申込条件を確認できます。" />
 
-- **3GB以下**：自宅や職場のWi-Fiが中心。低容量プランを優先
-- **3〜20GB**：SNS、地図、音楽、時々動画。料金と品質のバランスを優先
-- **20GB以上・無制限**：外でも動画やテザリングをよく使う。大容量の上限と速度制御を確認
-
-</section>
-
-<section>
-
-### Q2. 何をいちばん重視する？
-
-- **料金の安さ**：オンライン手続きや初期設定を自分でできるなら、格安SIMやオンライン専用プラン
-- **通信品質**：昼休みや通勤時間も使うなら、回線の混雑傾向や自分の生活圏でのつながりやすさ
-- **店舗サポート**：対面相談が必要なら、Y!mobileやUQ mobileなど店舗がある候補
-
-</section>
-
-<section>
-
-### Q3. 今はどこと契約している？
-
-- **大手キャリア**：家族割、固定回線とのセット、端末の分割残額を先に確認
-- **サブブランド**：十分安い場合も多い。容量が余っているか、割引終了後の通常料金を見る
-- **格安SIM**：さらに安くするより、速度・通話・サポートの不満を解消できるかで選ぶ
-
-</section>
-
-</div>
-
-<CharacterBubble speaker="himari" mood="curious">私なら、使う量と困っていることから決めればいいの？</CharacterBubble>
-
-<CharacterBubble speaker="labo" mood="point">そう。会社名から選ぶより、条件から候補を減らすほうが失敗しにくいよ。</CharacterBubble>
-
-## 診断結果：タイプ別に候補を2〜3社へ絞る
-
-<div class="campaign-type-grid">
-
-<section>
-
-### 少量・とにかく安くしたい：IIJmio、日本通信
-
-自宅のWi-Fiが中心で、外では連絡や地図を見る程度なら、低容量の料金が細かく用意された回線が合います。
-
-- **IIJmio**：2GBから段階的に選べるため、少量から中量まで容量を合わせやすい
-- **日本通信SIM**：1GB込み290円のプランがあり、使わない月の固定費を抑えやすい
-
-ただし、混雑時間帯の体感や店舗サポートは大手キャリアと同じではありません。設定を自分で進められるかも判断材料です。
-
-<MobileCarrierCTA carrier="iijmio" description="2GB・5GB・10GBなど、実際に使う量に近い通常料金を確認できます。" />
-
-</section>
-
-<section>
-
-### 中量・料金と安心感のバランス：UQ mobile、Y!mobile、ahamo
-
-毎月3〜20GB程度使い、料金だけでなく回線やサポートも重視する人の中心候補です。
-
-- **UQ mobile**：店舗で相談でき、35GBと10分以内の国内通話が含まれるプランがある
-- **Y!mobile**：店舗サポートがあり、5GB・30GB・35GBから選びやすい
-- **ahamo**：40GBまで月3,135円で、5分以内の国内通話が含まれます
-
-UQ mobileとY!mobileは、セット割を使うかどうかで実際の支払額が変わります。この記事の比較表では、腐りにくいように割引前の通常料金を載せています。
-
-<MobileCarrierCTA carrier="uq" description="コミコミプランバリューなど、割引前の料金と含まれる通話サービスを確認できます。" />
-
-<MobileCarrierCTA carrier="ymobile" description="通常料金や申込条件を、正規取扱店Yステーションで確認できます。" />
-
-<MobileCarrierCTA carrier="ahamo" description="40GB・60GB・120GBの段階制料金と、国内通話や海外利用の条件を確認できます。" />
-
-</section>
-
-<section>
-
-### 大容量・無制限を使いたい：楽天モバイル、povo、ahamo
-
-動画、テザリング、外出先での作業が多いなら、単純な月額だけでなく容量上限と買い方を見ます。
-
-- **楽天モバイル**：使ったデータ量に応じて料金が上がり、20GB超は定額。毎月の使用量が変わる人に合いやすい
-- **povo**：必要なデータをトッピングで買う方式。月ごとの差が大きい人や、使う時期を自分で管理できる人向け
-- **ahamo**：40GB・60GB・120GBの段階制。月によって使う量が変わる人は、料金がどの段階になるか確認しましょう
-
-povoは基本料0円ですが、0GB時は最大128kbpsで、180日間以上有料トッピングの購入などがない場合は利用停止・契約解除になることがあります。「ずっと無料で高速通信できる」という意味ではありません。
-
-</section>
-
-<section>
-
-### 店舗サポートを重視：UQ mobile、Y!mobile
-
-初期設定、データ移行、料金相談を対面で進めたいなら、店舗の有無を先に見ます。オンライン専用プランより月額が高く見えても、困った時に相談できることへ価値を感じる人には合理的です。
-
-ただし、店舗で無料対応される範囲は手続きによって異なります。訪問前に、予約の要否とサポート料金を公式サイトで確認してください。
-
-</section>
-
-</div>
-
-<h2 id="campaign-normal-fees">主要7社の通常料金を容量帯で比較</h2>
-
-<p class="lead">以下は<strong>2026年8月4日時点</strong>に各社公式サイトで確認した税込の通常料金です。ahamoの行は<strong>2026年12月1日</strong>の段階制への改定を反映しています。期間限定キャンペーンや家族・固定回線・カードの割引は入れていません。</p>
-
-<ComparisonTable
-  responsive
-  headers={["回線", "少量の代表例", "中量の代表例", "大容量の代表例", "向いている人"]}
-  rows={[
-    ["IIJmio", "2GB 850円", "15GB 1,600円", "35GB 2,400円", "容量を細かく合わせたい"],
-    ["日本通信SIM", "1GB 290円", "20GB 1,390円", "50GB 2,178円", "通話込みでも固定費を抑えたい"],
-    ["Y!mobile", "5GB 3,278円", "30GB 4,378円", "35GB 5,478円", "店舗サポートと割引条件を重視"],
-    ["UQ mobile", "—", "35GB 3,828円", "—", "10分通話込みと店舗を重視"],
-    ["ahamo", "—", "40GBまで 3,135円", "60GBまで 4,125円／120GBまで 5,115円", "国内の短い通話も使う"],
-    ["楽天モバイル", "3GBまで 1,078円", "20GBまで 2,178円", "20GB超 3,278円", "使用量が月ごとに変わる・無制限重視"],
-    ["povo", "3GB/30日 990円", "30GB/月 2,780円", "必要量を都度追加", "使う時期と容量を自分で管理できる"],
-  ]}
-/>
-
-<Callout kind="unc" title="月額だけで決めない">
-  <p>「通常料金が安い順」だけで決めないでください。通話込みか、店舗があるか、昼休みに使いやすいか、固定回線などの割引条件を満たせるかで、実際の満足度は変わります。</p>
-</Callout>
+<MobileCarrierCTA carrier="ahamo" description="40GB・60GB・120GBの段階制と、通話や海外利用の条件を確認できます。" />
 
 <div class="campaign-reader-checks">
 
@@ -1687,9 +1585,9 @@ povoは基本料0円ですが、0GB時は最大128kbpsで、180日間以上有�
 
 回線を解約しても、分割払い中の端末代がなくなるわけではありません。短期解約などで契約解除料が発生する条件も会社ごとに異なるため、マイページと公式の重要事項を確認します。
 
-### 3. 端末の対応バンド
+### 3. 今のスマホに対応しているか
 
-今のスマホをそのまま使う場合は、乗り換え先の動作確認端末一覧を見ます。SIMロックだけでなく、使う周波数帯に対応しているかも重要です。
+設定画面などでスマホの型番を調べ、[各社の対応端末](#campaign-normal-fees)から、SIMカードまたはeSIMで通話・通信・SMSが使えるか確認します。同じ機種名でも購入元によって仕様が異なります。SIMロックの解除が必要な場合は、購入元の案内を確認してください。
 
 ### 4. キャリアメールを残すか
 
@@ -1707,7 +1605,7 @@ povoは基本料0円ですが、0GB時は最大128kbpsで、180日間以上有�
 
 ### 携帯代は月いくらなら安いですか？
 
-回線単体で見るなら、少量利用は月1,000円前後、中量は2,000〜4,000円前後が候補になります。ただし、端末代・補償・通話定額を含むかで請求額は変わります。まず内訳を分けて比べてください。
+使うデータ量で候補が変わります。まず請求書で端末代・補償・通話定額を分け、[同じデータ量で使える通常料金](#plan-diagnosis)と比べてください。
 
 ### 格安SIMにすると電話番号は変わりますか？
 
@@ -1723,11 +1621,13 @@ MNPを使えば、現在の電話番号を引き継げます。新規契約を�
 
 ### 店舗で相談できる安い回線はありますか？
 
-Y!mobileとUQ mobileは店舗があります。ただし、手続き内容やサポート範囲によって費用がかかる場合があるので、来店予約時に確認してください。
+Y!mobile、UQ mobile、楽天モバイルは店舗で申込や契約後の相談ができます。mineoも対応店舗でプラン変更などを受け付けます。来店前に、希望する手続きの料金と予約の要否を確認してください。ahamoはドコモショップで、本人がWebを操作する際の有料サポートを利用できます。
 
 </section>
 
 </div>
+
+<section class="offer-faq">
 
 ## 携帯キャンペーンのよくある質問
 
@@ -1743,20 +1643,22 @@ Y!mobileとUQ mobileは店舗があります。ただし、手続き内容やサ
 
 MNPワンストップを使える組み合わせでは、乗り換え先のオンライン手続きから予約番号なしで進められます。使えない場合は、乗り換え元で予約番号を取得します。[NTTドコモのオンラインMNP手続き](https://www.docomo.ne.jp/support/mnp_subscribe/)
 
-## 端末と回線は別々に選ぶと整理しやすい
+</section>
 
-スマホ本体は「iPhoneかAndroidか」「予算はいくらか」で選び、回線は「データ量・品質・サポート」で選びます。2つを一度に決めようとすると、端末割引と月額料金が混ざって比較しにくくなります。
+<h2 id="mobile-activation">SIMを受け取ってから<wbr />開通するまで</h2>
 
-端末側の判断は、対になる常設ハブの[「iPhoneとAndroid、結局どっちが向いている？」](/articles/iphone-vs-android/)で整理できます。
+1. **切替前の準備** 旧回線で通話や通信ができるうちに、写真・連絡先と再ログインに必要な情報を準備します。
+2. **回線の切替** 新しい携帯会社の案内に沿って、番号を引き継ぐ回線切替を行います。SIMカードは同封の案内どおり装着し、eSIMはWi-Fiが使える場所で追加します。
+3. **接続の確認** Wi-Fiを切ってモバイル通信を試し、通話とSMSも確認します。つながらないときは、乗り換え先の初期設定・問い合わせ窓口を確認してください。
 
-## まとめ：迷ったら3カ月分の使用量から始める
+[eSIMのしくみと使い方](/articles/what-is-esim/)も確認できます。
 
-- 3GB以下ならIIJmio・日本通信SIMなどの低容量を確認
-- 3〜20GBならUQ mobile・Y!mobile・ahamoで料金、通話、店舗を比較
-- 20GB超なら楽天モバイル・povo・ahamoの容量の買い方を比較
-- 大手から乗り換える前に、セット割、端末残額、メール、対応端末を確認
+## まとめ
 
-この記事は更新型です。通常料金表と、冒頭のキャンペーン欄は確認日が異なります。キャンペーンは上の各項目の公式情報の確認日時を見て、申し込み前にも対象・受取条件・期限を確認してください。
+- [データ量から回線を選び](#plan-diagnosis)、通常料金と初期費用を確認する
+- [キャンペーン早見表](#mobile-campaigns)で契約方法を選び、申込期限、適用条件と特典の受け取り方を確認する
+- [乗り換え前の確認](#campaign-switch-checklist)で対応端末や今の契約の残額を調べる
+- スマホも買う場合は、[乗り換え時のスマホ価格比較](/articles/mnp-smartphone-price-comparison/)で端末代を比べる
 
 ## 参考情報
 
@@ -1768,4 +1670,6 @@ MNPワンストップを使える組み合わせでは、乗り換え先のオ�
 - [ahamo「料金プラン」](https://ahamo.com/plan/)
 - [楽天モバイル「料金プラン」](https://network.mobile.rakuten.co.jp/fee/saikyo-plan/)
 - [povo「トッピング一覧」](https://povo.jp/topping-list/)
+- [LINEMO「料金プラン」](https://www.linemo.jp/plan/)
+- [mineo「料金表」](https://mineo.jp/price/)
 - [NTTドコモ「MNPを利用した解約」](https://www.docomo.ne.jp/support/mnp_subscribe/)
