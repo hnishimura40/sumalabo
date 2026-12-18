@@ -1,4 +1,4 @@
-import {claudeDuetUrl,chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,claudeAppleWatchUrl,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
+import {claudeSpeechUrl,claudeBoardUrl,claudeDuetUrl,chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
 
 // Individual accounts in Japan. No trials, API credits, external plugins or student offers.
 // Shared product negatives retain their scope/evidence in ai-featured-guide.ts.
@@ -42,9 +42,9 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    automation:limited('予約タスクは同時3件・1日1回まで。実行時刻は時間帯で指定',chatTasks),
   },
   claude:{...capabilityFacts.claude,
-   files:yes('ファイル作成・Docs・Slides・Artifacts。無料枠内',claude),
+   files:yes('Docs・Slidesのほか、Sheets・Whiteboardsも順次提供。無料のボードは共有不可',claudeBoardUrl),
    research:yes('Web検索。ResearchはPro以上',claude),
-   voice:yes('Apple Watchでも音声会話。watchOS 26以降・対応iPhoneが必要',claudeAppleWatchUrl),
+   voice:yes('音声会話とPCの音声入力（Quick writeベータ）。対面翻訳は×',claudeSpeechUrl),
    automation:no('タスクの委託・予約実行はPro以上',claude),
   },
   grok:{...capabilityFacts.grok,
@@ -88,9 +88,9 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。専用メールはPro・Businessに加えPlusにも順次提供',chatgptDotsEmailUrl),
   },
   claude:{...capabilityFacts.claude,
-   files:yes('Pro以上：使用量を拡大。Sheets・Whiteboardsも利用可（ベータ）',claude),
+   files:yes('Pro以上で利用枠を拡大。表や資料の編集に加えて、複数の作業を委任できる',claude),
    research:yes('Pro以上：Web検索に加えResearch',claude),
-   voice:yes('Apple Watchでも音声会話。契約プランの使用量を消費',claudeAppleWatchUrl),
+   voice:yes('Pro・Max・Ultraはスマホで対面翻訳（ベータ）。音声で資料作成も依頼できる',claudeSpeechUrl),
    automation:yes('Pro以上：Coworkの予約。日本請求のPro・Max・Ultraは別アプリDuetも利用可',claudeDuetUrl),
   },
   grok:{...capabilityFacts.grok,

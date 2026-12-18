@@ -48,8 +48,16 @@ export const geminiCachePricingNote='Googleは2027年1月12日からGemini 4 API
 export const geminiTranscribeApiUrl='https://aistudio.google.com/docs/pricing#gemini-transcribe-1';
 export const geminiTranscribeApiNote='APIに録音用のGemini Transcribe 1とリアルタイム用のGemini Transcribe Live 1が登場。どちらもAPI無料枠があり、有料の公式試算はそれぞれ約$0.0032/分と約$0.0064/分です。';
 export const geminiLiveModelsUrl='https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/';
+export const claudeFilesUrl='https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude';
+export const claudeSheetsUrl='https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets';
+export const claudeBoardUrl='https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards';
+export const claudeArtifactsUrl='https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them';
+export const claudeSpeechUrl='https://claude.com/resources/articles/talk-instead-of-type';
+export const claudeVoiceUrl='https://support.claude.com/en/articles/11101966-use-voice-mode';
+export const claudeQuickWriteUrl='https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop';
+export const claudeTranslationUrl='https://support.claude.com/en/articles/19080023-use-live-translation';
 export const claudeSonnetTransitionUrl='https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list';
-export const claudeSonnetTransitionNote='Sonnet 4.6は12月8日にFree・Pro・Max・UltraのチャットとCoworkの選択肢から外れました。Claude CodeではPro・Max・Ultraのモデル一覧から12月17日に外れると案内されています。後継はSonnet 5.5で、Team・EnterpriseとClaude Platform APIでは4.6の提供が続きます。';
+export const claudeSonnetTransitionNote='Sonnet 4.6は12月8日にFree・Pro・Max・UltraのチャットとCoworkの選択肢から外れました。12月17日にはPro・Max・UltraのClaude Codeでも選べなくなりました。後継はSonnet 5.5で、Team・EnterpriseとClaude Platform APIでは4.6の提供が続きます。';
 export const claudeDuetUrl='https://support.claude.com/en/articles/17631495-get-started-with-claude-duet';
 export const claudeDuetReleaseUrl='https://claude.com/resources/articles/claude-duet-waitlist-lifted';
 export const claudeDuetAccess='日本請求のPro・Max・Ultraで待機リストなし。Teamは組織で有効化が必要。通常のClaudeと利用枠を共有し、バックグラウンドの確認も枠を消費します。';
@@ -102,13 +110,13 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
   automation:limited('無料の予約タスクと、18歳以上のPlus・Pro向けDotsを区別',chatgptDotsUrl),
  },
  claude:{
-  free:yes('Web検索・ファイル作成・Artifactsに無料枠',claudePlans),
-  files:yes('Docs・Slides・Artifacts、Word/Excel/PDF等','https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude'),
+  free:yes('Web検索・ファイル作成に加え、Sheets・Whiteboardsも無料枠へ順次提供',claudePlans),
+  files:yes('Artifactsで文書・スライド・表・ホワイトボードを編集',claudeArtifactsUrl),
   research:yes('Web検索。ResearchはPro以上',claudePlans),
   image:no('写真・イラスト生成なし。SVGの図解は作れる',claudeImages),
   video:no('生成映像なし。Motionはコードのアニメ・法人向け',claudeMotion),
   music:no('専用の楽曲生成なし。歌詞や作曲コードは別',claudePlans),
-  voice:yes('音声モードはApple Watchにも対応。プランの使用量上限あり',claudeAppleWatchUrl),
+  voice:yes('日本語で音声会話。スマホの対面翻訳はPro・Max・Ultraのベータ版',claudeSpeechUrl),
   automation:yes('Coworkの予約実行と別アプリDuet。日本の対象有料契約',claudeDuetUrl),
  },
  grok:{
@@ -146,7 +154,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
 export const serviceModelRows=[
  {id:'gemini',name:'Gemini',models:'無料：Auto／AI Plus：Gemini 4 Hydrogen／Pro：Neon／Ultra：Carbon',access:'無料は自動選択。AI PlusはHydrogen、ProはNeon・Hydrogen、UltraはCarbonとNeonの上位アクセス。',media:'画像：Nano Banana 3（順次）／動画：Gemini Omni／音楽：Lyria／音声：Gemini 4 Live（順次）',note:'日本の個人向けプランで確認。Live TranslateはGoogle翻訳や対象のMeet等で順次提供。Nano Banana 3はGeminiアプリの無料枠を含む対象に順次展開。APIではTranscribe 1とTranscribe Live 1を追加。' + geminiArgonApiNote,checkedAt:'2026-12-12',source:googlePlans,extraSource:geminiLiveModelsUrl},
  {id:'chatgpt',name:'ChatGPT',models:'無料・Go：GPT-6 Luna／対象の有料プラン：GPT-6.2 Sol・GPT-6.3 Astraなど／PlusのDots：提供開始時は主にGPT-6.2 Sol',access:chatgptAstraWorkNote + ' 統合画面の「Pro」は推論の強さです。旧Chatのモデル名「GPT-6 Pro」とは意味が異なります。',media:'Plus・Pro・Business・Enterpriseの対象Work・Codexで、添付した動画・音声を分析。動画生成のSoraは提供終了。',note:chatgptLunaNote+' '+chatgptDotsModelNote+' '+chatgptLegacyModelNote+' 外部ベンチマークはAPIモデルの評価です。',checkedAt:'2026-12-16',source:chatgptChatModelsUrl,extraSource:chatgptAstraUrl},
- {id:'claude',name:'Claude',models:'Haiku 5.5／Sonnet 5.5／Opus 5.5／Fable 5.2',access:'軽い仕事はHaiku、日常はSonnet、複雑な仕事はOpus・Fable。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。',media:'図解：HTML/SVG／Motion：コードのアニメ。写真生成モデルはなし。',note:'APIクレジットはアプリの利用枠と別です。'+claudeSonnetTransitionNote,checkedAt:'2026-12-17',source:'https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings',extraSource:'https://claude.com/ja/pricing'},
+ {id:'claude',name:'Claude',models:'Haiku 5.5／Sonnet 5.5／Opus 5.5／Fable 5.2',access:'軽い仕事はHaiku、日常はSonnet、複雑な仕事はOpus・Fable。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。',media:'図解：HTML/SVG／Motion：コードのアニメ。写真生成モデルはなし。',note:'APIクレジットはアプリの利用枠と別です。'+claudeSonnetTransitionNote,checkedAt:'2026-12-18',source:'https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings',extraSource:'https://claude.com/ja/pricing'},
  {id:'grok',name:'Grok',models:'Grok 4.7',access:'会話・コードを担当。推論量はlow〜xhigh。画像・映像には別モデルを使う。',media:'画像：Grok Imagine Image 2.0／動画：Video 1.5／音声：Voice',note:'Web・X検索は検索ツールで情報を取得する。',source:'https://docs.x.ai/developers/models'},
  {id:'copilot',name:'Copilot',models:'GPT系／Claude系（Researcherのモデル選択）',access:'Microsoft 365の対象ライセンス。Claudeの利用は管理者設定、Model CouncilはFrontier。',media:'画像作成／Clipchamp素材編集／生成クリップは米国先行',note:'Copilot全体に一つの固定モデル名・点数は付けない。',source:'https://support.microsoft.com/en-us/microsoft-365-copilot/use-model-council-with-researcher-in-microsoft-365-copilot'},
  {id:'muse',name:'Muse',models:'公開設計：Muse Spark 1.3／開発者向け：Wonder・Wonder Full・Ember 1.1',access:'11/6からWonderを使って学習した専用モデルをMuse・Meta AIへ順次導入。WonderはAPI・Muse Code、Wonder FullはMuse Codeで提供。Ember 1.1はMuse CodeとMeta Model APIで公開。',media:'Museの画像生成、Meta AIのMuse Image/Videoは提供面を区別。',note:'アプリのタスクに使う専用モデルと、開発者向けモデルの利用枠・評価は別です。',checkedAt:'2026-12-09',source:'https://research.meta.ai/blog/specialized-models-for-muse-and-metaai',extraSource:'https://about.fb.com/news/2026/10/introducing-muse-wonder-models/'},
@@ -155,7 +163,7 @@ export const serviceModelRows=[
 export const serviceStories:Record<string,{headline:string;question:string;answer:string;tryIt:string;boundary:string;source:string}>={
  gemini:{headline:'画像・動画・音楽を、一つの入口で。',question:'旅行の写真から、紹介動画もBGMも作りたい！ AIを何個も契約するの？',answer:'Geminiは、画像のNano Banana 3、動画のGemini Omni、曲のLyriaへ進めるのが選びどころ。相談だけで終わらず、作品づくりへつなげやすいよ。Googleの資料やメールと使う人にも入口がまとまる。',tryIt:'例えば「この写真をもとに旅行紹介の構成を考えて。次に画像、動画、BGMを作りたい」と順番に頼む。',boundary:'Nano Banana 3は無料枠にも順次提供。動画は有料AIプランで18歳以上、曲にも年齢・生成枠があるよ。',source:googlePlans},
  chatgpt:{headline:'調べる → 考える → 成果物にする。',question:'調査結果を読むだけじゃなく、比較表や説明資料まで仕上げたいな。',answer:'SearchやDeep Researchで調べ、文章・表・画像にまとめ、WorkやCodexで実際の作業へつなげられる。やることが途中で変わっても、相談しながら成果物へ進む使い方を選びやすいよ。',tryIt:'例えば「3案を調べ、根拠付きの比較表を作り、家族向けの説明資料にして」と依頼をつなぐ。',boundary:'ChatとWorkが一つになった画面なら、そのまま「表をスライドにして」と頼めるよ。タブが分かれていたらWorkを選んでね。18歳以上のPlus・ProはDotsを使える対象。Plusには順次提供中。利用枠が共通なら、高度な推論やCodexでの作業は同じ枠を使うよ。専用メールもPlusに順次届くよ。例えば予約メールを転送して「キャンセル期限の前日に教えて」と頼めるんだ。自分だけで確認したいときは、宛先にDotsだけを入れてね。SpaceはFreeでは開けず、APIクレジットでアプリの上限は増えない。Soraは終了済み。',source:chatPlans},
- claude:{headline:'長い資料を読み、文章と資料を仕上げる。',question:'手元の資料を読んで、筋の通った説明や、使えるファイルにしてほしい。',answer:'Claudeは、文章・資料からDocs、Slides、ArtifactsやOffice形式のファイルへ進めるのが選びどころ。図はSVGやHTMLで、コードはClaude Codeで作れる。写真を描くAIとは、強みの場所が違うんだ。',tryIt:'例えば「この資料の矛盾を整理して、結論・根拠・未記載の点を分けた報告書にして」と頼む。',boundary:'写真・イラスト生成は×。Motionはコードのアニメ。日本の有料契約なら、予定やメールを見て仕事を続ける別アプリのDuetも選べるよ。バックグラウンドでの確認にもClaudeの利用枠を使う。Max・UltraのAPIクレジットで、アプリやCodeの上限は増えない。個人向けのチャットでSonnet 4.6を使っていたら、Sonnet 5.5を選べるよ。',source:'https://claude.com/ja/pricing'},
+ claude:{headline:'長い資料を読み、文章と資料を仕上げる。',question:'手元の資料を読んで、筋の通った説明や、使えるファイルにしてほしい。',answer:'まず資料の数字をSheetsで表にして、説明の順番をWhiteboardsで考えてみよう。どちらも無料プランに順次届いているよ。話す順番が決まったらSlidesで仕上げよう。',tryIt:'例えば「この資料の矛盾を整理して、結論・根拠・未記載の点を分けた報告書にして」と頼む。',boundary:'無料のホワイトボードは自分専用だから、人に見せるならスライドにまとめてね。写真・イラスト生成は×。Motionは法人プランでコードを使って動きをつける機能だよ。日本の有料契約なら、予定やメールを見て仕事を続ける別アプリのDuetも選べるよ。バックグラウンドでの確認にもClaudeの利用枠を使う。Max・UltraのAPIクレジットで、アプリやCodeの上限は増えない。個人向けのチャットでSonnet 4.6を使っていたら、Sonnet 5.5を選べるよ。',source:'https://claude.com/ja/pricing'},
  grok:{headline:'Xの今を調べて、画像・映像へ。',question:'いまXで何が話題？ 元の投稿や公式発表までたどって確かめたい。',answer:'GrokはWebとXを検索でき、Imagineの画像・動画生成も同じサービスから使える。話題を集めて背景を整理したり、見つけた題材を創作につなげたい人に向いているよ。',tryIt:'例えば「この話題の元投稿と公式発表を分け、事実と感想を整理して」と頼む。',boundary:'検索した投稿が正しいとは限らない。常時稼働のGrok Botは別アプリで、新規契約ではPremium以上。動画やBotが目当てなら、日本向けの月額と年払いを見比べてね。',source:'https://x.ai/grok'},
  copilot:{headline:'いつものWord・Excel・PowerPointのそばで。',question:'新しいAI画面へコピーするより、いつもの仕事のファイルと一緒に使いたい！',answer:'Copilotの選びどころはMicrosoft 365との近さ。表計算の数字を読み、文書へまとめ、プレゼンにする仕事で、アプリと契約の組合せから選べる。対象契約のResearcherやCoworkも使い分けよう。',tryIt:'例えば「売上表の変化を説明し、会議用の要点とスライドの構成を作って」と、対象のアプリで頼む。',boundary:'個人Coworkの実行はPremium・Proのプレビューで、Personal・Familyでは使えない。旧Tasksから移った予約は自分で再有効化しよう。米国・カナダの週次上限や米国の追加クレジットには地域条件があるよ。',source:'https://www.microsoft.com/en-us/copilot/solutions/individuals'},
  muse:{headline:'無料から、動き続けるAI秘書を持つ。',question:'「調べておいて」を無料で頼めて、アプリを閉じても続けてくれるの？',answer:'そこがMuseの大きな選びどころ。無料枠でタスク実行を始められ、専用クラウド環境で用事を続ける。調べもの、予定、価格の監視などを頼み、結果を受け取るAI秘書を、いきなり月額契約せず試せるんだ。',tryIt:'例えば「旅行の候補を調べておいて」「この商品の価格を見守って」と依頼する。重要な送信や購入は本人の確認を挟む。',boundary:'無料は使用量上限あり。上限後は回復を待つか有料へ。無料枠の固定トークン数は公表されていない。電話代行の案内は米国の事業者宛てで、無料は一部の早期利用者が対象。日本向けの高度音声は別案内。12月8日〜15日の無料キャンペーンは開発者向けのEmber 1.1の話だよ。Museアプリは引き続き無料枠から試せるよ。',source:museTools},
