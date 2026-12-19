@@ -94,6 +94,36 @@ test("X warning keeps primary success and records a skipped secondary contract",
   assert.equal(result.acceptanceEligible, true);
 });
 
+test("watchdog preserves a browser-blocked X step and independently verifies recovery data", async () => {
+  const root = fixture();
+  const blockedProbes = probes({
+    xTwoStage: async () => ({ ok: false, reason: "x_ledger_record_missing" }),
+    xPendingBundle: async () => ({ ok: true, warningChecks: ["x_browser_host_unavailable"] }),
+  });
+  const result = await evaluateSuccessContract({
+    root, runId: RUN_ID, startedAt: STARTED_AT, slug: SLUG, xPending: true,
+    xStepReason: "x_browser_host_unavailable",
+    probes: blockedProbes,
+  });
+  const record = recordRunOutcome(result, { root, startedAt: STARTED_AT });
+  const audit = await auditRecordedOutcome(record, { root, probes: blockedProbes });
+  assert.equal(audit.primaryContract.status, "success");
+  assert.equal(audit.secondaryContract.status, "skipped");
+  assert.equal(audit.secondaryContract.reason, "x_browser_host_unavailable");
+  assert.equal(audit.secondaryContract.checks.xTwoStage.reason, "x_ledger_record_missing");
+  assert.equal(audit.secondaryContract.pendingBundle.ok, true);
+
+  const lostBundle = await auditRecordedOutcome(record, { root, probes: {
+    ...blockedProbes, xPendingBundle: async () => ({ ok: false, reason: "x_pending_manifest_missing" }),
+  } });
+  assert.equal(lostBundle.secondaryContract.reason, "x_browser_host_unavailable");
+  assert.equal(lostBundle.secondaryContract.pendingBundle.ok, false);
+
+  const recovered = await auditRecordedOutcome(record, { root, probes: probes() });
+  assert.equal(recovered.secondaryContract.status, "success");
+  assert.equal(recovered.secondaryContract.reason, "x_two_stage_satisfied");
+});
+
 test("primary failure is fatal while a missing X recovery bundle remains secondary", async () => {
   const articleFailure = await evaluateSuccessContract({
     root: fixture(), runId: RUN_ID, startedAt: STARTED_AT, slug: SLUG, xPending: true,
