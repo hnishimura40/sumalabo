@@ -1,30 +1,49 @@
 
 import Summary30 from "../../src/components/article/Summary30.astro";
 import Callout from "../../src/components/article/Callout.astro";
-import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
 import CharacterDialogue from "../../src/components/characters/CharacterDialogue.astro";
 import MobileCarrierCTA from "../../src/components/article/MobileCarrierCTA.astro";
-import ComparisonTable from "../../src/components/article/ComparisonTable.astro";
+import GuideIcon from "../../src/components/article/GuideIcon.astro";
+import MobileSimPlanComparison from "../../src/components/article/MobileSimPlanComparison.astro";
 
 <div class="editorial-opening">
 <div>
-  <h2>契約方法から特典を探す</h2>
-  <p>携帯キャンペーンとは、回線の契約や乗り換えなど、決められた条件を満たすとポイントや料金割引を受けられる仕組みです。</p>
-  <p data-reader-scope="relevant">今の料金が気になる人や、毎月の容量が余る人は、早見表で申し込める特典を見て、候補の月額も比べてみてください。</p>
-  <p data-reader-scope="unaffected">今の料金・容量・つながり方に満足している人は、特典のために急いで乗り換える必要はありません。</p>
+  <h2>今のスマホを使い続けるなら、<br />回線の支払いを比べる</h2>
+  <p>今のスマホを使い続ける場合は、SIMだけを契約して携帯会社を替えられます。携帯キャンペーンとは、契約方法などの条件を満たすとポイントや料金割引を受けられる仕組みです。MNPとは、現在の電話番号を変えずに携帯会社を乗り換える仕組みです。</p>
+  <p data-reader-scope="relevant">毎月のデータ使用量から、9社の通常料金・契約時の費用・サポートを比べられます。料金割引が終わる月と、その後の支払いも確認しましょう。</p>
+  <p data-reader-scope="unaffected">回線と一緒にスマホを買う人は、<a href="/articles/mnp-smartphone-price-comparison/">乗り換え時のスマホ価格比較</a>で、一括購入と返却時の負担額を確認できます。</p>
 </div>
-<Summary30 title="早見表で見るところ">
+<Summary30 title="申し込む前に比べること">
   <ul>
-    <li data-summary-point="answer"><strong>契約方法</strong>　MNP（電話番号を変えずに携帯会社を乗り換える手続き）・新しい番号・再契約から選びます。</li>
-    <li data-summary-point="subject"><strong>期限と手続き</strong>　申込期限と、開通やエントリーがいつまでに必要かを確認します。</li>
-    <li data-summary-point="audience"><strong>受け取り方</strong>　PayPayポイント（PayPayの支払いなどに使う特典）は、受取手続きや利用条件を見ておきましょう。</li>
-    <li data-summary-point="context"><strong>確認日</strong>　特典は各項目の公式確認日に、通常料金は8月4日時点に基づきます。</li>
+    <li data-summary-point="answer"><GuideIcon icon="coins" /><strong>毎月の支払い</strong>直近3カ月の使用量を見て、<a href="#plan-diagnosis">必要な容量と通常料金</a>を確認します。</li>
+    <li data-summary-point="subject"><GuideIcon icon="wallet" /><strong>契約時の費用</strong>事務手数料、SIM発行料、店舗での有料サポートを確認します。</li>
+    <li data-summary-point="audience"><GuideIcon icon="phone" /><strong>今のスマホ</strong>乗り換え先の対応端末と、店舗で相談できる範囲を確認します。</li>
+    <li data-summary-point="context"><GuideIcon icon="gift" /><strong>特典の条件</strong><a href="#mobile-campaigns">キャンペーン早見表</a>で、MNP・新しい番号・再契約から選べます。PayPayポイント（PayPayの支払いなどに使える特典）は受け取り方も確認します。</li>
   </ul>
 </Summary30>
 </div>
 
+<MobileSimPlanComparison />
+
+## 料金割引が終わった後の支払いも見る
+
+上の通常料金が、期間限定の値引きが終わった後の目安です。
+
+<div class="bill-example">
+  <strong><GuideIcon icon="phone" /> 例　通常月額1,600円の回線</strong>
+  <dl>
+    <div><dt><GuideIcon icon="calendar" />最初の3カ月</dt><dd>月<strong>800</strong>円</dd></div>
+    <div><dt><GuideIcon icon="calendar" />4カ月目から</dt><dd>月<strong>1,600</strong>円</dd></div>
+    <div><dt><GuideIcon icon="coins" />1年目の回線料金</dt><dd>合計<strong>16,800</strong>円</dd></div>
+  </dl>
+</div>
+
+初期費用や有料オプションは別に足してください。
+
+家族・固定回線・カードの割引は、条件を満たす間の月額を各社で確認します。ポイント特典は進呈時期、受取手続き、有効期限を確認しましょう。
+
 {/* mobile-campaigns:start */}
-<section class="mobile-campaigns" aria-labelledby="mobile-campaigns" data-campaign-version="4852af96ddeb7c22820ab023">
+<section class="mobile-campaigns" aria-labelledby="mobile-campaigns" data-campaign-version="fbaa90700cbbf775cdcf9a98">
 <div class="guide-lead">
 <span>すまラボ　｜　乗り換えガイド</span>
 <h2 id="mobile-campaigns">携帯キャンペーンの早見表</h2>
@@ -33,7 +52,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <div class="campaign-filters" hidden>
 <fieldset><legend>契約方法で絞る</legend><div class="campaign-options"><button type="button" data-audience-filter="all" aria-pressed="true">すべて</button><button type="button" data-audience-filter="mnp" aria-pressed="false">他社から乗り換え</button><button type="button" data-audience-filter="new" aria-pressed="false">新しい番号</button><button type="button" data-audience-filter="return" aria-pressed="false">以前使った会社に戻る</button></div></fieldset>
 <div class="campaign-carrier-label"><label for="campaign-carrier">携帯会社</label><select id="campaign-carrier" data-carrier-filter><option value="all">すべての会社</option><option value="linemo">LINEMO</option><option value="ahamo">ahamo</option><option value="povo">povo</option><option value="rakuten">楽天モバイル</option><option value="uq">UQ mobile</option><option value="ymobile">Y!mobile</option><option value="au">au</option><option value="softbank">ソフトバンク</option><option value="iijmio">IIJmio</option><option value="mineo">mineo</option></select></div>
-<p class="campaign-count" role="status" aria-live="polite">42件を表示</p>
+<p class="campaign-count" role="status" aria-live="polite">46件を表示</p>
 </div>
 <div class="guide-scroll" tabindex="0" role="region" aria-label="携帯キャンペーンの比較表">
 <table class="campaign-table"><caption>開催中の携帯キャンペーン比較</caption><thead><tr><th scope="col">携帯会社</th><th scope="col" data-jump="先頭">特典名</th><th scope="col" class="guide-focus" data-jump="特典">特典</th><th scope="col" data-jump="対象">対象</th><th scope="col" data-jump="期限">申込期限</th><th scope="col" data-jump="条件">先に確認する条件</th><th scope="col" data-jump="詳細">詳細</th></tr></thead><tbody><tr data-carrier="linemo" data-audiences="mnp new return"><th scope="row"><span class="campaign-company">LINEMO</span><span class="campaign-short-name">ベストプランVの基本料割引</span> <a href="#sim-plan-linemo">通常料金へ</a></th><td class="campaign-row-label">ベストプランVの基本料割引</td><td class="guide-focus"><strong>月2,970円引きが2カ月。満額で計5,940円</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span><span class="target-new">新しい番号</span><span class="target-return">以前使った会社に戻る</span></td><td>12月24日まで</td><td>新たな契約は翌月末までに開通。対象プランからVへの変更も可。紹介ポイントと併用不可</td><td><a class="offer-link" href="#offer-linemo-v-free-20261214" aria-label="LINEMO ベストプランVの基本料割引の条件・受取方法へ">条件・受取方法</a></td></tr>
@@ -62,7 +81,8 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <tr data-carrier="uq" data-audiences="mnp"><th scope="row"><span class="campaign-company">UQ mobile</span><span class="campaign-short-name">MNPおトク割・iPhone 17e</span> <a href="#sim-plan-uq">通常料金へ</a></th><td class="campaign-row-label">MNPおトク割・iPhone 17e</td><td class="guide-focus"><strong>256GBのみ44,000円引き（対象条件で一括88,800円）</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span></td><td>12月4日開始・終了日未定</td><td>au・povo以外のMNP、対象プランと増量オプションⅡ</td><td><a class="offer-link" href="#offer-uq-mnp-otokuwari-20261204" aria-label="UQ mobile MNPおトク割・iPhone 17eの条件・受取方法へ">条件・受取方法</a></td></tr>
 <tr data-carrier="uq" data-audiences="mnp"><th scope="row"><span class="campaign-company">UQ mobile</span><span class="campaign-short-name">対象iPhoneの下取り・機種変更も対象</span> <a href="#sim-plan-uq">通常料金へ</a></th><td class="campaign-row-label">対象iPhoneの下取り・機種変更も対象</td><td class="guide-focus"><strong>15 Proの例で19,800円増額</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span></td><td>12/17改定・終了日未定</td><td>対象機種を購入し旧端末を下取り。査定あり。オンラインは後日ポイント、返却特典との併用不可</td><td><a class="offer-link" href="#offer-uq-iphone-trade-in-20261217" aria-label="UQ mobile 対象iPhoneの下取り・機種変更も対象の条件・受取方法へ">条件・受取方法</a></td></tr>
 <tr data-carrier="uq" data-audiences="mnp"><th scope="row"><span class="campaign-company">UQ mobile</span><span class="campaign-short-name">SIMのみ・手数料相当クーポン</span> <a href="#sim-plan-uq">通常料金へ</a></th><td class="campaign-row-label">SIMのみ・手数料相当クーポン</td><td class="guide-focus"><strong>3,850円相当を後日の請求から減算</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span></td><td>終了日未定</td><td>申込時にクーポンコード。au・povoからの移行も可。手数料がすでに減額されている契約は対象外</td><td><a class="offer-link" href="#offer-uq-fee-coupon-20261120" aria-label="UQ mobile SIMのみ・手数料相当クーポンの条件・受取方法へ">条件・受取方法</a></td></tr>
-<tr data-carrier="ymobile" data-audiences="mnp new"><th scope="row"><span class="campaign-company">Y!mobile</span><span class="campaign-short-name">SIM契約・プラン別ポイント</span> <a href="#sim-plan-ymobile">通常料金へ</a></th><td class="campaign-row-label">SIM契約・プラン別ポイント</td><td class="guide-focus"><strong>他社MNP：Sは5,000／M・Lは15,000円相当</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span><span class="target-new">新しい番号</span></td><td>終了日未定</td><td>SIMのみ・増量オプション必須。新しい番号はM/Lが対象</td><td><a class="offer-link" href="#offer-ymobile-sim-5-20261201" aria-label="Y!mobile SIM契約・プラン別ポイントの条件・受取方法へ">条件・受取方法</a></td></tr>
+<tr data-carrier="ymobile" data-audiences="mnp new"><th scope="row"><span class="campaign-company">Y!mobile</span><span class="campaign-short-name">SIMのみ・他社から乗り換え</span> <a href="#sim-plan-ymobile">通常料金へ</a></th><td class="campaign-row-label">SIMのみ・他社から乗り換え</td><td class="guide-focus"><strong>S・M・Lとも15,000ポイント</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span><span class="target-new">新しい番号</span></td><td>1/12 14:59まで</td><td>データ増量オプション必須。新しい番号はM・Lで5,000ポイントから</td><td><a class="offer-link" href="#offer-ymobile-sim-5-20261218" aria-label="Y!mobile SIMのみ・他社から乗り換えの条件・受取方法へ">条件・受取方法</a></td></tr>
+<tr data-carrier="ymobile" data-audiences="mnp new"><th scope="row"><span class="campaign-company">Y!mobile</span><span class="campaign-short-name">オンラインの新規・乗り換え</span> <a href="#sim-plan-ymobile">通常料金へ</a></th><td class="campaign-row-label">オンラインの新規・乗り換え</td><td class="guide-focus"><strong>契約事務手数料3,850円を免除</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span><span class="target-new">新しい番号</span></td><td>1/12 14:59まで</td><td>シンプル3を開通。番号移行も対象。初回請求額の確定まで維持</td><td><a class="offer-link" href="#offer-ymobile-online-fee-20261218" aria-label="Y!mobile オンラインの新規・乗り換えの条件・受取方法へ">条件・受取方法</a></td></tr>
 <tr data-carrier="au" data-audiences="mnp new"><th scope="row"><span class="campaign-company">au</span><span class="campaign-short-name">オンライン・SIMデビュー</span></th><td class="campaign-row-label">オンライン・SIMデビュー</td><td class="guide-focus"><strong>MNP 20,000／新規10,000円相当のau PAY残高</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span><span class="target-new">新しい番号</span></td><td>終了日未定</td><td>UQ・povoからは対象外。対象プランとau PAY設定。5～12歳の新規は20,000円相当</td><td><a class="offer-link" href="#offer-au-sim-debut-20260917" aria-label="au オンライン・SIMデビューの条件・受取方法へ">条件・受取方法</a></td></tr>
 <tr data-carrier="au" data-audiences="mnp"><th scope="row"><span class="campaign-company">au</span><span class="campaign-short-name">MNPおトク割・対象iPhone</span></th><td class="campaign-row-label">MNPおトク割・対象iPhone</td><td class="guide-focus"><strong>17e 256GBは44,000円、17 256GBは39,600円引き</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span></td><td>12月4日開始・終了日未定</td><td>対象の他社MNPと同時購入。オンラインでpovo2.0も対象。スマホミニプラン＋は対象外</td><td><a class="offer-link" href="#offer-au-mnp-otokuwari-20261204" aria-label="au MNPおトク割・対象iPhoneの条件・受取方法へ">条件・受取方法</a></td></tr>
 <tr data-carrier="au" data-audiences="mnp"><th scope="row"><span class="campaign-company">au</span><span class="campaign-short-name">対象iPhoneの下取り・機種変更も対象</span></th><td class="campaign-row-label">対象iPhoneの下取り・機種変更も対象</td><td class="guide-focus"><strong>15 Proの例で19,800円増額</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span></td><td>12/17改定・終了日未定</td><td>対象機種を購入し旧端末を下取り。査定あり。オンラインは後日ポイント、返却特典との併用不可</td><td><a class="offer-link" href="#offer-au-iphone-trade-in-20261217" aria-label="au 対象iPhoneの下取り・機種変更も対象の条件・受取方法へ">条件・受取方法</a></td></tr>
@@ -77,7 +97,10 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <tr data-carrier="softbank" data-audiences=""><th scope="row"><span class="campaign-company">ソフトバンク</span><span class="campaign-short-name">既存回線向けNetflixセット</span></th><td class="campaign-row-label">既存回線向けNetflixセット</td><td class="guide-focus"><strong>セット料金を最大2カ月、月最大890円引き</strong></td><td class="campaign-targets">詳細の対象条件を確認</td><td>1月31日まで</td><td>個人回線で新規加入。各月末まで継続、初月日割り</td><td><a class="offer-link" href="#offer-softbank-netflix-set-winter-20261201" aria-label="ソフトバンク 既存回線向けNetflixセットの条件・受取方法へ">条件・受取方法</a></td></tr>
 <tr data-carrier="ymobile" data-audiences="mnp new"><th scope="row"><span class="campaign-company">Y!mobile</span><span class="campaign-short-name">PayPayカード割増額特典（子ども・家族）</span> <a href="#sim-plan-ymobile">通常料金へ</a></th><td class="campaign-row-label">PayPayカード割増額特典（子ども・家族）</td><td class="guide-focus"><strong>月220円割引・最大13カ月</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span><span class="target-new">新しい番号</span></td><td>終了日未定</td><td>シンプル3 S/M/L。5〜18歳、または子ども向け特典の適用回線と同一家族割引グループの家族。通常PayPayカード払い・申込が必要。</td><td><a class="offer-link" href="#offer-ymobile-paypaycard-family-20261118" aria-label="Y!mobile PayPayカード割増額特典（子ども・家族）の条件・受取方法へ">条件・受取方法</a></td></tr>
 <tr data-carrier="rakuten" data-audiences=""><th scope="row"><span class="campaign-company">楽天モバイル</span><span class="campaign-short-name">クリスマスのX抽選（回線契約不要）</span> <a href="#sim-plan-rakuten">通常料金へ</a></th><td class="campaign-row-label">クリスマスのX抽選（回線契約不要）</td><td class="guide-focus"><strong>抽選100人に楽天5,000ポイント</strong></td><td class="campaign-targets">詳細の対象条件を確認</td><td>12月23日13:59まで</td><td>公開Xで公式をフォロー。料金試算の結果画像と回答を添え、対象投稿を引用。</td><td><a class="offer-link" href="#offer-rakuten-x-christmas-3484-20261209" aria-label="楽天モバイル クリスマスのX抽選（回線契約不要）の条件・受取方法へ">条件・受取方法</a></td></tr>
-<tr data-carrier="ahamo" data-audiences="mnp"><th scope="row"><span class="campaign-company">ahamo</span><span class="campaign-short-name">motorola razr 60dの乗り換え値引き</span> <a href="#sim-plan-ahamo">通常料金へ</a></th><td class="campaign-row-label">motorola razr 60dの乗り換え値引き</td><td class="guide-focus"><strong>端末代16,500円割引</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span></td><td>終了日未公表</td><td>他社からの乗り換え＋ahamo公式サイトで対象機種を同時購入。過去の適用歴などに条件。</td><td><a class="offer-link" href="#offer-ahamo-razr60d-mnp-welcome-20261212" aria-label="ahamo motorola razr 60dの乗り換え値引きの条件・受取方法へ">条件・受取方法</a></td></tr></tbody></table>
+<tr data-carrier="ahamo" data-audiences="mnp"><th scope="row"><span class="campaign-company">ahamo</span><span class="campaign-short-name">motorola razr 60dの乗り換え値引き</span> <a href="#sim-plan-ahamo">通常料金へ</a></th><td class="campaign-row-label">motorola razr 60dの乗り換え値引き</td><td class="guide-focus"><strong>端末代16,500円割引</strong></td><td class="campaign-targets"><span class="target-mnp">他社から乗り換え</span></td><td>終了日未公表</td><td>他社からの乗り換え＋ahamo公式サイトで対象機種を同時購入。過去の適用歴などに条件。</td><td><a class="offer-link" href="#offer-ahamo-razr60d-mnp-welcome-20261212" aria-label="ahamo motorola razr 60dの乗り換え値引きの条件・受取方法へ">条件・受取方法</a></td></tr>
+<tr data-carrier="uq" data-audiences=""><th scope="row"><span class="campaign-company">UQ mobile</span><span class="campaign-short-name">家族や友人を紹介</span> <a href="#sim-plan-uq">通常料金へ</a></th><td class="campaign-row-label">家族や友人を紹介</td><td class="guide-focus"><strong>紹介者に1回線5,000円分のau PAY残高</strong></td><td class="campaign-targets">詳細の対象条件を確認</td><td>終了日未定</td><td>月4回線まで。紹介ごとに登録し、相手は翌月初も対象プランを利用</td><td><a class="offer-link" href="#offer-uq-referral-20261001" aria-label="UQ mobile 家族や友人を紹介の条件・受取方法へ">条件・受取方法</a></td></tr>
+<tr data-carrier="au" data-audiences=""><th scope="row"><span class="campaign-company">au</span><span class="campaign-short-name">周辺機器・年末年始セール</span></th><td class="campaign-row-label">周辺機器・年末年始セール</td><td class="guide-focus"><strong>対象の時計は最大16,500円引き</strong></td><td class="campaign-targets">詳細の対象条件を確認</td><td>1/12まで</td><td>オンライン限定の時計の例。回線にひも付くau IDで注文</td><td><a class="offer-link" href="#offer-au-accessory-sale-20261218" aria-label="au 周辺機器・年末年始セールの条件・受取方法へ">条件・受取方法</a></td></tr>
+<tr data-carrier="rakuten" data-audiences=""><th scope="row"><span class="campaign-company">楽天モバイル</span><span class="campaign-short-name">対象のApple Watchを購入</span> <a href="#sim-plan-rakuten">通常料金へ</a></th><td class="campaign-row-label">対象のApple Watchを購入</td><td class="guide-focus"><strong>番号共有の新規加入で3,300ポイント</strong></td><td class="campaign-targets">詳細の対象条件を確認</td><td>加入は購入の翌月末まで</td><td>オンラインは購入前にエントリー。購入後に月550円のサービスへ新規加入</td><td><a class="offer-link" href="#offer-rakuten-watch-2602" aria-label="楽天モバイル 対象のApple Watchを購入の条件・受取方法へ">条件・受取方法</a></td></tr></tbody></table>
 </div>
 <p class="campaign-empty" hidden>この組み合わせの掲載特典はありません。契約方法か携帯会社を変えてください。</p>
 <p class="campaign-filter-note">移行元・年齢・過去の特典利用などで対象外になる場合があります。最大額だけで決めず、月額料金と手数料も確認してください。</p>
@@ -90,7 +113,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">LINEMO</span><span class="campaign-offer-title">12月24日まで｜ベストプランVの基本料が2カ月分無料に</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>月10GBを超えて使う人や、短い電話をよくかける人向けです。普段は3GB以内なら、割引後も月990円で使えるベストプランと比べてください。</dd></div>
 <div><dt>特典</dt><dd>月額基本料から税込2,970円を2カ月間割り引きます。両月とも満額なら計5,940円の請求割引です。ポイントの受取操作はありません。</dd></div>
@@ -111,7 +134,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">LINEMO</span><span class="campaign-offer-title">初回の通常特典：他社MNPはV12,000／ベスト10,000円相当</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>初めてLINEMOを使い、紹介リンクを使わずに申し込む人。毎月必要な容量でプランを選び、コード受取までの期間も確認してください。</dd></div>
 <div><dt>特典</dt><dd>PayPayポイントは、他社からの乗り換えでベストプランV12,000円相当・ベストプラン10,000円相当。新しい番号での契約ならV6,000円相当・ベストプラン3,000円相当です。</dd></div>
@@ -132,7 +155,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">LINEMO</span><span class="campaign-offer-title">以前の利用者向け：再契約の他社MNPはV6,000／ベスト2,000円相当</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>初回限定の特典を使えないLINEMO経験者で、今の番号をそのまま戻したい人。</dd></div>
 <div><dt>特典</dt><dd>対象の専用ページから他社MNPで戻ると、VはPayPayポイント6,000円相当、ベストプランは2,000円相当。</dd></div>
@@ -153,7 +176,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">LINEMO</span><span class="campaign-offer-title">12月24日まで：紹介経由の契約事務手数料3,850円割引</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>紹介リンクから申し込める人で、ポイントだけでなく契約時の負担も抑えたい人。</dd></div>
 <div><dt>特典</dt><dd>契約事務手数料3,850円を請求額から割引します。紹介ポイントとは別の特典です。</dd></div>
@@ -174,7 +197,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">LINEMO</span><span class="campaign-offer-title">紹介専用リンク：初回MNP14,000／新規10,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>初めて契約し、紹介リンクを利用できる人。Vを選ぶなら、通常ポイントと基本料割引を組み合わせる場合と、紹介ポイントと手数料割引を受ける場合を比べてください。</dd></div>
 <div><dt>特典</dt><dd>紹介された人の初回利用は、他社MNP14,000円相当、新しい番号10,000円相当のPayPayポイント。紹介者の6,000円相当は別の人への特典で、ここへ合算しません。</dd></div>
@@ -195,7 +218,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">LINEMO</span><span class="campaign-offer-title">有料オプション：Apple Oneの税抜料金にポイント特典</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>既にLINEMOとApple One個人プランを使い、PayPayを利用する人。回線を乗り換えずに申込経路を見直せます。音楽・動画・50GBの保存容量などを実際に使うか、月1,350円に見合うかを先に確認してください。ポイントのためだけに使わない月額サービスを増やす必要はありません。</dd></div>
 <div><dt>特典</dt><dd>初回加入は1〜24カ月目に、割引後の税抜月額（消費税を含める前の料金）の10％相当。割引なしの月1,350円なら122ポイント／月。25カ月目以降・同じ回線での再加入は5％相当で、通常61ポイント／月です。PayPayポイントでの付与で、請求の値引きや現金還元ではありません。</dd></div>
@@ -216,14 +239,14 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">ahamo</span><span class="campaign-offer-title">SIMのみMNP：dポイント合計20,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>端末をそのまま使い、オンラインで手続きできるMNP利用者。短い国内通話を使い、ポイントの有効期限を管理できる人。</dd></div>
 <div><dt>特典</dt><dd>期間・用途限定dポイント4,000ポイントを5カ月、合計20,000ポイント。現金の一括還元ではありません。</dd></div>
 <div><dt>対象者</dt><dd>他社から番号を引き継ぎ、端末を買わずにahamoのSIMまたはeSIMを契約する人。OCN モバイル ONEからのMNPも対象。</dd></div>
 <div><dt>必須条件</dt><dd>開通日の前月または当月に、契約と同じdアカウントでエントリーし、開通まで完了すること。進呈時にdポイントクラブ会員である必要があります。</dd></div>
 <div><dt>対象外・併用条件</dt><dd>新しい番号での契約、端末同時購入、ドコモからのプラン変更、過去にahamoで同様の特典を受けた人、JALモバイルオプション同時申込は対象外。重複不可の他企画へ応募した場合は、月末に条件を満たす最新エントリーが優先されます。</dd></div>
-<div><dt>申込経路・エントリー</dt><dd>公式キャンペーンページでエントリー。エントリーは翌月末まで有効なので、申込日だけでなく開通日まで管理してください。</dd></div>
+<div><dt>申込経路・エントリー</dt><dd>申し込み後でも、開通した月の末日までは公式ページでエントリーできます。先にエントリーした場合は、その翌月末までに開通しましょう。契約と同じdアカウントを使ってください。</dd></div>
 <div><dt>受取時期・方法</dt><dd>条件達成月の翌々月末から5カ月に分割。各回のポイントは進呈日から94日間有効。</dd></div>
 <div><dt>申込期限</dt><dd>終了日未定。エントリーと開通の月の組み合わせには期限があります。</dd></div>
 <div><dt>月額料金</dt><dd>2026年12月1日からの基本料金は、40GBまで月3,135円、60GBまで月4,125円、120GBまで月5,115円。5分以内の国内通話付き。超過分や対象外の通話は別料金です。</dd></div>
@@ -237,7 +260,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">ahamo</span><span class="campaign-offer-title">以前のSIM乗り換え特典を使った人向け：おかえり10,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>以前に通常のSIM乗り換え特典でahamoを使い、ドコモ提供プラン解約から2年以上たっていて、いまの端末と番号のまま戻りたい人。</dd></div>
 <div><dt>特典</dt><dd>期間・用途限定dポイントを月2,000ポイントずつ5回、合計10,000ポイント。</dd></div>
@@ -258,7 +281,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">ahamo</span><span class="campaign-offer-title">iPhone 16（128GB）を同時購入する乗り換え：10,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>iPhone 16の128GBモデルを買う予定があり、ahamoへ乗り換える人。今のスマホを使い続けるなら、SIMのみの特典と総額で比べてください。</dd></div>
 <div><dt>特典</dt><dd>期間・用途限定dポイント10,000ポイントを後日進呈。端末の注文時に10,000円値引きされる仕組みとは異なります。</dd></div>
@@ -279,7 +302,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">ahamo</span><span class="campaign-offer-title">ドコモ認定リユース品：iPhone 15・16と各Proの対象モデルが44,000円引き</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>新品にこだわらず、外装の状態と予算を見比べたい人向け。割引が同額なら、傷の程度が違う端末の支払総額を比べると選びやすくなります。</dd></div>
 <div><dt>特典</dt><dd>中古のiPhone 15、15 Pro、16、16 Proは、各128GB・256GBのランクA+、A、Bで機種代金が44,000円引きです。端末の販売額そのものはランクで変わります。</dd></div>
@@ -291,7 +314,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <div><dt>申込期限</dt><dd>5G WELCOME割は終了日未公表。対象機種や金額は変更される場合があります。</dd></div>
 <div><dt>月額料金</dt><dd>ahamoの基本料金は40GBまで月3,135円、60GBまで月4,125円、120GBまで月5,115円。端末代は別です。</dd></div>
 <div><dt>手数料</dt><dd>オンラインの新規・乗り換え事務手数料は0円。対象外の通話・SMS・有料サポートなどは別料金です。</dd></div>
-<div><dt>注意点</dt><dd>PlusやPro Max、別の容量まで同額と考えないでください。12月15日までの対象品に付いた10,000ポイントは今回の比較に加えていません。</dd></div>
+<div><dt>注意点</dt><dd>割引前の販売価格は機種と状態で異なります。購入画面で割引後の支払額を確認してください。PlusやPro Max、別の容量に同額を当てはめていません。</dd></div>
 </dl>
 <p class="campaign-sources">出典 <a href="https://ahamo.com/special/lp/docomocertified_waribiki.html" rel="noopener noreferrer">公式の条件1</a> ／ <a href="https://ahamo.com/special/lp/5g-welcome_wari.html" rel="noopener noreferrer">公式の条件2</a> ／ <a href="https://ahamo.com/plan/" rel="noopener noreferrer">公式の条件3</a></p>
 </div>
@@ -300,7 +323,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">povo</span><span class="campaign-offer-title">本気割：対象の年間データ購入代金の50％相当を還元</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>年間のデータ使用量を見通せ、まとめ払いできるMNP利用者。月ごとの使用量が変わり、年間容量を柔軟に使いたい人。</dd></div>
 <div><dt>特典</dt><dd>対象のデータ追加360GB・365日間（26,400円）ならau PAY残高13,200円相当。1.32TB・365日間（39,240円）なら19,620円相当。対象外のトッピングには適用されません。</dd></div>
@@ -321,7 +344,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">povo</span><span class="campaign-offer-title">海外用のデータを買うと、同じ容量・日数をもう1回分</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>同じ地域へ続けて出かける人や、旅行中に購入分を使い切る人向け。短い旅行で最初の容量が余るなら、特典のために多めに買う必要はありません。</dd></div>
 <div><dt>特典</dt><dd>たとえば韓国用の1GB（3日間）を680円で買うと、韓国で使える1GB（3日間）がもう1回分届きます。期間中は購入ごとに対象です。</dd></div>
@@ -342,7 +365,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">povo</span><span class="campaign-offer-title">povoのサブスクを初めて買うと、1時間か24時間のデータ使い放題</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>普段は月5GBで足りて、旅行の日だけ多く使う人向けです。出発前にコードを入力すれば、特典のために30GBを選ぶ必要はありません。</dd></div>
 <div><dt>特典</dt><dd>0.5GBなら1時間、5GBか30GBなら24時間の使い放題コードが届きます。5GBでも30GBでも特典は同じです。</dd></div>
@@ -363,16 +386,16 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">povo</span><span class="campaign-offer-title">ローソンのシール付きクラフトボス：コード入力で0.1GBを24時間</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>普段から対象の飲料を買う人が、外出中に少しだけ通信量を足したいときに向きます。動画を長く見るには、確実にもらえる0.1GBだけでは足りません。</dd></div>
 <div><dt>特典</dt><dd>対象飲料のシールのコードを入力すると0.1GB（24時間）が使えます。追加の30GB（30日間、10人）、5GB（30日間、100人）、使い放題（1時間、25,000人）は抽選です。</dd></div>
 <div><dt>対象者</dt><dd>日本国内に住むpovo2.0利用者。契約中の人も対象で、乗り換えは不要です。新しく契約する場合は、入力前に登録とSIMの有効化を済ませます。</dd></div>
-<div><dt>必須条件</dt><dd>対象期間中にローソンで応募シール付きのクラフトボスを購入し、締め切りまでにコードの適用を完了します。1人1回です。</dd></div>
+<div><dt>必須条件</dt><dd>ローソンで応募シール付きの対象商品を購入し、期限までにコードを適用します。対象品はなくなり次第終了。シールをすでに持っている人も、入力は1人1回です。</dd></div>
 <div><dt>対象外・併用条件</dt><dd>ローソンストア100、Lミニマート、シールのない商品は対象外です。対象商品はなくなり次第終了。他の特典と併用できない場合があります。</dd></div>
 <div><dt>申込経路・エントリー</dt><dd>povo2.0アプリの「プロモコード」にシールのコードを入力。抽選にも自動で応募できます。新規登録用のキャンペーンコードとは入力場所が異なります。</dd></div>
 <div><dt>受取時期・方法</dt><dd>0.1GBは適用直後から24時間。当選者には12月8日以降、順次登録メールへ追加コードが届きます。追加分の入力は2026年12月31日23:59までです。</dd></div>
-<div><dt>申込期限</dt><dd>2026年10月5日〜12月28日23:59に購入とコード適用を完了</dd></div>
+<div><dt>申込期限</dt><dd>2026年10月5日〜12月28日23:59。シール付き商品の在庫とコードの入力期限は別です。</dd></div>
 <div><dt>月額料金</dt><dd>基本料は月0円。対象飲料の代金は別です。データ専用は契約時に初回のデータ購入が必要です。通話やSMSは別料金です。</dd></div>
 <div><dt>手数料</dt><dd>契約事務手数料は原則0円。過去1年以内に同一名義で累計5回線以上の申込歴がある場合、6回線目以降は1回線3,850円。</dd></div>
 <div><dt>注意点</dt><dd>長期間利用する場合は、180日間の有料トッピング購入など回線の継続条件も確認してください。抽選分は当選メールが受け取れるよう設定を。</dd></div>
@@ -384,14 +407,14 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">楽天モバイル</span><span class="campaign-offer-title">楽天カード会員向け：初回の回線契約20,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>対象の楽天カードをすでに持ち、初めて楽天回線を契約する人。新しい番号でもMNPでも回線特典は20,000ポイントで、カードを新しく作らずに条件を満たせる人の比較候補です。</dd></div>
 <div><dt>特典</dt><dd>条件を満たした回線の初回契約に、楽天の期間限定ポイント20,000ポイント（4,000×5回）。楽天カードの入会・利用で受け取れる別の特典はこの金額に含めません。</dd></div>
 <div><dt>対象者</dt><dd>2026年12月末時点で有効な対象楽天カードを保有し、初めて楽天回線の音声プランを新しい番号または他社MNPで契約する楽天会員。U-NEXT付きプランも対象ですが、下記月額は通常プランの例です。</dd></div>
 <div><dt>必須条件</dt><dd>12月31日23:59までに開通し、申込回線のRakuten Linkから10秒以上の対象通話を完了。楽天モバイルと対象カードに紐づく楽天IDが同じで、12月末時点でもカードが有効である必要があります。</dd></div>
 <div><dt>対象外・併用条件</dt><dd>再契約、データ専用・プラン変更、専用経路以外・クーポン未適用、ID不一致、未納、不備、期限超過は対象外。紹介1784・通常初回特典とは合算不可。端末特価2178・2808・2938・2961・3090・3186・3419・3420などが優先される場合は本ポイントは付きません。</dd></div>
-<div><dt>申込経路・エントリー</dt><dd>専用Webの申込ボタンから、公式クーポンを適用して開始。本人確認でアプリへ移った場合はWebに戻り、完了前にクーポン表示を確認します。店頭では開始時に公式画面を提示し、自分でクーポンを入力。後から追加できません。</dd></div>
+<div><dt>申込経路・エントリー</dt><dd>専用ページの「楽天モバイルお申し込み」か「楽天モバイルと楽天カードをお申し込み」から始めます。本人確認でアプリを開いたら元の画面に戻り、クーポンの表示がなければ申込ボタンからやり直します。店頭では開始時に公式画面を提示し、自分で入力。後から追加できません。</dd></div>
 <div><dt>受取時期・方法</dt><dd>2027年2月から6月まで各月末ごろに4,000ポイントずつ。各回の有効期限は付与日の3カ月後の月末です。カード新規入会分は別の進呈条件・時期です。</dd></div>
 <div><dt>申込期限</dt><dd>Webは2026年12月21日10:00まで。店頭は12月20日の各店閉店まで。開通・指定通話は12月31日23:59まで。</dd></div>
 <div><dt>月額料金</dt><dd>楽天モバイルの通常の音声プラン（動画セット・データ専用を除く）は割引前で3GBまで月1,078円、20GBまで2,178円、20GB超3,278円。国内通話無料はRakuten Link利用などの条件あり。</dd></div>
@@ -405,7 +428,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">楽天モバイル</span><span class="campaign-offer-title">iPhone 18 Proを回線と同時に購入する人へ｜楽天ポイント20,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>今の番号を引き継いでiPhone 18 Proも買い替え、楽天ポイントを毎月使う人。端末を手元に残すか返すかは、ポイントを引く前の支払額で比べてください。</dd></div>
 <div><dt>特典</dt><dd>楽天モバイルのキャンペーン3419で、条件を満たすと期間限定の楽天ポイントが計20,000ポイント。紹介による上乗せや下取りは含めていません。端末代の支払いは別です。</dd></div>
@@ -426,7 +449,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">楽天モバイル</span><span class="campaign-offer-title">紹介を使わない初回MNP：10,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>紹介者がいなくても、スマホをそのまま使って初めて楽天回線へMNPしたい人。通知ごとの受取を管理できる人。</dd></div>
 <div><dt>特典</dt><dd>楽天ポイント合計10,000ポイント。現在は4,000・3,000・3,000ポイントの3回に分けて受け取ります。</dd></div>
@@ -447,7 +470,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">楽天モバイル</span><span class="campaign-offer-title">Galaxy Z Flip8・Fold8・Fold8 Ultra購入と初回乗り換え：最大28,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>対象の折りたたみGalaxyを購入予定で、楽天モバイルへ初めて番号を引き継ぐ人。今の端末を使うなら回線のみの特典で比較してください。</dd></div>
 <div><dt>特典</dt><dd>対象のGalaxy Z 3機種では、機種分12,000（3303）＋対象Android購入分6,000（2006）＋初回乗り換え分10,000（2091）の条件をすべて満たすと、合計28,000楽天ポイント。S26シリーズの3303分は7,000ポイントで、支払い方法などで適用企画が異なります。</dd></div>
@@ -468,7 +491,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">楽天モバイル</span><span class="campaign-offer-title">楽天モバイル利用中のGalaxy機種変更：7,000〜12,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>6月9日時点で対象の楽天回線を使っていて、回線はそのままにGalaxyへ買い替える人。買い替え機種と購入経路で特典額や手続きが変わります。</dd></div>
 <div><dt>特典</dt><dd>対象のGalaxy S26／S26+／S26 Ultraは7,000楽天ポイント、Galaxy Z Flip8／Z Fold8／Z Fold8 Ultraは12,000楽天ポイント。端末のみ購入する機種変更の特典（3304）です。</dd></div>
@@ -489,7 +512,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">楽天モバイル</span><span class="campaign-offer-title">紹介を使わず新しい番号で初回契約：9,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>番号を新しく作りたい人で、申し込み前に家族・知人から紹介を受けられない場合。紹介を受けられる場合は、受取回数や有効期限も含めて12,000ポイントの紹介特典と比べてください。</dd></div>
 <div><dt>特典</dt><dd>楽天の期間限定ポイントを2,000ポイントずつ4回と1,000ポイント1回、計9,000ポイント受け取れます。</dd></div>
@@ -510,7 +533,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">楽天モバイル</span><span class="campaign-offer-title">紹介を受けて初回契約：MNP13,000／新規12,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>申し込み前に家族・知人から紹介を受けられる初回利用者。番号を新しく作る場合も通常の初回特典と比べたい人。</dd></div>
 <div><dt>特典</dt><dd>紹介される側はMNPで13,000ポイント、新しい番号の契約で12,000ポイント。広告の「2人合わせて」やU-NEXTの別条件分を、自分ひとりの特典として合算していません。</dd></div>
@@ -531,7 +554,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">楽天モバイル</span><span class="campaign-offer-title">以前使っていた人が他社から戻ると2,162ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>以前使っていた楽天モバイルへ、いま使っている他社の番号をそのまま持ち帰りたい人。</dd></div>
 <div><dt>特典</dt><dd>楽天の期間限定ポイントを1,081ポイントずつ2回、合計2,162ポイント受け取れます。</dd></div>
@@ -552,7 +575,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">UQ mobile</span><span class="campaign-offer-title">オンラインのSIMのみMNP：au PAY残高20,000円相当</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>au回線の使い勝手を重視し、35GB前後や店舗での相談も必要な人。オンラインの契約とau PAYの利用設定ができるMNP利用者。</dd></div>
 <div><dt>特典</dt><dd>au PAY残高20,000円相当（不課税）。商品購入や抽選の最大額を合算していません。</dd></div>
@@ -573,7 +596,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">UQ mobile</span><span class="campaign-offer-title">MNPおトク割：iPhone 17e 256GBの端末代44,000円引き</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>iPhone 17eの256GBを買い、対象UQプランと増量オプションを使う予定がある人。</dd></div>
 <div><dt>特典</dt><dd>iPhone 17e 256GBの端末代を44,000円引き。UQ mobileオンラインショップの対象条件で一括88,800円です。</dd></div>
@@ -594,7 +617,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">UQ mobile</span><span class="campaign-offer-title">iPhoneの下取り増額：iPhone 15 Proの例では通常より19,800円上乗せ</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>手元のiPhoneを手放す人向け。返却プログラムに入っているなら、返却で支払いが不要になる金額と、査定後に受け取れる金額を先に比べてください。</dd></div>
 <div><dt>特典</dt><dd>iPhone 15 Pro（128GB）を機種変更で下取りに出す例では、査定がAなら83,600円相当、Bなら80,300円相当、Cなら77,000円相当。いずれも19,800円の増額分を含みます。</dd></div>
@@ -615,7 +638,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">UQ mobile</span><span class="campaign-offer-title">SIMのみ乗り換え：事務手数料相当を後日の請求から減算</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>今のスマホのままUQへSIMだけ乗り換える人。au・povoからなら請求減算、対象の他社からならSIMデビューとの併用を検討できます。</dd></div>
 <div><dt>特典</dt><dd>契約事務手数料3,850円相当を、後日の請求額から減算して返します。現金・au PAY残高の付与ではありません。別枠のSIMデビュー20,000円相当と両方の条件を満たす他社MNPでは実質合計23,850円相当です。</dd></div>
@@ -632,32 +655,53 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <p class="campaign-sources">出典 <a href="https://shop.uqmobile.jp/shop/administration_fee/" rel="noopener noreferrer">公式の条件1</a> ／ <a href="https://shop.uqmobile.jp/shop/cashback/" rel="noopener noreferrer">公式の条件2</a></p>
 </div>
 </details>
-<details class="campaign-offer" id="offer-ymobile-sim-5-20261201" data-campaign-id="ymobile-sim-5-20261201" data-carrier="ymobile" data-audiences="mnp new">
-<summary><span class="campaign-company">Y!mobile</span><span class="campaign-offer-title">SIM契約キャンペーン5：乗り換えはSが5,000、M/Lは15,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
+<details class="campaign-offer" id="offer-ymobile-sim-5-20261218" data-campaign-id="ymobile-sim-5-20261218" data-carrier="ymobile" data-audiences="mnp new">
+<summary><span class="campaign-company">Y!mobile</span><span class="campaign-offer-title">ワイモバイルのSIM乗り換えはSも15,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
-<div><dt>向いている人</dt><dd>店舗サポートのある回線へMNPしたい人。ソフトバンク系以外からの乗り換えで、家族・光回線の割引条件も自分で確認できる人。</dd></div>
-<div><dt>特典</dt><dd>対象の他社MNPはシンプル3 SがPayPayポイント5,000円相当、M/Lは15,000円相当。新しい番号ではSは対象外、M/Lは5,000円相当。使用者5〜18歳の対象新規M/Lは別の増額と合わせて10,000円相当です。</dd></div>
+<div><dt>向いている人</dt><dd>月5GBで足りる人は、ポイントのためにMを選ぶ必要はありません。SとMの基本料の差は割引前で月1,100円です。</dd></div>
+<div><dt>特典</dt><dd>他社からの乗り換えはS・M・LともにPayPayポイント15,000円相当。新しい番号はM・Lで5,000円相当、使用者が5〜18歳で対象なら計10,000円相当です。新規のSには付きません。</dd></div>
 <div><dt>対象者</dt><dd>公式オンラインストアでSIM・eSIMのみをシンプル3 S/M/Lで契約し、同時にデータ増量オプションへ加入する個人。</dd></div>
 <div><dt>必須条件</dt><dd>申込と同時にデータ増量オプションへ加入し、契約後に開通。開通月の翌々月末までにPayPayポイントコードをチャージします。</dd></div>
 <div><dt>対象外・併用条件</dt><dd>ソフトバンク・LINEMO・LINEモバイルのソフトバンク回線および同回線MVNOからの移行、過去にワイモバイルオンラインストアのPayPayポイント特典を受けた人、未納・キャンセルなどは対象外。同一名義かつ同一使用者は1回線のみ。一部の特典・割引と併用できません。</dd></div>
-<div><dt>申込経路・エントリー</dt><dd>公式オンラインストアのSIM専用ページから申し込み。契約時に対象プランとデータ増量オプションを選択。U18増額は対象年齢の使用者登録が必要です。</dd></div>
+<div><dt>申込経路・エントリー</dt><dd>SIM専用ページでプランとデータ増量オプションを同時に選びます。子ども向けの増額には使用者登録が必要です。契約中の人が専用ページからM・Lでもう1回線を新規契約する場合は、増額込みで計15,000円相当です。</dd></div>
 <div><dt>受取時期・方法</dt><dd>開通月の翌々月初頃、SMS等でコード送付。同月末までにPayPayへチャージし、期限超過時は再発行されません。</dd></div>
-<div><dt>申込期限</dt><dd>2026年12月1日15:00から。公式の終了日は未定です。</dd></div>
+<div><dt>申込期限</dt><dd>2026年12月18日10:00〜2027年1月12日14:59の申し込みが対象です。</dd></div>
 <div><dt>月額料金</dt><dd>割引前：S5GB月3,278円、M30GB月4,378円、L35GB月5,478円。データ増量オプションは月550円。初めて加入する個人向けの6カ月無料の適用条件と、無料期間後の料金を確認してください。</dd></div>
-<div><dt>手数料</dt><dd>通常のオンライン契約事務手数料は3,850円。12月1日14:59までの旧キャンペーンの手数料無料は、ここで示す現行条件に含めていません。</dd></div>
-<div><dt>注意点</dt><dd>SとM/Lで乗り換え特典が異なります。必要な容量と、データ増量オプションの無料期間後の料金を確認してください。ポイントは出金・譲渡できません。</dd></div>
+<div><dt>手数料</dt><dd>対象の新規契約・乗り換えは下記の手数料無料の条件を満たすと、オンライン契約事務手数料3,850円がかかりません。</dd></div>
+<div><dt>注意点</dt><dd>追加回線と子ども向けの金額はそれぞれ増額後の合計です。両方を足していません。PayPayポイントは出金・譲渡できません。</dd></div>
 </dl>
-<p class="campaign-sources">出典 <a href="https://www.ymobile.jp/store/sp/sim/" rel="noopener noreferrer">公式の条件1</a> ／ <a href="https://www.ymobile.jp/sp/price_info_2026/" rel="noopener noreferrer">公式の条件2</a> ／ <a href="https://www.ymobile.jp/plan/commission/" rel="noopener noreferrer">公式の条件3</a> ／ <a href="https://www.ymobile.jp/plan/option/datazoryo/" rel="noopener noreferrer">公式の条件4</a></p>
+<p class="campaign-sources">出典 <a href="https://www.ymobile.jp/store/sp/sim/" rel="noopener noreferrer">公式の条件1</a> ／ <a href="https://www.ymobile.jp/sp/price_info_2026/" rel="noopener noreferrer">公式の条件2</a> ／ <a href="https://www.ymobile.jp/plan/commission/" rel="noopener noreferrer">公式の条件3</a> ／ <a href="https://www.ymobile.jp/plan/option/datazoryo/" rel="noopener noreferrer">公式の条件4</a> ／ <a href="https://www.ymobile.jp/store/sp/special_sale/" rel="noopener noreferrer">公式の条件5</a> ／ <a href="https://www.ymobile.jp/store/sp/tsuika/" rel="noopener noreferrer">公式の条件6</a></p>
+</div>
+</details>
+<details class="campaign-offer" id="offer-ymobile-online-fee-20261218" data-campaign-id="ymobile-online-fee-20261218" data-carrier="ymobile" data-audiences="mnp new">
+<summary><span class="campaign-company">Y!mobile</span><span class="campaign-offer-title">ワイモバイルのオンライン契約事務手数料が無料</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
+<div class="campaign-offer-body">
+
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
+<dl>
+<div><dt>向いている人</dt><dd>スマホと回線を一緒に買う人や、データ増量を付けずに初期費用を抑えたい人向けです。</dd></div>
+<div><dt>特典</dt><dd>通常3,850円の事務手数料がかかりません。端末購入の有無を問わず、ソフトバンク・LINEMOからの番号移行も対象です。</dd></div>
+<div><dt>対象者</dt><dd>公式オンラインストアでシンプル3 S・M・Lを新規契約する人。他社からの乗り換えと番号移行を含みます。</dd></div>
+<div><dt>必須条件</dt><dd>対象期間中に申し込み、開通してください。初回請求額が確定するまで、申し込んだ本人の名義で回線を維持します。</dd></div>
+<div><dt>対象外・併用条件</dt><dd>店頭での契約やプラン変更は対象外。申込のキャンセル、初回請求額の確定前の解約・譲渡・承継なども対象外です。他の施策と併用できない場合があります。</dd></div>
+<div><dt>申込経路・エントリー</dt><dd>別途エントリーは不要。公式オンラインストアで申し込みます。</dd></div>
+<div><dt>受取時期・方法</dt><dd>契約時の手数料を免除するため、後日のポイント受け取りやコード入力はありません。</dd></div>
+<div><dt>申込期限</dt><dd>2026年12月18日10:00〜2027年1月12日14:59の申し込みが対象です。</dd></div>
+<div><dt>月額料金</dt><dd>割引前の基本料はSが月3,278円、Mが月4,378円、Lが月5,478円。手数料無料にデータ増量オプションは不要です。</dd></div>
+<div><dt>手数料</dt><dd>対象のオンライン新規契約は3,850円から0円。機種変更の個別特典は別です。</dd></div>
+<div><dt>注意点</dt><dd>ソフトバンクやLINEMOから移る場合、手数料は無料でもSIMの乗り換えポイントは付きません。</dd></div>
+</dl>
+<p class="campaign-sources">出典 <a href="https://www.ymobile.jp/store/sp/special_sale/" rel="noopener noreferrer">公式の条件1</a> ／ <a href="https://www.ymobile.jp/sp/price_info_2026/" rel="noopener noreferrer">公式の条件2</a> ／ <a href="https://www.ymobile.jp/plan/commission/" rel="noopener noreferrer">公式の条件3</a></p>
 </div>
 </details>
 <details class="campaign-offer" id="offer-au-sim-debut-20260917" data-campaign-id="au-sim-debut-20260917" data-carrier="au" data-audiences="mnp new">
 <summary><span class="campaign-company">au</span><span class="campaign-offer-title">au Online Shop SIMデビュー：MNP20,000円相当</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>auの大容量回線や付帯サービスを必要とし、オンライン契約とau PAYの設定ができる人。還元だけのために高いプランを選ぶ人には向きません。</dd></div>
 <div><dt>特典</dt><dd>他社MNPはau PAY残高20,000円相当。新しい番号は原則10,000円相当、使用者5～12歳なら20,000円相当。</dd></div>
@@ -678,7 +722,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">au</span><span class="campaign-offer-title">MNPおトク割：iPhone 17e／17の256GBを端末値引き</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>iPhone 17eまたは17の256GBを買う予定があり、端末代とauの月額料金を一緒に比較して決めたい人。</dd></div>
 <div><dt>特典</dt><dd>iPhone 17e 256GBは44,000円、iPhone 17 256GBは39,600円の端末値引きです。</dd></div>
@@ -699,7 +743,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">au</span><span class="campaign-offer-title">iPhoneの下取り増額：iPhone 15 Proの例では通常より19,800円上乗せ</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>手元のiPhoneを手放す人向け。返却プログラムに入っているなら、返却で支払いが不要になる金額と、査定後に受け取れる金額を先に比べてください。</dd></div>
 <div><dt>特典</dt><dd>iPhone 15 Pro（128GB）を機種変更で下取りに出す例では、査定がAなら83,600円相当、Bなら80,300円相当、Cなら77,000円相当。いずれも19,800円の増額分を含みます。</dd></div>
@@ -720,7 +764,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">ソフトバンク</span><span class="campaign-offer-title">専用ページのSIMのみ契約：PayPay12,000ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>ソフトバンクの大容量回線を必要とし、PayPayを利用する人。特典のためだけに月額の高いプランへ移ることは勧めません。</dd></div>
 <div><dt>特典</dt><dd>条件を満たすとPayPayポイント12,000円相当を一括付与。MNPまたは新しい番号の契約が対象。</dd></div>
@@ -741,7 +785,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">ソフトバンク</span><span class="campaign-offer-title">年末大感謝 モバイルセール（端末と回線を同時に申し込む人向け）</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>回線と一緒にPixel 10aを買い替え、端末を返さずに使い続けたい人向けです。今のスマホを使うなら、SIMだけの特典を見てください。</dd></div>
 <div><dt>特典</dt><dd>Google Pixel 10a（128GB）なら、通常108,720円から43,992円引きで端末代は64,728円です。一括払いか24回払いを選びます。割引額は機種と容量で変わります。</dd></div>
@@ -762,7 +806,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">IIJmio</span><span class="campaign-offer-title">ギガプラン半額｜15GBなら月800円・最大20GB</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>スマホをそのまま使い、月15GB前後の通信費を抑えたい人。割引と増量が終わっても15GBで足りるか、通常月額1,600円で納得できるかを先に確認してください。</dd></div>
 <div><dt>特典</dt><dd>音声5・10・15・25・35GBの月額基本料を最大3カ月割引。15GBを選ぶと同期間に最大5GB増量され、満額適用の月は月800円で20GB使えます。</dd></div>
@@ -783,7 +827,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">mineo</span><span class="campaign-offer-title">motorola 5機種の購入で電子マネーギフト1,000〜10,000円分</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>mineoの回線契約や機種変更を予定し、対象motorolaを買いたい人。低価格機も対象なので、ギフト額より端末代と使い方で機種を選べます。</dd></div>
 <div><dt>特典</dt><dd>電子マネーやポイントに交換して使えるEJOICAセレクトギフト。moto g06は1,000円分、moto g37jは1,500円分、edge 70 fusionとedge 60は5,000円分、razr 60は10,000円分です。</dd></div>
@@ -804,7 +848,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">au</span><span class="campaign-offer-title">auスマートバリュー スタート割：月1,650円を1年間割引</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>自宅の対象回線と、auのマネ活2をどちらも使う予定がある人。</dd></div>
 <div><dt>特典</dt><dd>条件を満たした翌月から1年間、対象回線の月額料金を1,650円割引。銀行・決済の還元はこの割引に含みません。</dd></div>
@@ -825,7 +869,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">au</span><span class="campaign-offer-title">ずっとauでありがとう割：長期利用者の機種変更</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>auを長く利用し、回線を替えずに対象端末へ買い替える人。</dd></div>
 <div><dt>特典</dt><dd>対象機種への機種変更で、対象店舗は端末代を最大5,500円割引。au Online Shopはau PAY残高5,500円相当を後日還元。</dd></div>
@@ -846,7 +890,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">au</span><span class="campaign-offer-title">au Online Shop お得割：iPhoneの移行元別の端末割引</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>今の番号を引き継ぎ、auの対象プランとiPhoneを同時に選ぶ人。端末代に加え、月々の回線料金も比較してください。</dd></div>
 <div><dt>特典</dt><dd>UQ mobileからの番号移行はiPhone 17e 256GBが44,000円引き、iPhone 17 256GBが39,600円引き。iPhone 18 Pro 256GBは他社・povo2.0からの乗り換えで44,000円引きです。</dd></div>
@@ -867,7 +911,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">IIJmio</span><span class="campaign-offer-title">スマホ大特価セール：OPPO Reno16 5Gは一括59,800円</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>回線の乗り換えと同時に、返却せず手元に残すスマホを買いたい人。回線月額と初期費用も合わせて検討してください。</dd></div>
 <div><dt>特典</dt><dd>音声SIM・音声eSIMへの他社乗り換えと対象端末の同時購入で、OPPO Reno16 5Gの一括端末代は59,800円。返却や後日の受け取り手続きは不要です。</dd></div>
@@ -888,7 +932,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">ソフトバンク</span><span class="campaign-offer-title">Netflixセット冬の割引：加入月と翌月は月最大890円引き</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>対象回線を使っていて、冬にNetflixを見たい人。3カ月目以降の料金と、自分が見たい作品の対象プランを先に確認できます。</dd></div>
 <div><dt>特典</dt><dd>携帯回線のNetflixセット料金から、加入月と翌月にそれぞれ最大890円を割引。初月は日割りです。広告つきスタンダードは条件を満たす月のセット料金が割引で相殺され、スタンダードとプレミアムは差額がかかります。</dd></div>
@@ -909,7 +953,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">Y!mobile</span><span class="campaign-offer-title">PayPayカード割増額特典（子ども・家族）</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>5〜18歳の子どもと同じ家族割引グループで、対象回線の支払いを通常のPayPayカードにまとめられる家庭。</dd></div>
 <div><dt>特典</dt><dd>シンプル3 S/M/Lの基本使用料を1回線あたり月220円、適用月から最大13カ月割引します。</dd></div>
@@ -920,17 +964,17 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <div><dt>受取時期・方法</dt><dd>条件をすべて満たした月を1カ月目に月額請求から割引。請求締日時点の条件を満たさない月も期間には含まれます。</dd></div>
 <div><dt>申込期限</dt><dd>2026年11月18日から・終了日未定</dd></div>
 <div><dt>月額料金</dt><dd>新規申込の基本使用料は税込S 3,278円、M 4,378円、L 5,478円。通常のPayPayカード割330円に加え、この特典の対象期間はさらに月220円を割り引きます。</dd></div>
-<div><dt>手数料</dt><dd>新規契約時の事務手数料はオンライン3,850円、店頭4,950円。手続きによって異なります。</dd></div>
+<div><dt>手数料</dt><dd>新規契約時は通常オンライン3,850円、店頭4,950円。オンラインの手数料無料は別の特典で、申込時期や開通条件があります。</dd></div>
 <div><dt>注意点</dt><dd>家族の条件でオンラインストアからは特典を申し込めません。子どもの年齢確認や家族割引の加入手続きが必要な場合があります。</dd></div>
 </dl>
-<p class="campaign-sources">出典 <a href="https://www.ymobile.jp/cp/paypaycard_raise_cp/" rel="noopener noreferrer">公式の条件1</a> ／ <a href="https://www.ymobile.jp/plan/" rel="noopener noreferrer">公式の条件2</a> ／ <a href="https://www.ymobile.jp/sp/price_info_2026/" rel="noopener noreferrer">公式の条件3</a></p>
+<p class="campaign-sources">出典 <a href="https://www.ymobile.jp/cp/paypaycard_raise_cp/" rel="noopener noreferrer">公式の条件1</a> ／ <a href="https://www.ymobile.jp/plan/" rel="noopener noreferrer">公式の条件2</a> ／ <a href="https://www.ymobile.jp/sp/price_info_2026/" rel="noopener noreferrer">公式の条件3</a> ／ <a href="https://www.ymobile.jp/store/sp/special_sale/" rel="noopener noreferrer">公式の条件4</a></p>
 </div>
 </details>
 <details class="campaign-offer" id="offer-rakuten-x-christmas-3484-20261209" data-campaign-id="rakuten-x-christmas-3484-20261209" data-carrier="rakuten" data-audiences="">
 <summary><span class="campaign-company">楽天モバイル</span><span class="campaign-offer-title">サンタを探せ！クリスマスキャンペーン</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>回線を契約する前に料金を見積もりたい人で、公開のXアカウントから応募できる人。</dd></div>
 <div><dt>特典</dt><dd>抽選で100人に、楽天の期間限定ポイント5,000ポイント。</dd></div>
@@ -951,7 +995,7 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <summary><span class="campaign-company">ahamo</span><span class="campaign-offer-title">5G WELCOME割・motorola razr 60d（他社から乗り換え）</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
 <div class="campaign-offer-body">
 
-<p class="campaign-verified">公式情報の確認 2026/12/18 8:11:32（日本時間）</p>
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
 <dl>
 <div><dt>向いている人</dt><dd>他社から番号を引き継ぎ、同じ手続きでこの折りたたみ端末を選びたい人。</dd></div>
 <div><dt>特典</dt><dd>対象のmotorola razr 60d M-51Fを他社からの乗り換えと一緒にahamoで購入する場合、機種代金を16,500円値引き。12月11日の確認時は43,912円でした。</dd></div>
@@ -966,6 +1010,69 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <div><dt>注意点</dt><dd>在庫と購入画面の割引表示を確認してください。買い切りの総額、返却型の総額はそれぞれ購入画面で確認してください。</dd></div>
 </dl>
 <p class="campaign-sources">出典 <a href="https://ahamo.com/special/lp/5g-welcome_wari.html" rel="noopener noreferrer">公式の条件1</a> ／ <a href="https://ahamo.com/products/android/motorola-razr-60d-m51f/" rel="noopener noreferrer">公式の条件2</a> ／ <a href="https://ahamo.com/plan/" rel="noopener noreferrer">公式の条件3</a></p>
+</div>
+</details>
+<details class="campaign-offer" id="offer-uq-referral-20261001" data-campaign-id="uq-referral-20261001" data-carrier="uq" data-audiences="">
+<summary><span class="campaign-company">UQ mobile</span><span class="campaign-offer-title">UQ mobileを紹介した人に、1回線につきau PAY残高5,000円分</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
+<div class="campaign-offer-body">
+
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
+<dl>
+<div><dt>向いている人</dt><dd>家族がすでにUQへの変更を決めている人向け。紹介者に還元されるので、家族本人が払う通信料から差し引かずに比べましょう。</dd></div>
+<div><dt>特典</dt><dd>紹介した人に1回線につき5,000円分。月4回線までで、20,000円分は4回線がすべて対象になった場合です。紹介された人への値引きではありません。</dd></div>
+<div><dt>対象者</dt><dd>紹介する人はUQ mobileの契約がなくても対象。紹介される人が新規契約、乗り換え、番号移行、機種変更、料金プラン変更でコミコミプランバリューかトクトクプラン2に新たに申し込む場合です。</dd></div>
+<div><dt>必須条件</dt><dd>紹介された人は申込翌月の月初に対象プランを利用中であること。オンラインショップでは注文日ではなく開通した月を基準にします。端末増設は発送日の翌日が利用開始日です。</dd></div>
+<div><dt>対象外・併用条件</dt><dd>対象プラン間の変更、同じ電話番号での紹介、法人回線、キャンセルは対象外。紹介される番号ごとに1回限りで、複数登録は最後のものが有効です。併用できない施策があります。</dd></div>
+<div><dt>申込経路・エントリー</dt><dd>申込月の前月1日から翌月末までに、紹介する人が専用サイトで1人ずつ登録します。双方の電話番号が必要です。au・UQ以外の人はau PAYにひも付くau IDも用意してください。</dd></div>
+<div><dt>受取時期・方法</dt><dd>申込月の2カ月後の月末までに紹介者がau PAYアプリの利用開始登録を済ませると、3カ月後の下旬以降にau PAY残高へ還元されます。受け取りまでau IDの変更や利用停止に注意してください。</dd></div>
+<div><dt>申込期限</dt><dd>2026年10月1日以降の申込分が1回線5,000円分。終了日は未定です。</dd></div>
+<div><dt>月額料金</dt><dd>紹介される人の割引前基本料はコミコミプランバリューが月3,828円、トクトクプラン2は月5GB超〜30GBで4,048円です。</dd></div>
+<div><dt>手数料</dt><dd>紹介された人のオンライン新規契約事務手数料は通常3,850円。紹介特典とは別です。</dd></div>
+<div><dt>注意点</dt><dd>月の上限は紹介された人の対象プラン契約月ごとに数えます。月末に申し込むと、開通日によって対象月が変わります。</dd></div>
+</dl>
+<p class="campaign-sources">出典 <a href="https://www.uqwimax.jp/mobile/cp/introduction/" rel="noopener noreferrer">公式の条件1</a> ／ <a href="https://shop.uqmobile.jp/shop/cashback/" rel="noopener noreferrer">公式の条件2</a> ／ <a href="https://www.uqwimax.jp/mobile/plan/komikomi-pv/" rel="noopener noreferrer">公式の条件3</a> ／ <a href="https://www.uqwimax.jp/mobile/plan/tokutoku2/" rel="noopener noreferrer">公式の条件4</a></p>
+</div>
+</details>
+<details class="campaign-offer" id="offer-au-accessory-sale-20261218" data-campaign-id="au-accessory-sale-20261218" data-carrier="au" data-audiences="">
+<summary><span class="campaign-company">au</span><span class="campaign-offer-title">auの年末年始セールは時計やイヤホンの購入代金を割引</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
+<div class="campaign-offer-body">
+
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
+<dl>
+<div><dt>向いている人</dt><dd>回線はそのままで時計やイヤホンを買いたい人向け。手持ちのスマホとの対応を確かめ、注文時の支払額で比べましょう。</dd></div>
+<div><dt>特典</dt><dd>Google Pixel Watch 5（第2世代・Bluetooth／Wi-Fi）は最大16,500円引き、Google Pixel Buds Pro 2は最大6,600円引きです。</dd></div>
+<div><dt>対象者</dt><dd>au Online Shopで対象商品を購入する人。時計の例はオンライン限定です。回線の乗り換えは条件に含まれません。</dd></div>
+<div><dt>必須条件</dt><dd>回線契約にひも付くau IDを使って、期間内に対象商品の注文を完了します。購入金額が割引額を下回るときは商品代金が上限です。</dd></div>
+<div><dt>対象外・併用条件</dt><dd>注文のキャンセルは対象外。不備で再注文すると再注文時の条件になります。ほかの施策と併用できない場合があります。</dd></div>
+<div><dt>申込経路・エントリー</dt><dd>公式の対象商品一覧からau Online Shopで購入。別途エントリーの記載はありません。</dd></div>
+<div><dt>受取時期・方法</dt><dd>商品購入時の値引きです。後日のポイント受け取りはありません。</dd></div>
+<div><dt>申込期限</dt><dd>2026年12月18日〜2027年1月12日。期間内に注文を完了してください。</dd></div>
+<div><dt>月額料金</dt><dd>商品の購入に対する割引です。指定の月額プランへの変更は条件にありません。既存の回線料金は別です。</dd></div>
+<div><dt>手数料</dt><dd>ここでは周辺機器のみを購入する場合を比較しており、新規回線の契約事務手数料は含めていません。</dd></div>
+<div><dt>注意点</dt><dd>割引の上限は製品ごとに異なります。スマホ本体の乗り換え割引には加算できません。</dd></div>
+</dl>
+<p class="campaign-sources">出典 <a href="https://www.au.com/mobile/campaign/sale2026-2027/" rel="noopener noreferrer">公式の条件1</a></p>
+</div>
+</details>
+<details class="campaign-offer" id="offer-rakuten-watch-2602" data-campaign-id="rakuten-watch-2602" data-carrier="rakuten" data-audiences="">
+<summary><span class="campaign-company">楽天モバイル</span><span class="campaign-offer-title">楽天モバイルでApple Watchを買い、電話番号を共有すると3,300ポイント</span><span class="campaign-status">開催中（条件付き）</span><span class="campaign-expand">条件・受取方法</span></summary>
+<div class="campaign-offer-body">
+
+<p class="campaign-verified">公式情報の確認 2026/12/19 8:10:50（日本時間）</p>
+<dl>
+<div><dt>向いている人</dt><dd>ランニング中にiPhoneを持ち歩かず、時計だけで通話したい人向け。スマホと一緒に使うだけなら、月額サービスが必要か先に考えましょう。</dd></div>
+<div><dt>特典</dt><dd>対象の時計を買って電話番号シェアサービスに新規加入すると、楽天の期間限定ポイントが合計3,300ポイント付きます。</dd></div>
+<div><dt>対象者</dt><dd>楽天回線を持つ楽天会員で、対象のApple Watchを買う人。通常品の例はSeries 12、Ultra 4、SE 3（2026年発売）です。乗り換えや新しい回線の契約は不要です。</dd></div>
+<div><dt>必須条件</dt><dd>購入後に電話番号シェアサービスに新規加入します。期限は購入の翌月末23:59。翌月末時点で加入している必要があり、途中で解約すると付与が制限されます。</dd></div>
+<div><dt>対象外・併用条件</dt><dd>購入前のサービス加入、対象店以外の購入、料金の未払い、付与前の楽天会員退会は対象外。1人1回で、複数台なら最初の対象品のみです。ほかの特典は公式の併用一覧で確認してください。</dd></div>
+<div><dt>申込経路・エントリー</dt><dd>オンラインは先に公式ページでエントリーし、同じ楽天IDで楽天モバイルオンラインか公式楽天市場店で時計を買います。楽天モバイルショップでの購入はエントリー不要です。</dd></div>
+<div><dt>受取時期・方法</dt><dd>購入と申し込みの確認月から4、5、6カ月後の各月末ごろに、300、1,500、1,500ポイントの順で付与。各回とも付与日を含めて6カ月間有効です。</dd></div>
+<div><dt>申込期限</dt><dd>終了日未定。通常品のSeries 9、Series 10、SE 2（2024年発売）、Ultra 2（2024年発売）は2026年12月18日9:59に対象から外れました。</dd></div>
+<div><dt>月額料金</dt><dd>電話番号シェアサービスは月550円。別に回線料金がかかり、楽天モバイルの通常プランの基本料は割引前で月3GBまで1,078円です。</dd></div>
+<div><dt>手数料</dt><dd>楽天回線をすでに利用している場合で比較しています。端末代金は別で、回線を新たに契約する場合の手数料は含めていません。</dd></div>
+<div><dt>注意点</dt><dd>月550円で6カ月使うと3,300円。ポイントは後から届くため、時計の購入代金から引いていません。</dd></div>
+</dl>
+<p class="campaign-sources">出典 <a href="https://network.mobile.rakuten.co.jp/campaign/apple-watch-number-share/" rel="noopener noreferrer">公式の条件1</a> ／ <a href="https://network.mobile.rakuten.co.jp/fee/saikyo-plan/" rel="noopener noreferrer">公式の条件2</a> ／ <a href="https://network.mobile.rakuten.co.jp/guide/commission/" rel="noopener noreferrer">公式の条件3</a></p>
 </div>
 </details>
 
@@ -1426,8 +1533,6 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
   ]}
 />
 
-[回線と一緒にスマホを買う人向けの端末価格比較](/articles/mnp-smartphone-price-comparison/)では、一括価格と返却時の負担額を確認できます。
-
 ## 料金を見直す前に、請求額と使用量を確認しよう
 
 スマホの通信費に、毎月いくら払っていますか。
@@ -1437,16 +1542,14 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 <p id="campaign-spending-note">総務省統計局の家計消費状況調査による、2025年のスマートフォン・携帯電話などの通信・通話使用料（1世帯あたり月平均）です。</p>
 
 <dl class="campaign-spending" aria-labelledby="campaign-spending-note">
-  <div><dt>全世帯</dt><dd>9,129円</dd></div>
-  <div><dt>二人以上</dt><dd>11,464円</dd></div>
-  <div><dt>単身</dt><dd>5,383円</dd></div>
+  <div><dt><GuideIcon icon="house" />全世帯</dt><dd>9,129円</dd></div>
+  <div><dt><GuideIcon icon="family" />二人以上</dt><dd>11,464円</dd></div>
+  <div><dt><GuideIcon icon="person" />単身</dt><dd>5,383円</dd></div>
 </dl>
 
 端末代や自宅のインターネット代は別なので、まずは自分の請求書にある「回線料金」を見比べてみてください。
 
-この記事では、データ量・重視すること・現在の契約先という3問から、候補を絞ります。最安ランキングではなく、**自分に合う料金の決まり方を見つけるための診断**です。
-
-平均額は目安であって、「9,129円より高ければ必ず払いすぎ」という意味ではありません。家族の回線数、通話オプション、端末補償などで請求は変わります。
+世帯の請求額は、家族の回線数、通話オプション、端末補償などで変わります。
 
 見る順番は次のとおりです。
 
@@ -1454,136 +1557,19 @@ import ComparisonTable from "../../src/components/article/ComparisonTable.astro"
 2. 直近3カ月のデータ使用量を見る
 3. 通話オプション、補償、動画サービスなどの追加料金を確認する
 
-<Callout kind="facts" title="診断の出発点">
-  <p><strong>いちばん大事なのは契約容量ではなく実使用量です。</strong>30GBプランを契約していても毎月3GBしか使っていないなら、見直し余地があります。反対に、毎月上限ぎりぎりなら、安さだけで容量を減らすと使いにくくなります。</p>
+<Callout kind="facts" title="実際に使ったデータ量を確認">
+  <p>毎月3GBを使う人が30GBプランを契約しているなら、容量を見直せます。利用量が月によって大きく変わる人は、多く使う月の料金と、上限に達したときの速度も確認してください。</p>
 </Callout>
 
-<h2 id="plan-diagnosis">3問診断：自分に合う回線の方向を決める</h2>
+## SIMだけで申し込める窓口
 
-<div class="campaign-diagnosis-grid">
+<MobileCarrierCTA carrier="iijmio" description="利用量に合うギガプランの容量とSIMの発行費用を確認できます。" />
 
-<section>
+<MobileCarrierCTA carrier="uq" description="トクトクプラン2、コミコミプランバリューの申込条件を確認できます。" />
 
-### Q1. 月に使うデータ量は？
+<MobileCarrierCTA carrier="ymobile" description="正規取扱店Yステーションでシンプル3の申込条件を確認できます。" />
 
-- **3GB以下**：自宅や職場のWi-Fiが中心。低容量プランを優先
-- **3〜20GB**：SNS、地図、音楽、時々動画。料金と品質のバランスを優先
-- **20GB以上・無制限**：外でも動画やテザリングをよく使う。大容量の上限と速度制御を確認
-
-</section>
-
-<section>
-
-### Q2. 何をいちばん重視する？
-
-- **料金の安さ**：オンライン手続きや初期設定を自分でできるなら、格安SIMやオンライン専用プラン
-- **通信品質**：昼休みや通勤時間も使うなら、回線の混雑傾向や自分の生活圏でのつながりやすさ
-- **店舗サポート**：対面相談が必要なら、Y!mobileやUQ mobileなど店舗がある候補
-
-</section>
-
-<section>
-
-### Q3. 今はどこと契約している？
-
-- **大手キャリア**：家族割、固定回線とのセット、端末の分割残額を先に確認
-- **サブブランド**：十分安い場合も多い。容量が余っているか、割引終了後の通常料金を見る
-- **格安SIM**：さらに安くするより、速度・通話・サポートの不満を解消できるかで選ぶ
-
-</section>
-
-</div>
-
-<CharacterBubble speaker="himari" mood="curious">私なら、使う量と困っていることから決めればいいの？</CharacterBubble>
-
-<CharacterBubble speaker="labo" mood="point">そう。会社名から選ぶより、条件から候補を減らすほうが失敗しにくいよ。</CharacterBubble>
-
-## 診断結果：タイプ別に候補を2〜3社へ絞る
-
-<div class="campaign-type-grid">
-
-<section>
-
-### 少量・とにかく安くしたい：IIJmio、日本通信
-
-自宅のWi-Fiが中心で、外では連絡や地図を見る程度なら、低容量の料金が細かく用意された回線が合います。
-
-- **IIJmio**：2GBから段階的に選べるため、少量から中量まで容量を合わせやすい
-- **日本通信SIM**：1GB込み290円のプランがあり、使わない月の固定費を抑えやすい
-
-ただし、混雑時間帯の体感や店舗サポートは大手キャリアと同じではありません。設定を自分で進められるかも判断材料です。
-
-<MobileCarrierCTA carrier="iijmio" description="2GB・5GB・10GBなど、実際に使う量に近い通常料金を確認できます。" />
-
-</section>
-
-<section>
-
-### 中量・料金と安心感のバランス：UQ mobile、Y!mobile、ahamo
-
-毎月3〜20GB程度使い、料金だけでなく回線やサポートも重視する人の中心候補です。
-
-- **UQ mobile**：店舗で相談でき、35GBと10分以内の国内通話が含まれるプランがある
-- **Y!mobile**：店舗サポートがあり、5GB・30GB・35GBから選びやすい
-- **ahamo**：40GBまで月3,135円で、5分以内の国内通話が含まれます
-
-UQ mobileとY!mobileは、セット割を使うかどうかで実際の支払額が変わります。この記事の比較表では、腐りにくいように割引前の通常料金を載せています。
-
-<MobileCarrierCTA carrier="uq" description="コミコミプランバリューなど、割引前の料金と含まれる通話サービスを確認できます。" />
-
-<MobileCarrierCTA carrier="ymobile" description="通常料金や申込条件を、正規取扱店Yステーションで確認できます。" />
-
-<MobileCarrierCTA carrier="ahamo" description="40GB・60GB・120GBの段階制料金と、国内通話や海外利用の条件を確認できます。" />
-
-</section>
-
-<section>
-
-### 大容量・無制限を使いたい：楽天モバイル、povo、ahamo
-
-動画、テザリング、外出先での作業が多いなら、単純な月額だけでなく容量上限と買い方を見ます。
-
-- **楽天モバイル**：使ったデータ量に応じて料金が上がり、20GB超は定額。毎月の使用量が変わる人に合いやすい
-- **povo**：必要なデータをトッピングで買う方式。月ごとの差が大きい人や、使う時期を自分で管理できる人向け
-- **ahamo**：40GB・60GB・120GBの段階制。月によって使う量が変わる人は、料金がどの段階になるか確認しましょう
-
-povoは基本料0円ですが、0GB時は最大128kbpsで、180日間以上有料トッピングの購入などがない場合は利用停止・契約解除になることがあります。「ずっと無料で高速通信できる」という意味ではありません。
-
-</section>
-
-<section>
-
-### 店舗サポートを重視：UQ mobile、Y!mobile
-
-初期設定、データ移行、料金相談を対面で進めたいなら、店舗の有無を先に見ます。オンライン専用プランより月額が高く見えても、困った時に相談できることへ価値を感じる人には合理的です。
-
-ただし、店舗で無料対応される範囲は手続きによって異なります。訪問前に、予約の要否とサポート料金を公式サイトで確認してください。
-
-</section>
-
-</div>
-
-<h2 id="campaign-normal-fees">主要7社の通常料金を容量帯で比較</h2>
-
-<p class="lead">以下は<strong>2026年8月4日時点</strong>に各社公式サイトで確認した税込の通常料金です。ahamoの行は<strong>2026年12月1日</strong>の段階制への改定を反映しています。期間限定キャンペーンや家族・固定回線・カードの割引は入れていません。</p>
-
-<ComparisonTable
-  responsive
-  headers={["回線", "少量の代表例", "中量の代表例", "大容量の代表例", "向いている人"]}
-  rows={[
-    ["IIJmio", "2GB 850円", "15GB 1,600円", "35GB 2,400円", "容量を細かく合わせたい"],
-    ["日本通信SIM", "1GB 290円", "20GB 1,390円", "50GB 2,178円", "通話込みでも固定費を抑えたい"],
-    ["Y!mobile", "5GB 3,278円", "30GB 4,378円", "35GB 5,478円", "店舗サポートと割引条件を重視"],
-    ["UQ mobile", "—", "35GB 3,828円", "—", "10分通話込みと店舗を重視"],
-    ["ahamo", "—", "40GBまで 3,135円", "60GBまで 4,125円／120GBまで 5,115円", "国内の短い通話も使う"],
-    ["楽天モバイル", "3GBまで 1,078円", "20GBまで 2,178円", "20GB超 3,278円", "使用量が月ごとに変わる・無制限重視"],
-    ["povo", "3GB/30日 990円", "30GB/月 2,780円", "必要量を都度追加", "使う時期と容量を自分で管理できる"],
-  ]}
-/>
-
-<Callout kind="unc" title="月額だけで決めない">
-  <p>「通常料金が安い順」だけで決めないでください。通話込みか、店舗があるか、昼休みに使いやすいか、固定回線などの割引条件を満たせるかで、実際の満足度は変わります。</p>
-</Callout>
+<MobileCarrierCTA carrier="ahamo" description="40GB・60GB・120GBの段階制と、通話や海外利用の条件を確認できます。" />
 
 <div class="campaign-reader-checks">
 
@@ -1599,9 +1585,9 @@ povoは基本料0円ですが、0GB時は最大128kbpsで、180日間以上有�
 
 回線を解約しても、分割払い中の端末代がなくなるわけではありません。短期解約などで契約解除料が発生する条件も会社ごとに異なるため、マイページと公式の重要事項を確認します。
 
-### 3. 端末の対応バンド
+### 3. 今のスマホに対応しているか
 
-今のスマホをそのまま使う場合は、乗り換え先の動作確認端末一覧を見ます。SIMロックだけでなく、使う周波数帯に対応しているかも重要です。
+設定画面などでスマホの型番を調べ、[各社の対応端末](#campaign-normal-fees)から、SIMカードまたはeSIMで通話・通信・SMSが使えるか確認します。同じ機種名でも購入元によって仕様が異なります。SIMロックの解除が必要な場合は、購入元の案内を確認してください。
 
 ### 4. キャリアメールを残すか
 
@@ -1619,7 +1605,7 @@ povoは基本料0円ですが、0GB時は最大128kbpsで、180日間以上有�
 
 ### 携帯代は月いくらなら安いですか？
 
-回線単体で見るなら、少量利用は月1,000円前後、中量は2,000〜4,000円前後が候補になります。ただし、端末代・補償・通話定額を含むかで請求額は変わります。まず内訳を分けて比べてください。
+使うデータ量で候補が変わります。まず請求書で端末代・補償・通話定額を分け、[同じデータ量で使える通常料金](#plan-diagnosis)と比べてください。
 
 ### 格安SIMにすると電話番号は変わりますか？
 
@@ -1635,11 +1621,13 @@ MNPを使えば、現在の電話番号を引き継げます。新規契約を�
 
 ### 店舗で相談できる安い回線はありますか？
 
-Y!mobileとUQ mobileは店舗があります。ただし、手続き内容やサポート範囲によって費用がかかる場合があるので、来店予約時に確認してください。
+Y!mobile、UQ mobile、楽天モバイルは店舗で申込や契約後の相談ができます。mineoも対応店舗でプラン変更などを受け付けます。来店前に、希望する手続きの料金と予約の要否を確認してください。ahamoはドコモショップで、本人がWebを操作する際の有料サポートを利用できます。
 
 </section>
 
 </div>
+
+<section class="offer-faq">
 
 ## 携帯キャンペーンのよくある質問
 
@@ -1655,20 +1643,22 @@ Y!mobileとUQ mobileは店舗があります。ただし、手続き内容やサ
 
 MNPワンストップを使える組み合わせでは、乗り換え先のオンライン手続きから予約番号なしで進められます。使えない場合は、乗り換え元で予約番号を取得します。[NTTドコモのオンラインMNP手続き](https://www.docomo.ne.jp/support/mnp_subscribe/)
 
-## 端末と回線は別々に選ぶと整理しやすい
+</section>
 
-スマホ本体は「iPhoneかAndroidか」「予算はいくらか」で選び、回線は「データ量・品質・サポート」で選びます。2つを一度に決めようとすると、端末割引と月額料金が混ざって比較しにくくなります。
+<h2 id="mobile-activation">SIMを受け取ってから<wbr />開通するまで</h2>
 
-端末側の判断は、対になる常設ハブの[「iPhoneとAndroid、結局どっちが向いている？」](/articles/iphone-vs-android/)で整理できます。
+1. **切替前の準備** 旧回線で通話や通信ができるうちに、写真・連絡先と再ログインに必要な情報を準備します。
+2. **回線の切替** 新しい携帯会社の案内に沿って、番号を引き継ぐ回線切替を行います。SIMカードは同封の案内どおり装着し、eSIMはWi-Fiが使える場所で追加します。
+3. **接続の確認** Wi-Fiを切ってモバイル通信を試し、通話とSMSも確認します。つながらないときは、乗り換え先の初期設定・問い合わせ窓口を確認してください。
 
-## まとめ：迷ったら3カ月分の使用量から始める
+[eSIMのしくみと使い方](/articles/what-is-esim/)も確認できます。
 
-- 3GB以下ならIIJmio・日本通信SIMなどの低容量を確認
-- 3〜20GBならUQ mobile・Y!mobile・ahamoで料金、通話、店舗を比較
-- 20GB超なら楽天モバイル・povo・ahamoの容量の買い方を比較
-- 大手から乗り換える前に、セット割、端末残額、メール、対応端末を確認
+## まとめ
 
-この記事は更新型です。通常料金表と、冒頭のキャンペーン欄は確認日が異なります。キャンペーンは上の各項目の公式情報の確認日時を見て、申し込み前にも対象・受取条件・期限を確認してください。
+- [データ量から回線を選び](#plan-diagnosis)、通常料金と初期費用を確認する
+- [キャンペーン早見表](#mobile-campaigns)で契約方法を選び、申込期限、適用条件と特典の受け取り方を確認する
+- [乗り換え前の確認](#campaign-switch-checklist)で対応端末や今の契約の残額を調べる
+- スマホも買う場合は、[乗り換え時のスマホ価格比較](/articles/mnp-smartphone-price-comparison/)で端末代を比べる
 
 ## 参考情報
 
@@ -1680,4 +1670,6 @@ MNPワンストップを使える組み合わせでは、乗り換え先のオ�
 - [ahamo「料金プラン」](https://ahamo.com/plan/)
 - [楽天モバイル「料金プラン」](https://network.mobile.rakuten.co.jp/fee/saikyo-plan/)
 - [povo「トッピング一覧」](https://povo.jp/topping-list/)
+- [LINEMO「料金プラン」](https://www.linemo.jp/plan/)
+- [mineo「料金表」](https://mineo.jp/price/)
 - [NTTドコモ「MNPを利用した解約」](https://www.docomo.ne.jp/support/mnp_subscribe/)
