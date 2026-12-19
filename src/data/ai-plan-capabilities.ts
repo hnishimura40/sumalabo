@@ -1,4 +1,4 @@
-import {claudeSpeechUrl,claudeBoardUrl,claudeDuetUrl,chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
+import {chatgptVoiceUrl,claudeSpeechUrl,claudeBoardUrl,claudeDuetUrl,chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
 
 // Individual accounts in Japan. No trials, API credits, external plugins or student offers.
 // Shared product negatives retain their scope/evidence in ai-featured-guide.ts.
@@ -38,7 +38,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    files:yes('文章・添付資料・デスクトップWorkに無料枠。Spaceの共有ページは開けない',chat),
    research:yes('検索・Deep Researchに無料枠',chat),
    image:yes('画像生成に無料枠',chat),
-   voice:yes('音声会話に無料枠',chat),
+   voice:yes('Live 1.2 Quipで音声会話。カメラ・画面共有は×',chatgptVoiceUrl),
    automation:limited('予約タスクは同時3件・1日1回まで。実行時刻は時間帯で指定',chatTasks),
   },
   claude:{...capabilityFacts.claude,
@@ -72,7 +72,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
  },
  paid:{
   gemini:{...capabilityFacts.gemini,
-   files:yes('AI PlusはHydrogen、ProはNeon、UltraはCarbon等。利用量も拡大','https://gemini.google/jp/subscriptions/?hl=ja'),
+   files:yes('AI PlusはHelium、ProはNeon、UltraはCarbon等。利用量も拡大','https://gemini.google/jp/subscriptions/?hl=ja'),
    research:yes('AI Plus以上：調査の利用量を拡大',google),
    image:yes('Nano Banana 3を順次提供。AI Plus以上は画像の利用枠を拡大',geminiNanoBanana3Url),
    video:yes('AI Plus以上：動画生成。18歳以上',google),
@@ -84,7 +84,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    files:yes('Plus以上はファイル枠が拡大。ChatとWorkの統合後は中程度以上の推論でクラウド上のファイルを作成・編集。Spaceのページ・スライド作成は18歳以上の対象者に順次提供','https://help.openai.com/en/articles/6825453-chatgpt-release-notes'),
    research:yes('Plus以上：Deep Researchの枠を拡大',chat),
    image:yes('Plus以上：画像生成の利用枠を拡大',chat),
-   voice:yes('Go・Plus以上：音声会話の枠を拡大',chat),
+   voice:yes('Goは音声のみ。Plus・ProはiOS・Androidでカメラや画面も共有（順次提供）',chatgptVoiceUrl),
    automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。専用メールはPro・Businessに加えPlusにも順次提供',chatgptDotsEmailUrl),
   },
   claude:{...capabilityFacts.claude,

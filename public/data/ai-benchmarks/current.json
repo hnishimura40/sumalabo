@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-16",
+  "checkedAt": "2026-12-19",
   "benchmark": "Artificial Analysis Intelligence Index",
-  "version": "5.0.2",
+  "version": "5.1",
   "dateMeaning": "Source check date, not a shared model evaluation date",
   "scope": "Published model evaluations. Not subscription app scores or SumaLabo measurements.",
   "rows": [
@@ -9,7 +9,7 @@
       "serviceId": "gemini",
       "model": "Gemini 4 Neon",
       "effort": "Xhigh",
-      "score": 62,
+      "score": 59,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/gemini-4-neon",
       "access": "日本のGeminiアプリではAI Pro以上に掲載。外部評価のXhigh設定・1M文脈が、そのまま契約内の会話仕様になるわけではない。"
@@ -18,43 +18,43 @@
       "serviceId": "gemini",
       "model": "Gemini 4 Carbon",
       "effort": "High",
-      "score": 60,
+      "score": 55,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/gemini-4-carbon",
       "access": "GeminiアプリではAI Ultraのモデル。無料プランの点数ではない。"
     },
     {
       "serviceId": "gemini",
+      "model": "Gemini Helium",
+      "effort": "Xhigh",
+      "score": 55,
+      "context": "1M",
+      "source": "https://artificialanalysis.ai/models/gemini-helium",
+      "access": "無料版では質問に応じて自動選択。日本のAI Plus以上にも掲載。Xhighの評価で、無料版の設定や利用枠を示す点数ではありません。"
+    },
+    {
+      "serviceId": "gemini",
       "model": "Gemini 4 Hydrogen",
       "effort": "Xhigh",
-      "score": 54,
+      "score": 50,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
-      "access": "日本のGeminiアプリではAI Plus以上に掲載。Xhigh・1M文脈での外部評価で、無料版の自動選択やアプリの利用枠を表す数値ではありません。"
+      "access": "Gemini 4 Hydrogenの外部評価。後継のHeliumとは別のモデルで、現在のAI Plusの点数としては使えません。"
     },
     {
       "serviceId": "chatgpt",
       "model": "GPT-6.3 Astra",
       "effort": "Max",
-      "score": 64,
+      "score": 61,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
       "access": "対象の有料プランでは統合後のChatGPT、別タブのWork、Codexで選択可能。点数・推論設定・文脈長はAPI評価のもので、無料枠の得点ではありません。"
     },
     {
       "serviceId": "chatgpt",
-      "model": "GPT-6.2 Astra",
-      "effort": "Max",
-      "score": 62,
-      "context": "1M",
-      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-      "access": "Work・Codexの対象有料プランへ段階提供されるモデルの外部評価。通常のChat・無料枠の点数ではない。API評価の設定・文脈長とアプリの利用枠は別。"
-    },
-    {
-      "serviceId": "chatgpt",
       "model": "GPT-6.2 Sol",
       "effort": "Max",
-      "score": 57,
+      "score": 54,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/gpt-6-2-sol",
       "access": "Work・Codexの対象有料プランへ提供されるモデルの外部評価。ChatとWorkが別タブの場合、Chat向けは会話用の調整版で、ここに掲載したMax設定・1M文脈・点数をそのままChatへ当てはめない。無料枠の点数ではない。"
@@ -63,7 +63,7 @@
       "serviceId": "claude",
       "model": "Claude Fable 5.2",
       "effort": "Max / Default Fallback",
-      "score": 65,
+      "score": 62,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/claude-fable-5-2",
       "access": "Fableの高い推論設定。利用クレジット等の契約条件とは別。"
@@ -72,7 +72,7 @@
       "serviceId": "claude",
       "model": "Claude Opus 5.5",
       "effort": "Max / Default Fallback",
-      "score": 59,
+      "score": 55,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/claude-opus-5-5",
       "access": "Fableとは別モデル。小さい推論量の結果とも区別。"
@@ -81,7 +81,7 @@
       "serviceId": "grok",
       "model": "Grok 4.7",
       "effort": "Xhigh",
-      "score": 35,
+      "score": 34,
       "context": "500k",
       "source": "https://artificialanalysis.ai/models/grok-4-7",
       "access": "モデルのAPI評価。X検索やImagineの作品品質の点数ではない。"
@@ -90,7 +90,7 @@
       "serviceId": "muse",
       "model": "Muse Wonder",
       "effort": "Max",
-      "score": 44,
+      "score": 40,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/muse-wonder",
       "access": "API・Muse Codeのモデル。無料Museに同じモデル・設定が付く保証ではない。"
@@ -99,7 +99,7 @@
       "serviceId": "muse",
       "model": "Muse Wonder Full",
       "effort": "Max",
-      "score": 50,
+      "score": 46,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/muse-wonder-full",
       "access": "上位のMuse Code向け。無料AI秘書Museの点数として読まない。"
@@ -108,11 +108,13 @@
       "serviceId": "muse",
       "model": "Muse Ember 1.1",
       "effort": "Max",
-      "score": 41,
+      "score": 37,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/muse-ember-1-1",
       "access": "Muse Code・Meta Model API向け。Artificial AnalysisのAPI評価で、Museアプリの無料・有料プランの得点とは別です。"
     }
   ],
-  "comparisonSource": "https://artificialanalysis.ai/leaderboards/models"
+  "comparisonSource": "https://artificialanalysis.ai/leaderboards/models",
+  "methodologySource": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+  "excludedModelSource": "https://artificialanalysis.ai/models/gpt-6-2-astra"
 }
