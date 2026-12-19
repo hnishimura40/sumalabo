@@ -11,7 +11,7 @@ export default {
   headline: '相談から、手直しできる成果物まで',
   summary: 'ChatとWorkが一つになった画面なら、短い相談から報告書の作成まで同じ会話で進められます。コードの編集とテストにはCodexを使えます。毎週の確認や先回りの調査を任せたいときは、予約タスクとDotsの利用条件を確認します。',
   fit: '文章の下書き、調べもの、ファイル整理を一つのサービスから始めたい人。',
-  free: '日常の相談に加え、検索・画像・ファイル・調査を利用枠内で試せます。予約タスクやデスクトップのローカル作業にも無料で試せる範囲があります。',
+  free: 'Live 1.2 Quipで音声の相談ができます。検索・画像・ファイル・調査を利用枠内で試せます。予約タスクやデスクトップのローカル作業にも無料で試せる範囲があります。',
   upgrade: '日常の添付や画像の回数が足りないならGo、クラウドで資料作成や開発を任せたいならPlusから確認。Proは長い案件で利用枠が繰り返し足りなくなってから。',
   conversation: {
     question: '会議資料を作ってもらうなら、いつものチャットから始めていい？',
@@ -19,15 +19,16 @@ export default {
   },
   features: [
     { name: 'ChatとDeep Research', access: 'ChatGPTの通常チャット・ツールメニュー', description: '短い質問、画像の読み取り、添付ファイルの要約は通常Chatから。情報源を集めて比較したいときはDeep Researchを使い、リンクを開いて料金や提供条件が根拠と一致するか読みます。画像生成や音声会話にはそれぞれ利用条件があります。', example: '携帯の料金を調べるなら、現行の公式ページと適用条件を一組ずつ出してもらう。', sources: [['Deep Researchの使い方', 'https://help.openai.com/ja-jp/articles/10500283-deep-research-in-chatgpt']] },
+    { name: '音声で話しながらカメラや画面を見せる', access: 'Free・Goは音声のみ。カメラと画面の共有はPlus・ProのiOS・Androidアプリに順次提供', description: 'Free・GoではWeb、デスクトップ、スマホでLive 1.2 Quipを使って話せます。Plus・ProではChatとWorkでLive 1.2を使えます。音声が先に使えるようになり、共有ボタンは後から表示される場合があります。', example: '組み立て中の棚を映して、説明書のどの手順まで進んだか相談する。住所や名前が映らないようにする。', sources: [['音声と共有の利用条件', 'https://help.openai.com/en/articles/20001274-chatgpt-voice'], ['Live 1.2の提供案内', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes']] },
     { name: '会話から資料・表・スライドを作る', access: 'ChatGPT Work・対象のローカル／クラウド環境', description: '統合後は中程度以上の推論でクラウド上のファイルを作成・編集できます。入力欄のモデル名から推論の強さを変えると、モデルも切り替わることがあります。ローカルのフォルダーやアプリを使う仕事は、PCが稼働し接続できることが条件。クラウド側で完結する仕事は対象プランから委任できます。' + chatgptAstraWorkNote, example: '架空の売上CSVを読み、分類別の集計表と会議向けの要点を作る。出力後に数式、文字化け、編集できる範囲を確認する。', sources: [work, ['GPT-6.3 Astraの提供開始', chatgptAstraUrl], ['Workでのファイル作成・編集', 'https://help.openai.com/ja-jp/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work']] },
     { name: 'Codexでコードを直して検証する', access: 'Codex・対象のローカル／クラウド環境', description: 'コードの読解、変更、テスト、差分の確認まで進める開発向けの入口です。Chatでコード例を受け取る場合と比べ、実際のファイルや実行環境へのアクセスを伴います。実行場所、許可範囲、利用枠はアカウントと設定で変わります。' + ' ' + chatgptLegacyModelNote, example: '変更してほしいファイルと合格条件を示し、実行したテストと変更差分を確認する。', sources: [work, ['旧モデルの提供終了予定', chatgptModelReleaseNotesUrl], ['Codexの料金と利用枠', 'https://developers.openai.com/codex/pricing/']] },
-    { name: '予約タスクとDotsで時間をまたぐ', access: 'ChatGPTのタスク・Dotsが表示される対象アカウント', description: '決まった日時の通知は予約タスク。目標や文脈を覚え、許可したアプリと専用クラウドを使って継続的に進める入口がDotsです。日本などの対応地域の18歳以上のPlus・Proが対象です。Plusへの追加は順次進むため、サイドバーのDotsを確認してください。WorkやCodexに任せた作業も契約の利用枠を使います。' + ' ' + chatgptDotsModelNote + ' ' + chatgptDotsEmailNote + ' 下書きを自分だけで確認したい場合は、専用アドレスだけに転送します。', example: '翌日の持ち物確認は予約タスクへ。公開情報を継続して調べてもらう場合は、対象・期限・通知条件を明示し、履歴を確認する。', sources: [tasks, dots, ['PlusのDotsを支えるモデル', chatgptDotsSystemCardUrl], ['Dots専用メールの利用条件と返信先', chatgptDotsEmailUrl], ['Plusへの提供拡大', 'https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/']] },
+    { name: '予約タスクとDotsで時間をまたぐ', access: 'ChatGPTのタスク・Dotsが表示される対象アカウント', description: '決まった日時の通知は予約タスク。目標や文脈を覚え、許可したアプリと専用クラウドを使って継続的に進める入口がDotsです。日本などの対応地域の18歳以上のPlus・Proが対象です。Plusへの追加は順次進むため、サイドバーのDotsを確認してください。WorkやCodexに任せた作業も契約の利用枠を使います。' + ' ' + chatgptDotsModelNote + ' ' + chatgptDotsEmailNote + ' 対象のPlus・Pro・Businessでは、設定済みのDotsにApple Watchからも返信や音声通話ができます。watchOS 26以降とペアリングしたiPhoneの最新アプリが必要です。通常のChatGPTの会話は対象外です。下書きを自分だけで確認したい場合は、専用アドレスだけに転送します。', example: '翌日の持ち物確認は予約タスクへ。公開情報を継続して調べてもらう場合は、対象・期限・通知条件を明示し、履歴を確認する。', sources: [tasks, dots, ['Apple Watchの対象と制約', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'], ['PlusのDotsを支えるモデル', chatgptDotsSystemCardUrl], ['Dots専用メールの利用条件と返信先', chatgptDotsEmailUrl], ['Plusへの提供拡大', 'https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/']] },
     { name: 'OfficeやSpaceで直接編集する', access: '対象のアドイン・ChatGPT Space', description: 'チャットからExcelやPowerPointファイルを受け取る方法のほか、ExcelやGoogle Sheetsの編集画面内で使う入口があります。Spaceでスライドを編集・共有する場合は、対象プランとSpaceの閲覧権限が必要です。', example: '納品先がPowerPointなら、共有リンクの閲覧可否と .pptx の編集性をそれぞれ確かめる。', sources: [['ChatGPTのリリースノート', 'https://help.openai.com/en/articles/6825453-chatgpt-release-notes'], ['ChatGPTのプラン比較', 'https://chatgpt.com/ja-JP/pricing/']] },
   ],
   plans: [
     { name: 'Free', price: '0円', use: '相談・画像・ファイル・予約タスクを利用枠内で試す。' },
-    { name: 'Go', price: '¥1,400', use: '添付や画像など、日常のツールをより多く使う。' },
-    { name: 'Plus', price: '¥3,000', use: 'クラウドのWork・Codex、調査枠を拡大。GPT-6.3 Astraと18歳以上向けのDotsは順次提供。' },
+    { name: 'Go', price: '¥1,400', use: '添付や画像の枠を増やす。音声での相談中に画面は共有できません。' },
+    { name: 'Plus', price: '¥3,000', use: 'スマホでの画面共有、クラウドのWork・Codex、調査枠の拡大。GPT-6.3 Astraと18歳以上向けのDotsは順次提供。' },
     { name: 'Pro 100 / 200 / 500', price: '¥16,800 / ¥30,000 / ¥84,000', use: '推論・エージェント作業を頻繁に使う。階層によって使用量や高速実行の対象が変わる。' },
   ],
   pricingNote: '円額は日本のApp Storeに掲載されたアプリ内購入額の例です。Web、Android、購入周期の条件は各購入画面で確認してください。Webの公式案内ではPlus月$20。統合後のProでは週ごとに共通枠が回復します。' + chatgptSharedUsage + ' ' + chatgptAstraUsageNote + ' ' + chatgptAstraApiNote + ' 法人向けBusinessでは、2026年11月23日から12月7日までに新設したワークスペースの対象Standard・Premium席で、12月31日までWork・Codexの週次枠が2倍になります。Standard席の5時間上限は適用されます。対応モデルの高速モードは、新規・既存・再開の対象席で12月31日まで標準速度と同じ消費率です。',

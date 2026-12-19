@@ -1,4 +1,4 @@
-import {claudeDuetUrl,chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,claudeAppleWatchUrl,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
+import {chatgptVoiceUrl,claudeSpeechUrl,claudeBoardUrl,claudeDuetUrl,chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
 
 // Individual accounts in Japan. No trials, API credits, external plugins or student offers.
 // Shared product negatives retain their scope/evidence in ai-featured-guide.ts.
@@ -38,13 +38,13 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    files:yes('文章・添付資料・デスクトップWorkに無料枠。Spaceの共有ページは開けない',chat),
    research:yes('検索・Deep Researchに無料枠',chat),
    image:yes('画像生成に無料枠',chat),
-   voice:yes('音声会話に無料枠',chat),
+   voice:yes('Live 1.2 Quipで音声会話。カメラ・画面共有は×',chatgptVoiceUrl),
    automation:limited('予約タスクは同時3件・1日1回まで。実行時刻は時間帯で指定',chatTasks),
   },
   claude:{...capabilityFacts.claude,
-   files:yes('ファイル作成・Docs・Slides・Artifacts。無料枠内',claude),
+   files:yes('Docs・Slidesのほか、Sheets・Whiteboardsも順次提供。無料のボードは共有不可',claudeBoardUrl),
    research:yes('Web検索。ResearchはPro以上',claude),
-   voice:yes('Apple Watchでも音声会話。watchOS 26以降・対応iPhoneが必要',claudeAppleWatchUrl),
+   voice:yes('音声会話とPCの音声入力（Quick writeベータ）。対面翻訳は×',claudeSpeechUrl),
    automation:no('タスクの委託・予約実行はPro以上',claude),
   },
   grok:{...capabilityFacts.grok,
@@ -72,7 +72,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
  },
  paid:{
   gemini:{...capabilityFacts.gemini,
-   files:yes('AI PlusはHydrogen、ProはNeon、UltraはCarbon等。利用量も拡大','https://gemini.google/jp/subscriptions/?hl=ja'),
+   files:yes('AI PlusはHelium、ProはNeon、UltraはCarbon等。利用量も拡大','https://gemini.google/jp/subscriptions/?hl=ja'),
    research:yes('AI Plus以上：調査の利用量を拡大',google),
    image:yes('Nano Banana 3を順次提供。AI Plus以上は画像の利用枠を拡大',geminiNanoBanana3Url),
    video:yes('AI Plus以上：動画生成。18歳以上',google),
@@ -84,13 +84,13 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    files:yes('Plus以上はファイル枠が拡大。ChatとWorkの統合後は中程度以上の推論でクラウド上のファイルを作成・編集。Spaceのページ・スライド作成は18歳以上の対象者に順次提供','https://help.openai.com/en/articles/6825453-chatgpt-release-notes'),
    research:yes('Plus以上：Deep Researchの枠を拡大',chat),
    image:yes('Plus以上：画像生成の利用枠を拡大',chat),
-   voice:yes('Go・Plus以上：音声会話の枠を拡大',chat),
+   voice:yes('Goは音声のみ。Plus・ProはiOS・Androidでカメラや画面も共有（順次提供）',chatgptVoiceUrl),
    automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。専用メールはPro・Businessに加えPlusにも順次提供',chatgptDotsEmailUrl),
   },
   claude:{...capabilityFacts.claude,
-   files:yes('Pro以上：使用量を拡大。Sheets・Whiteboardsも利用可（ベータ）',claude),
+   files:yes('Pro以上で利用枠を拡大。表や資料の編集に加えて、複数の作業を委任できる',claude),
    research:yes('Pro以上：Web検索に加えResearch',claude),
-   voice:yes('Apple Watchでも音声会話。契約プランの使用量を消費',claudeAppleWatchUrl),
+   voice:yes('Pro・Max・Ultraはスマホで対面翻訳（ベータ）。音声で資料作成も依頼できる',claudeSpeechUrl),
    automation:yes('Pro以上：Coworkの予約。日本請求のPro・Max・Ultraは別アプリDuetも利用可',claudeDuetUrl),
   },
   grok:{...capabilityFacts.grok,
