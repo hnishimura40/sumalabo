@@ -90,7 +90,11 @@ assert.deepEqual([...covered].sort(),payload.entries.map(e=>e.id).sort());
 for(const e of payload.entries){assert.ok(e.country&&e.countryNote&&e.japanStatus&&e.cost&&e.availability,e.id);assert.ok(validDate(e.checkedAt));for(const s of e.sources)assert.equal(new URL(s.url).protocol,'https:');}
 assert.equal(payload.entries.find(e=>e.id==='duet').japanStatus,'available');assert.equal(payload.entries.find(e=>e.id==='muse').japanStatus,'available');assert.ok(payload.entries.find(e=>e.id==='elevenlabs').features.video);
 const models=read('/ai/models/'),bench=read('/ai/benchmarks/'),tests=read('/ai/tests/');pages.push(['/ai/benchmarks/',bench],['/ai/tests/',tests]);
-assert.equal((models.match(/data-model-country=/g)||[]).length,10);
+const publicModelCount=(models.match(/data-model-country=/g)||[]).length;
+assert.equal(publicModelCount,11);
+assert.ok(html.includes(`公開モデル${publicModelCount}件`));
+assert.ok(models.includes('meta-models/Muse-Glimmer-1.5-30B'));
+assert.ok(models.includes('100万トークン以上（モデルカード公称）'));
 assert.equal((bench.match(/data-benchmark-group/g)||[]).length,6);
 const archivedGroups=bench.match(/<article[^>]*data-benchmark-group[^>]*>[\s\S]*?<\/article>/g)||[];assert.equal(archivedGroups.reduce((n,g)=>n+(g.match(/<th scope="row"/g)||[]).length,0),18);
 assert.equal((bench.match(/data-frontier-benchmark=/g)||[]).length,currentBenchmark.rows.length);
@@ -109,4 +113,4 @@ assert.equal(google.length,9);assert.equal(codex.length,3);
 for(const r of [...google,...codex]){const answer=JSON.parse(r.output);const score=protocol.cases.filter(c=>stable(answer[c.id])===stable(c.expected)).length;assert.equal(score,r.passed);assert.equal(r.checks.length,6);if(r.httpStatus)assert.equal(r.httpStatus,200);if(r.toolCalls!==undefined)assert.equal(r.toolCalls,0);}
 const sums=JSON.parse(readFileSync('public/data/ai-eval-20261115/summary.json'));assert.equal(sums.length,4);
 for(const s of sums){const rows=[...google,...codex].filter(r=>r.model===s.model);assert.equal(rows.length,s.trials);assert.equal(rows.reduce((n,r)=>n+r.passed,0),s.passed);assert.equal(rows.map(r=>r.elapsedMs).sort((a,b)=>a-b)[1],s.medianMs);}
-console.log(JSON.stringify({ok:true,catalog:35,individualModels:10,benchmarkFamilies:6,benchmarkSnapshots:18,measuredModels:4,trials:12,checks:72,canonical:'/ai/',categoryPages:12,benchmarkGroups:6,capabilityCells:84,planTables:2,typeConversations:3,serviceModelRows:6,commonBenchmarkRows:currentBenchmark.rows.length,strengthConversations:6}));
+console.log(JSON.stringify({ok:true,catalog:35,individualModels:publicModelCount,benchmarkFamilies:6,benchmarkSnapshots:18,measuredModels:4,trials:12,checks:72,canonical:'/ai/',categoryPages:12,benchmarkGroups:6,capabilityCells:84,planTables:2,typeConversations:3,serviceModelRows:6,commonBenchmarkRows:currentBenchmark.rows.length,strengthConversations:6}));

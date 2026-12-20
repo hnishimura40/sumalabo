@@ -1,7 +1,7 @@
 import arenaTextSnapshot from '../../public/data/ai-benchmarks/arena-text-current.json';
 // Official model-card facts and published benchmark snapshots, not SumaLabo test results.
 // Country identifies the developing organisation's disclosed base, not hosting or data residency.
-export const modelFactsCheckedAt = '2026-12-17';
+export const modelFactsCheckedAt = '2026-12-20';
 export const modelFacts = [
   {
     id: 'Qwen/Qwen3.8-27B', name: 'Qwen3.8-27B', country: '中国（Alibaba）',
@@ -18,6 +18,14 @@ export const modelFacts = [
     hardware: '大型の配布重みとキャッシュの保持が必要。「活性16B」は16B分のメモリーだけで動くという意味ではない。',
     url: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214',
     extraUrl: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md',
+  },
+  {
+    id: 'meta-models/Muse-Glimmer-1.5-30B', name: 'Muse Glimmer 1.5 30B', country: '米国（Meta）',
+    parameters: '30B・Dense', context: '100万トークン以上（モデルカード公称）',
+    modalities: '文章・画像・動画の理解 → 文章', license: 'Apache-2.0',
+    hardware: '端末での実行向けにINT4・NVFP4の軽量版も配布。必要なメモリーは量子化の方式と処理する文章の長さで変わります。',
+    url: 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B',
+    extraUrl: 'https://research.meta.ai/blog/muse-glimmer-1-5',
   },
   {
     id: 'meta-llama/Llama-4-Scout-17B-16E-Instruct', name: 'Llama 4 Scout Instruct', country: '米国（Meta）',

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19",
+  "checkedAt": "2026-12-20",
   "benchmark": "Artificial Analysis Intelligence Index",
   "version": "5.1",
   "dateMeaning": "Source check date, not a shared model evaluation date",
@@ -112,6 +112,15 @@
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/muse-ember-1-1",
       "access": "Muse Code・Meta Model API向け。Artificial AnalysisのAPI評価で、Museアプリの無料・有料プランの得点とは別です。"
+    },
+    {
+      "serviceId": "muse",
+      "model": "Muse Glimmer 1.5",
+      "effort": "Xhigh",
+      "score": 31,
+      "context": "1M",
+      "source": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "access": "端末に導入できる公開モデルの評価です。無料のMuseアプリやPower・Maximumの点数ではありません。"
     }
   ],
   "comparisonSource": "https://artificialanalysis.ai/leaderboards/models",
