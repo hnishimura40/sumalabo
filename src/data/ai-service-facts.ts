@@ -1,6 +1,6 @@
 // Primary-source checks: 2026-11-15. App plans are distinct from API billing.
 // Country describes the provider's corporate location, not inference/data residency.
-import { chatgptSharedUsage, chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, claudeSpeechUrl, claudeBoardUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
+import { geminiVideoHelpUrl, chatgptSharedUsage, chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, claudeSpeechUrl, claudeBoardUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
 export type ServiceFact = {
   country: string;
   countryNote: string;
@@ -64,8 +64,8 @@ export const serviceFacts: Record<string, ServiceFact> = {
   gemini: {
     country: '米国', countryNote: googleNote,
     price: '日本公式月額：Free ¥0、AI Plus ¥725、Pro ¥2,900、Ultra ¥14,500（Proの5倍枠）・¥32,000（20倍枠）。API別。掲載ページに税区分の明示なし、購入時に確認。',
-    japan: '無料版は質問に応じてHeliumを自動選択。AI PlusはHelium、ProはNeon、UltraはCarbonも対象。画像は無料枠、動画はAI Plus以上・18歳以上、音楽は18歳以上。Tasksは日本で無料枠から利用可（2026/11/18確認）。18歳以上・個人アカウント・履歴オンが条件。学校・仕事用アカウントは別条件。', japanStatus: 'available',
-    sources: [googleCountry, googlePlans, s('Heliumの無料版での自動選択', 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/'), s('Tasksの対象・無料提供地域', 'https://support.google.com/gemini/answer/17094507?hl=en'), s('Nano Banana 3の展開先', geminiNanoBanana3Url), s('法人向けGeminiエージェントの契約条件', geminiWorkspaceAgentUrl), s('動画生成', 'https://gemini.google/overview/video-generation/'), s('音楽生成', 'https://gemini.google/overview/music-generation/'), s('Gemini 4 Live・Live Translateの提供先', 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/'), s('Gemini 4 Audioのモデルカード', 'https://deepmind.google/models/model-cards/gemini-4-audio/')],
+    japan: '無料版は質問に応じてHeliumを自動選択。AI PlusはHelium、ProはNeon、UltraはCarbonも対象。画像は無料枠、動画と音楽は18歳以上。個人の動画生成はAI Plus・Proで最長10秒、Ultraで最長15秒。日本はGIFアニメーションの生成にも対応。Tasksは日本で無料枠から利用可（2026/11/18確認）。18歳以上・個人アカウント・履歴オンが条件。学校・仕事用アカウントは別条件。', japanStatus: 'available',
+    sources: [googleCountry, googlePlans, s('Heliumの無料版での自動選択', 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/'), s('Tasksの対象・無料提供地域', 'https://support.google.com/gemini/answer/17094507?hl=en'), s('Nano Banana 3の展開先', geminiNanoBanana3Url), s('法人向けGeminiエージェントの契約条件', geminiWorkspaceAgentUrl), s('動画生成のモデル・長さ・GIFの提供国', geminiVideoHelpUrl), s('動画生成の紹介', 'https://gemini.google/overview/video-generation/'), s('音楽生成', 'https://gemini.google/overview/music-generation/'), s('Gemini 4 Live・Live Translateの提供先', 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/'), s('Gemini 4 Audioのモデルカード', 'https://deepmind.google/models/model-cards/gemini-4-audio/')],
   },
   claude: {
     country: '米国', countryNote: claudeNote,

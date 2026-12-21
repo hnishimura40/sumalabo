@@ -35,6 +35,8 @@ const chatPlans='https://chatgpt.com/pricing/';
 export const geminiNanoBanana3Url='https://blog.google/intl/ja-jp/company-news/technology/nano-banana-3/';
 export const geminiWorkspaceAgentUrl='https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace';
 export const geminiWorkspaceAgentNote='法人向けGeminiエージェントは、12月9日から新規のGoogle Workspace Business契約へ順次展開。Starterは専用Web・モバイル、Standard・PlusはWorkspaceアプリ内でも利用対象です。対象の既存契約へは今後順次展開。個人のGoogle One契約は今回の対象外で、繰り返す業務を任せるminisはプレビューです。';
+export const geminiVideoHelpUrl='https://support.google.com/gemini/answer/16126339?hl=ja';
+export const geminiVideoSummary='Omni 1.2 Flashで3〜10秒、AI Ultraでは最長15秒。';
 export const geminiHeliumUrl='https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/';
 export const chatgptVoiceUrl='https://help.openai.com/en/articles/20001274-chatgpt-voice';
 export const chatgptDotsEmailUrl='https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email';
@@ -97,7 +99,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
   files:yes('文章・資料の読解、Canvasで作成',googlePlans),
   research:yes('Deep ResearchでWebを調査',googlePlans),
   image:yes('Nano Banana 3で生成・部分編集。無料枠を含む対象へ順次提供',geminiNanoBanana3Url),
-  video:yes('Gemini Omni。AI Plus以上・18歳以上','https://gemini.google/overview/video-generation/'),
+  video:yes(geminiVideoSummary+'AI Plus以上・18歳以上',geminiVideoHelpUrl),
   music:yes('Lyriaで歌・インスト。18歳以上・生成枠あり','https://gemini.google/overview/music-generation/'),
   voice:yes('Gemini Liveの音声会話にGemini 4 Liveを順次提供',geminiLiveModelsUrl),
   automation:yes('Tasksは日本で無料枠あり。18歳以上・個人アカウント',googleTasks),
@@ -155,7 +157,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
 };
 
 export const serviceModelRows=[
- {id:'gemini',name:'Gemini',models:'無料：自動選択／AI Plus：Helium／Pro：Neonも利用可／Ultra：Carbonも利用可',access:'無料でも質問に応じてHeliumが自動で選ばれます。日本のAI PlusはHelium、ProはHeliumとNeon、UltraはさらにCarbonも利用できます。',media:'画像：Nano Banana 3（順次）／動画：Gemini Omni／音楽：Lyria／音声：Gemini 4 Live（順次）',note:'日本の個人向けプランで確認。Live TranslateはGoogle翻訳や対象のMeet等で順次提供。Nano Banana 3はGeminiアプリの無料枠を含む対象に順次展開。APIではTranscribe 1とTranscribe Live 1を追加。' + geminiArgonApiNote,checkedAt:'2026-12-19',source:googlePlans,extraSource:geminiHeliumUrl},
+ {id:'gemini',name:'Gemini',models:'無料：自動選択／AI Plus：Helium／Pro：Neonも利用可／Ultra：Carbonも利用可',access:'無料でも質問に応じてHeliumが自動で選ばれます。日本のAI PlusはHelium、ProはHeliumとNeon、UltraはさらにCarbonも利用できます。',media:'画像：Nano Banana 3（順次）／動画：Gemini Omni 1.2 Flash／音楽：Lyria 3.5／音声：Gemini 4 Live（順次）',note:'日本の個人向けプランで確認。Live TranslateはGoogle翻訳や対象のMeet等で順次提供。Nano Banana 3はGeminiアプリの無料枠を含む対象に順次展開。APIではTranscribe 1とTranscribe Live 1を追加。' + geminiArgonApiNote,checkedAt:'2026-12-21',source:googlePlans,extraSource:geminiHeliumUrl},
  {id:'chatgpt',name:'ChatGPT',models:'無料・Go：GPT-6 Luna／対象の有料プラン：GPT-6.2 Sol・GPT-6.3 Astraなど／PlusのDots：提供開始時は主にGPT-6.2 Sol',access:chatgptAstraWorkNote + ' 統合画面の「Pro」は推論の強さです。旧Chatのモデル名「GPT-6 Pro」とは意味が異なります。',media:'音声はLive 1.2を順次提供。無料・Goは音声のみ、Plus・ProはiOS・Androidでカメラや画面も共有。Plus・Pro・Business・Enterpriseの対象Work・Codexで、添付した動画・音声を分析。動画生成のSoraは提供終了。',note:chatgptLunaNote+' '+chatgptDotsModelNote+' '+chatgptLegacyModelNote+' 外部ベンチマークはAPIモデルの評価です。',checkedAt:'2026-12-19',source:chatgptChatModelsUrl,extraSource:chatgptAstraUrl},
  {id:'claude',name:'Claude',models:'Haiku 5.5／Sonnet 5.5／Opus 5.5／Fable 5.2',access:'軽い仕事はHaiku、日常はSonnet、複雑な仕事はOpus・Fable。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。',media:'図解：HTML/SVG／Motion：コードのアニメ。写真生成モデルはなし。',note:'APIクレジットはアプリの利用枠と別です。'+claudeSonnetTransitionNote,checkedAt:'2026-12-18',source:'https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings',extraSource:'https://claude.com/ja/pricing'},
  {id:'grok',name:'Grok',models:'Grok 4.7',access:'会話・コードを担当。推論量はlow〜xhigh。画像・映像には別モデルを使う。',media:'画像：Grok Imagine Image 2.0／動画：Video 1.5／音声：Voice',note:'Web・X検索は検索ツールで情報を取得する。',source:'https://docs.x.ai/developers/models'},
@@ -164,7 +166,7 @@ export const serviceModelRows=[
 ];
 
 export const serviceStories:Record<string,{headline:string;question:string;answer:string;tryIt:string;boundary:string;source:string}>={
- gemini:{headline:'画像・動画・音楽を、一つの入口で。',question:'旅行の写真から、紹介動画もBGMも作りたい！ AIを何個も契約するの？',answer:'Geminiは、画像のNano Banana 3、動画のGemini Omni、曲のLyriaへ進めるのが選びどころ。相談だけで終わらず、作品づくりへつなげやすいよ。Googleの資料やメールと使う人にも入口がまとまる。',tryIt:'例えば「この写真をもとに旅行紹介の構成を考えて。次に画像、動画、BGMを作りたい」と順番に頼む。',boundary:'無料でも質問によってはHeliumが選ばれるよ。Nano Banana 3は無料枠にも順次提供。動画は有料AIプランで18歳以上、曲にも年齢・生成枠があるよ。',source:googlePlans},
+ gemini:{headline:'画像・動画・音楽を、一つの入口で。',question:'旅行の写真から、紹介動画もBGMも作りたい！ AIを何個も契約するの？',answer:'Geminiは、画像のNano Banana 3、動画のGemini Omni、曲のLyriaへ進めるのが選びどころ。相談だけで終わらず、作品づくりへつなげやすいよ。Googleの資料やメールと使う人にも入口がまとまる。',tryIt:'例えば「この写真をもとに旅行紹介の構成を考えて。次に画像、動画、BGMを作りたい」と順番に頼む。',boundary:'無料でも質問によってはHeliumが選ばれるよ。Nano Banana 3は無料枠にも順次提供。動画も曲も18歳から。旅行の写真を動画にするならAI PlusやProで最長10秒、Ultraなら15秒まで作れるよ。',source:googlePlans},
  chatgpt:{headline:'調べる → 考える → 成果物にする。',question:'調査結果を読むだけじゃなく、比較表や説明資料まで仕上げたいな。',answer:'SearchやDeep Researchで調べ、文章・表・画像にまとめ、WorkやCodexで実際の作業へつなげられる。やることが途中で変わっても、相談しながら成果物へ進む使い方を選びやすいよ。',tryIt:'例えば「3案を調べ、根拠付きの比較表を作り、家族向けの説明資料にして」と依頼をつなぐ。',boundary:'ChatとWorkが一つになった画面なら、そのまま「表をスライドにして」と頼めるよ。タブが分かれていたらWorkを選んでね。18歳以上のPlus・ProはDotsを使える対象。Plusには順次提供中。利用枠が共通なら、高度な推論やCodexでの作業は同じ枠を使うよ。専用メールもPlusに順次届くよ。例えば予約メールを転送して「キャンセル期限の前日に教えて」と頼めるんだ。自分だけで確認したいときは、宛先にDotsだけを入れてね。SpaceはFreeでは開けず、APIクレジットでアプリの上限は増えない。スマホで画面を見せながら相談するならPlus・Proだよ。動画を作るSoraは終了済み。',source:chatPlans},
  claude:{headline:'長い資料を読み、文章と資料を仕上げる。',question:'手元の資料を読んで、筋の通った説明や、使えるファイルにしてほしい。',answer:'まず資料の数字をSheetsで表にして、説明の順番をWhiteboardsで考えてみよう。どちらも無料プランに順次届いているよ。話す順番が決まったらSlidesで仕上げよう。',tryIt:'例えば「この資料の矛盾を整理して、結論・根拠・未記載の点を分けた報告書にして」と頼む。',boundary:'無料のホワイトボードは自分専用だから、人に見せるならスライドにまとめてね。写真・イラスト生成は×。Motionは法人プランでコードを使って動きをつける機能だよ。日本の有料契約なら、予定やメールを見て仕事を続ける別アプリのDuetも選べるよ。バックグラウンドでの確認にもClaudeの利用枠を使う。Max・UltraのAPIクレジットで、アプリやCodeの上限は増えない。個人向けのチャットでSonnet 4.6を使っていたら、Sonnet 5.5を選べるよ。',source:'https://claude.com/ja/pricing'},
  grok:{headline:'Xの今を調べて、画像・映像へ。',question:'いまXで何が話題？ 元の投稿や公式発表までたどって確かめたい。',answer:'GrokはWebとXを検索でき、Imagineの画像・動画生成も同じサービスから使える。話題を集めて背景を整理したり、見つけた題材を創作につなげたい人に向いているよ。',tryIt:'例えば「この話題の元投稿と公式発表を分け、事実と感想を整理して」と頼む。',boundary:'検索した投稿が正しいとは限らない。常時稼働のGrok Botは別アプリで、新規契約ではPremium以上。動画やBotが目当てなら、日本向けの月額と年払いを見比べてね。',source:'https://x.ai/grok'},

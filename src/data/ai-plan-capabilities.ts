@@ -1,4 +1,4 @@
-import {chatgptVoiceUrl,claudeSpeechUrl,claudeBoardUrl,claudeDuetUrl,chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
+import {geminiVideoHelpUrl,geminiVideoSummary,chatgptVoiceUrl,claudeSpeechUrl,claudeBoardUrl,claudeDuetUrl,chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
 
 // Individual accounts in Japan. No trials, API credits, external plugins or student offers.
 // Shared product negatives retain their scope/evidence in ai-featured-guide.ts.
@@ -29,7 +29,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    files:yes('文章・資料の読解、Canvas。無料枠内',google),
    research:yes('検索・Deep Research。無料枠内',google),
    image:yes('Nano Banana 3で画像生成・編集。無料枠に順次提供',geminiNanoBanana3Url),
-   video:no('Geminiアプリの動画生成はAI Plus以上',google),
+   video:no('Geminiアプリの動画生成はAI Plus以上・18歳以上',geminiVideoHelpUrl),
    music:yes('Lyriaで音楽生成。無料枠内・18歳以上',google),
    voice:yes('Gemini Liveは無料枠あり。Gemini 4 Liveは順次提供',geminiLiveModelsUrl),
    automation:yes('日本はTasksに無料枠。18歳以上・個人アカウント',googleTasks),
@@ -75,7 +75,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    files:yes('AI PlusはHelium、ProはNeon、UltraはCarbon等。利用量も拡大','https://gemini.google/jp/subscriptions/?hl=ja'),
    research:yes('AI Plus以上：調査の利用量を拡大',google),
    image:yes('Nano Banana 3を順次提供。AI Plus以上は画像の利用枠を拡大',geminiNanoBanana3Url),
-   video:yes('AI Plus以上：動画生成。18歳以上',google),
+   video:yes(geminiVideoSummary+'AI Plus以上・18歳以上',geminiVideoHelpUrl),
    music:yes('AI Plus以上：音楽生成の利用量を拡大。18歳以上',google),
    voice:yes('Gemini Liveは有料でも利用可。Gemini 4 Liveは順次提供',geminiLiveModelsUrl),
    automation:yes('日本は無料からTasks対応。有料は利用枠を拡大',googleTasks),

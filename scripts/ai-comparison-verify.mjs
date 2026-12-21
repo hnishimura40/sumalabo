@@ -20,6 +20,10 @@ assert.notEqual(planTables.free,planTables.paid);
 const planCell=(plan,axis,id)=>planTables[plan].match(new RegExp('<tr[^>]*data-capability="'+axis+'"[^>]*>([\\s\\S]*?)</tr>'))[1].match(new RegExp('<td[^>]*data-featured-column="'+id+'"[^>]*>([\\s\\S]*?)</td>'))[0];
 assert.match(planCell('free','video','gemini'),/data-capability-status="no"/);
 assert.match(planCell('paid','video','gemini'),/data-capability-status="yes"/);
+for(const videoSurface of [planCell('paid','video','gemini'),read('/ai/video/'),read('/ai/services/gemini/')]){
+ assert.ok(videoSurface.includes('Omni 1.2 Flash') && videoSurface.includes('最長15秒'),'Gemini video model and duration must match across guide pages');
+}
+assert.ok(read('/ai/images/').includes('Nano Banana 3'));
 assert.match(planCell('free','automation','chatgpt'),/data-capability-status="limited"/);
 assert.match(planCell('free','automation','chatgpt'),/同時3件・1日1回まで/);
 assert.match(planCell('paid','automation','chatgpt'),/data-capability-status="yes"/);

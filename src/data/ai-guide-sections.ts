@@ -1,3 +1,4 @@
+import {geminiVideoSummary} from './ai-featured-guide';
 import {entries, type Entry} from './ai-comparison';
 
 type Axis={label:string; key:'distinction'|'purpose'|'openness'|'automation'|'research'|'files'|'code'|'image'|'video'|'music'|'voice';};
@@ -22,8 +23,8 @@ export const priceEntrances:Record<string,string>={
 };
 export function sectionEntries(section:GuideSection):Entry[]{return section.ids.map(id=>{const e=entries.find(e=>e.id===id);if(!e)throw Error(`Unknown AI entry: ${id}`);return e;});}
 const featureNotes:Record<string,Record<string,string>>={
- images:{gemini:'Nano Banana 2は無料枠、2.1は有料AIプラン。参照画像の合成・編集・文字・キャラクター一貫性・2Kを公式案内。'},
- video:{gemini:'アプリ案内はOmni 1.1 Flash。10秒・音声同時生成・写真最大5枚・動画編集と延長。有料AIプラン・18歳以上・地域条件。'},
+ images:{gemini:'Nano Banana 3は無料版にも順次提供。文章から画像を作り、写真の一部を指定して編集できます。使える機能や生成枠はプランやアプリによって異なります。'},
+ video:{gemini:geminiVideoSummary+'音声も同時に生成できます。動画1本と画像最大5枚を使って編集可能。個人はAI Plus以上・18歳以上が対象です。'},
  music:{gemini:'Lyria 3.5。文章・写真から歌入り／インストを選び最大3分。18歳以上、アプリ提供国。商用条件は別確認。'},
 };
 export function axisText(e:Entry,axis:Axis,sectionSlug?:string):string {
