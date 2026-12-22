@@ -196,6 +196,8 @@ export async function withBuiltArticlePage({ slug, root = ROOT }, inspect, missi
     await context.route("**/*", route => serveBuiltFile(route, dist, missingStyles));
     const page = await context.newPage();
     page.setDefaultTimeout(5000);
+    // Loading all local article assets can exceed the normal interaction timeout.
+    page.setDefaultNavigationTimeout(20000);
     return await inspect(page, url);
   } finally {
     await browser.close();
