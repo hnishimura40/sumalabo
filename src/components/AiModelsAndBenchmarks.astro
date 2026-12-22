@@ -1,7 +1,7 @@
 ---
 import AiServiceLogo from './AiServiceLogo.astro';
 import CharacterBubble from './article/CharacterBubble.astro';
-import { geminiVideoHelpUrl, chatgptVoiceUrl, geminiLiveModelsUrl, chatgptDotsSystemCardUrl, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, geminiNanoBanana3Url, museGlimmerUrl, museEmberReleaseUrl, serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
+import { claude56Url, geminiVideoHelpUrl, chatgptVoiceUrl, geminiLiveModelsUrl, chatgptDotsSystemCardUrl, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, geminiNanoBanana3Url, museGlimmerUrl, museEmberReleaseUrl, serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
 import { modelFacts } from '../data/ai-model-facts';
 import snapshot from '../../public/data/ai-benchmarks/current.json';
 
@@ -59,6 +59,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
                       {row.id === 'chatgpt' && <a href={chatgptModelReleaseNotesUrl} target="_blank" rel="noopener noreferrer">旧モデルの提供終了予定 ↗</a>}
                       {row.id === 'gemini' && <a href={geminiVideoHelpUrl} target="_blank" rel="noopener noreferrer">Omniの動画生成条件 ↗</a>}
                       {row.id === 'gemini' && <a href={geminiNanoBanana3Url} target="_blank" rel="noopener noreferrer">Nano Banana 3の提供先 ↗</a>}
+                      {row.id === 'claude' && <a href={claude56Url} target="_blank" rel="noopener noreferrer">Opus・Sonnet 5.6の提供先 ↗</a>}
                       {row.id === 'claude' && <a href={claudeSonnetTransitionUrl} target="_blank" rel="noopener noreferrer">Sonnet 4.6の切り替え条件 ↗</a>}
                       {row.id === 'muse' && <a href={museGlimmerUrl} target="_blank" rel="noopener noreferrer">端末向けGlimmer 1.5の仕様 ↗</a>}
                       {row.id === 'muse' && <a href={museEmberReleaseUrl} target="_blank" rel="noopener noreferrer">Muse Ember 1.1の提供条件 ↗</a>}

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20",
+  "checkedAt": "2026-12-22",
   "benchmark": "Artificial Analysis Intelligence Index",
   "version": "5.1",
   "dateMeaning": "Source check date, not a shared model evaluation date",
@@ -70,12 +70,30 @@
     },
     {
       "serviceId": "claude",
+      "model": "Claude Opus 5.6",
+      "effort": "Max / Default Fallback",
+      "score": 65,
+      "context": "1M",
+      "source": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "access": "Pro・Max・Ultraで使えるモデルの外部評価。無料版の得点ではありません。"
+    },
+    {
+      "serviceId": "claude",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Max / Default Fallback",
+      "score": 59,
+      "context": "1M",
+      "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+      "access": "無料版の標準モデル。測定元はMax設定で評価しており、無料のチャットで同じ推論設定や文脈長を使えるとは限りません。"
+    },
+    {
+      "serviceId": "claude",
       "model": "Claude Opus 5.5",
       "effort": "Max / Default Fallback",
       "score": 55,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/claude-opus-5-5",
-      "access": "Fableとは別モデル。小さい推論量の結果とも区別。"
+      "access": "旧モデルとの比較用。Opus 5.6と同じ指数・推論設定で測定。"
     },
     {
       "serviceId": "grok",

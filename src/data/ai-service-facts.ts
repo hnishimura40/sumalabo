@@ -1,6 +1,6 @@
 // Primary-source checks: 2026-11-15. App plans are distinct from API billing.
 // Country describes the provider's corporate location, not inference/data residency.
-import { geminiVideoHelpUrl, chatgptSharedUsage, chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, claudeSpeechUrl, claudeBoardUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
+import { claude56Url, claudeHolidayNote, claudeHolidayUrl, geminiVideoHelpUrl, chatgptSharedUsage, chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, claudeSpeechUrl, claudeBoardUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
 export type ServiceFact = {
   country: string;
   countryNote: string;
@@ -69,9 +69,9 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   claude: {
     country: '米国', countryNote: claudeNote,
-    price: 'Free $0、Pro $20/月または年$200一括（公式表示は月相当$17）、Max $100/月、Ultra $200/月。税別。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。Maxは月$100、Ultraは月$200のAPIクレジット付き（Console組織の連携・新規契約は7日経過後に申請、繰越なし）。アプリ・Claude Codeの追加使用量には使えない。',
-    japan: '日本は公式対応国。無料のWhiteboardsは共有不可。日本語の音声会話はベータ版で、Apple WatchでもFreeから利用できます。watchOS 26以降と最新のClaude for iOSを入れたペアリング済みiPhoneが必要。Coworkのクラウド・予約実行はPro以上。' + claudeDuetAccess, japanStatus: 'available',
-    sources: [claudeCountry, claudePlans, claudeJapan, s('Whiteboardsの無料枠と共有条件',claudeBoardUrl), s('音声入力・翻訳の対象',claudeSpeechUrl), s('Sonnet 4.6の切り替え条件', claudeSonnetTransitionUrl), s('Duetの対象契約と日本での提供', claudeDuetUrl), s('Apple Watchの利用条件', 'https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch'), s('APIクレジットの対象・申請・期限', 'https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers')],
+    price: 'Free $0、Pro $20/月または年$200一括（公式表示は月相当$17）、Max $100/月、Ultra $200/月。税別。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。Maxは月$100、Ultraは月$200のAPIクレジット付き（Console組織の連携・新規契約は7日経過後に申請、繰越なし）。アプリ・Claude Codeの追加使用量には使えない。' + claudeHolidayNote,
+    japan: '日本は公式対応国。無料の標準はSonnet 5.6。Pro・Max・UltraではOpus 5.6や3D Builds（ベータ）も使えます。無料のWhiteboardsは共有不可。日本語の音声会話はベータ版で、Apple WatchでもFreeから利用できます。watchOS 26以降と最新のClaude for iOSを入れたペアリング済みiPhoneが必要。Coworkのクラウド・予約実行はPro以上。' + claudeDuetAccess, japanStatus: 'available',
+    sources: [claudeCountry, claudePlans, claudeJapan, s('Opus 5.6とSonnet 5.6の提供先',claude56Url), s('年末特典の条件と期限',claudeHolidayUrl), s('Whiteboardsの無料枠と共有条件',claudeBoardUrl), s('音声入力・翻訳の対象',claudeSpeechUrl), s('Sonnet 4.6の切り替え条件', claudeSonnetTransitionUrl), s('Duetの対象契約と日本での提供', claudeDuetUrl), s('Apple Watchの利用条件', 'https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch'), s('APIクレジットの対象・申請・期限', 'https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers')],
   },
   perplexity: {
     country: '米国', countryNote: 'Perplexity AIの米国拠点はSan Francisco。外部モデルの開発国と、サービス提供元の所在地を区別。',
@@ -106,8 +106,8 @@ export const serviceFacts: Record<string, ServiceFact> = {
   duet: {
     country: '米国', countryNote: claudeNote,
     price: '個人の対象プランに含まれる。Pro $20/月または年$200、Max $100/月、Ultra $200/月（税別・公式米ドル表示）。Claudeと枠を共有。',
-    japan: claudeDuetAccess + ' 対象のTeamでは12月17日が自動有効化の予定日です。管理者が無効にした組織などは対象外です。Enterpriseは申請制の非公開ベータ。', japanStatus: 'available',
-    sources: [claudeCountry, claudePlans, s('Duetの正式提供', claudeDuetReleaseUrl), s('Duetの対象契約・日本・利用枠', claudeDuetUrl)],
+    japan: claudeDuetAccess + ' DuetでもOpus 5.6とSonnet 5.6を順次提供。Enterpriseは申請制の非公開ベータ。', japanStatus: 'available',
+    sources: [claudeCountry, claudePlans, s('Duetの正式提供', claudeDuetReleaseUrl), s('Duetの新モデル',claude56Url), s('Duetの対象契約・日本・利用枠', claudeDuetUrl)],
   },
   codex: {
     country: '米国', countryNote: openaiNote,
