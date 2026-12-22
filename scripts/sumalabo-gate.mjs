@@ -38,6 +38,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { findProductNameVariants, FORMAL_PRODUCT_NAMES_PATH, loadFormalProductNames } from "./sumahon/formal-product-names.mjs";
 import { scanRepositoryForSecrets } from "./automation/secret-scan.mjs";
+import { normalizeForbiddenWords, scanForbiddenWords } from "./sumahon/forbidden-words.mjs";
 import { checkSlidePlacement } from "./sumahon/slide-placement.mjs";
 import { scanRenderedArticleHtml } from "./sumahon/rendered-markdown-scan.mjs";
 import {
@@ -161,44 +162,12 @@ function loadForbiddenWords() {
     report("violation", "config", CONFIG.forbiddenWordsPath, `禁則語リストの JSON が壊れています: ${e.message}`);
     return [];
   }
-  return (json.patterns || []).map((p) => ({
-    pattern: p.pattern,
-    severity: p.severity === "warning" ? "warning" : "violation",
-    kind: p.kind === "regex" ? "regex" : "literal",
-    flags: p.flags || "",
-    appliesTo: Array.isArray(p.appliesTo) ? p.appliesTo : ["mdx", "draft"],
-    // 誤検知対策: この正規表現に一致する行は検査対象外にする
-    //（例: slide_plan の「『最強』などの煽り文句は使わない」という禁止指示文）
-    excludeLineRegex: typeof p.excludeLineRegex === "string" ? p.excludeLineRegex : null,
-    note: p.note || "",
-  }));
+  return normalizeForbiddenWords(json);
 }
 
 function checkForbiddenWords(text, fileLabel, scope, patterns) {
-  const lines = text.split(/\r?\n/);
-  for (const p of patterns) {
-    if (!p.appliesTo.includes(scope)) continue;
-    let re;
-    try {
-      re = p.kind === "regex"
-        ? new RegExp(p.pattern, p.flags.includes("g") ? p.flags : p.flags + "g")
-        : new RegExp(p.pattern.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
-    } catch (e) {
-      report("violation", "config", CONFIG.forbiddenWordsPath, `パターン不正 "${p.pattern}": ${e.message}`);
-      continue;
-    }
-    let excludeRe = null;
-    if (p.excludeLineRegex) {
-      try { excludeRe = new RegExp(p.excludeLineRegex); } catch { excludeRe = null; }
-    }
-    lines.forEach((line, idx) => {
-      if (excludeRe && excludeRe.test(line)) return;
-      if (re.test(line)) {
-        report(p.severity, "forbidden-word", fileLabel,
-          `L${idx + 1}: 「${p.pattern}」${p.note ? `（${p.note}）` : ""} → ${line.trim().slice(0, 60)}`);
-      }
-      re.lastIndex = 0;
-    });
+  for (const { severity, code, message } of scanForbiddenWords(text, scope, patterns)) {
+    report(severity, code, code === "config" ? CONFIG.forbiddenWordsPath : fileLabel, message);
   }
 }
 

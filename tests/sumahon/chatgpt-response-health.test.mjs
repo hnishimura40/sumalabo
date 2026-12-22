@@ -12,8 +12,61 @@ import {
   extractLatestAssistant,
   runHealthCheck,
 } from "../../scripts/automation/chatgpt-response-health.mjs";
+import { refinementTimeoutMs } from "../../scripts/automation/codex-refinement-step.mjs";
+import { normalizeForbiddenWords, scanForbiddenWords } from "../../scripts/sumahon/forbidden-words.mjs";
 
 const execFileAsync = promisify(execFile);
+
+test("only the fact-checking review gets the longer search budget", () => {
+  assert.equal(refinementTimeoutMs("chatgpt_turn4_review"), 600000);
+  assert.equal(refinementTimeoutMs("chatgpt_turn1_research"), 480000);
+  assert.equal(refinementTimeoutMs("chatgpt_turn6_slideplan"), 480000);
+  for (const name of ["chatgpt_turn2_selection", "chatgpt_turn3_draft", "chatgpt_turn5_final"]) {
+    assert.equal(refinementTimeoutMs(name), 300000);
+  }
+  assert.equal(refinementTimeoutMs("chatgpt_turn4_review", { refinementTimeoutMs: 42 }), 42);
+});
+
+test("shared wording checks keep the gate's scopes, negations and warnings", () => {
+  const rules = normalizeForbiddenWords(JSON.parse(readFileSync("data/qa/forbidden-words.json", "utf8")));
+  const sample = "誰でも使えるとは限りません。\n| 日本にいれば誰でも使える | 条件あり |\n絶対にお得\n元記事";
+  const draft = scanForbiddenWords(sample, "draft", rules);
+  assert.deepEqual(draft.map(x => [x.line, x.severity]), [[2, "violation"], [3, "warning"]]);
+  assert.ok(scanForbiddenWords(sample, "mdx", rules).some(x => x.line === 4));
+  assert.equal(scanForbiddenWords("x", "draft", normalizeForbiddenWords({ patterns: [{ kind: "regex", pattern: "[" }] }))[0].code, "config");
+});
+
+test("only a wording-only failure can revise a second slide plan, preserving all other lines", () => {
+  const plan = [
+    "## 演出ブロック", "- 衣装: ジャケット", "- 手・小道具: 自然な構図、開いた手",
+    "- ポーズ・表情・背景・演出根拠: 駅で時刻を確認する", "- 日付型判定: 非該当",
+    "- 主要モチーフ: 駅", "- 直近10記事類型チェック: 類似なし",
+    ...["thumbnail", ...Array.from({ length: 8 }, (_, i) => "slide0" + (i + 1))].map(id =>
+      "## " + id + "\n\n" + "読者の例では、旅行先で電車の発車時刻を確かめてから移動にかかる時間を逆算する。".repeat(4)),
+    "| 日本にいれば誰でも使える | 契約条件も関係する |",
+  ].join("\n\n");
+  const opts = { step: "chatgpt_turn6_slideplan", raw: {}, attempt: 2, codexTurn: { text: plan } };
+  const second = runHealthCheck(opts);
+  assert.deepEqual(second.failureCodes, ["night_draft_forbidden_word"]);
+  assert.match(second.retryPrompt, /最後の修正/);
+  const third = text => runHealthCheck({ ...opts, attempt: 3, priorCodexTurn: opts.codexTurn, codexTurn: { text } });
+  const fixed = plan.replace("日本にいれば誰でも使える", "日本国内にいるだけで使えるか");
+  assert.equal(third(fixed).metrics.healthy, true);
+  assert.ok(third(fixed.replace("ジャケット", "帽子")).failureCodes.includes("night_slide_plan_unrelated_edit"));
+  assert.equal(third(plan).retryPrompt, null);
+  assert.equal(third(plan).metrics.healthy, false);
+});
+
+test("an incomplete plan, non-Codex response or finished article cannot request a third attempt", () => {
+  const text = "## thumbnail\n日本にいれば誰でも使える";
+  for (const step of ["chatgpt_turn6_slideplan", "chatgpt_turn5_final"]) {
+    const opts = { step, attempt: 2, raw: text };
+    const result = runHealthCheck({ ...opts, codexTurn: { text, source: "codex_exec_jsonl" } });
+    assert.ok(result.failureCodes.includes("night_draft_forbidden_word"));
+    assert.equal(result.retryPrompt, null);
+    assert.equal(runHealthCheck(opts).retryPrompt, null);
+  }
+});
 const SCRIPT = join(process.cwd(), "scripts", "automation", "chatgpt-response-health.mjs");
 
 test("Codex output must come from the completed turn and preserve its provenance", () => {

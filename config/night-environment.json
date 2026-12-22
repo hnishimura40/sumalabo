@@ -46,6 +46,7 @@
     "imageTransport": "codex_builtin_imagegen",
     "refinementTimeoutMs": 300000,
     "researchTimeoutMs": 480000,
+    "reviewTimeoutMs": 600000,
     "slidePlanTimeoutMs": 480000,
     "executable": "app\\resources\\codex.exe",
     "packageFamily": "OpenAI.Codex_2p2nqsd0c76g0",
