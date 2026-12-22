@@ -60,9 +60,9 @@ function stagePrompt(state, step, pick) {
     chatgpt_turn1_research: "記事の判断に必要な公式一次情報を優先して確認し、URL・公開日・確認事項を記録する。検索は論点ごとにまとめ、同じ事実の検索を繰り返さない。発言や数値の原典を確認できないときは未確認と記録し、裏付けを得た事実の整理に進む。採用情報は調査の起点として扱う。アプリ順位・ベンチマークの国、対象、条件、観測時点、日本での利用可否を区別する。AIとの因果や利用事実を推測で埋めない。",
     chatgpt_turn2_selection: "なぜ今注目か、誰のどの判断に役立つか、調査で確認できた根拠を残す。AI優先で拾った題材（採用情報のreaderValue.aiPriorityが正）では、AIに関する主題を一文で示し、見出しと30秒まとめで答える問いにする。AIの説明を一節外しても結論や読者の判断が同じなら、AIが関わる問いを主題に練り直す。一次情報でその主題を支えられない場合は不採用とする。判定を独立した行に「判定: 採用」「判定: 限定採用」「判定: 不採用」のいずれかで記す。読者翻訳設計の専門用語は、公開本文で本当に使う表記を一語ずつ記す。略称・別名や複数の用語を一つの行にまとめない。",
     chatgpt_turn3_draft: "本文前半に判断が変わる人と影響が薄い人の具体的な条件を書く。固定ラベルの代わりに一般読者向け生成規則の data-reader-scope を使う。読者翻訳設計に記録した各用語の表記を本文でも維持し、最初に出す箇所で『用語（短い日常語の説明）』または『用語とは、～の仕組みです』のように説明する。",
-    chatgpt_turn4_review: "独立した見出し「## Pass 1」と「## Pass 2」の下で、事実・数値・出典の確認と、読者への伝わり方・判断材料の確認をそれぞれ実施する。採用時に決めた主題と読者の問いを、見出し・30秒まとめ・結論が回収しているか照合する。必要なら3回目を追加し、修正箇所を具体的に示す。",
+    chatgpt_turn4_review: "独立した見出し「## Pass 1」と「## Pass 2」の下で、事実・数値・出典の確認と、読者への伝わり方・判断材料の確認をそれぞれ実施する。採用時に決めた主題と読者の問いを、見出し・30秒まとめ・結論が回収しているか照合する。必要なら3回目を追加し、修正箇所を具体的に示す。調査資料の一次情報と草稿の主張を先に対応付け、原典の照合は同じ出典ごとにまとめる。新しい題材の探索はせず、根拠が取れない主張は削除・限定を指示する。",
     chatgpt_turn5_final: "2回のレビューで指摘された箇所を修正し、公開本文だけを返す。修正できない事実は削るか未確定として区別する。本文前半の読者条件と data-reader-scope を維持する。見出し・冒頭・末尾で結論を繰り返す箇所を整理し、具体的な数字と条件を残す。読者翻訳設計に記録した各用語を、その表記で本文に使い、最初の箇所で括弧などを使い日常語で短く説明する。",
-    chatgpt_turn6_slideplan: "本文図は ## slide01 から ## slide08 まで各1回、サムネイルは ## thumbnail を1回使う。各図は伝える事実を一つに絞り、短い文言・構図・読者向け補足を明記する。本文図では視線や姿勢で見比べることを優先し、操作が必要なときだけ片手で道具に軽く添える。直近10記事の類型は、外側が公開日順で準備した以下の一覧を使って照合する。",
+    chatgpt_turn6_slideplan: "本文図は ## slide01 から ## slide08 まで各1回、サムネイルは ## thumbnail を1回使う。各図は伝える事実を一つに絞り、短い文言・構図・読者向け補足を明記する。本文図では視線や姿勢で見比べることを優先し、操作が必要なときだけ片手で道具に軽く添える。比較欄や誤解の例にも禁則語を引用せず、対象や条件を具体的に書く。直近10記事の類型は、外側が公開日順で準備した以下の一覧を使って照合する。",
   };
   return [
     "すまラボ夜間本文の独立セッション。指定された1工程だけを担当する。ファイル変更・Git操作・公開・ブラウザ操作はしない。",
@@ -80,6 +80,14 @@ function stagePrompt(state, step, pick) {
   ].filter(Boolean).join("\n\n");
 }
 
+export function refinementTimeoutMs(stepName, codex = NIGHT_ENVIRONMENT.codex) {
+  return {
+    chatgpt_turn1_research: codex.researchTimeoutMs,
+    chatgpt_turn4_review: codex.reviewTimeoutMs,
+    chatgpt_turn6_slideplan: codex.slidePlanTimeoutMs,
+  }[stepName] ?? codex.refinementTimeoutMs;
+}
+
 export function refineStep(state, step, pick, { env, runId, temp }) {
   const base = path.join(ARTICLE_LOG, `${state.slug}.${step.name}.${runId}`);
   const output = path.join(SOURCE_ROOT, "drafts", "refinement", state.slug, CHATGPT_OUTPUTS[step.name]);
@@ -89,12 +97,11 @@ export function refineStep(state, step, pick, { env, runId, temp }) {
   writeFileSync(original, stagePrompt(state, step, pick), "utf8");
   const isResearch = step.name === "chatgpt_turn1_research";
   const { codex } = NIGHT_ENVIRONMENT;
-  const timeoutMs = {
-    chatgpt_turn1_research: codex.researchTimeoutMs,
-    chatgpt_turn6_slideplan: codex.slidePlanTimeoutMs,
-  }[step.name] ?? codex.refinementTimeoutMs;
+  const timeoutMs = refinementTimeoutMs(step.name, codex);
 
-  for (const attempt of [1, 2]) {
+  // Only the slide-plan health check may request a final wording-only repair.
+  const maxAttempts = step.name === "chatgpt_turn6_slideplan" ? 3 : 2;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const events = `${base}.attempt${attempt}.codex.jsonl`;
     writeFileSync(events, "", { flag: "wx" });
     const search = isResearch || step.name === "chatgpt_turn4_review" ? ["--search"] : [];
@@ -109,13 +116,14 @@ export function refineStep(state, step, pick, { env, runId, temp }) {
     writeFileSync(events, result.stdout || "", "utf8");
     if (result.error || result.status !== 0) {
       throw Object.assign(new Error(`codex_refinement_${step.name}_failed:${result.error?.code || result.status}`), {
-        diagnostics: { step: step.name, attempt, failedChecks: ["codex_process_failed"] },
+        diagnostics: { step: step.name, attempt, failedChecks: [result.error?.code === "ETIMEDOUT" ? "codex_process_timeout" : "codex_process_failed"] },
       });
     }
     const attemptReport = `${base}.attempt${attempt}.health.json`;
     const health = runNode("chatgpt-response-health.mjs", [
       "--input", events, "--codex-jsonl", "--output", output, "--report", attemptReport, "--step", step.name,
       "--attempt", String(attempt), "--original-prompt", original, "--retry-prompt", retry,
+      ...(attempt === 3 ? ["--prior-codex-jsonl", `${base}.attempt2.codex.jsonl`] : []),
       ...(step.name === "chatgpt_turn5_final" ? [
         "--reader-plan", path.join(path.dirname(output), "editorial_selection.md"),
         ...(attempt === 2 ? ["--prior-codex-jsonl", `${base}.attempt1.codex.jsonl`] : []),
@@ -128,7 +136,7 @@ export function refineStep(state, step, pick, { env, runId, temp }) {
       }
       return report;
     }
-    if (health !== 12 || attempt === 2) {
+    if (health !== 12 || attempt === maxAttempts) {
       const failedChecks = existsSync(attemptReport)
         ? JSON.parse(readFileSync(attemptReport, "utf8")).failureCodes || []
         : ["response_health_process_failed"];
