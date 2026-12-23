@@ -1,7 +1,7 @@
 import arenaTextSnapshot from '../../public/data/ai-benchmarks/arena-text-current.json';
 // Official model-card facts and published benchmark snapshots, not SumaLabo test results.
 // Country identifies the developing organisation's disclosed base, not hosting or data residency.
-export const modelFactsCheckedAt = '2026-12-17';
+export const modelFactsCheckedAt = '2026-12-20';
 export const modelFacts = [
   {
     id: 'Qwen/Qwen3.8-27B', name: 'Qwen3.8-27B', country: '中国（Alibaba）',
@@ -18,6 +18,14 @@ export const modelFacts = [
     hardware: '大型の配布重みとキャッシュの保持が必要。「活性16B」は16B分のメモリーだけで動くという意味ではない。',
     url: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214',
     extraUrl: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/README.md',
+  },
+  {
+    id: 'meta-models/Muse-Glimmer-1.5-30B', name: 'Muse Glimmer 1.5 30B', country: '米国（Meta）',
+    parameters: '30B・Dense', context: '100万トークン以上（モデルカード公称）',
+    modalities: '文章・画像・動画の理解 → 文章', license: 'Apache-2.0',
+    hardware: '端末での実行向けにINT4・NVFP4の軽量版も配布。必要なメモリーは量子化の方式と処理する文章の長さで変わります。',
+    url: 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B',
+    extraUrl: 'https://research.meta.ai/blog/muse-glimmer-1-5',
   },
   {
     id: 'meta-llama/Llama-4-Scout-17B-16E-Instruct', name: 'Llama 4 Scout Instruct', country: '米国（Meta）',
@@ -90,12 +98,16 @@ export const modelFacts = [
 // A row's date is its source's snapshot/release date unless the conditions say "確認日".
 // Scores from different rows are not one common scale. Do not compute a combined ranking.
 export const benchmarkSnapshots = [
+  {name:'Terminal-Bench 4.1',date:'2026-12-23',model:'Copilot Fusion (max) / GitHub Copilot',score:'71.2% ±2.9%',conditions:'確認日。複数のモデルを使い分ける仕組みです。GitHub Copilotでの結果で、Microsoft 365 Copilotの点数ではありません。',url:'https://www.tbench.ai/'},
+  {name:'Terminal-Bench 4.1',date:'2026-12-23',model:'Opus 5.6 (max) / Claude Code',score:'70.3% ±2.3%',conditions:'確認日。端末上の課題を解いた割合と95%信頼区間。Sonnet 5.6と区間が重なります。',url:'https://www.tbench.ai/'},
+  {name:'Terminal-Bench 4.1',date:'2026-12-23',model:'Sonnet 5.6 (max) / Claude Code',score:'69.4% ±2.7%',conditions:'確認日。Claude Codeでの結果です。無料チャットの評価には使えません。',url:'https://www.tbench.ai/'},
   {name:'Terminal-Bench 4.1',date:'2026-12-17',model:'GPT-6.3 Astra (max) / Codex',score:'68.2% ±2.1%',conditions:'確認日。Codexで端末上の課題を解いた割合。ChatGPTアプリで会話したときの正答率とは異なります。',url:'https://www.tbench.ai/'},
   {name:'Terminal-Bench 4.1',date:'2026-12-17',model:'Opus 5.5 (max) / Claude Code',score:'65.8% ±3.1%',conditions:'確認日。公式表でBenchmark 4.1を選択。誤差は95%区間。画面のRelease dateはモデル公開日で測定日ではない。総費用表示$4.7kは1回の作業料金ではない。',url:'https://www.tbench.ai/'},
   {name:'Terminal-Bench 4.1',date:'2026-12-17',model:'Fable 5.2 (max) / Claude Code',score:'65.8% ±2.8%',conditions:'確認日。Opus 5.5と同じClaude Codeでの結果です。中心値は同じで、誤差の幅が違います。',url:'https://www.tbench.ai/'},
   {name:'Terminal-Bench 4.1',date:'2026-12-17',model:'Gemini 4 Carbon (high) / Antigravity CLI',score:'64.5% ±3.2%',conditions:'確認日。同一の4.1表。モデルとエージェントの組合せを評価。実行時間・試行回数等は一次表の設定を確認。',url:'https://www.tbench.ai/'},
   {name:'Terminal-Bench 4.1',date:'2026-12-17',model:'Gemini 4 Neon (xhigh) / Antigravity CLI',score:'61.2% ±2.8%',conditions:'確認日。Carbonとは同じ実行環境でも推論の設定が違います。',url:'https://www.tbench.ai/'},
   {name:'Terminal-Bench 4.1',date:'2026-12-17',model:'GPT-6.1 Sol (max) / Codex',score:'60.9% ±3.0%',conditions:'確認日。同一の4.1表。異なるエージェント・推論設定の結果をモデル単体の優劣へ置き換えない。',url:'https://www.tbench.ai/'},
+  {name:'Terminal-Bench 4.1',date:'2026-12-23',model:'Gemini Helium (xhigh) / Antigravity CLI',score:'60.6% ±3.4%',conditions:'確認日。Antigravity CLIと組み合わせた結果。Geminiアプリの自動選択時とは条件が違います。',url:'https://www.tbench.ai/'},
   {name:'Terminal-Bench 4.1',date:'2026-12-17',model:'DeepSeek V4.1 Flash 1214 (max) / Claude Code',score:'57.0% ±3.6%',conditions:'確認日。公開モデルの1214版をClaude Codeと組み合わせた結果です。',url:'https://www.tbench.ai/'},
   {name:'Terminal-Bench 4.1',date:'2026-12-17',model:'Gemini 4 Hydrogen (high) / Antigravity CLI',score:'56.4% ±3.0%',conditions:'確認日。この試験はhigh設定です。共通指数のXhighとは試験も推論設定も異なります。',url:'https://www.tbench.ai/'},
   {name:'SWE-bench Verified / Bash Only',date:'2026-02-17',model:'Claude 4.5 Opus (high) / mini-SWE-agent 2.0.0',score:'76.80% / 平均$0.75',conditions:'公式表の記録日。人が選別した500題、Bash Onlyを選択した固定実行環境の例。2026年11月の最新モデル順位を意味しない。',url:'https://www.swebench.com/'},

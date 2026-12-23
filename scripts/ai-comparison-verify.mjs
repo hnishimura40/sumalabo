@@ -20,6 +20,10 @@ assert.notEqual(planTables.free,planTables.paid);
 const planCell=(plan,axis,id)=>planTables[plan].match(new RegExp('<tr[^>]*data-capability="'+axis+'"[^>]*>([\\s\\S]*?)</tr>'))[1].match(new RegExp('<td[^>]*data-featured-column="'+id+'"[^>]*>([\\s\\S]*?)</td>'))[0];
 assert.match(planCell('free','video','gemini'),/data-capability-status="no"/);
 assert.match(planCell('paid','video','gemini'),/data-capability-status="yes"/);
+for(const videoSurface of [planCell('paid','video','gemini'),read('/ai/video/'),read('/ai/services/gemini/')]){
+ assert.ok(videoSurface.includes('Omni 1.2 Flash') && videoSurface.includes('最長15秒'),'Gemini video model and duration must match across guide pages');
+}
+assert.ok(read('/ai/images/').includes('Nano Banana 3'));
 assert.match(planCell('free','automation','chatgpt'),/data-capability-status="limited"/);
 assert.match(planCell('free','automation','chatgpt'),/同時3件・1日1回まで/);
 assert.match(planCell('paid','automation','chatgpt'),/data-capability-status="yes"/);
@@ -90,13 +94,18 @@ assert.deepEqual([...covered].sort(),payload.entries.map(e=>e.id).sort());
 for(const e of payload.entries){assert.ok(e.country&&e.countryNote&&e.japanStatus&&e.cost&&e.availability,e.id);assert.ok(validDate(e.checkedAt));for(const s of e.sources)assert.equal(new URL(s.url).protocol,'https:');}
 assert.equal(payload.entries.find(e=>e.id==='duet').japanStatus,'available');assert.equal(payload.entries.find(e=>e.id==='muse').japanStatus,'available');assert.ok(payload.entries.find(e=>e.id==='elevenlabs').features.video);
 const models=read('/ai/models/'),bench=read('/ai/benchmarks/'),tests=read('/ai/tests/');pages.push(['/ai/benchmarks/',bench],['/ai/tests/',tests]);
-assert.equal((models.match(/data-model-country=/g)||[]).length,10);
+const publicModelCount=(models.match(/data-model-country=/g)||[]).length;
+assert.equal(publicModelCount,11);
+assert.ok(html.includes(`公開モデル${publicModelCount}件`));
+assert.ok(models.includes('meta-models/Muse-Glimmer-1.5-30B'));
+assert.ok(models.includes('100万トークン以上（モデルカード公称）'));
 assert.equal((bench.match(/data-benchmark-group/g)||[]).length,6);
-const archivedGroups=bench.match(/<article[^>]*data-benchmark-group[^>]*>[\s\S]*?<\/article>/g)||[];assert.equal(archivedGroups.reduce((n,g)=>n+(g.match(/<th scope="row"/g)||[]).length,0),18);
+const archivedGroups=bench.match(/<article[^>]*data-benchmark-group[^>]*>[\s\S]*?<\/article>/g)||[];assert.equal(archivedGroups.reduce((n,g)=>n+(g.match(/<th scope="row"/g)||[]).length,0),22);
 assert.equal((bench.match(/data-frontier-benchmark=/g)||[]).length,currentBenchmark.rows.length);
 assert.ok(bench.includes('Terminal-Bench 4.1')&&bench.includes('65.8% ±3.1%'));
 const terminalGroup=archivedGroups.find(group=>group.includes('Terminal-Bench 4.1'));
-assert.equal((terminalGroup?.match(/<th scope="row"/g)||[]).length,8);
+assert.equal((terminalGroup?.match(/<th scope="row"/g)||[]).length,12);
+for(const [model,score] of [["Copilot Fusion (max) / GitHub Copilot","71.2% ±2.9%"],["Opus 5.6 (max) / Claude Code","70.3% ±2.3%"],["Sonnet 5.6 (max) / Claude Code","69.4% ±2.7%"],["Gemini Helium (xhigh) / Antigravity CLI","60.6% ±3.4%"]]){assert.ok(terminalGroup.split("</tr>").some(row=>row.includes(model)&&row.includes(score)),model); }
 assert.ok(terminalGroup.includes('GPT-6.3 Astra (max) / Codex')&&terminalGroup.includes('68.2% ±2.1%'));
 assert.ok(!tests.includes('id="models"')&&!models.includes('id="measurements"'));
 for(const [route,page]of pages){assert.ok(page.includes('https://sumalabo.com'+route));assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(page));assert.ok(schema(page).some(n=>n['@type']==='BreadcrumbList'));const block=sitemap.split('<url>').find(b=>b.includes(`<loc>https://sumalabo.com${route}</loc>`));assert.ok(block?.includes(`<lastmod>${publication.dateModified}T00:00:00.000Z</lastmod>`));const ids=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,route+' duplicate ids');}
@@ -109,4 +118,4 @@ assert.equal(google.length,9);assert.equal(codex.length,3);
 for(const r of [...google,...codex]){const answer=JSON.parse(r.output);const score=protocol.cases.filter(c=>stable(answer[c.id])===stable(c.expected)).length;assert.equal(score,r.passed);assert.equal(r.checks.length,6);if(r.httpStatus)assert.equal(r.httpStatus,200);if(r.toolCalls!==undefined)assert.equal(r.toolCalls,0);}
 const sums=JSON.parse(readFileSync('public/data/ai-eval-20261115/summary.json'));assert.equal(sums.length,4);
 for(const s of sums){const rows=[...google,...codex].filter(r=>r.model===s.model);assert.equal(rows.length,s.trials);assert.equal(rows.reduce((n,r)=>n+r.passed,0),s.passed);assert.equal(rows.map(r=>r.elapsedMs).sort((a,b)=>a-b)[1],s.medianMs);}
-console.log(JSON.stringify({ok:true,catalog:35,individualModels:10,benchmarkFamilies:6,benchmarkSnapshots:18,measuredModels:4,trials:12,checks:72,canonical:'/ai/',categoryPages:12,benchmarkGroups:6,capabilityCells:84,planTables:2,typeConversations:3,serviceModelRows:6,commonBenchmarkRows:currentBenchmark.rows.length,strengthConversations:6}));
+console.log(JSON.stringify({ok:true,catalog:35,individualModels:publicModelCount,benchmarkFamilies:6,benchmarkSnapshots:22,measuredModels:4,trials:12,checks:72,canonical:'/ai/',categoryPages:12,benchmarkGroups:6,capabilityCells:84,planTables:2,typeConversations:3,serviceModelRows:6,commonBenchmarkRows:currentBenchmark.rows.length,strengthConversations:6}));

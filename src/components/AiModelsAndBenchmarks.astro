@@ -1,7 +1,8 @@
 ---
 import AiServiceLogo from './AiServiceLogo.astro';
 import CharacterBubble from './article/CharacterBubble.astro';
-import { chatgptDotsSystemCardUrl, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, geminiNanoBanana3Url, museEmberReleaseUrl, serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
+import { claude56Url, geminiVideoHelpUrl, chatgptVoiceUrl, geminiLiveModelsUrl, chatgptDotsSystemCardUrl, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, geminiNanoBanana3Url, museGlimmerUrl, museEmberReleaseUrl, serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
+import { modelFacts } from '../data/ai-model-facts';
 import snapshot from '../../public/data/ai-benchmarks/current.json';
 
 interface Props { mode?: 'all' | 'benchmarks'; }
@@ -51,11 +52,16 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
                     <p>{row.note}</p>
                     <div class="evidence-row-sources">
                       <a href={row.source} target="_blank" rel="noopener noreferrer">モデル・提供条件の公式根拠 ↗</a>
-                      {row.extraSource && <a href={row.extraSource} target="_blank" rel="noopener noreferrer">{row.id === 'chatgpt' ? '日本向けの公式料金・機能表' : 'プラン・提供面の追加資料'} ↗</a>}
+                      {row.extraSource && <a href={row.extraSource} target="_blank" rel="noopener noreferrer">{row.id === 'chatgpt' ? 'GPT-6.3 Astraの発表' : 'プラン・提供面の追加資料'} ↗</a>}
+                      {row.id === 'chatgpt' && <a href={chatgptVoiceUrl} target="_blank" rel="noopener noreferrer">Live 1.2と画面共有の条件 ↗</a>}
+                      {row.id === 'gemini' && <a href={geminiLiveModelsUrl} target="_blank" rel="noopener noreferrer">Gemini 4 Liveの提供先 ↗</a>}
                       {row.id === 'chatgpt' && <a href={chatgptDotsSystemCardUrl} target="_blank" rel="noopener noreferrer">Plus向けDotsのモデル資料 ↗</a>}
                       {row.id === 'chatgpt' && <a href={chatgptModelReleaseNotesUrl} target="_blank" rel="noopener noreferrer">旧モデルの提供終了予定 ↗</a>}
+                      {row.id === 'gemini' && <a href={geminiVideoHelpUrl} target="_blank" rel="noopener noreferrer">Omniの動画生成条件 ↗</a>}
                       {row.id === 'gemini' && <a href={geminiNanoBanana3Url} target="_blank" rel="noopener noreferrer">Nano Banana 3の提供先 ↗</a>}
+                      {row.id === 'claude' && <a href={claude56Url} target="_blank" rel="noopener noreferrer">Opus・Sonnet 5.6の提供先 ↗</a>}
                       {row.id === 'claude' && <a href={claudeSonnetTransitionUrl} target="_blank" rel="noopener noreferrer">Sonnet 4.6の切り替え条件 ↗</a>}
+                      {row.id === 'muse' && <a href={museGlimmerUrl} target="_blank" rel="noopener noreferrer">端末向けGlimmer 1.5の仕様 ↗</a>}
                       {row.id === 'muse' && <a href={museEmberReleaseUrl} target="_blank" rel="noopener noreferrer">Muse Ember 1.1の提供条件 ↗</a>}
                       {row.id === 'muse' && <a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse" target="_blank" rel="noopener noreferrer">Spark 1.3の公開設計 ↗</a>}
                     </div>
@@ -67,7 +73,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
         </tbody>
       </table>
       <p class="ai-small-note evidence-note">CopilotのResearcherにはGPT・Claudeの選択があります。無料アプリの利用枠と、APIモデルの最大文脈長や評価設定は別です。</p>
-      <p class="major-evidence-links"><a href="/ai/models/">公開モデル10件の規模・ライセンス・開発国を見る →</a></p>
+      <p class="major-evidence-links"><a href="/ai/models/">公開モデル{modelFacts.length}件の規模・ライセンス・開発国を見る →</a></p>
     </section>
   </>
 )}
@@ -81,7 +87,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
         <span>外部評価 <strong>Artificial Analysis Intelligence Index v{snapshot.version}</strong></span>
         <span>数値の確認日 <time datetime={snapshot.checkedAt}>{snapshot.checkedAt}</time></span>
       </p>
-      <p class="major-evidence-lead">知識労働・開発・科学などを組み合わせた指数で、高いほど好成績です。評価対象はモデル単位で、測定日はモデルごとに異なります。</p>
+      <p class="major-evidence-lead"><a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>を組み合わせた指数で、高いほど好成績です。測定日はモデルごとに異なります。前版から試験内容が変わったため、点数の上下だけで性能の変化は判断できません。</p>
       <table class="ai-plain-table evidence-ledger score-ledger">
         <caption class="evidence-sr-only">同一指数 v{snapshot.version}・掲載{benchmarkRows.length}モデルを高い順に表示</caption>
         <thead><tr>
@@ -119,7 +125,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
     <>
       <p class="ai-eyebrow">同じ試験・同じ版の公表値（測定日はモデルごとに異なる）</p>
       <h2 id="major-benchmarks-heading">モデルの実力を、数字でも見る。</h2>
-      <p class="major-evidence-lead">Artificial Analysis Intelligence Index <strong>v{snapshot.version}</strong>の掲載値。知識労働・開発・科学などを組み合わせた指数で、数値が高いほど好成績です。確認日は{snapshot.checkedAt}。同一日に全モデルを再測定した結果ではありません。</p>
+      <p class="major-evidence-lead">Artificial Analysis Intelligence Index <strong>v{snapshot.version}</strong>の掲載値。<a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>を組み合わせた指数で、数値が高いほど好成績です。確認日は{snapshot.checkedAt}。前版から試験の内容が変わったため、点数の上下だけで性能の変化は判断できません。</p>
       <div class="ai-table-wrap ai-plain-table-wrap" role="region" tabindex="0" aria-label="主要モデルの共通ベンチマーク">
         <table class="ai-compare-table ai-plain-table common-benchmark-table">
           <caption>同一指数 v{snapshot.version} · 掲載{benchmarkRows.length}モデルを高い順に表示 · 外部測定</caption>
@@ -136,6 +142,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
   {inGuide && <p class="ai-small-note evidence-note">Copilotは複数モデルを使うサービスのため、独立した一つの点数を付けていません。</p>}
   <BenchmarkNotes class={inGuide ? 'benchmark-explainer' : undefined}>
     {inGuide && <summary class="evidence-disclosure-label">指数の読み方と注意点</summary>}
+    <p class="ai-small-note"><a href={snapshot.excludedModelSource} target="_blank" rel="noopener noreferrer">GPT-6.2 Astra</a>は新版の指数が「N/A」のため、表から外しました。確認日は各モデルの測定日とは異なります。</p>
     <p class="ai-small-note">1M＝100万、500k＝50万tokens。文脈長は掲載されたモデルの上限で、プラン内の会話上限とは別。Default Fallbackを含む設定名は測定元の表記です。推論設定が違えば点数・待ち時間・費用も変わります。{!inGuide && 'Copilotは複数モデルを使うサービスのため、独立した一つの点数を付けていません。'}</p>
     <CharacterBubble speaker="himari" mood="curious">点数が高いAIを選べば、それで決まり？</CharacterBubble>
     <CharacterBubble speaker="labo" mood="point">難しい問題を考える力を見る材料にはなるよ。でも、無料で用事を続けてくれるMuse、画像・動画・曲を作れるGemini、Officeに近いCopilotの便利さは、この一つの指数では決まらない。まず使いたいこと、その次にモデルの実力で選ぼう。</CharacterBubble>

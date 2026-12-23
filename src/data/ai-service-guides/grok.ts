@@ -29,7 +29,7 @@ export default {
     { name: 'Super', price: '¥17,800/月・¥178,000/年', use: '複数の作業で週次の利用量を増やす。' },
     { name: 'Ultra', price: '¥34,800/月・¥348,000/年', use: '一番大きい週次枠。Superでも足りない場合に検討。' },
   ],
-  pricingNote: '2026-12-03に日本向けWebで確認。表示額に税・手数料は含まれません。年額は年払いの一括請求額です。契約は自動更新。アプリ内購入や既存のSuperGrok・X Premium・Cursorには別条件があります。Grok・Bot・対応Cursorは週次枠を共有します。',
+  pricingNote: '2026-12-23に日本向けWebで確認。Premiumの月払いで14日間無料の表示がある場合は、体験後に月額5,280円がかかります。年払いは52,800円の一括請求で、月あたり4,400円です。表示額に税・手数料は含まれません。契約は自動更新です。次回の請求を避けるには、契約したサービスで更新の少なくとも24時間前までに解約してください。アプリ内購入や既存のSuperGrok・X Premium・Cursorには別条件があります。Grok・Bot・対応Cursorは週次枠を共有します。',
   pricingSources: [japanPricing, pricing, usage, ['既存契約の移行条件', 'https://docs.x.ai/x-subscription/do-i-have-to-switch'], ['追加利用の費用制御', 'https://docs.x.ai/x-subscription/spending-caps']],
   trial: {
     intro: 'Xで見つけた一つの話題を、一次情報までさかのぼれるか試します。決済や投稿をする必要はありません。',
