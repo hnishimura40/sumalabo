@@ -52,7 +52,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
   manus: {
     country: 'シンガポール', countryNote: 'Butterfly Effect Pte. Ltd.の法人拠点。WEF企業プロフィールはSingaporeと掲載。発祥と現法人所在地は別。2026年8月公式案内は独立運営への移行を説明し、現在のMeta傘下と一律に扱わない。',
     price: 'Free $0（日300クレジット）、Pro $20/月〜（月4,000〜）・$40/月〜（月8,000〜）。年払い17%割引。税・アプリ内価格・追加クレジットは別確認。',
-    japan: '日本App Storeに公式アプリ、日本語対応を掲載。iOS17以上。Web・各機能の全アカウントへの提供保証とは分け、利用枠を確認。', japanStatus: 'conditional',
+    japan: '日本のApp Storeで配信中。日本語に対応し、iPhoneではiOS 18.0以降が必要です。Web・各機能の全アカウントへの提供保証とは分け、利用枠を確認。', japanStatus: 'conditional',
     sources: [s('企業プロフィール・所在地', 'https://www.weforum.org/organizations/butterfly-effect'), s('公式会社概要', 'https://manus.im/about'), s('現行料金・クレジット', 'https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus'), s('運営移行の公式説明', 'https://help.manus.im/en/articles/16147831-service-change-overview-what-s-happening-and-am-i-affected'), s('日本App Store・販売元・対応言語', 'https://apps.apple.com/jp/app/id6740909540')],
   },
   chatgpt: {
