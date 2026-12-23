@@ -1,0 +1,386 @@
+---
+title: "Claude Opus 5.6とGemini 4 Argon、今も比べられる？ 指定したAIと回答するAIが違う理由"
+seoTitle: "Claude Opus 5.6とGemini 4 Argonの比較で確認したい料金と利用先"
+slug: "202612-claude-opus-5-6-vs-gemini"
+type: "news"
+category: "ニュースをかみくだく"
+articleTemplate: "news"
+newsCoverage: "analysis"
+originalFinding: "Claude Opus 5.6が公開された12月21日には、Gemini APIの既存プロジェクトでGemini 4 Argonを指定しても、すでにGemini 4 Carbonが回答するようになっていました。"
+description: "Gemini 4 Argonを指定してもCarbonが答えるのはどんな場合？ Claude Opus 5.6と比べる前に、スマホとAPIの違い、科学課題の点数、議事録を1,000回処理する費用を確かめます。"
+thumbnail: "/images/thumbnails/202612-claude-opus-5-6-vs-gemini.webp"
+thumbnailAlt: "会議室でひまりとらぼまるが、Argon宛ての依頼書と、Carbonが担当した議事録の要約を見比べている。"
+thumbnailFit: "contain"
+draft: false
+status: "ready"
+priority: 1
+characterUse: {"recommended":true,"count":2,"primary":"himari_question_icon.webp","secondary":"labomaru_normal_icon.webp"}
+related: []
+tags: ["生成AI","Claude","Gemini","API料金"]
+pubDate: "2026-12-24"
+updated: "2026-12-24"
+publishAt: "2026-12-24T05:20:14+09:00"
+hasAffiliate: false
+---
+
+import Summary30 from "../../src/components/article/Summary30.astro";
+import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
+import Callout from "../../src/components/article/Callout.astro";
+import Timeline from "../../src/components/article/Timeline.astro";
+import TimelineItem from "../../src/components/article/TimelineItem.astro";
+import NumCards from "../../src/components/article/NumCards.astro";
+import Note from "../../src/components/article/Note.astro";
+
+<p class="lead">議事録の要約をいつもと同じAIに頼んだつもりでも、12月15日からは、利用先によって別のAIが答えています。</p>
+
+<Summary30>
+<ul>
+<li data-summary-point="subject">AI（質問に答えたり文章を作ったりする仕組み）の中でも、Claude Opus 5.6とGemini 4 Argonは複雑な調査や分析を担います。</li>
+<li data-summary-point="context">12月15日から、Gemini API（アプリからGoogleのAIに回答を頼む仕組み）で以前からArgonを使っていた場合は、別のAI「Carbon」が回答します。</li>
+<li data-summary-point="audience">性能比較を参考に有料サービスを選ぶ人や、仕事の資料整理を自動化している人に関係します。</li>
+<li data-summary-point="answer">Google Cloud（企業や開発者向けのサービス）ではArgonの提供が続いているため、まず自分の利用先を確かめましょう。</li>
+</ul>
+</Summary30>
+
+## 2つのAIが登場した間に、Googleは何を変えた？
+
+AnthropicのClaudeとGoogleのGeminiは、質問に会話形式で答えるAIサービスです。それぞれに複数のモデル（回答を作るAIの種類や世代）があります。
+
+Googleは2026年10月13日、[Gemini 4 Argon](https://aistudio.google.com/docs/changelog#10-13-2026)（複雑な調査や作業を担うAI）の一般提供を始めました。
+
+その69日後の12月21日、Anthropicは[Claude Opus 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)（分析や画面操作の能力を高めたAI）を公開しました。
+
+この間に、GoogleはArgonの料金と提供方法を変更しています。
+
+<Timeline>
+  <TimelineItem date="10月13日">GoogleがArgonの一般提供を開始</TimelineItem>
+  <TimelineItem date="12月1日">Argonの期間限定の割引が終わり、通常料金に移行</TimelineItem>
+  <TimelineItem date="12月15日">Gemini APIで以前からArgonを使っていた場合、Carbonが代わりに回答</TimelineItem>
+  <TimelineItem date="12月21日">AnthropicがOpus 5.6を公開</TimelineItem>
+</Timeline>
+
+<p data-reader-scope="relevant">会議の記録を自動で要約したり、複数の資料から報告書を作ったりしている人は、設定を変えていなくても、回答を担当するモデルが変わっている可能性があります。</p>
+
+<p data-reader-scope="unaffected">スマホの無料アプリで日常の質問や短い文章の作成をしていて、今の回答や利用回数に不満がなければ、今回の開発者向けの変更を理由に契約を見直す必要はありません。</p>
+
+Googleのいうプロジェクト（アプリの設定や利用量をまとめて管理する単位）がいつ作られたかで、Argonを指定したときの扱いが変わります。
+
+<section class="article-slide-section">
+  <p class="slide-intro">議事録の要約を頼む例で、依頼先と回答者を見比べてみましょう。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-claude-opus-5-6-vs-gemini/slide01.webp" alt="Gemini APIの既存プロジェクトでは12月15日からArgon宛ての依頼をCarbonが担当。Opus 5.6の公開は12月21日。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図1　Carbonが代わりに答え始めた日とOpus 5.6の公開日</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>Argonの一般提供開始は10月13日。Opus 5.6の公開はその69日後です。</li>
+      <li>12月15日以降、以前からArgonを使っていた対象のプロジェクトでは、依頼がCarbonに引き渡されます。</li>
+      <li>Google CloudではArgonの提供が続いています。</li>
+    </ul>
+  </div>
+</section>
+
+## Argonを指定してもCarbonが回答する仕組み
+
+API（アプリや業務システムから別のサービスに処理を頼む仕組み）を使うと、普段の仕事で使うソフトにAIを組み込めます。
+
+例えば、会議が終わるたびに議事録をGoogleのAIへ送り、決定事項を抜き出してもらう仕事を、Gemini APIで自動化できます。
+
+12月15日から、既存のプロジェクトで自動転送（指定したAIへの依頼を別のAIに引き渡す仕組み）が始まりました。
+
+転送先はGemini 4 Carbon（Googleが提供する、Argonに代わって回答するAI）です。
+
+<Callout kind="facts" title="2社の発表を時系列で見ると">
+  <p>Claude Opus 5.6が公開された12月21日には、Gemini APIの既存プロジェクトでGemini 4 Argonを指定しても、すでにGemini 4 Carbonが回答するようになっていました。</p>
+</Callout>
+
+[Anthropicの12月21日付発表](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)と[Googleの12月15日付変更履歴](https://aistudio.google.com/docs/changelog#12-15-2026)を照らし合わせると、提供方法の変更が6日先だったことが分かります。
+
+| 利用する場所 | 12月24日時点のArgonの扱い |
+|---|---|
+| Google AI Studio（GoogleのAIを試せる開発者向け画面） | 選択できない |
+| Gemini APIの既存プロジェクト | Carbonが回答し、Carbonの料金を適用 |
+| Gemini APIの新規プロジェクト | Argonを指定できない |
+| Google Cloud | Argonの一般提供を継続 |
+
+[Google Cloudの公式仕様](https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon?hl=en)では、Argonの提供終了予定は2027年10月13日以降です。具体的な終了日は確定していません。
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">同じArgonでも、利用先とプロジェクトを作った時期で扱いが分かれます。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-claude-opus-5-6-vs-gemini/slide02.webp" alt="ArgonはGoogle AI Studioで選択できず、既存APIではCarbonが回答し、新規APIでは指定できない。Google Cloudでは提供が続く。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図2　利用先別に見たArgonの提供状況</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>Google AI Studioは、開発者がGoogleのAIを試せる画面です。</li>
+      <li>既存のGemini APIではCarbonの料金が適用されます。新規プロジェクトではArgonを指定できません。</li>
+      <li>Google Cloudの仕様書では、Argonの提供終了予定は2027年10月13日以降です。具体的な終了日は確定していません。</li>
+    </ul>
+  </div>
+</section>
+
+Google CloudでArgonを直接使う人には、Argonの性能試験の結果が今も参考になります。
+
+## スマホのGeminiアプリでは何を選べる？
+
+<CharacterBubble speaker="himari" mood="curious">10月にArgonが使えるようになったって聞いたけど、今もスマホで選べるの？</CharacterBubble>
+
+<CharacterBubble speaker="labo" mood="point">今の公式ヘルプでは、ProにもUltraにもArgonの名前は載っていないよ。Ultraには別のAIのCarbonが載っているんだ。</CharacterBubble>
+
+Googleは[10月14日の日本向け発表](https://blog.google/intl/ja-jp/company-news/technology/gemini-4-argon-gemini/)で、有料プランのGoogle AI ProとGoogle AI Ultraの契約者にArgonの提供を始めたと案内しました。
+
+12月24日時点の[Geminiアプリの日本語版公式ヘルプ](https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DAndroid&hl=ja)では、利用できるモデルが契約プランや残りの利用量によって異なると説明しています。
+
+Androidでは、質問を書き込む欄の下にあるモデル名をタップすると、選択肢を確認できます。開発者向けの変更だけでは、自分のスマホでもCarbonに切り替わったかどうかは判断できません。
+
+<section class="article-slide-section">
+  <p class="slide-intro">スマホで使う人は、アプリのモデル選択欄を見てみましょう。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-claude-opus-5-6-vs-gemini/slide03.webp" alt="10月にPro・Ultra向けの提供が発表されたArgonは、12月24日時点の日本語版Geminiアプリ公式一覧に記載がない。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図3　日本のGeminiアプリの案内と確認位置のイメージ</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>12月24日時点の日本語版公式ヘルプでは、Ultraの利用可能なモデルにCarbonが掲載されています。</li>
+      <li>Androidでは、質問を書き込む欄の下にあるモデル名をタップすると、選択肢を確認できます。</li>
+      <li>選べるモデルは契約や残りの利用量によって変わります。開発者向けの変更だけでスマホの回答者を判断することはできません。</li>
+      <li>AnthropicはOpus 5.6をClaudeアプリの全有料プランで提供すると発表しています。</li>
+    </ul>
+  </div>
+</section>
+
+一方、[Anthropicの発表](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)によると、Opus 5.6はClaudeアプリの全有料プランで利用できます。
+
+## Opus 5.6は前の世代からどれだけ進歩した？
+
+Anthropicが画面を見て作業する能力の改善を示した例が、ジグソーパズルです。
+
+完成見本を見せず、同じパズルを同じ制限時間で解かせました。AIは画面上でピースを選び、位置を調整しながら組み立てます。
+
+| 挑戦したモデル | 5回の試験結果 |
+|---|---|
+| Claude Opus 5.5（Opus 5.6の一つ前の世代） | 5回とも時間内に完成せず |
+| Claude Opus 5.6 | 5回とも13〜17分で完成 |
+
+[Anthropicの公式発表](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)では、両モデルが実際にピースを動かす様子も公開されています。
+
+<section class="article-slide-section">
+  <p class="slide-intro">完成見本を渡さず、時間内に組み立てられた回数を比べます。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-claude-opus-5-6-vs-gemini/slide04.webp" alt="同じ制限時間で見本なしのパズルを各5回試し、Opus 5.5は時間内の完成0回、Opus 5.6は5回とも13〜17分で完成した。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図4　同じパズルに挑戦したOpus 5.5と5.6の成績</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>AIが画面上でピースを選び、位置を調整しながら組み立てる試験です。</li>
+      <li>Opus 5.6の完成時間は5回とも13〜17分の範囲でした。</li>
+      <li>Anthropicが公開したこの比較には、Argonの結果は掲載されていません。</li>
+    </ul>
+  </div>
+</section>
+
+画面のどこに何があるかを把握し、位置関係を考えながら操作する能力の違いが分かる例です。
+
+Anthropicが公開したこのパズルの比較には、Argonの結果は載っていません。
+
+## 科学の試験で79.3％と57.6％。どこまで比べられる？
+
+AIの性能を比較するときに使われるのが、ベンチマーク（決められた課題でAIの能力を測る試験）です。
+
+両社が結果を公表している試験の一つが、Terminal-Bench Science 0.1（コンピューターを操作して科学分野の課題を解く力を測る試験）です。
+
+| モデル | Anthropicの発表 | Googleの発表 |
+|---|---:|---:|
+| Claude Opus 5.6 | 79.3% | 掲載なし |
+| Claude Opus 5.5 | 58.7% | 63.3% |
+| Gemini 4 Argon | 掲載なし | 57.6% |
+
+出典は[Anthropicの12月の評価表](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)と[Google DeepMindの10月時点の評価表](https://deepmind.google/models/model-cards/gemini-4-argon/)です。
+
+Opus 5.6とArgonの公表値を引き算すると、21.7ポイントの差があります。ここで注目したいのが、両方の表に載っているOpus 5.5です。
+
+**同じClaude Opus 5.5でも、両社の公表値には4.6ポイントの差があります。**
+
+<section class="article-slide-section">
+  <p class="slide-intro">両社の表に共通するOpus 5.5を抜き出すと、数字の読み方が変わります。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-claude-opus-5-6-vs-gemini/slide05.webp" alt="同じ科学課題のClaude Opus 5.5について、Anthropicは58.7%、Googleは63.3%を掲載し、4.6ポイントの差がある。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図5　科学課題で両社が公表したOpus 5.5の成績</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>Opus 5.6の79.3%とArgonの57.6%は、別々の発表に載った数値です。差は21.7ポイントですが、測定条件の一致は確認できません。</li>
+      <li>Opus 5.5の公表値が4.6ポイント違う原因は特定できていません。</li>
+      <li>Anthropicの発表内で前世代と比べると、Opus 5.6は58.7%から79.3%へ20.6ポイント改善しています。</li>
+      <li>GoogleはArgonを自社で測定し、ほかのモデルの数値を試験の公式ランキングから引用しています。</li>
+      <li>科学課題の成績から、日本語メールや旅行計画の出来栄えまで判断することはできません。</li>
+    </ul>
+  </div>
+</section>
+
+試験結果を比べるには、どんな条件で測ったかも確認する必要があります。
+
+- **Anthropic**は原則として、回答を作る際に最も多くの処理を行う設定での成績を掲載しています。
+- **Google**はArgonを自社で測定し、採点時に答えを検証する処理の制限時間を6倍に延ばしました。他のモデルの数値は試験の公式ランキングから引用しています。
+
+Googleが延ばしたのは採点に使える時間です。AIが回答を作る時間を6倍にしたわけではありません。[Googleの評価方法の説明（PDF・3ページ）](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_argon_model_evaluation.pdf)
+
+Opus 5.5の成績に4.6ポイントの差が生じた原因は特定できません。Opus 5.6とArgonの21.7ポイント差も、同じ条件で測った実力差としては扱えません。
+
+一方、Anthropicの同じ発表内では、Opus 5.6は前世代の58.7％から79.3％へ、20.6ポイント改善しています。
+
+この試験で測ったのは科学分野の課題を解く能力です。日本語のメール作成や旅行計画でも同じ差が出るとは限りません。
+
+## 開発者向けの料金はどう変わった？
+
+AIをアプリに組み込んで使う場合、文章などをどれだけ処理したかで料金が決まります。
+
+その量を数えるのがトークン（AIが文章などを細かく区切って数える単位）です。日本語の1文字が必ず1トークンになるわけではありません。
+
+料金表では、入力と出力を分けて計算します。
+
+- **入力料金**は、入力（質問や資料など、AIに渡す情報）の量に応じてかかる費用です。
+- **出力料金**は、出力（AIが作る回答や、答えを出すまでの課金対象の処理）の量に応じてかかる費用です。
+
+GoogleはArgonの提供開始時に、導入価格（提供開始から一定期間だけの特別料金）を設定していました。
+
+10月13日から11月30日までの49日間が対象です。12月1日からは、標準単価（割引や追加料金を適用する前の一定量当たりの料金）に移りました。
+
+## 100万トークン当たりの料金
+
+| モデルと適用条件 | 入力 | 出力 |
+|---|---:|---:|
+| Argonの導入価格（11月30日まで） | 2ドル | 10ドル |
+| Argonの標準単価（12月1日から） | 4ドル | 20ドル |
+| Carbonの標準単価（12月1日から） | 4ドル | 20ドル |
+| Opus 5.6の公開時の標準単価 | 4ドル | 20ドル |
+
+金額は米ドル。12月15日以降、Gemini APIの既存プロジェクトでArgonを指定した場合は、Carbonの料金が適用されます。
+
+出典は[Googleの導入価格発表](https://blog.google/intl/ja-jp/company-news/technology/introducing-gemini4-argon/)、[12月1日付の料金変更](https://aistudio.google.com/docs/changelog#12-01-2026)、[Anthropicの公式料金表](https://platform.claude.com/docs/en/about-claude/pricing)です。
+
+<section class="article-slide-section article-wide-block">
+  <p class="slide-intro">100万トークンを処理する料金を、導入期間とその後に分けて見てみましょう。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-claude-opus-5-6-vs-gemini/slide06.webp" alt="100万トークン当たりのArgon導入価格は入力2ドル、出力10ドル。12月以降の標準単価とOpus 5.6公開時は入力4ドル、出力20ドル。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図6　APIの入力料金と出力料金の推移</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>トークンは、AIが文章などを細かく区切って数える単位です。入力は渡す資料や質問、出力は回答や課金対象の処理を指します。</li>
+      <li>Argonの導入価格は10月13日から11月30日までの49日間でした。</li>
+      <li>12月15日以降、Gemini APIの既存プロジェクトでArgonを指定するとCarbonの料金が適用されます。</li>
+      <li>スマホアプリの月額料金やGoogle Cloudの個別契約は別に確認する必要があります。</li>
+    </ul>
+  </div>
+</section>
+
+Googleの導入期間中は、入力も出力もOpus 5.6の公開時の半額でした。ところが、Opus 5.6が登場した12月21日には、すでに両社の標準単価は同じになっていました。
+
+## 同じ量を1,000回処理すると、いくらかかる？
+
+1回につき入力を1万トークン、課金対象の出力を1,000トークンと仮定します。
+
+標準単価で1回分を計算すると、次の内訳になります。
+
+<NumCards items={[{num:"0.04ドル",cap:"入力1万トークン"},{num:"0.02ドル",cap:"出力1,000トークン"},{num:"0.06ドル",cap:"1回の合計"}]} />
+
+| 試算の条件 | 1回 | 1,000回 |
+|---|---:|---:|
+| Googleの旧導入価格 | 0.03ドル | 30ドル |
+| 両社の標準単価 | 0.06ドル | 60ドル |
+| 標準単価で出力だけ2,000トークン | 0.08ドル | 80ドル |
+
+通常の処理を想定し、以前処理した情報を再利用する場合の割引や、その他の割引、追加機能、税金は除いています。Google Cloudの個別契約やスマホアプリの月額料金には適用できません。
+
+<CharacterBubble speaker="himari" mood="curious">同じ単価なのに、どうして60ドルと80ドルに分かれるの？</CharacterBubble>
+
+<CharacterBubble speaker="labo" mood="point">表の一番下では、料金の対象になる出力が倍になっているんだ。入力の費用は1回0.04ドルのままだけど、出力の費用が0.02ドルから0.04ドルに増えるよ。</CharacterBubble>
+
+<section class="article-slide-section">
+  <p class="slide-intro">同じ資料を渡しても、課金対象の出力が増えると支払額が変わります。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-claude-opus-5-6-vs-gemini/slide07.webp" alt="入力を毎回1万トークンに固定したAPI料金の試算。課金対象の出力が毎回1,000トークンなら1,000回で60米ドル、2,000トークンなら80米ドル。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図7　議事録を1,000回処理した場合の費用の試算</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>入力費用はどちらも1,000回で40ドルです。</li>
+      <li>出力費用が20ドルから40ドルに増えると、合計は60ドルから80ドルへ約33.3%増えます。</li>
+      <li>出力量を変えた仮定の例です。Carbonへの切り替えで実際に出力量が倍になると測定した結果ではありません。</li>
+      <li>通常処理を想定し、処理済み情報の再利用による割引、その他の割引、追加機能、税金を除いています。</li>
+    </ul>
+  </div>
+</section>
+
+この条件では、出力が倍になると総額は約33.3％増えます。
+
+[Googleの説明](https://aistudio.google.com/docs/changelog#12-01-2026)によると、Carbonは複雑な課題で答えを出すまでに多くの処理を行い、費用が増える場合があります。
+
+80ドルはその仕組みを説明するための試算です。Carbonに切り替わると必ず出力が倍になるという測定結果ではありません。
+
+## 速さを比べるとき、何秒までを測る？
+
+AIの処理速度（1秒間に処理できる情報の量）が高くても、すぐに回答が表示されるとは限りません。
+
+利用者にとっての待ち時間（質問を送ってから回答が届き始めるまでの時間）も、使い勝手に影響します。
+
+例えば、回答を書き始めるまでに時間をかけ、その後は長い文章を一気に表示するAIも考えられます。
+
+| 利用場面 | 確かめたい時間 |
+|---|---|
+| 外出先で乗り換え方法を尋ねる | 回答が始まるまで |
+| 長い議事録を要約してもらう | 要約が完成するまで |
+| 大量の資料をまとめて整理する | 一連の作業が終わるまで |
+
+回答前にどれだけ処理するかを決める「推論設定」によっても、所要時間は変わります。
+
+第三者の評価サイトArtificial Analysisは、[Opus 5.6](https://artificialanalysis.ai/models/claude-opus-5-6)と[Argon](https://artificialanalysis.ai/models/gemini-4-argon)の速度を掲載しています。
+
+<Callout kind="claims" title="Artificial Analysisが示す出力速度">
+  <p>同サイトの出力速度は、回答前の処理も含むトークン数を、質問の送信から回答完了までの時間で割った値です。最初の一文字が表示されるまでの秒数とは測り方が異なります。</p>
+</Callout>
+
+また、Argonの提供方法が変わった後の掲載値について、実際にどのモデルが処理したかまでは確認できません。
+
+<Callout kind="unc" title="12月24日時点で分からないこと">
+  <p>今回確認した資料からは、日本のスマホでどちらが先に答え始めるかまでは分かりません。</p>
+</Callout>
+
+<section class="article-slide-section">
+  <p class="slide-intro">質問を送った瞬間から、仕事が終わるまでの時間を追ってみましょう。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-claude-opus-5-6-vs-gemini/slide08.webp" alt="質問の送信から回答開始、要約完成、確認と手直しの終了までを一本の時間の流れで示した模式図。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図8　回答が始まるまでと、手直しを終えるまでの違い</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>乗り換えを尋ねるなら、回答が始まるまでの時間が使い勝手に影響します。</li>
+      <li>議事録なら、決定事項、担当者、期限を正しく拾えているかも確かめましょう。</li>
+      <li>同じ会議記録と指示文を使い、費用と手直しにかかった時間まで比べると、仕事への影響が分かります。</li>
+      <li>公表された出力速度だけでは、日本のスマホでどちらが先に答え始めるかは分かりません。</li>
+    </ul>
+  </div>
+</section>
+
+## 毎週の議事録なら、決定事項と費用を比べてみる
+
+例えば、毎週の会議をAIで要約しているなら、以前と同じ会議記録と指示文を使うと、回答するモデルが変わった影響を確かめやすくなります。
+
+- **回答の内容**　決定事項、担当者、期限を正しく拾えているか。
+- **かかった費用**　同じ資料を渡したとき、課金対象のトークン数がどれだけ変わったか。
+- **かかった時間**　回答が始まるまでと、要約が完成するまでにそれぞれ何秒かかったか。
+
+特に、議事録の要約で「来週までに検討する」という発言を「来週から実施する」と書き換えてしまえば、いくら速くても修正が必要です。
+
+普段の仕事で使うなら、回答が届くまでの時間に加えて、内容を確認し、手直しして使える状態になるまでの時間も比べてみてください。
+
+<Note>2026年12月24日に確認した公表資料を基に作成。料金は公式単価による試算です。性能と速度は各社および第三者の公表資料を参照しています。</Note>
+
+## 参考情報
+
+- [AnthropicによるClaude Opus 5.6の発表と試験結果](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+- [GoogleのGemini API変更履歴](https://aistudio.google.com/docs/changelog#12-15-2026)
+- [Google CloudでのGemini Argonの提供条件](https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon?hl=en)
+- [Google DeepMindによるGemini 4 Argonの評価](https://deepmind.google/models/model-cards/gemini-4-argon/)
