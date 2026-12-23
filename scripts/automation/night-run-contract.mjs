@@ -313,6 +313,7 @@ export async function evaluateSuccessContract(options) {
     startedAt,
     completionKind = "fresh_run",
     xPending = false,
+    xStepReason = null,
     xWarnings = [],
     probes = {},
     xLedgerPath = X_POSTED_LEDGER_PATH,
@@ -330,6 +331,8 @@ export async function evaluateSuccessContract(options) {
   const xPendingBundle = xPending
     ? (probes.xPendingBundle ? await probes.xPendingBundle(primary.slug, runId) : verifyPendingBundle({ root, slug: primary.slug, runId }))
     : null;
+  const stepReason = String(xStepReason || xPendingBundle?.warningChecks?.[0] || "")
+    .match(/^(?:x_[a-z0-9_]+|codex_phase_c_failed)(?=[:;]|$)/u)?.[0];
   const xStatus = xTwoStage.ok === true ? "success" : xPending ? "skipped" : "failed";
   const secondaryContract = {
     ok: xTwoStage.ok === true,
@@ -337,7 +340,8 @@ export async function evaluateSuccessContract(options) {
     passed: xTwoStage.ok === true ? 1 : 0,
     total: 1,
     checks: { xTwoStage },
-    reason: xTwoStage.ok === true ? "x_two_stage_satisfied" : xTwoStage.reason || "x_two_stage_failed",
+    reason: xTwoStage.ok === true ? "x_two_stage_satisfied" : stepReason || xTwoStage.reason || "x_two_stage_failed",
+    ...(!xTwoStage.ok && stepReason ? { stepReason } : {}),
     ...(xPendingBundle ? { pendingBundle: xPendingBundle } : {}),
   };
   const warningChecks = secondaryContract.ok
@@ -426,6 +430,7 @@ export async function auditRecordedOutcome(record, options = {}) {
       slug: record.slug,
       completionKind: record.completionKind || "fresh_run",
       xPending: true,
+      xStepReason: record.secondaryContract?.stepReason,
       xWarnings: record.warningChecks || [],
     });
     const valid = actual.outcome === OUTCOMES.SUCCESS && actual.primaryContract?.ok === true;
@@ -439,6 +444,9 @@ export async function auditRecordedOutcome(record, options = {}) {
     startedAt: record.startedAt,
     slug: record.slug,
     completionKind: record.completionKind || "fresh_run",
+    xPending: record.xPending === true,
+    xStepReason: record.secondaryContract?.stepReason,
+    xWarnings: record.warningChecks || [],
   });
   if (actual.outcome !== OUTCOMES.SUCCESS) {
     return {
@@ -548,6 +556,7 @@ async function main() {
       slug,
       completionKind: args["completion-kind"] || "fresh_run",
       xPending: args["x-pending"] === true,
+      xStepReason: args["x-step-reason"],
       xWarnings: String(args["x-warnings"] || "").split(",").filter(Boolean),
     });
     printAndExit(recordRunOutcome(result, { root, startedAt: args["started-at"] }));

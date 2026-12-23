@@ -111,14 +111,22 @@ export function evaluateXProfileEvidence(dom, environment = NIGHT_ENVIRONMENT) {
     },
     {
       name: "dom_read",
-      ok: dom?.domRead === true && dom?.url === "https://x.com/home",
+      ok: dom?.browserStatus !== "unavailable" && dom?.domRead === true && dom?.url === "https://x.com/home",
       detail: dom?.url || "dom_evidence_missing",
     },
   ];
   const failedChecks = checks.filter((item) => !item.ok).map((item) => item.name);
+  let reason = "x_profile_confirmed";
+  if (!dom) reason = "x_profile_dom_evidence_missing";
+  else if (!checks[0].ok) reason = "x_chrome_profile_not_verified";
+  else if (dom.browserStatus === "unavailable") reason = "x_browser_host_unavailable";
+  else if (!checks[2].ok) reason = dom.domRead ? "x_home_not_reached" : "x_dom_unverified";
+  else if (!checks[1].ok) reason = "x_account_unverified";
+
   return {
     ok: failedChecks.length === 0,
     classification: failedChecks.length ? "x_fatal" : "pass",
+    reason,
     expectedHandle: `@${environment.account.expectedHandle}`,
     profileDirectory: environment.chrome.profileDirectory,
     userDataDirectory: environment.chrome.userDataDirectory,
