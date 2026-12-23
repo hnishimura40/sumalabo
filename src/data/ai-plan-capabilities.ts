@@ -1,4 +1,4 @@
-import {geminiVideoHelpUrl,geminiVideoSummary,chatgptVoiceUrl,claudeSpeechUrl,claudeBoardUrl,claudeDuetUrl,chatgptDotsEmailUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
+import {geminiVideoHelpUrl,geminiVideoSummary,chatgptVoiceUrl,claudeSpeechUrl,claudeBoardUrl,claudeDuetUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
 
 // Individual accounts in Japan. No trials, API credits, external plugins or student offers.
 // Shared product negatives retain their scope/evidence in ai-featured-guide.ts.
@@ -85,19 +85,19 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    research:yes('Plus以上：Deep Researchの枠を拡大',chat),
    image:yes('Plus以上：画像生成の利用枠を拡大',chat),
    voice:yes('Goは音声のみ。Plus・ProはiOS・Androidでカメラや画面も共有（順次提供）',chatgptVoiceUrl),
-   automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。専用メールはPro・Businessに加えPlusにも順次提供',chatgptDotsEmailUrl),
+   automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。専用メールはPro・Businessに加えPlusにも順次提供。会議記録は対象のBusiness・EnterpriseのMac版に順次提供',chatgptDotsUrl),
   },
   claude:{...capabilityFacts.claude,
    files:yes('Pro以上はOpus 5.6も選択可。資料編集と作業の委任に加え、3D Buildsで立体モデルを作成（ベータ）',claude),
    research:yes('Pro以上：Web検索に加えResearch',claude),
    voice:yes('Pro・Max・Ultraはスマホで対面翻訳（ベータ）。音声で資料作成も依頼できる',claudeSpeechUrl),
-   automation:yes('Pro以上：Coworkの予約。日本請求のPro・Max・Ultraは別アプリDuetも利用可',claudeDuetUrl),
+   automation:yes('Pro以上：Coworkの予約。日本請求のPro・Max・UltraはDuetの通話中に文書やスライドを音声編集可（ベータ）',claudeDuetUrl),
   },
   grok:{...capabilityFacts.grok,
    files:yes('Plus以上：会話・ファイル分析の利用枠を拡大',grok),
    research:yes('Plus以上：Web・X検索の利用枠を拡大',grok),
    image:yes('Plus以上：Imagineの利用枠を拡大',grok),
-   video:yes('動画生成はPremium以上。日本のWeb月額は¥5,280から（税・手数料別）',grok),
+   video:yes('動画生成はPremium以上。日本のWeb通常月額は¥5,280から（税・手数料別）。月払いで14日間無料の表示例あり','https://grok.com/plans'),
    voice:yes('Plus以上：音声の利用枠を拡大',grok),
    automation:yes('Grok BotはPremium以上。日本のWeb月額は¥5,280から（税・手数料別）','https://docs.x.ai/x-subscription/grok-bot'),
   },

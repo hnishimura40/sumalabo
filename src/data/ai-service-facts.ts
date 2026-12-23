@@ -1,6 +1,6 @@
 // Primary-source checks: 2026-11-15. App plans are distinct from API billing.
 // Country describes the provider's corporate location, not inference/data residency.
-import { claude56Url, claudeHolidayNote, claudeHolidayUrl, geminiVideoHelpUrl, chatgptSharedUsage, chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, claudeSpeechUrl, claudeBoardUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
+import { dotsMeetingNote, duetEditNote, claude56Url, claudeHolidayNote, claudeHolidayUrl, geminiVideoHelpUrl, chatgptSharedUsage, chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, claudeSpeechUrl, claudeBoardUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
 export type ServiceFact = {
   country: string;
   countryNote: string;
@@ -33,7 +33,7 @@ const googleNote = '提供法人Google LLCは米国Delaware設立・Mountain Vie
 export const serviceFacts: Record<string, ServiceFact> = {
   grok: {
     country: '米国', countryNote: '現行個人規約の提供法人はSpaceX Super Intelligence LLC、米国Nevada設立・Austin拠点。旧xAI表記やストア販売元と区別し、処理先・保存国を意味しない。',
-    price: '新規の日本向けWeb契約は無料枠あり。Plus ¥1,280/月・¥12,800/年、Premium ¥5,280/月・¥52,800/年、Super ¥17,800/月・¥178,000/年、Ultra ¥34,800/月・¥348,000/年。税・手数料別。GrokとCursorで週次枠を共有。既存SuperGrok、アプリ内契約、他社モデルの追加利用は別条件。',
+    price: '新規の日本向けWeb契約は無料枠あり。Plus ¥1,280/月・¥12,800/年、Premium ¥5,280/月・¥52,800/年、Super ¥17,800/月・¥178,000/年、Ultra ¥34,800/月・¥348,000/年。税・手数料別。Premiumの月払いでは14日間無料の表示例があり、体験後は月額¥5,280で自動更新されます。GrokとCursorで週次枠を共有。既存SuperGrok、アプリ内契約、他社モデルの追加利用は別条件。',
     japan: '日本App Storeに公式アプリ・日本語対応。iOS17.4以上、ストアの年齢区分16+。規約の最低年齢・保護者同意と区別。Web・各生成機能・Grok Botの契約と地域条件は個別確認。', japanStatus: 'available',
     sources: [s('製品・画像・動画・検索', 'https://x.ai/grok'), s('日本向けWebの月額・年額・税', 'https://grok.com/plans'), s('既存プランと共通の契約条件', 'https://docs.x.ai/x-subscription/pricing'), s('利用枠・別製品・ファイル', 'https://docs.x.ai/grok/faq'), s('日本App Store・対応言語', 'https://apps.apple.com/jp/app/grok/id6670324846'), s('提供法人・米国・年齢条件', 'https://x.ai/legal/terms-of-service')],
   },
@@ -94,7 +94,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
   dots: {
     country: '米国', countryNote: openaiNote,
     price: '個人のPlus（月$20の公式米ドル表示例）・Proに含まれます。DotsからWorkやCodexに任せた作業も契約の利用枠を使います。Business Standard・Premiumは席種やワークスペースの条件があります。' + ' ' + chatgptDotsModelNote + ' ' + chatgptDotsEmailNote,
-    japan: '日本などChatGPTの対応地域の18歳以上が対象。Plusは順次提供。EEA・英国・スイスにも拡大。Enterprise等の組織利用はワークスペース資格や管理者設定を確認。', japanStatus: 'conditional',
+    japan: '日本などChatGPTの対応地域の18歳以上が対象。Plusは順次提供。EEA・英国・スイスにも拡大。組織利用はワークスペースの条件を確認。' + dotsMeetingNote, japanStatus: 'conditional',
     sources: [openaiCountry, openaiJapan, openaiPlans, s('Dotsの年齢・対象プラン・組織条件', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'), s('Plusと提供地域の拡大', 'https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/'), s('PlusのDotsを支えるモデル', chatgptDotsSystemCardUrl), s('Dotsの専用メールと返信先', chatgptDotsEmailUrl)],
   },
   muse: {
@@ -106,7 +106,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
   duet: {
     country: '米国', countryNote: claudeNote,
     price: '個人の対象プランに含まれる。Pro $20/月または年$200、Max $100/月、Ultra $200/月（税別・公式米ドル表示）。Claudeと枠を共有。',
-    japan: claudeDuetAccess + ' DuetでもOpus 5.6とSonnet 5.6を順次提供。Enterpriseは申請制の非公開ベータ。', japanStatus: 'available',
+    japan: claudeDuetAccess + ' DuetでもOpus 5.6とSonnet 5.6を順次提供。Enterpriseは申請制の非公開ベータ。' + duetEditNote, japanStatus: 'available',
     sources: [claudeCountry, claudePlans, s('Duetの正式提供', claudeDuetReleaseUrl), s('Duetの新モデル',claude56Url), s('Duetの対象契約・日本・利用枠', claudeDuetUrl)],
   },
   codex: {
