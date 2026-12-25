@@ -11,7 +11,7 @@ export const guideSections:GuideSection[]=[
  {slug:'coding',title:'開発エージェントのAI比較',shortTitle:'コード・開発',group:'choose',description:'コード変更、テスト、確認。開発の作業環境から選ぶ。',question:'開発のどの作業を、一緒に進めたい？',note:'コードの提案だけでなく、変更・テスト・確認までの仕組みを比べます。ローカルでコマンドを実行しても、モデルの推論はクラウドの場合があります。',ids:['codex','claude-code','cursor'],axes:[{label:'開発環境・特徴',key:'distinction'},{label:'コード・実行',key:'code'}]},
  {slug:'images',title:'画像生成AIの比較',shortTitle:'画像を作る',group:'create',description:'画像の生成・編集、参照画像、文字やキャラクターの扱い。',question:'一枚の画像を、どう作り込みたい？',note:'ここは画像を生成・編集する機能の比較です。画像を読み取れるだけのモデルを画像生成AIとして数えません。自分のGPUで組む場合はローカル実行の分類へ。',ids:['gemini','chatgpt','grok','copilot','muse','midjourney','runway','elevenlabs'],axes:[{label:'画像の機能',key:'image'},{label:'制作サービスの特徴',key:'distinction'}]},
  {slug:'video',title:'動画生成AIの比較',shortTitle:'動画を作る',group:'create',description:'動画の生成・編集、参照素材、音声、尺・画質の条件。',question:'素材を動かす？ 編集する？ 音声も作る？',note:'同じ「動画対応」でも、尺・画質・音声・参照入力・クレジット消費が異なります。Gemini Notebookの資料の動画要約は、この映像生成の分類に含めません。',ids:['gemini','grok','runway','midjourney','elevenlabs'],axes:[{label:'動画の機能',key:'video'},{label:'制作サービスの特徴',key:'distinction'}]},
- {slug:'music',title:'音楽生成AIの比較',shortTitle:'曲・BGMを作る',group:'create',description:'歌入りの曲、インスト、編集、ダウンロードと商用条件。',question:'歌を作る？ BGMを作る？ 公開して使う？',note:'音声で会話できることと、曲を生成できることは別です。無料時と有料時の商用条件、制作時点の契約、ダウンロード枠を確認しましょう。',ids:['suno','gemini','elevenlabs','runway'],axes:[{label:'楽曲の生成',key:'music'},{label:'制作サービスの特徴',key:'distinction'}]},
+ {slug:'music',title:'音楽生成AIの比較',shortTitle:'曲・BGMを作る',group:'create',description:'歌入りの曲、インスト、編集、ダウンロードと商用条件。',question:'歌を作る？ BGMを作る？ 公開して使う？',note:'音声で会話できることと、曲を生成できることは別です。無料時と有料時の商用条件、制作時点の契約、ダウンロード枠を確認しましょう。',ids:['suno','gemini','chatgpt','elevenlabs','runway'],axes:[{label:'楽曲の生成',key:'music'},{label:'制作サービスの特徴',key:'distinction'}]},
  {slug:'voice',title:'音声・会話AIの比較',shortTitle:'音声・ナレーション',group:'create',description:'声で話す、読み上げる、吹き替える。使い道の違いを見る。',question:'会話がしたい？ 公開する音声を作りたい？',note:'ChatGPT・Gemini・Claudeなどの音声会話と、ElevenLabsの読み上げ・吹き替え等は目的が違います。音声複製は本人の権利・同意を確認してください。',ids:['elevenlabs','chatgpt','gemini','claude','grok'],axes:[{label:'音声の用途',key:'voice'},{label:'サービスの特徴',key:'distinction'}]},
  {slug:'local',title:'ローカルAI実行ツールの比較',shortTitle:'自分のPCで動かす',group:'build',description:'Ollama・LM Studio・ComfyUI。動かす道具とモデルを分けて選ぶ。',question:'モデルを動かす道具は、どれが合う？',note:'この分類は実行ツールの比較です。選ぶモデルの重み・ライセンス・必要メモリーは「公開モデル」で別に確認します。クラウドや外部APIを使う機能もあります。',ids:['ollama','lmstudio','comfyui'],axes:[{label:'道具の使い方',key:'distinction'},{label:'公開・運用条件',key:'openness'}]},
  {slug:'workflow',title:'AI業務自動化ツールの比較',shortTitle:'業務をつなぐ',group:'build',description:'n8n・Dify。社内資料、外部アプリ、モデルを手順につなぐ。',question:'複数のアプリや社内資料を、どうつなぐ？',note:'クラウド契約の料金と、自己ホストの運用費・モデルAPI料金を分けます。ソースが公開されていても、再提供や商用利用の条件は製品ごとに違います。',ids:['n8n','dify'],axes:[{label:'組める仕組み',key:'distinction'},{label:'公開・運用条件',key:'openness'}]},
@@ -25,7 +25,7 @@ export function sectionEntries(section:GuideSection):Entry[]{return section.ids.
 const featureNotes:Record<string,Record<string,string>>={
  images:{gemini:'Nano Banana 3は無料版にも順次提供。文章から画像を作り、写真の一部を指定して編集できます。使える機能や生成枠はプランやアプリによって異なります。'},
  video:{gemini:geminiVideoSummary+'音声も同時に生成できます。動画1本と画像最大5枚を使って編集可能。個人はAI Plus以上・18歳以上が対象です。'},
- music:{gemini:'Lyria 3.5。文章・写真から歌入り／インストを選び最大3分。18歳以上、アプリ提供国。商用条件は別確認。'},
+ music:{chatgpt:'動画やゲームに合わせた歌なしBGM・効果音を生成。全有料プランのWeb・デスクトップ版で、Work（高度な推論）かCodexを使用。歌唱・曲単体は対象外。',gemini:'Lyria 3.5。文章・写真から歌入り／インストを選び最大3分。18歳以上、アプリ提供国。商用条件は別確認。'},
 };
 export function axisText(e:Entry,axis:Axis,sectionSlug?:string):string {
  const note=sectionSlug&&featureNotes[sectionSlug]?.[e.id];

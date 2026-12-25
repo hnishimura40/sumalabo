@@ -87,7 +87,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
         <span>外部評価 <strong>Artificial Analysis Intelligence Index v{snapshot.version}</strong></span>
         <span>数値の確認日 <time datetime={snapshot.checkedAt}>{snapshot.checkedAt}</time></span>
       </p>
-      <p class="major-evidence-lead"><a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>を組み合わせた指数で、高いほど好成績です。測定日はモデルごとに異なります。前版から試験内容が変わったため、点数の上下だけで性能の変化は判断できません。</p>
+      <p class="major-evidence-lead"><a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>を組み合わせた指数で、高いほど好成績です。測定日はモデルごとに異なります。開発の試験で使うツールと物理の試験の採点条件が変わったため、点数の上下だけで性能の変化は判断できません。</p>
       <table class="ai-plain-table evidence-ledger score-ledger">
         <caption class="evidence-sr-only">同一指数 v{snapshot.version}・掲載{benchmarkRows.length}モデルを高い順に表示</caption>
         <thead><tr>
@@ -125,7 +125,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
     <>
       <p class="ai-eyebrow">同じ試験・同じ版の公表値（測定日はモデルごとに異なる）</p>
       <h2 id="major-benchmarks-heading">モデルの実力を、数字でも見る。</h2>
-      <p class="major-evidence-lead">Artificial Analysis Intelligence Index <strong>v{snapshot.version}</strong>の掲載値。<a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>を組み合わせた指数で、数値が高いほど好成績です。確認日は{snapshot.checkedAt}。前版から試験の内容が変わったため、点数の上下だけで性能の変化は判断できません。</p>
+      <p class="major-evidence-lead">Artificial Analysis Intelligence Index <strong>v{snapshot.version}</strong>の掲載値。<a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>を組み合わせた指数で、数値が高いほど好成績です。確認日は{snapshot.checkedAt}。開発の試験で使うツールと物理の試験の採点条件が変わったため、点数の上下だけで性能の変化は判断できません。</p>
       <div class="ai-table-wrap ai-plain-table-wrap" role="region" tabindex="0" aria-label="主要モデルの共通ベンチマーク">
         <table class="ai-compare-table ai-plain-table common-benchmark-table">
           <caption>同一指数 v{snapshot.version} · 掲載{benchmarkRows.length}モデルを高い順に表示 · 外部測定</caption>

@@ -1,4 +1,4 @@
-import {geminiVideoHelpUrl,geminiVideoSummary,chatgptVoiceUrl,claudeSpeechUrl,claudeBoardUrl,claudeDuetUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
+import {chatgptSoundUrl,geminiVideoHelpUrl,geminiVideoSummary,chatgptVoiceUrl,claudeSpeechUrl,claudeBoardUrl,claudeDuetUrl,chatgptDotsUrl,geminiLiveModelsUrl,geminiNanoBanana3Url,capabilityAxes,capabilityFacts,type Capability,type CapabilityKey} from './ai-featured-guide';
 
 // Individual accounts in Japan. No trials, API credits, external plugins or student offers.
 // Shared product negatives retain their scope/evidence in ai-featured-guide.ts.
@@ -38,6 +38,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    files:yes('文章・添付資料・デスクトップWorkに無料枠。Spaceの共有ページは開けない',chat),
    research:yes('検索・Deep Researchに無料枠',chat),
    image:yes('画像生成に無料枠',chat),
+   music:no('作品用のBGM生成は有料プラン限定',chatgptSoundUrl),
    voice:yes('Live 1.2 Quipで音声会話。カメラ・画面共有は×',chatgptVoiceUrl),
    automation:limited('予約タスクは同時3件・1日1回まで。実行時刻は時間帯で指定',chatTasks),
   },
@@ -84,6 +85,7 @@ export const planCapabilities:Record<Plan,Record<string,PlanFacts>>={
    files:yes('Plus・ProはChatとWorkを一つの会話で利用可。統合後は中程度以上の推論でクラウド上のファイルを作成・編集。Spaceのページ・スライド作成は18歳以上の対象者に順次提供','https://help.openai.com/en/articles/6825453-chatgpt-release-notes'),
    research:yes('Plus以上：Deep Researchの枠を拡大',chat),
    image:yes('Plus以上：画像生成の利用枠を拡大',chat),
+   music:limited('全有料プランのWeb・デスクトップ版。Work（高度な推論）かCodexで作品用の歌なしBGM。歌唱・曲単体は×',chatgptSoundUrl),
    voice:yes('Goは音声のみ。Plus・ProはiOS・Androidでカメラや画面も共有（順次提供）',chatgptVoiceUrl),
    automation:yes('Dotsは日本のPlus・Pro（18歳以上）が対象。専用メールはPro・Businessに加えPlusにも順次提供。会議記録は対象のBusiness・EnterpriseのMac版に順次提供',chatgptDotsUrl),
   },
