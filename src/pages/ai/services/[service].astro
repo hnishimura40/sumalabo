@@ -2,6 +2,7 @@
 import { inlineJson } from "../../../lib/inline-json.mjs";
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AiServiceLogo from '../../../components/AiServiceLogo.astro';
+import IllustratedSteps from '../../../components/IllustratedSteps.astro';
 import CharacterBubble from '../../../components/article/CharacterBubble.astro';
 import { featured } from '../../../data/ai-featured';
 import { serviceGuides, serviceGuidePath } from '../../../data/ai-service-guides';
@@ -63,7 +64,6 @@ const structuredData = {
         </div>
         <h1>{profile.name}でできること</h1>
         <p class="service-headline">{guide.headline}</p>
-        <p class="service-intro">{guide.summary}</p>
         <p class="service-edition">初版 <time datetime="2026-11-29">2026年11月29日</time></p>
       </div>
       <div class="service-hero-visual" aria-hidden="true">
@@ -99,7 +99,9 @@ const structuredData = {
           <section class="service-feature">
             <h3>{feature.name}</h3>
             <p class="service-access">{feature.access}</p>
-            <p class="service-feature-description">{feature.description}</p>
+            <div class="service-example">
+              <IllustratedSteps steps={feature.example} label={feature.name + 'の例'} />
+            </div>
             {figures[feature.name] && (
               <div class:list={['service-figures', { 'service-figures-pair': figures[feature.name].length === 2 }]}>
                 {figures[feature.name].map(figure => {
@@ -115,10 +117,13 @@ const structuredData = {
                 })}
               </div>
             )}
-            <p class="service-example"><strong>使い方の例</strong> {feature.example}</p>
-            <ul class="service-sources" aria-label="公式資料">
-              {feature.sources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
-            </ul>
+            <details class="service-explanation">
+              <summary>使い方と利用条件・公式資料<span class="service-sr-only">（{feature.name}）</span></summary>
+              <p class="service-feature-description">{feature.description}</p>
+              <ul class="service-sources" aria-label="公式資料">
+                {feature.sources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
+              </ul>
+            </details>
           </section>
         ))}
       </div>
@@ -138,6 +143,12 @@ const structuredData = {
           </tbody>
         </table>
       </div>
+      {guide.pricingExtra && (
+        <details class="service-explanation">
+          <summary>{guide.pricingExtra.label}</summary>
+          <p>{guide.pricingExtra.body}</p>
+        </details>
+      )}
       <ul class="service-sources" aria-label="料金・利用枠の出典">
         {guide.pricingSources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
       </ul>

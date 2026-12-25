@@ -1,0 +1,79 @@
+---
+import { mobileSimPlans } from "../../../data/mobile-sim-plans.mjs";
+
+interface Props { povoMonthly: number; auMonthly: number }
+const { povoMonthly, auMonthly } = Astro.props;
+// The monthly subscription here is separate from the 30-day topping in mobileSimPlans.
+const examples = [
+  { label: "povo2.0", terms: "月額30GB", monthly: povoMonthly, url: "https://povo.jp/topping-list/detail/30G_subscription/" },
+  { label: "auバリューリンクプラン", terms: "割引前", monthly: auMonthly, url: "https://www.au.com/mobile/charge/smartphone/plan/auvaluelink/" },
+];
+const months = 24;
+const gap = Math.abs(auMonthly - povoMonthly);
+const scale = Math.max(1, auMonthly, povoMonthly);
+const yen = (value: number) => value.toLocaleString("ja-JP") + "円";
+const ahamo = mobileSimPlans.find(plan => plan.id === "ahamo");
+---
+
+<div class="return-lines">
+  <div class="lines-heading">
+    <b>回線料だけで24カ月の差は <strong>{yen(gap * months)}</strong></b>
+    <span>月{yen(gap)}差 × {months}カ月</span>
+  </div>
+  {examples.map(plan => (
+    <div class="line-example">
+      <div class="plan-name"><a href={plan.url}>{plan.label}</a> <span>{plan.terms}</span></div>
+      <div class="line-track" aria-hidden="true"><span style={{ width: plan.monthly / scale * 100 + "%" }} /></div>
+      <div class="line-price"><span>月{yen(plan.monthly)}</span><b>24カ月で{yen(plan.monthly * months)}</b></div>
+    </div>
+  ))}
+  <small>通信量・通話・割引条件の異なる2プランの例です。auのほかの対象プランや、回線の維持期間は割引・返却それぞれの条件を確認してください。</small>
+  {ahamo && <div class="plan-tiers">
+    <div><a href={ahamo.priceUrl}>ahamoの月額</a>　2026年12月1日から段階制</div>
+    <div class="tier-grid">
+      {ahamo.plans.map(([capacity, price, label]) => (
+        <div>
+          <span>{label ?? capacity + "GBまで"}</span>
+          <b>{yen(price)}</b>
+        </div>
+      ))}
+    </div>
+  </div>}
+</div>
+
+<style>
+  .return-lines {
+    max-width: 48rem;
+    margin: 1rem auto;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  .return-lines :is(.lines-heading, .line-price) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .15rem .55rem;
+  }
+  .return-lines .lines-heading { border-bottom: 1px solid var(--rule); padding-bottom: .75rem; }
+  .return-lines .lines-heading strong {
+    font-size: clamp(1.4rem, 4.8vw, 1.75rem);
+    color: var(--violet);
+    white-space: nowrap;
+  }
+  .return-lines :is(.lines-heading span, .plan-name span, small) { font-size: .9rem; color: var(--ink-mid); }
+  .return-lines .line-example { margin-block: 1rem; }
+  .return-lines .line-track { height: 1.1rem; margin-block: .4rem; background: var(--recess); }
+  .return-lines .line-track span { display: block; height: 100%; background: var(--violet); border-radius: 0 .35rem .35rem 0; }
+  .return-lines .plan-tiers { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .return-lines .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
+    gap: .3rem;
+    margin-top: .6rem;
+    text-align: center;
+  }
+  .return-lines .tier-grid > div { padding: .65rem .1rem; background: var(--mint-bg); border-radius: .6rem; }
+  .return-lines .tier-grid span { font-size: .85rem; }
+  .return-lines .tier-grid b { display: block; color: var(--mint); font-size: clamp(1rem, 4.45vw, 1.3rem); }
+</style>

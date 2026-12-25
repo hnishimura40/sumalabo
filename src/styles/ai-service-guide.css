@@ -121,8 +121,6 @@ html.dark .service-guide.service-muse {
   line-height: 1.55;
 }
 
-.service-intro { margin: 0 0 14px; max-width: 37rem; color: var(--fg-mid); }
-
 .service-hero-visual {
   position: relative;
   min-width: 0;
@@ -242,11 +240,21 @@ html.dark .service-guide.service-muse {
 .service-feature h3 { padding-inline-start: 10px; border-inline-start: 3px solid var(--guide-feature); }
 .service-feature p { margin: 10px 0; line-height: 1.75; }
 .service-feature .service-access { color: var(--guide-ink); font-size: .875rem; font-weight: 700; margin: 4px 0 0; }
-.service-feature .service-example { border-left: 2px solid var(--line-strong); padding-left: 12px; margin-block: 8px 0; }
-.service-example strong { display: block; font-size: .875rem; }
+.service-example { max-width: 35rem; margin: 15px 0 4px; }
+.service-explanation { max-width: 52rem; }
+.service-explanation summary {
+  padding-block: 11px;
+  line-height: 1.55;
+  color: var(--guide-ink);
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.service-explanation summary:hover { text-decoration: underline; }
+.service-explanation p { margin: 0 0 10px; }
+.service-feature-grid { align-items: start; }
 
 .service-chatgpt .service-feature:nth-child(2) { --guide-feature: #a495d0; }
-.service-claude .service-feature .service-example { border-left-color: var(--guide-feature); }
 .service-grok .service-feature h3 { position: relative; border: 0; }
 .service-grok .service-feature h3::before {
   position: absolute;
@@ -368,9 +376,8 @@ html.dark .service-guide.service-muse {
     grid-template-areas:
       "name name"
       "access access"
-      "description figure"
       "example figure"
-      "sources figure";
+      "explanation figure";
     column-gap: 15px;
     align-content: start;
     align-items: start;
@@ -378,9 +385,8 @@ html.dark .service-guide.service-muse {
 
   .service-feature h3 { grid-area: name; }
   .service-access { grid-area: access; }
-  .service-feature-description { grid-area: description; }
   .service-feature .service-example { grid-area: example; }
-  .service-feature .service-sources { grid-area: sources; }
+  .service-feature .service-explanation { grid-area: explanation; }
   .service-figures { grid-area: figure; }
   .service-figures:not(.service-figures-pair) { margin: 12px 0 0; }
 }

@@ -423,27 +423,14 @@ html.dark .agent-editorial-intro p:first-child strong {
 }
 .article-content .agent-guide-figure picture { display: block; }
 
-.agent-guide-takeaways {
-  margin-inline: min(2.4vw, 1.35rem) 0;
-  padding: .55rem .8rem .55rem 1rem;
-  border: 1px solid #70b1b2;
-  background: var(--agent-wash);
-  border-radius: .55rem;
+.agent-access-checks { margin: 0; }
+.agent-access-checks > div {
+  padding: .55rem 0;
+  border-top: 1px solid var(--agent-rule);
 }
-.article-content .agent-guide-takeaways ul { margin: 0; padding: 0; list-style: none; }
-.article-content .agent-guide-takeaways li { padding-inline-start: 1.15rem; position: relative; line-height: 1.43; }
-.article-content .agent-guide-takeaways li + li { margin-top: .22rem; }
-.article-content .agent-guide-takeaways li::before {
-  content: "";
-  position: absolute;
-  top: .4em;
-  left: 0;
-  width: .66rem;
-  height: .66rem;
-  background: var(--agent-teal);
-  border-radius: 50%;
-}
-.article-content .agent-guide-takeaways strong { display: inline-block; min-width: 7em; font-weight: 900; }
+.agent-access-checks dt { display: flex; align-items: center; gap: .55rem; font-weight: 850; }
+.agent-access-checks svg { width: 1.45rem; height: 1.45rem; color: var(--teal-deep); }
+.agent-access-checks dd { margin: .18rem 0 0 2rem; font-size: .9rem; line-height: 1.48; }
 
 .agent-dialogue {
   --himari: var(--agent-teal);
@@ -568,7 +555,6 @@ html.dark .agent-editorial-intro p:first-child strong {
   color: inherit;
 }
 .article-shell--guide-editorial .article-content tbody td:first-child { font-weight: 750; }
-.article-shell--guide-editorial .article-content .agent-editorial-spread--safety table { margin-block: 0; }
 
 .article-shell--guide-editorial .article-content .copyable-prompt {
   margin: .7rem 0 .85rem;
@@ -687,11 +673,6 @@ html.dark .agent-editorial-intro p:first-child strong {
     font-size: clamp(.88rem, 1.39vw, 1.04rem);
     line-height: 1.49;
   }
-  .article-content .agent-guide-takeaways li {
-    display: grid;
-    grid-template-columns: minmax(8.1em, 8.65em) 1fr;
-    column-gap: .12em;
-  }
   .article-shell.article-shell--guide-editorial > .article-toc {
     grid-column: 1;
     align-self: start;
@@ -711,7 +692,6 @@ html.dark .agent-editorial-intro p:first-child strong {
 @media (max-width: 699px) {
   .article-content .agent-chapter > h2::after { display: none; }
   .agent-sidebar-cards { display: none; }
-  .agent-guide-takeaways strong { min-width: 0; }
   .article-shell--guide-editorial .article-content :is(th, td) { padding: .38rem .33rem; }
   .article-content .agent-guide-figure picture { max-width: 27rem; margin-inline: auto; }
   .agent-guide-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .36rem; }

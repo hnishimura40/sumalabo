@@ -1,0 +1,45 @@
+---
+const checks = [
+  ['画面', '傷の深さ・ひび割れ・タッチ操作'],
+  ['側面', 'ケースの擦れ跡・塗装はがれ'],
+  ['カメラ', 'レンズの傷・撮影の不具合'],
+  ['本体', '水濡れ・充電の不具合'],
+];
+---
+<div class="inspection">
+  <svg viewBox="0 0 328 182" width="328" height="182" aria-hidden="true" fill="none" stroke="#24354b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="164" cy="165" rx="117" ry="8" fill="#72869c" opacity=".15" stroke="none" />
+    <rect x="65" y="11" width="90" height="152" rx="16" fill="#fefdfa"/>
+    <rect x="71" y="17" width="78" height="140" rx="11" fill="#abeddf"/>
+    <rect x="97" y="22" width="26" height="7" rx="3.5" fill="#24354b" stroke="none"/>
+    <path d="m72 63 16-4 20 14 9-18 31-14M102 69l-5 14 9 7-1 10M117 55l-3-11" stroke="#2a776c" stroke-width="2"/>
+    <path d="M97 150h26M61 58v12m0 7v13"/>
+    <path d="m66 103 5-4m-5 10 5-4m-5 10 5-4" stroke="#be5646" />
+    <rect x="174" y="11" width="90" height="152" rx="16" fill="#c3c2ef"/>
+    <rect x="181" y="18" width="75" height="50" rx="11" fill="#efeffe"/>
+    {[[195,32],[195,54],[217,43]].map(([cx, cy]) => (
+      <g><circle cx={cx} cy={cy} r="9" fill="#425067" /><circle cx={cx-2} cy={cy-2} r="2.4" fill="#c3ecff" stroke="none"/></g>
+    ))}
+    <circle cx="243" cy="31" r="5" fill="#ffda78"/>
+    <path d="M234 119a15 15 0 0 1-30 0c0-9 9-15 15-26 5 10 15 18 15 26z" fill="#75c9fa"/>
+    <path d="M211 120q0 5 6 7" stroke="white"/>
+    {[[26,58,87,58],[26,108,61,108],[302,44,228,44],[302,120,236,120]].map(([x,y,end,ey],i) => (
+      <g>
+        <path d={`M${x} ${y}L${end} ${ey}`} stroke="var(--fg)" stroke-dasharray="4 4"/>
+        <circle cx={x} cy={y} r="13" fill="#ffda78"/>
+        <text x={x} y={y+5} font-size="15" font-weight="800" text-anchor="middle" stroke="none" fill="#24354b">{i+1}</text>
+      </g>
+    ))}
+  </svg>
+  <ol aria-label="返却前に確認する4カ所" role="list">
+    {checks.map(([part, condition], i) => <li><b>{i+1}</b><strong>{part}</strong><span>{condition}</span></li>)}
+  </ol>
+</div>
+<style>
+  .inspection { display:grid; align-items:center; gap:8px 28px; margin-block:1rem; }
+  .inspection svg { display:block; width:min(100%, 330px); height:auto; justify-self:center; }
+  .inspection ol { list-style:none; margin:0; padding:0; font-size:clamp(.875rem, 3.8vw, 1rem); line-height:1.5; }
+  .inspection li { display:grid; grid-template-columns:1.6em 3.5em 1fr; align-items:center; gap:.45em; margin:0; padding:.5em 0; border-bottom:1px solid var(--line); }
+  .inspection b { border-radius:50%; background:#ffda78; color:#24354b; text-align:center; line-height:1.6em; }
+  @media (min-width: 820px) { .inspection { grid-template-columns:minmax(250px, 40%) minmax(0, 1fr); } }
+</style>

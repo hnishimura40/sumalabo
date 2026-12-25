@@ -1,0 +1,52 @@
+---
+import results from '../../../public/examples/ai-agent-guide/travel_result.json';
+
+const budget = 12000;
+const kept = results.filter(row => row.eligible);
+const excluded = results.filter(row => !row.eligible);
+const yen = (amount: number) => amount.toLocaleString('ja-JP') + '円';
+const facilityName = (name: string) => name.replace(/（架空）$/, '');
+---
+<div class="agent-budget" role="group" aria-label="架空の旅行先の費用と予算残額">
+  <strong>条件に合うのは{results.length}件中{kept.length}件</strong>
+  <div class="budget-legend">
+    <span class="fare">往復交通費</span><span class="entry">入場料</span><span class="spare">残額</span>
+  </div>
+  {kept.map(row => (
+    <div class="budget-item">
+      <div class="budget-label">
+        <strong>{facilityName(row.facility)}</strong>
+        <strong>計{yen(row.total)}</strong>
+      </div>
+      <div class="budget-track" aria-hidden="true">
+        <span class="fare" style={`width:${row.transit / budget * 100}%`}></span>
+        <span class="entry" style={`width:${row.admission / budget * 100}%`}></span>
+        <span class="spare" style={`width:${row.remaining / budget * 100}%`}></span>
+      </div>
+      <div class="budget-label budget-detail">
+        <span><span class="visually-hidden">往復交通費</span>{yen(row.transit)} ＋ <span class="visually-hidden">入場料</span>{yen(row.admission)}</span>
+        <span>残り{yen(row.remaining)}</span>
+      </div>
+    </div>
+  ))}
+  <div class="excluded">
+    {excluded.map(row => <span>{facilityName(row.facility)}（{row.reasons.join('・')}）</span>)}
+  </div>
+</div>
+<style>
+  .agent-budget { clear: both; margin: .7rem 0; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+  .budget-label, .budget-legend, .excluded { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .7rem; }
+  .budget-label { justify-content: space-between; }
+  .budget-legend, .budget-detail, .excluded { font-size: .8125rem; }
+  .budget-legend { margin-top: .3rem; }
+  .budget-legend span::before { content: ''; display: inline-block; width: .78em; height: .78em; margin-right: .32em; }
+  .budget-item { margin-top: .55rem; }
+  .budget-track { display: flex; height: 14px; margin-block: .2rem; overflow: hidden; border-radius: 3px; }
+  .budget-track .fare, .budget-legend .fare::before { background: var(--agent-teal); }
+  .budget-track .entry, .budget-legend .entry::before { background: #e5a02b; }
+  .budget-track .spare, .budget-legend .spare::before {
+    background: repeating-linear-gradient(120deg, var(--agent-rule) 0 3px, var(--agent-paper) 3px 5px);
+  }
+  .excluded { margin-top: .6rem; padding-top: .4rem; border-top: 1px solid var(--agent-rule); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+</style>

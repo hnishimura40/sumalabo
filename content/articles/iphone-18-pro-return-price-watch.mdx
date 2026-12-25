@@ -23,12 +23,14 @@ publishAt: "2026-11-28T12:00:00+09:00"
 ---
 
 import PhoneReturnWatch from "../../src/components/article/PhoneReturnWatch.astro";
+import PhoneReturnPlanCost from "../../src/components/article/PhoneReturnPlanCost.astro";
+import ReturnInspection from "../../src/components/article/ReturnInspection.astro";
 import ComparisonTable from "../../src/components/article/ComparisonTable.astro";
 import Summary30 from "../../src/components/article/Summary30.astro";
 import CharacterDialogue from "../../src/components/characters/CharacterDialogue.astro";
 
 <PhoneReturnWatch modelName={"iPhone 18 Pro"} capacityGb={256}>
-<p class="watch-scope" slot="scope">返却型購入は、分割で買った端末を期限内に返すことで、残りの支払いが免除される仕組みです。この比較は、今の電話番号を引き継いで携帯会社を替える手続き（MNP）で端末を買い、約2年後に返すケースを想定しています。</p>
+<p class="watch-scope" slot="scope">今の電話番号で他社に乗り換え（MNP）、約2年後に返す場合を比較。期限内に返却し、査定などの条件を満たすと残りの分割代金が免除されます。</p>
 <figure class="watch-device-photo" slot="device">
   <img src="/images/thumbnails/iphone-18-pro-return-price-watch.webp" alt="iPhone 18 Proの展示機の背面" width="150" height="200" loading="lazy" decoding="async" />
   <figcaption>
@@ -37,45 +39,40 @@ import CharacterDialogue from "../../src/components/characters/CharacterDialogue
     <small>茅野ふたば撮影（縮小・WebP化） · <a href="https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_rear.jpg">写真出典</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small>
   </figcaption>
 </figure>
-<Summary30 slot="summary" title="まず見る列">
+<Summary30 slot="summary" title="次はどこで買う？">
   <ul>
-    <li data-summary-point="answer"><strong>次は他社へ</strong>　次の買い替え先が決まっていない人はこちら。指定の買い替えによる返却料の免除を含めない金額です。</li>
-    <li data-summary-point="context"><strong>指定の買い替えあり</strong>　次も販売先が指定する買い方をする人はこちら。所定の免除を反映します。</li>
-    <li data-summary-point="subject">比べるのは256GBモデルの端末代と、返却料・契約事務手数料など。回線料は別です。</li>
-    <li data-summary-point="audience">返却せず手元に残すつもりなら、返却型の表示額より、買い切ったときの総額が参考になります。</li>
+    <li data-summary-point="answer"><strong>次は他社へ</strong>　未定ならこちら。買い替えによる返却料の免除なし。</li>
+    <li data-summary-point="context"><strong>指定の買い替えあり</strong>　対象機種・買い方の条件を満たす場合。所定の免除を反映。</li>
+    <li data-summary-point="subject">256GBの端末代＋返却料・契約事務手数料など。回線料は別。</li>
+    <li data-summary-point="audience">返さないなら<a href="/articles/mnp-smartphone-price-comparison/">買い切りの総額</a>を比較。</li>
   </ul>
 </Summary30>
 </PhoneReturnWatch>
 
-<p data-reader-scope="relevant">2年ほどで買い替える予定なら、価格が近い販売先ほど、いつ返せばいいのか、査定でいくら増えることがあるのかまで見ておくと選びやすくなります。</p>
+<p data-reader-scope="relevant">2年で買い替えるなら、価格が近いときは返却期限と査定の追加負担で比較。</p>
 
-<p data-reader-scope="unaffected">3年以上使うつもりだったり、使い終わった端末を家族に譲ったりするなら、買い切りも候補に。<a href="/articles/mnp-smartphone-price-comparison/">乗り換え時の一括価格</a>と、<a href="/articles/mnp-smartphone-price-comparison/#mnp-scatter-title">価格・性能・重さ・画面サイズの散布図</a>も載せています。</p>
+<p data-reader-scope="unaffected">長く使う・家族に譲るなら、<a href="/articles/mnp-smartphone-price-comparison/">一括価格</a>と<a href="/articles/mnp-smartphone-price-comparison/#mnp-scatter-title">性能・重さ・画面サイズの散布図</a>へ。</p>
 
 <h2 id="return-plan-cost">回線料も含めるといくら違う？</h2>
 
-<dl class="watch-plan-costs">
-  <div><dt><a href="https://povo.jp/topping-list/detail/30G_subscription/">povo2.0</a> <small>月額30GB</small></dt><dd>月2,780円</dd></div>
-  <div><dt><a href="https://www.au.com/mobile/charge/smartphone/plan/auvaluelink/">auバリューリンクプラン</a> <small>割引前</small></dt><dd>月8,008円</dd></div>
-  <div><dt>24カ月使った場合の差</dt><dd>125,472円</dd></div>
-</dl>
-
-通信量や通話、割引条件の違うプランを月5,228円差で24カ月使った場合の例です。auにはほかの対象プランもあります。同じ回線を24カ月維持する必要があるかは、割引と返却それぞれの条件を見てください。
-
-ahamoは2026年12月1日から段階制です。基本料金は40GBまで月3,135円、60GBまで月4,125円、120GBまで月5,115円です。回線料も含めて予算を立てるときは、普段使うデータ量に近い段階で比べてください。 [ahamo公式](https://ahamo.com/plan/)
+<PhoneReturnPlanCost povoMonthly={2780} auMonthly={8008} />
 
 <h2 id="return-scratches" style={{ scrollMarginTop: "116px" }}>返すときの傷はどこまで大丈夫？</h2>
 
-査定結果によって追加負担が発生したり、残りの分割代金の免除を受けられなくなったりします。ケースの擦れ跡やバッテリーの劣化など、公式情報で一律の境界を確認できない項目は「要個別査定」としました。
+査定次第で追加負担や免除の対象外になることがあります。「要個別査定」は、公式情報で一律の基準を確認できない項目です。
 
 <CharacterDialogue
   image="/images/characters/duo_talk_half.webp"
   lines={[
     { speaker: "ひまり", text: "ケースを付けて使ってるけど、外したときの擦れ跡でも追加料金がかかるの？" },
-    { speaker: "らぼまる", text: "擦れ跡だけで金額は決められないよ。下の表で、外装の状態が判定に入るかを会社ごとに見ておこう。" }
+    { speaker: "らぼまる", text: "擦れ跡だけでは決まらないよ。まずはこの4カ所を見てみよう。" }
   ]}
 />
 
-<div class="watch-assessment article-wide-block">
+<ReturnInspection />
+
+<details class="watch-assessment article-wide-block">
+  <summary>4社の査定基準と追加負担額を比べる</summary>
   <ComparisonTable
     headers={["状態", "ドコモ・ahamo", "au", "ソフトバンク", "楽天モバイル"]}
     rows={[
@@ -87,9 +84,9 @@ ahamoは2026年12月1日から段階制です。基本料金は40GBまで月3,13
     ]}
     responsive={true}
   />
-</div>
+</details>
 
-この表は公開されている規約・査定案内を基にしています。個人の体験談は、購入時期や査定時の状態が違うため、傷の許容ラインの根拠にはしていません。 [ドコモ公式](https://www.docomo.ne.jp/campaign_event/kaedoki_program/) · [au公式](https://www.au.com/mobile/tokusuru-program-plus/) · [ソフトバンク公式](https://www.softbank.jp/support/faq/view/26789) · [楽天モバイル公式](https://network.mobile.rakuten.co.jp/guide/replacement-program/loss/)
+表の出典は各社の規約・査定案内です。 [ドコモ公式](https://www.docomo.ne.jp/campaign_event/kaedoki_program/) · [au公式](https://www.au.com/mobile/tokusuru-program-plus/) · [ソフトバンク公式](https://www.softbank.jp/support/faq/view/26789) · [楽天モバイル公式](https://network.mobile.rakuten.co.jp/guide/replacement-program/loss/)
 
 <h2 id="return-buy-timing">今買うか、待つか</h2>
 
@@ -104,13 +101,13 @@ ahamoは2026年12月1日から段階制です。基本料金は40GBまで月3,13
   </section>
   <section>
     <h3>まだ使えて価格を優先するなら</h3>
-    <p>ソフトバンクで返却までに支払う分割代金は、12月18日の26,424円から19日に22,800円へ下がり、26日の確認時も同額でした。次も同じように下がるとは限りません。今の端末で困っていなければ、回線料を含めて予算に収まるまで待つのも手です。</p>
+    <p>回線料込みで予算に収まるまで待つのも手です。ソフトバンクの返却までの分割代金は、12月18日<strong>26,424円</strong> → 19日<strong>22,800円</strong>（26日も同額）。今後の値下がりは未定です。</p>
   </section>
 </div>
 
-前年のiPhone 17 Pro 256GBでは、楽天モバイルの一括価格は発売前の2025年9月12日の資料と年度末商戦中の2026年3月10日の資料で、どちらも207,900円でした。この2点で変わっていなかったのは一括価格です。返却の負担やポイントの条件は別に動きうるので、年度末に一律で下がる根拠にはできません。 [2025年9月の公式価格表](https://network.mobile.rakuten.co.jp/assets/pdf/information/250912-iphone.pdf) · [2026年3月の公式価格表](https://network.mobile.rakuten.co.jp/assets/pdf/product/iphone-price-comparison_iphone-17-pro.pdf)
+前年のiPhone 17 Pro 256GBは、楽天モバイルの[2025年9月12日](https://network.mobile.rakuten.co.jp/assets/pdf/information/250912-iphone.pdf)と[2026年3月10日](https://network.mobile.rakuten.co.jp/assets/pdf/product/iphone-price-comparison_iphone-17-pro.pdf)の公式価格表で、ともに一括207,900円。年度末に必ず下がるとは言えません。返却費用やポイントの条件は別に変わります。
 
-年末年始・2〜3月・夏・次期iPhone発売前後は今後の確認時期です。夏や次期モデルの発表前後は、型落ちの値引きと同時に色や容量の在庫が減ることもあります。値下がり幅や時期は、同じ条件で比較できる公式記録が増えるまで確定できません。
+確認時期は年末年始・2〜3月・夏・次期iPhone発売前後。型落ちの値引きを待つ間に、希望の色や容量が売り切れることもあります。
 
 </div>
 
