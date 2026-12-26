@@ -1,4 +1,5 @@
 ---
+import { copilotAstraUrl } from '../data/ai-featured-guide';
 import AiServiceLogo from './AiServiceLogo.astro';
 import CharacterBubble from './article/CharacterBubble.astro';
 import { claude56Url, geminiVideoHelpUrl, chatgptVoiceUrl, geminiLiveModelsUrl, chatgptDotsSystemCardUrl, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, geminiNanoBanana3Url, museGlimmerUrl, museEmberReleaseUrl, serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
@@ -52,6 +53,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
                     <p>{row.note}</p>
                     <div class="evidence-row-sources">
                       <a href={row.source} target="_blank" rel="noopener noreferrer">モデル・提供条件の公式根拠 ↗</a>
+                      {row.id === 'copilot' && <a href={copilotAstraUrl} target="_blank" rel="noopener noreferrer">Astraの利用条件 ↗</a>}
                       {row.extraSource && <a href={row.extraSource} target="_blank" rel="noopener noreferrer">{row.id === 'chatgpt' ? 'GPT-6.3 Astraの発表' : 'プラン・提供面の追加資料'} ↗</a>}
                       {row.id === 'chatgpt' && <a href={chatgptVoiceUrl} target="_blank" rel="noopener noreferrer">Live 1.2と画面共有の条件 ↗</a>}
                       {row.id === 'gemini' && <a href={geminiLiveModelsUrl} target="_blank" rel="noopener noreferrer">Gemini 4 Liveの提供先 ↗</a>}

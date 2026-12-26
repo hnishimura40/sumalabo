@@ -1,6 +1,6 @@
 // Primary-source checks: 2026-11-15. App plans are distinct from API billing.
 // Country describes the provider's corporate location, not inference/data residency.
-import { chatgptSoundNote, chatgptSoundUrl, dotsMeetingNote, duetEditNote, claude56Url, claudeHolidayNote, claudeHolidayUrl, geminiVideoHelpUrl, chatgptSharedUsage, chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, claudeSpeechUrl, claudeBoardUrl, copilotRegionalCreditsUrl, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
+import { chatgptSoundNote, chatgptSoundUrl, dotsMeetingNote, duetEditNote, claude56Url, claudeHolidayNote, claudeHolidayUrl, geminiVideoHelpUrl, chatgptSharedUsage, chatgptAstraApiNote, chatgptAstraApiUrl, chatgptAstraUrl, chatgptAstraWorkNote, claudeDuetAccess, claudeDuetReleaseUrl, claudeDuetUrl, chatgptChatModelsUrl, chatgptDotsEmailNote, chatgptDotsEmailUrl, chatgptDotsModelNote, chatgptDotsSystemCardUrl, chatgptJapanPricingUrl, chatgptLunaNote, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, claudeSpeechUrl, claudeBoardUrl, copilotRegionalCreditsUrl, copilotAstraUrl, copilotClaudeUrl, copilotModelNote, geminiNanoBanana3Url, geminiWorkspaceAgentUrl, museEmberApiPricing, museEmberDeveloperUrl, museEmberReleaseUrl, musePhoneHelpUrl } from './ai-featured-guide';
 export type ServiceFact = {
   country: string;
   countryNote: string;
@@ -82,8 +82,8 @@ export const serviceFacts: Record<string, ServiceFact> = {
   copilot: {
     country: '米国', countryNote: 'Microsoftの世界本社は米国Redmond。日本法人・日本での契約と、保存・推論場所は別。',
     price: '無料入口あり。日本の個人向けMicrosoft 365 Premium通常¥3,200/月・¥32,000/年（税込）。初月¥2,880／初年¥28,800の期間限定表示は通常価格と区別。個人CoworkのプレビューはPremium・Proが対象で、Personal・Familyでは実行不可。法人向けは別。12月1日から米国・カナダのPremium・Proは個人Cowork等に週次上限があり、追加クレジットの購入案内は米国限定。',
-    japan: '日本ストアで提供。Premiumは1〜6人向けでもAI機能は契約者本人のみ、共有不可。旧Tasksの会話・ファイルは移行対象でも記憶は移らず、予約は停止状態になるため再有効化が必要。公式案内は対象チャット・コンテンツの保持に2026/12/31までの更新版アプリへのサインインを求め、期限後は未移行のデータを移せないと説明しています。終了した機能のコンテンツは別扱い。端末・言語・段階提供の条件あり。', japanStatus: 'available',
-    sources: [s('世界本社・米国', 'https://www.microsoft.com/en-us/about/office-locations'), s('日本Premium料金・税込・AI共有条件', 'https://www.microsoft.com/ja-jp/microsoft-365/p/microsoft-365-premium/cfq7ttc11z3q'), s('アプリ移行・Cowork契約・予約・コンテンツ保持', 'https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app'), s('米国・カナダの週次上限と追加クレジット', copilotRegionalCreditsUrl)],
+    japan: '日本ストアで提供。Premiumは1〜6人向けでもAI機能は契約者本人のみ、共有不可。旧Tasksの会話・ファイルは移行対象でも記憶は移らず、予約は停止状態になるため再有効化が必要。公式案内は対象チャット・コンテンツの保持に2026/12/31までの更新版アプリへのサインインを求め、期限後は未移行のデータを移せないと説明しています。終了した機能のコンテンツは別扱い。端末・言語・段階提供の条件あり。' + copilotModelNote, japanStatus: 'available',
+    sources: [s('世界本社・米国', 'https://www.microsoft.com/en-us/about/office-locations'), s('日本Premium料金・税込・AI共有条件', 'https://www.microsoft.com/ja-jp/microsoft-365/p/microsoft-365-premium/cfq7ttc11z3q'), s('アプリ移行・Cowork契約・予約・コンテンツ保持', 'https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app'), s('米国・カナダの週次上限と追加クレジット', copilotRegionalCreditsUrl), s('職場のAstraと従量課金', copilotAstraUrl), s('Claudeの提供条件', copilotClaudeUrl)],
   },
   notebook: {
     country: '米国', countryNote: googleNote,

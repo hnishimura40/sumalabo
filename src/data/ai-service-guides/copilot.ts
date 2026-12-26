@@ -1,5 +1,5 @@
 import type { ServiceGuide } from './types';
-import { copilotRegionalCreditsUrl } from '../ai-featured-guide';
+import { copilotRegionalCreditsUrl, copilotAstraUrl, copilotClaudeUrl, copilotModelNote } from '../ai-featured-guide';
 
 const pricing = ['Microsoftの日本向け個人プラン比較', 'https://www.microsoft.com/ja-jp/copilot/pricing/individuals'] as const;
 const limits = ['Microsoft 365のAI機能と利用上限', 'https://support.microsoft.com/ja-jp/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions'] as const;
@@ -38,6 +38,7 @@ export default {
     checks: ['計算の根拠と参照範囲が合っているか。', '直接編集では元データと既存の数式が保たれているか。', '別の端末でも編集できるファイルが必要かを判断する。'],
   },
   faqs: [
+    { question: '職場のExcelでGPTやClaudeを選べますか？', answer: copilotModelNote, sources: [['MicrosoftのAstra提供条件', copilotAstraUrl], ['MicrosoftのClaude提供条件', copilotClaudeUrl]] },
     { question: '家族全員が同じAI枠を使えますか？', answer: 'Familyなどで共有できるOfficeやストレージと、契約者本人に適用されるAI特典には別の条件があります。契約を変更する場合は、現在の共有容量と使用量も確認してください。', sources: [pricing] },
     { question: '買い切りのOfficeでも有料AI特典は使えますか？', answer: 'Officeを買い切ったときの編集権利とMicrosoft 365契約のAI特典は契約が別です。すでにOfficeを持っている場合は、無料チャットで足りるか試してから比較できます。', sources: [pricing] },
     { question: '仕事のメールや資料は個人用にアップロードできますか？', answer: '個人用と職場用のアカウントでは、ファイルの取り扱いや組織側の管理方法が異なります。職場資料を使う場合は組織が認めるアカウントと契約を確認してください。', sources: [['Microsoftのプライバシー情報', 'https://www.microsoft.com/ja-jp/privacy/privacystatement']] },
