@@ -1,0 +1,55 @@
+<div class="payment-paths">
+  <div class="keep">
+    <svg viewBox="0 0 144 96" width="144" height="96" aria-hidden="true" fill="none" stroke="#24354b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="74" cy="83" rx="50" ry="6" fill="#246c62" opacity=".15" stroke="none" />
+      <path d="M70 20h40v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4z" fill="#fffefa" />
+      <path d="M81 30h19m-19 7h14m-14 7h19" />
+      <g transform="rotate(-10 53 45)">
+        <rect x="34" y="9" width="39" height="72" rx="7" fill="#fffefa" />
+        <rect x="38" y="13" width="31" height="64" rx="4" fill="#81e3c8" stroke="none" />
+        <path d="M49 16h9M49 74h9" />
+        <path d="m42 47 8 8 15-19" stroke-width="5" />
+      </g>
+      <circle cx="102" cy="64" r="15" fill="#ffda78" />
+      <path d="m96 57 6 7 6-7m-6 7v8m-5-7h10m-10 4h10" />
+      <path d="M20 21v10m-5-5h10" stroke="currentColor" />
+    </svg>
+    <b>使い続ける</b>
+    <span>見るのは<strong>購入総額</strong></span>
+  </div>
+  <div class="give-back">
+    <svg viewBox="0 0 144 96" width="144" height="96" aria-hidden="true" fill="none" stroke="#24354b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="74" cy="83" rx="50" ry="6" fill="#674890" opacity=".15" stroke="none" />
+      <path d="m35 47 36-13 37 13-36 15z" fill="#b4784b" />
+      <g transform="rotate(14 70 36)">
+        <rect x="54" y="6" width="32" height="57" rx="6" fill="#fffefa" />
+        <rect x="58" y="10" width="24" height="49" rx="3" fill="#bdb4fc" stroke="none" />
+        <path d="M67 13h6" />
+      </g>
+      <path d="m35 47 37 13v26L35 73z" fill="#ffc48b" />
+      <path d="m108 47-36 13v26l36-13z" fill="#f39d67" />
+      <path d="m35 47-12 9 36 13 13-9 13 9 35-13-12-9-36 13z" fill="#ffe3ab" />
+      <path d="M106 12q16 8 5 25m-2-11 2 11 11-3" stroke="currentColor" stroke-width="4" />
+    </svg>
+    <b>約2年で返す</b>
+    <span><strong>端末負担額＋別払いの返却料</strong></span>
+    <span>期限と査定も確認</span>
+  </div>
+</div>
+
+<style>
+  .payment-paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    margin-block: .8rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .payment-paths > div { padding: .55rem .3rem .8rem; border-radius: 1rem; }
+  .payment-paths .keep { background: var(--mint-bg); color: var(--mint); }
+  .payment-paths .give-back { background: var(--violet-bg); color: var(--violet); }
+  .payment-paths svg { display: block; width: min(100%, 8rem); height: auto; margin: 0 auto .3rem; }
+  .payment-paths b { display: block; font-size: clamp(1rem, 2vw, 1.18rem); }
+  .payment-paths span { display: block; color: var(--ink-mid); font-size: .875rem; text-wrap: balance; }
+</style>

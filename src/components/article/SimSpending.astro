@@ -1,0 +1,64 @@
+---
+import GuideIcon from "./GuideIcon.astro";
+
+// 総務省統計局「2025年 家計消費状況調査の概要」通信・通話使用料の月平均。
+const households = [
+  { name: "全世帯", icon: "house", yen: 9129 },
+  { name: "二人以上", icon: "family", yen: 11464 },
+  { name: "単身", icon: "person", yen: 5383 },
+];
+const max = Math.max(...households.map(item => item.yen));
+const used = 3;
+const capacity = 30;
+---
+<div class="usage-diagrams">
+  <div role="group" aria-labelledby="campaign-spending-note">
+    <b id="campaign-spending-note">スマホ・携帯の通信・通話料</b>
+    <span class="unit">2025年の1世帯あたり月平均</span>
+    {households.map(item => (
+      <div class="household">
+        <span><GuideIcon icon={item.icon} />{item.name}</span>
+        <span class="bar" aria-hidden="true" style={`width:${100 * item.yen / max}%`}></span>
+        <b>{item.yen.toLocaleString("ja-JP")}円</b>
+      </div>
+    ))}
+    <div class="source">
+      端末代・自宅のネット代を除く。
+      <a href="https://www.stat.go.jp/data/joukyou/2025ar/gaiyou/pdf/25gaiyou.pdf">総務省統計局「家計消費状況調査」</a>
+    </div>
+  </div>
+  <div class="usage-example" role="group" aria-label="データ容量の見直し例">
+    <b>契約した容量を使い切っている？</b>
+    <span class="unit">例　月{capacity}GBのプラン</span>
+    <div class="data-grid" aria-hidden="true">
+      {Array.from({ length: capacity }, (_, i) => <span class:list={{ used:i < used }}></span>)}
+    </div>
+    <div class="usage-labels">
+      <b>使用 {used}GB</b>
+      <span>残り {capacity - used}GB</span>
+    </div>
+    <div class="source">毎月{used}GBなら<a href="#plan-diagnosis">小容量の料金</a>を比較。月ごとに変わる人は、多く使った月の料金と上限後の速度も確認。</div>
+  </div>
+</div>
+<style>
+  .usage-diagrams {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap:1.7rem 3rem;
+    line-height:1.55; font-variant-numeric:tabular-nums; margin-block:1.45rem;
+  }
+  .usage-diagrams > div > b { font-size:clamp(1.05rem,4vw,1.3rem); }
+  .unit { display:block; font-size:.93rem; color:var(--fg-mid); margin:.25rem 0 .68rem; }
+  .household {
+    display:grid; grid-template-columns:6.3em minmax(0,1fr) 5em; gap:.4em;
+    align-items:center; min-height:2.4rem; font-size:clamp(.88rem,3.5vw,1.02rem);
+  }
+  .household > span:first-child { display:flex; gap:.5em; align-items:center; font-weight:700; }
+  .household :global(svg) { width:1.42em; height:1.42em; }
+  .household b { text-align:right; white-space:nowrap; }
+  .bar { display:block; background:var(--mint); height:.95rem; border-radius:0 .22rem .22rem 0; }
+  .source { font-size:.91rem; line-height:1.65; color:var(--fg-mid); margin-top:.65rem; }
+  .data-grid { display:grid; grid-template-columns:repeat(15,minmax(0,1fr)); gap:4px; padding-block:.4rem; }
+  .data-grid span { height:1.65rem; background:var(--recess); border:1px solid var(--outline); border-radius:.2rem; }
+  .data-grid .used { background:var(--violet); border-color:var(--violet); }
+  .usage-labels { display:flex; align-items:center; justify-content:space-between; }
+  .usage-labels b { color:var(--violet); }
+</style>

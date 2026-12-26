@@ -1,0 +1,62 @@
+---
+// A calculation example, separate from the live offers and plan prices.
+const normal = 1600;
+const reduced = 800;
+const offerMonths = 3;
+const year = Array.from({ length: 12 }, (_, i) => i < offerMonths ? reduced : normal);
+const total = year.reduce((sum, cost) => sum + cost, 0);
+const yen = (n: number) => n.toLocaleString("ja-JP") + "円";
+---
+
+<div class="bill-example" role="group" aria-label="割引がある場合の回線料金の例">
+  <div class="bill-head">
+    <span>例　最初の{offerMonths}カ月は半額</span>
+    <span>1年目の回線料金 <b>{yen(total)}</b></span>
+  </div>
+  <div class="bill-plot">
+    <div class="bill-offer">1〜{offerMonths}カ月目 <b>月{yen(reduced)}</b></div>
+    <div class="bill-regular">{offerMonths + 1}カ月目から <b>月{yen(normal)}</b></div>
+    <div class="bill-months" aria-hidden="true">
+      {year.map((cost, i) => (
+        <div class:list={["bill-month", { promo: i < offerMonths }]}>
+          <span style={`height:${100 * cost / normal}%`}></span>
+          <small>{i + 1}</small>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="bill-foot">
+    <span>通常料金1年分より<b>{yen(year.length * normal - total)}安い</b></span>
+    <span>初期費用・有料オプションは別途</span>
+  </div>
+</div>
+
+<style>
+  .bill-example { font-variant-numeric:tabular-nums; line-height:1.5; }
+  .bill-head, .bill-foot {
+    display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between;
+    gap:.25rem .85rem; font-weight:700;
+  }
+  .bill-head b { color:var(--mint); font-size:clamp(1.4rem,5vw,2rem); white-space:nowrap; }
+  .bill-plot {
+    display:grid; grid-template-columns:repeat(12,minmax(0,1fr));
+    margin-block:1.25rem .8rem; text-align:center;
+    font-size:clamp(.78rem,3vw,1rem); font-weight:700;
+  }
+  .bill-plot b { display:block; font-size:clamp(1rem,4.2vw,1.45rem); white-space:nowrap; }
+  .bill-offer { grid-column:1/5; color:var(--peach); }
+  .bill-regular { grid-column:5/13; color:var(--mint); }
+  .bill-months { display:grid; grid-column:1/-1; grid-template-columns:repeat(12,minmax(0,1fr)); margin-top:.5rem; }
+  .bill-month { display:grid; grid-template-rows:clamp(4rem,11vw,7.5rem) auto; align-items:end; }
+  .bill-month span { margin-inline:9%; background:var(--mint); border-radius:.28rem .28rem 0 0; }
+  .bill-month.promo span {
+    background:repeating-linear-gradient(135deg,var(--peach) 0 5px,color-mix(in srgb,var(--peach) 66%,var(--card)) 5px 8px);
+  }
+  .bill-month small { display:block; padding-top:.3rem; border-top:1px solid var(--outline); font-size:.85rem; }
+  .bill-foot { color:var(--fg-mid); font-size:.87rem; font-weight:550; }
+  .bill-foot b { margin-inline-start:.25em; color:var(--mint); font-size:1.08rem; }
+  @media(min-width:480px) {
+    .bill-offer { grid-column:1/4; }
+    .bill-regular { grid-column:4/13; }
+  }
+</style>

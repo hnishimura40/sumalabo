@@ -31,6 +31,8 @@ import Summary30 from "../../src/components/article/Summary30.astro";
 import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
 import Note from "../../src/components/article/Note.astro";
 import SpacefastCTA from "../../src/components/article/SpacefastCTA.astro";
+import SpacefastBill from "../../src/components/article/SpacefastBill.astro";
+import SpacefastExpiry from "../../src/components/article/SpacefastExpiry.astro";
 import "../../src/styles/spacefast-guide.css";
 
 import ActionButton from "../../src/components/article/kit/ActionButton.astro";
@@ -45,14 +47,14 @@ import Section from "../../src/components/article/kit/Section.astro";
 
 <Bridge>
 
-**Spacefast（スペースファスト）は、AI（文章や指示から作成物を作る仕組み）で作ったサイトやアプリの公開先です。** 共有範囲や更新も管理できます。 Automattic（WordPress.comを運営する会社）が提供しています。たとえばAIに作ってもらった旅行のしおりを、家族だけが開けるURLで渡せます。
+**Spacefast（スペースファスト）は、AIで作ったサイトやアプリを公開するサービスです。** 提供元はAutomattic（WordPress.comの運営会社）。旅行のしおりを家族だけに見せ、旅程が変わったら更新できます。
 
 <Summary30>
   <ol>
-    <li data-summary-point="subject"><strong>できること：</strong> 作ったページをネットに置き、家族だけに見せる、修正した版を公開する、といった管理ができます。</li>
-    <li data-summary-point="context"><strong>料金：</strong> Personalは無料でカード登録不要。Goは月額5ドル（約800円）、Proは15ドル（約2,390円）。税別の参考換算です。</li>
-    <li data-summary-point="audience"><strong>始め方：</strong> HTMLがあればDrop.fastで短期間試せます。ChatGPTやClaude（指示に沿って文章やコードを作るAIサービス）から公開するには、Spacefastとの接続が必要です。</li>
-    <li data-summary-point="answer"><strong>日本での利用：</strong> 日本からの登録・AI接続、日本語表示、日本発行カードでの決済の確認状況をまとめています。</li>
+    <li data-summary-point="subject"><strong>公開後</strong>　共有範囲の設定・更新・以前の版への復元</li>
+    <li data-summary-point="context"><strong>月額（税別）</strong>　Personalは無料でカード不要。Goは5ドル、Proは15ドル。<a href="#spacefast-pricing-detail">追加料金の計算例</a></li>
+    <li data-summary-point="audience"><strong>始め方</strong>　HTMLならDrop.fastへ。対話型AIサービスのChatGPTやClaudeから直接公開するには連携が必要です。</li>
+    <li data-summary-point="answer"><strong>日本での利用</strong>　<a href="#spacefast-japan">日本語表示・決済の確認状況</a></li>
   </ol>
 </Summary30>
 
@@ -60,12 +62,12 @@ import Section from "../../src/components/article/kit/Section.astro";
 
 <Note>2026年11月30日に公式資料を確認しました。すまラボでは、日本からの登録・AI接続、管理画面と公開ページの日本語表示、<span class="spacefast-phrase">日本発行カードでの決済</span>は実地検証していません。</Note>
 
-<p data-reader-scope="relevant"><strong>関係がある人。</strong> AIで作ったページを誰かに使ってもらいたい人や、共有する相手を選びたい人に向いています。</p>
-<p data-reader-scope="unaffected"><strong>あまり関係がない人。</strong> AIを文章作成や調べものに使っている場合は、今の使い方で十分です。</p>
+<p data-reader-scope="relevant"><strong>向いている人</strong>　AIで作ったページを人に見せたい人。</p>
+<p data-reader-scope="unaffected"><strong>今のままで十分な人</strong>　文章作成や調べものが中心の人。</p>
 
 <FirstAction>
 
-**今日の一手は、HTMLファイルを1枚用意してDrop.fastで試すことです。** すでにファイルがあれば、登録せずに公開画面まで進めます。 [Drop.fastの手順へ](#drop-fast-start)
+**HTMLファイルが1枚あれば、登録なしで試せます。** [Drop.fastの手順へ](#drop-fast-start)
 
 </FirstAction>
 
@@ -84,11 +86,9 @@ import Section from "../../src/components/article/kit/Section.astro";
 
 </Conversation>
 
-たとえば、AIに家族旅行のしおりや、割り勘の計算ツールを作ってもらうとします。AIの画面内で完成しても、ほかの人が同じものをいつでも開けるとは限りません。公開用の場所に置き、誰が見られるのかを決め、修正したら新しい内容を公開する必要があります。
+「Space」はサイトやアプリを1つ管理する単位です。対応する形式のファイルを公開し、閲覧範囲を決めてURLを渡します。
 
-Spacefastでは、一つのサイトやアプリを管理する単位を「Space」と呼びます。対応する形式で作ったアプリをSpaceに公開し、URLで共有することができます。
-
-Spacefastには、公開範囲の設定、更新履歴、データベースなど、公開後に必要になる仕組みもあります。対応する構成であれば、入力内容を保存するアプリなどにも利用できます。ただし、どんなアプリでもそのまま動くわけではありません。
+更新履歴やデータベースも使えます。入力内容を保存するアプリは、動作に必要な構成が対応しているか確かめましょう。
 
 <ExplainedFigure slot="figure"
   src="/images/articles/202611-automattic-spacefast-chatgpt-claude/slide02.webp"
@@ -119,7 +119,9 @@ AIとの接続が難しくても、完成したファイルを直接アップロ
 4. 公開結果を開き、表示を確かめます。見せたい相手に渡す<span class="spacefast-phrase">共有リンク</span><span class="spacefast-phrase">（閲覧用のリンク）</span>を作ります。
 5. 長く使うなら、公開結果の<span class="spacefast-phrase">「Claim this space」</span>を選びます。<span class="spacefast-phrase">サインインして、</span>Spaceを自分の<span class="spacefast-phrase">アカウント（利用者登録）</span>に引き取ります。<span class="spacefast-phrase">引き取り用のリンクは、</span><span class="spacefast-phrase">共有リンクと</span>別に管理します。 [公式のアップロード手順](https://spacefast.com/docs/publish/)
 
-<Note>登録なしで公開すると、作成時または<span class="spacefast-phrase">ファイルを変更して</span>最後に公開した時点から原則<span class="spacefast-phrase">33時間20分で</span>配信が止まります。停止から<span class="spacefast-phrase">7日以内なら、</span><span class="spacefast-phrase">管理用リンクで</span>引き取って復旧できます。その期間を過ぎるとスペースは削除されます。 [公式の期限と引き取り手順](https://spacefast.com/docs/anonymous-and-claim/#the-clock)</Note>
+<SpacefastExpiry />
+
+<Note>同じファイルの再公開では期限は延びません。匿名配信は作成から最長30日です。 [公式の期限と引き取り手順](https://spacefast.com/docs/anonymous-and-claim/#the-clock)</Note>
 
 匿名の上限は1ファイル50 MiB、1回の公開につき合計100 MiB・1,000ファイルです。ZIPをアップロードに使うことはできますが、ZIPファイル自体を配る場合はアカウントへの引き取りが必要です。 [匿名公開の上限](https://spacefast.com/docs/anonymous-and-claim/#caps)
 
@@ -183,19 +185,21 @@ Personalは小さなサイトや計算機を試しやすいプランです。月
 
 ### 有料プランで気をつけたい追加料金
 
-GoとProでは月額料金に利用枠が含まれています。含まれる枠や各種上限を超えた場合、利用枠でまかなえなかった分が月末に請求されます。
+GoとProは、従量料金が月額内の利用枠を超えた分だけ月末に追加請求されます。以下は、ほかの追加料金がなく、支出上限に達しない場合の例です。
 
-たとえばGoで、従量課金の対象となる利用量が月8ドル分になったとすると、月額5ドルに追加3ドルが加わり、合計8ドル（参考換算約1,270円、税別）になる計算です。これは、ほかの追加料金が発生せず、料金上限設定にも達していない場合の説明用の例です。
+<SpacefastBill example="usage" />
 
 ### 通信量が基本枠を超えた場合
 
-Goでキャッシュされない通信量が月150GBだったとします。100GBの基本枠を超えた50GBは1GBあたり$0.04（約6.4円）で、計$2分（約320円相当）を消費します。ほかに課金対象の処理がなければ、その$2は月額に含まれる$5分の利用枠でまかなえるため、請求は基本月額の$5です。基本枠を超えた時点ですぐ追加の請求が発生するわけではありません。
+通信量の基本枠を超えても、超過分の料金が利用枠に収まれば追加は0ドルです。ほかに課金対象の処理がない場合を見てみましょう。
+
+<SpacefastBill example="traffic" />
 
 ### 支出上限と配信停止の条件
 
 Go・Proの支出上限は初期設定で基本月額の2倍（Go $10、約1,590円／Pro $30、約4,780円）です。上限に近づくと通知があり、上限を超える利用分は請求しないと公式に説明されています。
 
-**請求額が上限に達した時点では、新規ビルドなどが止まり、公開済みサイトの配信は続きます。** そこから利用量が配信停止基準まで増えると、公開済みサイトも止まります。 [公式の停止条件](https://spacefast.com/docs/pricing/#at-the-limit)
+**支出上限に達しても、公開済みサイトの配信は続きます。** [公式の停止条件](https://spacefast.com/docs/pricing/#at-the-limit)
 
 | 状況 | 止まるもの | 公開済みサイト |
 | --- | --- | --- |
@@ -203,13 +207,13 @@ Go・Proの支出上限は初期設定で基本月額の2倍（Go $10、約1,590
 | Go・Proの支出上限に到達 | 新規ビルド、Workers | 配信停止基準に達するまで継続 |
 | Go・Proの配信停止基準に到達 | 公開済みサイトの配信 | 上限の引き上げまたは月次リセットまで停止 |
 
-配信停止基準は、既定では支出上限の2倍です。初期設定の上限から計算すると、Goは20ドル相当、Proは60ドル相当の利用量が目安です。請求には支出上限が適用されます。
+配信停止基準は既定で支出上限の2倍。初期設定のGoは20ドル相当、Proは60ドル相当の利用量が目安です。請求には支出上限が適用されます。
 
-また、個々のSpaceの処理上限に達した場合には、その処理や公開だけが失敗することがあります。仕事で継続運用するサイトは、支出上限だけでなく、配信停止基準・使用量の通知も管理画面で確認してください。
+個別のSpaceで処理上限に達すると、その処理や公開だけが失敗する場合もあります。管理画面で支出上限・配信停止基準・使用量の通知を確認しましょう。
 
-保存容量など、一部の項目には期間限定の無料条件があります。サイトごとに通信量、処理時間、ビルドの回数が違うので、公開後は実際の利用量を確認してください。 [公式の料金例](https://spacefast.com/docs/pricing/#example-bills)
+保存容量などには期間限定の無料条件があります。 [公式の料金例](https://spacefast.com/docs/pricing/#example-bills)
 
-なお、**Spacefastの料金にChatGPTやClaudeの有料プラン料金は含まれません。** AI側で有料契約が必要な機能を使う場合は、別途その費用も考える必要があります。
+**ChatGPTやClaudeで有料契約が必要な機能を使う場合、AI側の料金は別です。**
 
 利用枠は毎月リセットされます。公開後は管理画面の「Usage」で使用量を確かめられます。 [公式の利用量ガイド](https://spacefast.com/docs/usage/)
 
@@ -217,11 +221,11 @@ Go・Proの支出上限は初期設定で基本月額の2倍（Go $10、約1,590
 
 ### どのプランを選べばいい？
 
-- Personal：まず小さなアプリを一つ公開してみたい人。
-- Go：個人で継続して使い、無料の利用枠では足りなくなった人。容量やバックアップの違いも確認しましょう。
-- Pro：複数人でSpaceを管理したい人、より大きな容量や長いバックアップの自己復元期間が必要な人。
+- **Personal**　小さなアプリを試す
+- **Go**　個人で継続利用し、無料枠を超えたとき
+- **Pro**　複数人で管理する、容量やバックアップの復元期間を増やす
 
-Space数だけで有料プランを選ぶ必要はありません。最初は無料枠で試し、実際の使用量や必要な機能を見てから判断するのが、余計な費用をかけにくい始め方です。
+無料枠で試し、実際の使用量と必要な機能を見て選べます。
 
 <SpacefastCTA />
 
@@ -240,7 +244,7 @@ Space数だけで有料プランを選ぶ必要はありません。最初は無
 | 有料プランの請求通貨 | 米ドル建て・税別と公式料金資料に記載 |
 | 日本発行カードの利用、対応カードブランド、デビットカード、PayPal等 | 未確認 |
 
-登録にはWordPress.comアカウントを使います。無料のPersonalから始められ、有料プランは米ドル建て・税別です。確認した管理画面の手順は英語です。[公式FAQ](https://spacefast.com/faq/)
+登録にはWordPress.comアカウントを使います。[公式FAQ](https://spacefast.com/faq/)
 
 Go以上で選べるデータセンターは、アムステルダム、バーバンク、ワシントンDC、ダラスです。国内保存が必要な用途では、契約前に保管場所の条件を確認してください。 [公式の拠点一覧](https://spacefast.com/docs/pricing/)
 
@@ -250,9 +254,7 @@ Go以上で選べるデータセンターは、アムステルダム、バーバ
 
 ## 第3段階　使っているAIをSpacefastにつなぐ
 
-最初は、個人情報やログイン情報を含まない、小さなアプリを選びましょう。たとえば「旅行の持ち物をチェックできるページ」「複数人の割り勘を計算するページ」なら、公開後の動作を自分で確かめやすくなります。
-
-AIとの会話から公開・更新を続けるなら、使っているAIをSpacefastにつなぎます。接続できるかは契約や組織設定によります。最初は公開範囲を絞り、小さなページで試しましょう。
+接続できるかはAI側の契約や組織設定によります。初回は公開範囲を絞り、個人情報やログイン情報を含まない持ち物リストや割り勘計算機で試しましょう。
 
 ### ChatGPTからSpacefastを使う方法
 
@@ -423,9 +425,7 @@ GitHubに置いた静的ページの公開には[GitHub Pages](https://docs.gith
 
 ### アカウントなしで公開した場合の期限
 
-ファイルを変えずに再公開しても期限は延びず、匿名のまま配信できる期間は作成から最長30日です。アカウントへ引き取ると匿名公開の期限が解除され、契約プランの上限が適用されます。
-
-配信が止まるまでの時間と引き取りの流れは、[Drop.fastの手順の下にある期限の注意](#drop-fast-start)で確認できます。
+アカウントに引き取ると匿名公開の期限が解除され、契約プランの上限が適用されます。[Drop.fastの公開期限を図で見る](#drop-fast-start)
 
 ### よくあるトラブルと確認する場所
 

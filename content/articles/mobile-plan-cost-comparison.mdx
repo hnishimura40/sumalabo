@@ -35,7 +35,9 @@ publishAt: "2026-08-04T12:44:34+09:00"
 ---
 
 import Summary30 from "../../src/components/article/Summary30.astro";
-import Callout from "../../src/components/article/Callout.astro";
+import SimBillExample from "../../src/components/article/SimBillExample.astro";
+import SimSpending from "../../src/components/article/SimSpending.astro";
+import SimActivation from "../../src/components/article/SimActivation.astro";
 import CharacterDialogue from "../../src/components/characters/CharacterDialogue.astro";
 import MobileCarrierCTA from "../../src/components/article/MobileCarrierCTA.astro";
 import GuideIcon from "../../src/components/article/GuideIcon.astro";
@@ -44,16 +46,16 @@ import MobileSimPlanComparison from "../../src/components/article/MobileSimPlanC
 <div class="editorial-opening">
 <div>
   <h2>今のスマホを使い続けるなら、<br />回線の支払いを比べる</h2>
-  <p>今のスマホを使い続ける場合は、SIMだけを契約して携帯会社を替えられます。携帯キャンペーンとは、契約方法などの条件を満たすとポイントや料金割引を受けられる仕組みです。MNPとは、現在の電話番号を変えずに携帯会社を乗り換える仕組みです。</p>
-  <p data-reader-scope="relevant">毎月のデータ使用量から、9社の通常料金・契約時の費用・サポートを比べられます。料金割引が終わる月と、その後の支払いも確認しましょう。</p>
-  <p data-reader-scope="unaffected">回線と一緒にスマホを買う人は、<a href="/articles/mnp-smartphone-price-comparison/">乗り換え時のスマホ価格比較</a>で、一括購入と返却時の負担額を確認できます。</p>
+  <p>SIMだけでも携帯会社を替えられます。MNPとは、今の電話番号を引き継ぐ乗り換えです。携帯キャンペーンとは、条件を満たすとポイントや割引を受けられる仕組みです。</p>
+  <p data-reader-scope="relevant">データ使用量から9社の通常料金・初期費用・サポートを比較できます。</p>
+  <p data-reader-scope="unaffected">スマホも買う人は<a href="/articles/mnp-smartphone-price-comparison/">一括購入と返却の負担額を比較</a>。</p>
 </div>
 <Summary30 title="申し込む前に比べること">
   <ul>
-    <li data-summary-point="answer"><GuideIcon icon="coins" /><strong>毎月の支払い</strong>直近3カ月の使用量を見て、<a href="#plan-diagnosis">必要な容量と通常料金</a>を確認します。</li>
-    <li data-summary-point="subject"><GuideIcon icon="wallet" /><strong>契約時の費用</strong>事務手数料、SIM発行料、店舗での有料サポートを確認します。</li>
-    <li data-summary-point="audience"><GuideIcon icon="phone" /><strong>今のスマホ</strong>乗り換え先の対応端末と、店舗で相談できる範囲を確認します。</li>
-    <li data-summary-point="context"><GuideIcon icon="gift" /><strong>特典の条件</strong><a href="#mobile-campaigns">キャンペーン早見表</a>で、MNP・新しい番号・再契約から選べます。PayPayポイント（PayPayの支払いなどに使える特典）は受け取り方も確認します。</li>
+    <li data-summary-point="answer"><GuideIcon icon="coins" /><strong>毎月の支払い</strong>直近3カ月の使用量から<a href="#plan-diagnosis">通常料金を比較</a></li>
+    <li data-summary-point="subject"><GuideIcon icon="wallet" /><strong>契約時の費用</strong>事務手数料・SIM発行料・店頭サポート料</li>
+    <li data-summary-point="audience"><GuideIcon icon="phone" /><strong>今のスマホ</strong>対応端末と店舗での相談範囲</li>
+    <li data-summary-point="context"><GuideIcon icon="gift" /><strong>特典の条件</strong><a href="#mobile-campaigns">乗り換え・新規・再契約で絞る</a>。PayPayポイント（支払いに使える特典）の受取方法も確認</li>
   </ul>
 </Summary30>
 </div>
@@ -62,20 +64,9 @@ import MobileSimPlanComparison from "../../src/components/article/MobileSimPlanC
 
 ## 料金割引が終わった後の支払いも見る
 
-上の通常料金が、期間限定の値引きが終わった後の目安です。
+<SimBillExample />
 
-<div class="bill-example">
-  <strong><GuideIcon icon="phone" /> 例　通常月額1,600円の回線</strong>
-  <dl>
-    <div><dt><GuideIcon icon="calendar" />最初の3カ月</dt><dd>月<strong>800</strong>円</dd></div>
-    <div><dt><GuideIcon icon="calendar" />4カ月目から</dt><dd>月<strong>1,600</strong>円</dd></div>
-    <div><dt><GuideIcon icon="coins" />1年目の回線料金</dt><dd>合計<strong>16,800</strong>円</dd></div>
-  </dl>
-</div>
-
-初期費用や有料オプションは別に足してください。
-
-家族・固定回線・カードの割引は、条件を満たす間の月額を各社で確認します。ポイント特典は進呈時期、受取手続き、有効期限を確認しましょう。
+家族・固定回線・カード割引は適用中の月額を、ポイントは進呈時期・受取手続き・有効期限を各社で確認しましょう。
 
 {/* mobile-campaigns:start */}
 <section class="mobile-campaigns" aria-labelledby="mobile-campaigns" data-campaign-version="1e3614f6b38d0246189fbbc9">
@@ -1712,37 +1703,15 @@ import MobileSimPlanComparison from "../../src/components/article/MobileSimPlanC
   image="/images/characters/duo_talk_half.webp"
   lines={[
     { speaker: "ひまり", text: "2万ポイントって書いてあるけど、私も受け取れるの？" },
-    { speaker: "らぼまる", text: "まず契約方法を選んで、対象と条件の列を見よう。特典額と毎月の支払いを一緒に比べると選びやすいよ。" },
+    { speaker: "らぼまる", text: "契約方法を選んで、対象と条件を見よう。毎月の支払いも忘れずにね。" },
   ]}
 />
 
 ## 料金を見直す前に、請求額と使用量を確認しよう
 
-スマホの通信費に、毎月いくら払っていますか。
+請求書で家族の回線数を確認し、回線料金と端末代・通話オプション・補償・動画サービスを分けます。容量選びの目安は直近3カ月の使用量です。
 
-請求額は見ていても、「自分の使い方なら高いのか、妥当なのか」までは分かりにくいものです。
-
-<p id="campaign-spending-note">総務省統計局の家計消費状況調査による、2025年のスマートフォン・携帯電話などの通信・通話使用料（1世帯あたり月平均）です。</p>
-
-<dl class="campaign-spending" aria-labelledby="campaign-spending-note">
-  <div><dt><GuideIcon icon="house" />全世帯</dt><dd>9,129円</dd></div>
-  <div><dt><GuideIcon icon="family" />二人以上</dt><dd>11,464円</dd></div>
-  <div><dt><GuideIcon icon="person" />単身</dt><dd>5,383円</dd></div>
-</dl>
-
-端末代や自宅のインターネット代は別なので、まずは自分の請求書にある「回線料金」を見比べてみてください。
-
-世帯の請求額は、家族の回線数、通話オプション、端末補償などで変わります。
-
-見る順番は次のとおりです。
-
-1. キャリアのアプリや請求書で、回線料金と端末代を分ける
-2. 直近3カ月のデータ使用量を見る
-3. 通話オプション、補償、動画サービスなどの追加料金を確認する
-
-<Callout kind="facts" title="実際に使ったデータ量を確認">
-  <p>毎月3GBを使う人が30GBプランを契約しているなら、容量を見直せます。利用量が月によって大きく変わる人は、多く使う月の料金と、上限に達したときの速度も確認してください。</p>
-</Callout>
+<SimSpending />
 
 ## SIMだけで申し込める窓口
 
@@ -1830,11 +1799,7 @@ MNPワンストップを使える組み合わせでは、乗り換え先のオ�
 
 <h2 id="mobile-activation">SIMを受け取ってから<wbr />開通するまで</h2>
 
-1. **切替前の準備** 旧回線で通話や通信ができるうちに、写真・連絡先と再ログインに必要な情報を準備します。
-2. **回線の切替** 新しい携帯会社の案内に沿って、番号を引き継ぐ回線切替を行います。SIMカードは同封の案内どおり装着し、eSIMはWi-Fiが使える場所で追加します。
-3. **接続の確認** Wi-Fiを切ってモバイル通信を試し、通話とSMSも確認します。つながらないときは、乗り換え先の初期設定・問い合わせ窓口を確認してください。
-
-[eSIMのしくみと使い方](/articles/what-is-esim/)も確認できます。
+<SimActivation />
 
 ## まとめ
 

@@ -1,0 +1,117 @@
+---
+import { benchmarks } from '../data/ai-comparison';
+import { geminiArgonApiNote, geminiArgonApiUrl } from '../data/ai-featured-guide';
+import { benchmarkSnapshots } from '../data/ai-model-facts';
+import current from '../../public/data/ai-benchmarks/current.json';
+import arena from '../../public/data/ai-benchmarks/arena-text-current.json';
+
+const groups = ['Artificial Analysis', 'Arena', 'SWE-bench', 'Terminal-Bench', 'OSWorld', 'SlopCodeBench'].map(prefix => ({
+  id: prefix === 'Artificial Analysis' ? 'AA' : prefix,
+  guide: benchmarks.find(b => b.name.startsWith(prefix))!,
+  rows: benchmarkSnapshots.filter(b => b.name.startsWith(prefix)),
+}));
+
+// The measured bounds, not the rounded ± shown by Arena, determine the whiskers.
+const low = Math.floor(Math.min(...arena.rows.map(r => r.confidenceInterval95.low)) / 5) * 5;
+const high = Math.max(low + 5, Math.ceil(Math.max(...arena.rows.map(r => r.confidenceInterval95.high)) / 5) * 5);
+const position = (score: number) => (score - low) * 100 / (high - low);
+---
+<section id="benchmark-snapshots" aria-labelledby="snapshot-title">
+  <h2 id="snapshot-title">試験ごとの記録と測定条件</h2>
+  <p>版や課題が違う試験の点数は合算できません。モデル名の下で測定条件を開けます。</p>
+  {groups.map(({ id, guide, rows }) => (
+    <article id={`measure-${id}`} data-benchmark-group>
+      <h3><a href={id === 'Arena' ? arena.source : rows[0].url} target="_blank" rel="noopener noreferrer">{rows[0].name} ↗</a></h3>
+      <p><strong>{guide.meaning}。</strong> {guide.caution} <a href={guide.url} target="_blank" rel="noopener noreferrer">試験の説明 ↗</a></p>
+      {id === 'AA' && <p>{rows[0].date}時点の旧版です。<a href="#major-benchmarks">{current.checkedAt}確認の v{current.version}</a> と分けてご覧ください。</p>}
+      {id === 'Arena' && (
+        <>
+          <p>Gemini 4 Argonは当時の測定記録です。{geminiArgonApiNote} <a href={geminiArgonApiUrl}>GoogleのAPI移行案内</a></p>
+          <p>点は人の評価をもとにしたスコア、横線は95%信頼区間です。区間が重なる僅差で順位を断定できません。</p>
+        </>
+      )}
+      {id === 'Terminal-Bench' && <p>棒は課題を解いた割合です。95%信頼区間は公表値の±で示します。結果はモデルと実行環境の組み合わせで変わります。</p>}
+      <table class="ai-plain-table">
+        <caption>{rows[0].name}の条件付き記録</caption>
+        <thead>
+          <tr>
+            <th scope="col">モデル・実行環境</th>
+            <th scope="col">
+              公表値
+              {id === 'Arena' && <span class="axis"><span>{low}</span><span>{high}</span></span>}
+              {id === 'Terminal-Bench' && <span class="axis"><span>0%</span><span>100%</span></span>}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(row => {
+            const rating = id === 'Arena' && arena.rows.find(r => r.source === row.url);
+            const solved = id === 'Terminal-Bench' && row.score.match(/^(\d+(?:\.\d+)?)%/)?.[1];
+            return (
+              <tr>
+                <th scope="row">
+                  {rating ? <a href={row.url} target="_blank" rel="noopener noreferrer">{row.model} ↗</a> : row.model}
+                  <details>
+                    <summary><time datetime={row.date}>{row.date}</time> の記録・条件</summary>
+                    <p>{row.conditions}</p>
+                  </details>
+                </th>
+                <td>
+                  {rating && (
+                    <div class="track" aria-hidden="true">
+                      <span class="interval" style={`left:${position(rating.confidenceInterval95.low)}%;right:${100 - position(rating.confidenceInterval95.high)}%`}></span>
+                      <span class="point" style={`left:${position(rating.score)}%`}></span>
+                    </div>
+                  )}
+                  {solved && Number(solved) <= 100 && <div class="track" aria-hidden="true"><span class="solved" style={`width:${solved}%`}></span></div>}
+                  <strong>{row.score}</strong>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {id === 'Arena' && (
+        <p>
+          <a href="/data/ai-benchmarks/arena-text-current.json">点数・投票数・信頼区間のデータ</a>
+          <span aria-hidden="true"> ／ </span>
+          <a href={arena.previousSnapshot}>更新前の記録</a>
+        </p>
+      )}
+    </article>
+  ))}
+</section>
+<style>
+  section { margin-top: 40px; }
+  section, article { scroll-margin-top: 110px; }
+  h2 { margin: 0; font-size: clamp(1.3rem, 3vw, 2rem); }
+  h3 { margin: 25px 0 4px; font-size: clamp(1.0625rem, 2.2vw, 1.25rem); line-height: 1.35; }
+  p { margin: 4px 0 10px; font-size: .875rem; color: var(--fg-mid); }
+  a { color: var(--teal-deep); text-underline-offset: 3px; }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9375rem; }
+  caption { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+  th, td {
+    padding: 9px 11px;
+    text-align: start;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    border-block: 1px solid color-mix(in srgb, var(--fg) 30%, transparent);
+  }
+  td { font-variant-numeric: tabular-nums; }
+  summary { width: fit-content; padding-block: 5px; cursor: pointer; font-size: .8125rem; font-weight: 500; }
+  summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+  time { white-space: nowrap; }
+  details p { font-weight: 400; font-size: .8125rem; }
+  .axis { display: flex; justify-content: space-between; font-size: .75rem; font-weight: 500; }
+  .track { display: block; position: relative; height: 10px; margin-block: 6px; }
+  .track::before { content: ''; position: absolute; inset: 0; background: currentColor; opacity: .11; }
+  .interval { position: absolute; inset-block: 0; border-inline: 2px solid currentColor; }
+  .interval::before { content: ''; position: absolute; inset: 4px 0 auto; border-top: 2px solid currentColor; }
+  .point { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+  .point::before { content: ''; display: block; width: 12px; height: 12px; background: currentColor; border-radius: 50%; }
+  .solved { display: block; border-top: 10px solid currentColor; }
+  @media (max-width: 650px) {
+    th, td { padding: 7px 6px; font-size: .875rem; }
+    summary { font-size: .75rem; }
+  }
+</style>

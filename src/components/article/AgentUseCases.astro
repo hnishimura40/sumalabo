@@ -1,0 +1,35 @@
+---
+import AiGuidePictogram from '../AiGuidePictogram.astro';
+const examples = [
+  ['research', '買い物', '仕様と送料込みの価格を調査', '出典付き比較表'],
+  ['map', '旅行', '営業時間・交通費・予約条件を整理', '旅のしおり'],
+  ['budget', '家計', '支出表を月別に集計', '家計の見直し案'],
+  ['slides', '仕事', '複数の資料から数字と根拠を整理', 'Word・Excel・PowerPointの資料'],
+  ['note', '勉強', '教材を読んで学習計画を作成', '復習シート・問題集'],
+  ['folder', 'ファイル整理', '許可した場所で重複を調査', '整理案と変更前の一覧'],
+  ['desktop', 'Web制作', 'ページを作って動作を確認', 'HTMLなどのサイト素材'],
+  ['alert', '定期確認', '価格や公式発表の変化を確認', '条件に応じた通知（対応機能が必要）'],
+] as const;
+---
+<div class="agent-examples" role="list" aria-label="場面別の依頼例と受け取るもの">
+  {examples.map(([icon, title, task, result]) => (
+    <div class="agent-task" role="listitem">
+      <span class="example-symbol"><AiGuidePictogram name={icon} /></span>
+      <div>
+        <strong>{title}</strong>
+        <div>{task}</div>
+        <b><span aria-hidden="true">→ </span>{result}</b>
+      </div>
+    </div>
+  ))}
+</div>
+<style>
+  .agent-examples {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0 22px; margin-block: .75rem; font-size: .94rem; line-height: 1.5;
+  }
+  .agent-task { display: grid; grid-template-columns: 44px 1fr; gap: 12px; border-top: 1px solid var(--agent-rule); padding-block: .7rem; }
+  .agent-task strong { font-size: 1.03rem; }
+  .example-symbol { color: var(--teal-deep); background: var(--agent-wash); height:44px; display:grid; place-items:center; border-radius:12px; }
+  .agent-task b { color: var(--teal-deep); display: block; }
+</style>
