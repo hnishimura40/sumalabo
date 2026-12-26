@@ -16,6 +16,8 @@ related:
   - "202608-solo-business-ai-agent-guide"
   - "202605-ai-agent-tools-comparison-2026"
 tags: ["AI", "AIエージェント", "AI比較", "ChatGPT", "Gemini"]
+pubDate: "2026-11-29"
+publishAt: ""
 updated: "2026-11-29"
 hasAffiliate: false
 ---
@@ -40,10 +42,12 @@ import '../../src/styles/ai-agent-guide.css';
 
 <AgentGuideFlow label="旅行のしおりを作る例" steps={[["map","旅の条件を伝える"],["research","AIが調査・修正"],["note","しおりを確認"]]} />
 
-日本語で、商品比較やExcelの表、プレゼン資料、Webサイトの作成も頼めます。日常の調査や資料作りにプログラミングやGitHubの知識は不要です。
-
-- **日本で無料から**　対象の機能・アカウント・利用枠を確認。
-- **人が管理**　個人情報と権限、重要な判断、送信・購入・削除、完成物の確認。
+<ul>
+  <li data-summary-point="subject"><p data-reader-scope="relevant">調査や資料作りを頼むなら、目標を日本語で。</p></li>
+  <li data-summary-point="context">商品比較、Excelの表、プレゼン資料、Webサイトに。</li>
+  <li data-summary-point="audience"><p data-reader-scope="unaffected">相談だけならチャットで十分。日常の調査にプログラミングやGitHubの知識は不要。</p></li>
+  <li data-summary-point="answer"><strong>日本で無料から</strong>　対象機能・アカウント・利用枠を確認。権限と個人情報の管理、成果物や送信・購入・削除の確認は自分で。</li>
+</ul>
 
 <AgentGuideDialogue lines={[{"speaker": "ひまり", "text": "AIって、質問に答えてくれるものだと思ってた！"}, {"speaker": "らぼまる", "text": "相談もできるし、対応する道具があれば仕事まで頼めるんだ。まずは自分で確認できる小さな仕事から始めよう。"}]} />
 
@@ -146,7 +150,7 @@ AIは公式情報を調べ、原稿と図解を作成。初心者への伝わり
 <details className="agent-guide-capture">
   <summary>サンプルの画面を見る</summary>
 <figure className="article-slide-figure agent-guide-figure">
-  <img src="/images/articles/ai-agent-guide/06_demo_capture.png" alt={"架空データ5施設を条件で絞り込んで作成した旅行比較ページの実際の表示"} width="780" height="2972" loading="lazy" decoding="async" />
+  <img src="/images/articles/ai-agent-guide/06_demo_capture.webp" alt={"架空データ5施設を条件で絞り込んで作成した旅行比較ページの実際の表示"} width="780" height="2972" loading="lazy" decoding="async" />
   <figcaption>作成したHTMLの表示例。施設名と料金には架空のデータを使っています。</figcaption>
 </figure>
 </details>
@@ -402,7 +406,7 @@ AIも間違えます。**出典と主張、数字と数式、ファイルが開�
 
 手元のPCのファイルも外部で処理される場合があります。**保存先・外部送信・学習利用の設定・接続権限**を確認しましょう。
 
-Webやメールに潜む偽の指示（プロンプトインジェクション）をAIが実行する恐れがあります。**「送信しないで」と書いても送信権限は残ります。** 権限を必要最小限に絞り、製品・設定ごとに承認を求められるタイミングを確認してください。
+AIがWebやメールに潜む偽の指示に従う危険があります（プロンプトインジェクション）。**「送信しないで」と書いても送信権限は残ります。** 権限を必要最小限に絞り、製品・設定ごとに承認を求められるタイミングを確認してください。
 
 [Claude Coworkの安全な利用](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)／[Anthropicの攻撃対策解説](https://www.anthropic.com/research/prompt-injection-defenses)
 
