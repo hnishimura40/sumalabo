@@ -82,7 +82,7 @@ const services=featured.slice().sort((a,b)=>Number(b.id==="chatgpt")-Number(a.id
           <div><small><BrandText text={name}/> の無料枠</small><div class="num">{unit}0<span>／月</span></div></div>
           <div><small>{paid.label} の料金例</small><div class="num">{unit}{paid.amount.toLocaleString("ja-JP")}<span>／月{paid.from}</span></div></div>
         </div>}
-        <p>{lead}</p>
+        <p>{lead}{id==="muse"&&<a class="jump" href="/ai/video/#detail-muse">動画の上限と条件 ↗</a>}</p>
         <span class="hint">{id==="copilot"?"Microsoft 365 個人向けの例。":""}{unit==="$"?"米ドル":"日本円"}での月額例。税や適用条件は購入画面で確認。</span>
         {paid&&<details><summary>プラン別の月額をグラフで見る</summary>
           <div class="chart">{rows.map(r=><div class="axis"><span>{r.label}</span><div class="track" aria-hidden="true"><i style={{width:(100*r.amount/max)+"%"}}></i></div><strong>{unit}{r.amount.toLocaleString("ja-JP")}{r.from}</strong></div>)}</div>

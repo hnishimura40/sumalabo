@@ -1,3 +1,4 @@
+import { illustrateOffer } from "./offerVisual";
 import { decorate } from "./guideMarks";
 import { setupPhoneOffers } from "./phoneOffers";
 import { button, swipe, tabKeys, type Reader } from "./mobileReader";
@@ -87,7 +88,7 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
         const item = pair.cloneNode(true) as HTMLElement;
         if (key === "対象外・併用条件" || key === "注意点") item.classList.add("caution");
         if (key === "特典" && current.dataset.carrier === "povo") showRewards(item.querySelector("dd")!);
-        if (key === "必須条件" || key === "対象外・併用条件" || key === "受取時期・方法") {
+        if (key !== "特典" || current.dataset.carrier !== "povo") {
           const dd = item.querySelector("dd")!;
           const prose = dd.querySelector(":scope > .article-reading-text:only-child");
           if (prose && prose.textContent === dd.textContent && /。./.test(prose.textContent)) {
@@ -111,6 +112,7 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
         list.append(item);
       }
       content.append(list);
+      illustrateOffer(content,list,current.id);
     }
     content.scrollTop = 0;
   }
@@ -149,6 +151,7 @@ export function setupOffers(reader: Reader, section: HTMLElement, update: () => 
       const highlight = item.querySelector(".campaign-benefit");
       if (highlight) benefit.append(highlight.cloneNode(true));
     }
+    if(item.id==="offer-linemo-appleone-points-20261118") heading.textContent="LINEMO　Apple One";
     const status = item.querySelector(".campaign-status")!.cloneNode(true);
     benefit.append(status);
     counter.textContent = (i + 1) + " / " + group.length;

@@ -15,7 +15,6 @@ export const negativeEvidence:Record<string,{basis:string;reason:string}>={
  'claude.music':{basis:'公式の機能一覧に専用機能がない',reason:'料金・機能一覧の音声モード、コード実行、ファイル作成を、専用の楽曲生成モデルとして数えない。'},
  'grok.music':{basis:'公式のモデル一覧に専用機能がない',reason:'公式一覧の文章・画像・動画・音声モデルと、独立した楽曲生成を区別。動画に含まれる音声はこの行の対象外。'},
  'copilot.music':{basis:'公式が素材の出所を説明',reason:'Createの動画BGMはMicrosoftの素材ライブラリと説明。既存BGMの追加を新曲の生成として数えない。'},
- 'muse.video':{basis:'映像生成は別サービスで提供',reason:'パーソナルAI秘書Museと、映像生成を提供するMeta AI/Vibesは別サービス。外部サービスへ操作を依頼することは標準搭載と数えない。'},
  'muse.music':{basis:'公式の機能一覧に専用機能がない',reason:'Muse公式の文書・画像・調査・タスク実行と、専用の楽曲生成を区別。他社アプリの操作やコードによる音声合成はこの行の対象外。'},
 };
 export const capabilityAxes=[
@@ -95,6 +94,7 @@ const grokTools='https://docs.x.ai/grok/overview';
 const grokFaq='https://docs.x.ai/grok/faq';
 const copilotTools='https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app';
 const copilotCreate='https://support.microsoft.com/en-au/microsoft-365-copilot/frequently-asked-questions-about-create-in-the-microsoft-365-copilot-app';
+export const museVideoUrl='https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/';
 const museTools='https://ai.meta.com/muse/';
 const musePlans='https://www.meta.com/help/subscriptions/1021145227643680/';
 const museJapan='https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/';
@@ -153,8 +153,8 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
   free:yes('AI秘書のタスク実行を無料で開始。上限後は回復待ち可',musePlans),
   files:yes('文書作成、予定・メールや調べものを依頼',museTools),
   research:yes('専用ブラウザで調査・監視、アプリとも連携',museTools),
-  image:yes('画像生成を公式機能として提供',museTools),
-  video:no('Museの標準機能なし。Meta AIのVibesは別サービス','https://ai.meta.com/meta-ai/vibes/'),
+  image:yes('Muse Image 2で画像の生成・編集',museVideoUrl),
+  video:yes('Muse Video 2。無料枠で音声付き動画を生成・編集。1クリップ最長30秒、生成上限あり',museVideoUrl),
   music:no('Museの標準機能に専用の楽曲生成なし',museTools),
   voice:limited('高度音声は日本での提供を別途案内',museJapan),
   automation:yes('無料枠から。アプリを閉じてもクラウドで継続',museTools),
@@ -176,5 +176,5 @@ export const serviceStories:Record<string,{headline:string;question:string;answe
  claude:{headline:'長い資料を読み、文章と資料を仕上げる。',question:'手元の資料を読んで、筋の通った説明や、使えるファイルにしてほしい。',answer:'まず無料のSonnet 5.6に資料の数字を抜き出してもらおう。Sheetsで表にして、説明の順番をWhiteboardsで考えてみよう。どちらも無料プランに順次届いているよ。話す順番が決まったらSlidesで仕上げよう。',tryIt:'例えば「この資料の矛盾を整理して、結論・根拠・未記載の点を分けた報告書にして」と頼む。',boundary:'無料のホワイトボードは自分専用だから、人に見せるならスライドにまとめてね。写真・イラスト生成は×。Motionは法人プランでコードを使って動きをつける機能だよ。日本の有料契約なら、予定やメールを見て仕事を続ける別アプリのDuetも選べるよ。朝の要約は週の利用枠を使うよ。Duetで「見出しを短くして」と声で頼むと、共有中の資料もすぐ変わるから、まず自分用のコピーで試してね。複雑な作業でOpus 5.6を選びたいならProから。年末特典で消費が半分になるのは対象の利用枠だけ。Max・UltraのAPIクレジットでアプリの上限は増えないよ。',source:'https://claude.com/ja/pricing'},
  grok:{headline:'Xの今を調べて、画像・映像へ。',question:'いまXで何が話題？ 元の投稿や公式発表までたどって確かめたい。',answer:'GrokはWebとXを検索でき、Imagineの画像・動画生成も同じサービスから使える。話題を集めて背景を整理したり、見つけた題材を創作につなげたい人に向いているよ。',tryIt:'例えば「この話題の元投稿と公式発表を分け、事実と感想を整理して」と頼む。',boundary:'検索した投稿が正しいとは限らない。常時稼働のGrok Botは別アプリで、新規契約ではPremium以上。Premiumで「14日間無料」と表示されたら、体験後の月額と更新日も見てね。日本向けWebの通常月額は5,280円で、税・手数料は別だよ。',source:'https://grok.com/plans'},
  copilot:{headline:'いつものWord・Excel・PowerPointのそばで。',question:'新しいAI画面へコピーするより、いつもの仕事のファイルと一緒に使いたい！',answer:'Copilotの選びどころはMicrosoft 365との近さ。表計算の数字を読み、文書へまとめ、プレゼンにする仕事で、アプリと契約の組合せから選べる。対象契約のResearcherやCoworkも使い分けよう。',tryIt:'例えば「売上表の変化を説明し、会議用の要点とスライドの構成を作って」と、対象のアプリで頼む。',boundary:'個人Coworkの実行はPremium・Proのプレビューで、Personal・Familyでは使えない。旧Tasksから移った予約は自分で再有効化しよう。米国・カナダの週次上限や米国の追加クレジットには地域条件があるよ。',source:'https://www.microsoft.com/en-us/copilot/solutions/individuals'},
- muse:{headline:'無料から、動き続けるAI秘書を持つ。',question:'「調べておいて」を無料で頼めて、アプリを閉じても続けてくれるの？',answer:'そこがMuseの大きな選びどころ。無料枠でタスク実行を始められ、専用クラウド環境で用事を続ける。調べもの、予定、価格の監視などを頼み、結果を受け取るAI秘書を、いきなり月額契約せず試せるんだ。',tryIt:'例えば「旅行の候補を調べておいて」「この商品の価格を見守って」と依頼する。重要な送信や購入は本人の確認を挟む。',boundary:'無料は使用量上限あり。上限後は回復を待つか有料へ。無料枠の固定トークン数は公表されていない。電話代行の案内は米国の事業者宛てで、無料は一部の早期利用者が対象。日本向けの高度音声は別案内。12月8日〜15日の無料キャンペーンは開発者向けのEmber 1.1の話だよ。端末で動かすGlimmer 1.5を自分で入れなくても、Museアプリは無料枠から試せるよ。',source:museTools},
+ muse:{headline:'無料から、動き続けるAI秘書を持つ。',question:'「調べておいて」を無料で頼めて、アプリを閉じても続けてくれるの？',answer:'そこがMuseの大きな選びどころ。無料枠で動画作りも試せるよ。調査は専用クラウド環境で続けられる。調べもの、予定、価格の監視などを頼み、結果を受け取るAI秘書を、いきなり月額契約せず試せるんだ。',tryIt:'例えば「旅行の候補を調べておいて」「この商品の価格を見守って」と依頼する。重要な送信や購入は本人の確認を挟む。',boundary:'無料は使用量上限あり。上限後は回復を待つか有料へ。無料枠の固定トークン数は公表されていない。電話代行の案内は米国の事業者宛てで、無料は一部の早期利用者が対象。日本向けの高度音声は別案内。12月8日〜15日の無料キャンペーンは開発者向けのEmber 1.1の話だよ。端末で動かすGlimmer 1.5を自分で入れなくても、Museアプリは無料枠から試せるよ。',source:museTools},
 };

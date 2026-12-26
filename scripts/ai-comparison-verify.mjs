@@ -28,6 +28,16 @@ assert.match(planCell('free','automation','chatgpt'),/data-capability-status="li
 assert.match(planCell('free','automation','chatgpt'),/同時3件・1日1回まで/);
 assert.match(planCell('paid','automation','chatgpt'),/data-capability-status="yes"/);
 assert.match(planCell('paid','video','grok'),/Premium/);
+for (const plan of ['free','paid']) {
+ const museVideo=planCell(plan,'video','muse');
+ assert.match(museVideo,/data-capability-status="yes"/);
+ assert.match(museVideo,/Muse Video 2/);
+}
+assert.match(planCell('free','video','muse'),/無料.*上限/);
+for (const route of ['/ai/','/ai/video/','/ai/services/muse/']) {
+ assert.match(read(route),/Muse Video 2/);
+ assert.doesNotMatch(read(route),/Museの標準機能なし。Meta AIのVibes/);
+}
 assert.match(planCell('free','automation','muse'),/data-capability-status="yes"/);
 assert.match(planCell('free','automation','gemini'),/data-capability-status="yes"/);
 const typeCards=[...html.matchAll(/<article[^>]*data-ai-type="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
@@ -76,7 +86,7 @@ for (const id of payload.featured) {
  assert.ok(html.includes(`href="${route}"`), `Missing AI card link for ${id}`);
  const page=read(route);
  assert.match(page, /<table[^>]*service-plan-table/);
- assert.equal((page.match(/<details[^>]*service-faq/g)||[]).length, id === "chatgpt" ? 4 : 3);
+ assert.equal((page.match(/<details[^>]*service-faq/g)||[]).length, ["chatgpt","muse"].includes(id) ? 4 : 3);
  assert.ok(payload.featured.filter(other=>other!==id).every(other=>page.includes(`href="/ai/services/${other}/"`)));
  pages.push([route,page]);
 }
