@@ -39,4 +39,5 @@ const countries=[...new Set(modelFacts.map(m=>m.country.split('（')[0]))];
 .evidence-table :is(table,caption,thead,tbody,tr,th,td,a,strong,small,span,p){background:transparent;color:var(--article-table-ink)}
 .evidence-table table :is(th,td){background:transparent;border-color:color-mix(in srgb,var(--article-table-ink) 40%,var(--bg))}
 .evidence-table tbody tr:nth-child(even) td{background:transparent}
+ .evidence-details li { overflow-wrap: anywhere; }
 </style>

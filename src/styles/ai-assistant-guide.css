@@ -553,7 +553,15 @@ html:not(.dark) .article-shell--assistant-editorial .article-content :is(.assist
   text-decoration: none;
 }
 
-.assistant-practice-steps a > span {
+.assistant-practice-steps a > .article-reading-text {
+  align-self: stretch;
+  min-width: 0;
+  text-align: center;
+  text-wrap-style: balance;
+}
+
+/* Only the step number is a badge. The label is wrapped in a span too. */
+.assistant-practice-steps a > span:first-child {
   display: grid;
   width: 1.35rem;
   height: 1.35rem;

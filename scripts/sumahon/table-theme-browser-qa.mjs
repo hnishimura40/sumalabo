@@ -38,6 +38,9 @@ async function serveBuiltFile(route, dist, missingStyles) {
   return route.fulfill({ status: 404, body: "Not found" });
 }
 
+// Shared local fixture for browser checks. Never fetch external resources.
+export { ORIGIN as previewOrigin, serveBuiltFile };
+
 // Runs inside Chromium against the built article and its real CSS.
 function inspectTables({ theme, width }) {
   const article = document.querySelector("article.article-shell");

@@ -1644,6 +1644,28 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     width: 100%;
   }
 
+  .agent-sidebar-card li,
+  .article-toc .agent-index-subheads li {
+    text-wrap-style: balance;
+  }
+
+  /* Keep wide news tables inside the article, with readable columns on phones. */
+  @media (max-width: 540px) {
+    .article-shell--news .article-content > :global(.table-card) {
+      overflow-x: auto;
+    }
+    .article-shell--news .article-content > :global(table:has(> thead > tr > :nth-child(4))) {
+      display: block;
+      overflow-x: auto;
+    }
+    .article-shell--news .article-content > :global(table:has(> thead > tr > :nth-child(4)) :is(th, td)),
+    .article-shell--news .article-content > :global(.table-card > table:has(> thead > tr > :nth-child(4)) :is(th, td)) {
+      padding-inline: 6px;
+      min-inline-size: 7.5em;
+      text-wrap-style: pretty;
+    }
+  }
+
   /* --- visual-dashboard: 冒頭の4セル メトリクス --- */
   .article-content :global(.visual-dashboard) {
     display: grid;

@@ -62,7 +62,7 @@ const types = [
           </ol>
         </div>
         <details class="type-explanation">
-          <summary>{type.name}の会話と依頼文</summary>
+          <summary><span>{type.name}の<wbr />会話と依頼文</span></summary>
           <div class="type-conversation">
             <CharacterBubble speaker="himari" mood="curious">{type.question}</CharacterBubble>
             <CharacterBubble speaker="labo" mood="point">{type.answer}</CharacterBubble>
@@ -84,7 +84,7 @@ const types = [
   </div>
 
   <details class="type-note">
-    <summary>分類の読み方と利用条件</summary>
+    <summary><span>分類の読み方と<wbr />利用条件</span></summary>
     <p>同じサービスが複数の使い方に対応することもあります。これは使い方の整理で、性能の順位や厳密な製品分類ではありません。エージェントでもクラウド実行や予約に対応する場合があります。AI秘書も無制限・永久に動くわけではなく、利用枠・対象プラン・地域・連携権限に従います。単発の予約通知と、記憶やアプリ連携を伴う継続作業は区別しましょう。</p>
     <p>日本などの対応地域では、18歳以上のPlus・ProがDotsの対象だよ。PlusではDotsも専用メールも順次使えるようになるよ。メールを転送するだけで頼めるから、受信箱全体をつながずに済むんだ。Museは無料枠から始められて、有料プランで使える量が増えるよ。</p>
   </details>
@@ -163,7 +163,8 @@ const types = [
     display: flex;
     align-items: center;
     gap: 9px;
-    width: fit-content;
+    /* WebKit can wrap the last glyph of a fit-content flex summary, even with room to spare. */
+    inline-size: auto;
     list-style: none;
     cursor: pointer;
     min-height: 44px;
@@ -198,7 +199,12 @@ const types = [
   }
   .type-related p { flex-basis: 100%; margin: 0; color: var(--fg-mid); }
   .type-related a { display: inline-flex; align-items: center; min-height: 36px; }
-  .type-note > summary { justify-content: space-between; }
+  .type-explanation > summary > span, .type-note > summary > span {
+    min-inline-size: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
   .type-note p { margin: 0 6px 8px; color: var(--fg-mid); font-size: .8125rem; }
 
   @media (max-width: 760px) {
