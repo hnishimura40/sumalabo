@@ -38,6 +38,7 @@ import { recordFallback, verifyGeneratedManifest } from "./codex-image-stage.mjs
 import { markAdopted, markInspection, markGenerated } from "./image-output-lifecycle.mjs";
 import { NIGHT_ENVIRONMENT } from "./night-environment.mjs";
 import { classifyArticleCategory } from "../sumahon/category-classification.mjs";
+import { articleVisualGuidance } from "../sumahon/article-visual-guidance.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "..");
@@ -359,11 +360,11 @@ export function assistedInstruction(state, step, { nightRefinement = false } = {
   - サブタイトル（description 相当・本文リード）は従来どおり「何が変わって誰に関係あるかをやさしく整理」を維持する。主タイトルで刺し、サブと本文で落ち着かせる二段構え。
   - 「絶対」「100%」「必見」「全部〇〇化」等の断定・誇張、および既存の禁則語（普通の人 等）はタイトルにも入れない。
   **本文は v3 コンポーネントで組む（docs/article_components_v3.md 準拠・2026-07-08 有効化。お手本: content/articles/202607-claude-fable-5-free-extension-july13.mdx）:**
-  - import 文を frontmatter 直後に置く（Summary30 / Callout / Chip / NumCards / Timeline / TimelineItem / CharacterBubble / Note。使うものだけ。パスは ../../src/components/article/{Name}.astro）
+  - import 文を frontmatter 直後に置く（Summary30 / Callout / Chip / NumCards / Timeline / TimelineItem / CharacterBubble / Note など。使うものだけ。パスは ../../src/components/article/{Name}.astro）
   - 冒頭に <Summary30>（1記事1回）。本文完成稿の data-summary-point と data-reader-scope、題材固有の文言を保持する。一般読者向け生成規則の4項目をそろえる。
   - editorial_selection の facts / claims / uncertain を確度 Callout に 1:1 マッピング（kind="facts" / "claims" / "unc"。unc は「〜時点」を明記）
   - 経緯・締切・続報は <Timeline> + <TimelineItem date="...">（今後動く点は hot）
-  - 価格・日付・数量など数字が主役の要点は <NumCards items={[{num,cap},...]}>（3枚組基本・事実確認済みの数字のみ）
+  - 単位の違う価格・日付・数量などを個別に示すときは <NumCards items={[{num,cap},...]}>（3枚組基本・事実確認済みの数字のみ）
   - ひまり・らぼまるの会話は <CharacterBubble speaker="himari|labo" mood="...">（himari: curious/aha/explain、labo: smile/point/worried。labo worried は unc ボックス併設が定型）
   - 確度ラベルを使う場合は <Chip kind="..."> を本文から独立した位置に置く（1段落2個まで）。**「確定・報道・未確定」はChipまたは見出しのラベルとしてのみ使用し、地の文に単独で書かない。Chipの直後へ引用や本文を続けず、句読点または改行で区切る。**軽い注記は <Note>
   - **図解スライド8枚（article-slide-section + slide-reading-note + ライトボックス）と「## 参考情報」（URL2件以上）は従来どおり併用**（v3 はこれらを置き換えない）。slide-reading-noteに『図のポイント（コピー可能）』等の制作ラベルは付けず、読者向け補足だけを書く。`,
@@ -377,6 +378,8 @@ export function assistedInstruction(state, step, { nightRefinement = false } = {
   map.chatgpt_turn6_slideplan += `\n**演出ブロックの追加必須欄**: \`手・小道具\` は「壊れにくい手を自然に描く」を既定にする。自然な構図を優先し、手を隠すことを既定にしない。開いた手・軽く添える手を優先し、手は小さめ・遠め、動作する手は片手だけ、もう片方は体側で自然に休ませる。物を強く握る、両手で別々の動作をする、指を複雑に組む・数える、手のクローズアップは避ける。小道具が不可欠な場合だけ片手で軽く持つ。手を消すためだけの後ろ手・机の陰・フレームアウトは使わない。テーマ衣装・小道具・姿勢・視線・背景を削らず、標準衣装・棒立ちへ退避しない。\`表情\` も記事の感情トーンから自動導出する。身体構造は、ひまり=腕/手/脚各2、らぼまる=腕・手・脚・足が左右各1つ（追加突起はアンテナ1本と左右の耳ビレのみ、腕は短く・太く・丸い）を前提にする。`;
   map.factcheck_images += `\n**身体構造は認識アンカーとは別の公開ブロック項目**: 手がある画像は手の本数と指を最初に確認し、形・比率・付け根も見る。ひまりは腕/手/脚各2、らぼまるは腕・手・脚・足が左右各1つで、追加突起はアンテナ1本と左右の耳ビレだけ。余分な手・腕、重複、顔の破綻、物体との融合、腕・脚の不自然な長さ/細さ、触手状・ホース状・急なS字、付け根や関節の破綻は needs_revision。日本語誤字・アンカー不一致と同様に、不合格の画像だけCodexで最大3回再生成し、各版を再検品する。`;
   if (!isAiV2(state)) {
+    const visualGuidance = articleVisualGuidance(step.name);
+    if (visualGuidance) map[step.name] += "\n" + visualGuidance;
     map.chatgpt_turn6_slideplan += "\n各本文図の節に `- 表示: 通常` または `- 表示: 比較表` の行を1つ置く。比較項目と値を行・列で読み取る表を画像に描く場合だけ「比較表」。対比イラスト、比較写真、手順図は「通常」。サムネイルにこの項目は不要。";
     map.write_mdx += "\nCLAUDE.mdの図解スライド規則に従う。通常の縦長図は対応するh2の下で <section class=\"article-slide-section\">。比較表を描いた画像のsectionだけに article-wide-block を追加する。slide_plan.mdの表示区分に合わせ、画像の実寸と読み取りの補足を記載する。";
   }
