@@ -1,4 +1,5 @@
 ---
+import { copilotAstraUrl } from '../data/ai-featured-guide';
 import AiServiceLogo from './AiServiceLogo.astro';
 import CharacterBubble from './article/CharacterBubble.astro';
 import { claude56Url, geminiVideoHelpUrl, chatgptVoiceUrl, geminiLiveModelsUrl, chatgptDotsSystemCardUrl, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, geminiNanoBanana3Url, museGlimmerUrl, museEmberReleaseUrl, serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
@@ -52,11 +53,12 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
                     <p>{row.note}</p>
                     <div class="evidence-row-sources">
                       <a href={row.source} target="_blank" rel="noopener noreferrer">モデル・提供条件の公式根拠 ↗</a>
+                      {row.id === 'copilot' && <a href={copilotAstraUrl} target="_blank" rel="noopener noreferrer">Astraの利用条件 ↗</a>}
                       {row.extraSource && <a href={row.extraSource} target="_blank" rel="noopener noreferrer">{row.id === 'chatgpt' ? 'GPT-6.3 Astraの発表' : 'プラン・提供面の追加資料'} ↗</a>}
                       {row.id === 'chatgpt' && <a href={chatgptVoiceUrl} target="_blank" rel="noopener noreferrer">Live 1.2と画面共有の条件 ↗</a>}
                       {row.id === 'gemini' && <a href={geminiLiveModelsUrl} target="_blank" rel="noopener noreferrer">Gemini 4 Liveの提供先 ↗</a>}
                       {row.id === 'chatgpt' && <a href={chatgptDotsSystemCardUrl} target="_blank" rel="noopener noreferrer">Plus向けDotsのモデル資料 ↗</a>}
-                      {row.id === 'chatgpt' && <a href={chatgptModelReleaseNotesUrl} target="_blank" rel="noopener noreferrer">旧モデルの提供終了予定 ↗</a>}
+                      {row.id === 'chatgpt' && <a href={chatgptModelReleaseNotesUrl} target="_blank" rel="noopener noreferrer">旧モデルの提供終了と例外 ↗</a>}
                       {row.id === 'gemini' && <a href={geminiVideoHelpUrl} target="_blank" rel="noopener noreferrer">Omniの動画生成条件 ↗</a>}
                       {row.id === 'gemini' && <a href={geminiNanoBanana3Url} target="_blank" rel="noopener noreferrer">Nano Banana 3の提供先 ↗</a>}
                       {row.id === 'claude' && <a href={claude56Url} target="_blank" rel="noopener noreferrer">Opus・Sonnet 5.6の提供先 ↗</a>}
@@ -87,7 +89,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
         <span>外部評価 <strong>Artificial Analysis Intelligence Index v{snapshot.version}</strong></span>
         <span>数値の確認日 <time datetime={snapshot.checkedAt}>{snapshot.checkedAt}</time></span>
       </p>
-      <p class="major-evidence-lead"><a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>を組み合わせた指数で、高いほど好成績です。測定日はモデルごとに異なります。前版から試験内容が変わったため、点数の上下だけで性能の変化は判断できません。</p>
+      <p class="major-evidence-lead"><a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>を組み合わせた指数で、高いほど好成績です。測定日はモデルごとに異なります。開発の試験で使うツールと物理の試験の採点条件が変わったため、点数の上下だけで性能の変化は判断できません。</p>
       <table class="ai-plain-table evidence-ledger score-ledger">
         <caption class="evidence-sr-only">同一指数 v{snapshot.version}・掲載{benchmarkRows.length}モデルを高い順に表示</caption>
         <thead><tr>
@@ -125,7 +127,7 @@ const BenchmarkNotes = inGuide ? 'details' : 'div';
     <>
       <p class="ai-eyebrow">同じ試験・同じ版の公表値（測定日はモデルごとに異なる）</p>
       <h2 id="major-benchmarks-heading">モデルの実力を、数字でも見る。</h2>
-      <p class="major-evidence-lead">Artificial Analysis Intelligence Index <strong>v{snapshot.version}</strong>の掲載値。<a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>を組み合わせた指数で、数値が高いほど好成績です。確認日は{snapshot.checkedAt}。前版から試験の内容が変わったため、点数の上下だけで性能の変化は判断できません。</p>
+      <p class="major-evidence-lead">Artificial Analysis Intelligence Index <strong>v{snapshot.version}</strong>の掲載値。<a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>を組み合わせた指数で、数値が高いほど好成績です。確認日は{snapshot.checkedAt}。開発の試験で使うツールと物理の試験の採点条件が変わったため、点数の上下だけで性能の変化は判断できません。</p>
       <div class="ai-table-wrap ai-plain-table-wrap" role="region" tabindex="0" aria-label="主要モデルの共通ベンチマーク">
         <table class="ai-compare-table ai-plain-table common-benchmark-table">
           <caption>同一指数 v{snapshot.version} · 掲載{benchmarkRows.length}モデルを高い順に表示 · 外部測定</caption>

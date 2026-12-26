@@ -88,6 +88,10 @@ for(const section of payload.sections){
  const cat=json(page,'ai-comparison-data');assert.deepEqual(cat.entries.map(e=>e.id),section.ids);
  assert.equal((page.match(/data-entry=/g)||[]).length,section.ids.length);
  assert.ok(cat.entries.every(e=>e.kind!=='モデル群'));assert.ok(cat.axes.length<=2);
+ for(const entry of cat.entries){
+  if(entry.japanStatus==='available')assert.doesNotMatch(entry.priceEntrance,/日本対象外|日本未提供/,entry.id+' price contradicts Japan availability');
+  if(['chatgpt','dots'].includes(entry.id))assert.ok(entry.priceEntrance.includes('Plus ¥3,000/月')&&entry.cost.includes('3,000円'),entry.id+' Japan Plus price mismatch');
+ }
  for(const e of cat.entries){assert.ok(e.priceEntrance,'Missing concise price for '+e.id);assert.equal(e.axes.length,cat.axes.length);assert.ok(page.includes('id="detail-'+e.id+'"'));}
 }
 assert.deepEqual([...covered].sort(),payload.entries.map(e=>e.id).sort());

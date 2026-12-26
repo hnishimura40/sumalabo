@@ -11,7 +11,7 @@ export const negativeEvidence:Record<string,{basis:string;reason:string}>={
  'chatgpt.video':{basis:'公式の終了案内',reason:'SoraのWeb・アプリ・APIの終了を公式ヘルプに明記。'},
  'claude.image':{basis:'公式の非対応説明',reason:'写真・イラストは生成しないと公式ヘルプに明記。HTML/SVGの図解とは区別。'},
  'claude.video':{basis:'公式が生成方式を説明',reason:'Motionは映像生成モデルを使わず、文字・図形・画像をコードで動かすと明記。'},
- 'chatgpt.music':{basis:'公式の機能一覧に専用機能がない',reason:'公式の提供機能は文章・画像・ファイル・音声等。専用の楽曲生成として掲載される機能はなく、歌詞・音声会話・外部アプリはこの行に含めない。'},
+ 'chatgpt.music':{basis:'公式の有料プラン限定機能',reason:'作品用のBGM生成は有料プランが対象です。無料版の音声会話は含みません。'},
  'claude.music':{basis:'公式の機能一覧に専用機能がない',reason:'料金・機能一覧の音声モード、コード実行、ファイル作成を、専用の楽曲生成モデルとして数えない。'},
  'grok.music':{basis:'公式のモデル一覧に専用機能がない',reason:'公式一覧の文章・画像・動画・音声モデルと、独立した楽曲生成を区別。動画に含まれる音声はこの行の対象外。'},
  'copilot.music':{basis:'公式が素材の出所を説明',reason:'Createの動画BGMはMicrosoftの素材ライブラリと説明。既存BGMの追加を新曲の生成として数えない。'},
@@ -37,7 +37,11 @@ export const geminiWorkspaceAgentUrl='https://workspace.google.com/blog/product-
 export const geminiWorkspaceAgentNote='法人向けGeminiエージェントは、12月9日から新規のGoogle Workspace Business契約へ順次展開。Starterは専用Web・モバイル、Standard・PlusはWorkspaceアプリ内でも利用対象です。対象の既存契約へは今後順次展開。個人のGoogle One契約は今回の対象外で、繰り返す業務を任せるminisはプレビューです。';
 export const geminiVideoHelpUrl='https://support.google.com/gemini/answer/16126339?hl=ja';
 export const geminiVideoSummary='Omni 1.2 Flashで3〜10秒、AI Ultraでは最長15秒。';
+export const heliumCyberNote='セキュリティ分野向けのGemini Helium for cyberは、GoogleのFairwindプログラムで承認されたアカウントが対象です。';
 export const geminiHeliumUrl='https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/';
+export const chatgptSoundUrl='https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex';
+export const chatgptCodexPlanUrl='https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan';
+export const chatgptSoundNote='すべての有料プランのWeb・デスクトップ版で、作品用の歌なしBGM、効果音、環境音、ナレーションを作れます。ChatGPTではWorkで高度な推論を有効にします。Codexでも利用できます。利用上限があり、Instant・API、歌唱や曲単体の生成は対象外です。';
 export const chatgptVoiceUrl='https://help.openai.com/en/articles/20001274-chatgpt-voice';
 export const chatgptDotsEmailUrl='https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email';
 export const chatgptDotsEmailNote='Dotsの専用メールはPro・Businessに加え、Plusにも順次提供中です。受信箱を接続せずに、本人がメールや添付ファイルを転送して依頼できます。宛先やCcの相手にも返信することがあります。Enterpriseの管理者向けプレビューでは初期設定でオフです。';
@@ -45,6 +49,9 @@ export const dotsMeetingNote='Dotsの会議記録は、対象のBusiness・Enter
 export const chatgptDotsUrl='https://help.openai.com/en/articles/20001530-getting-started-with-your-dot';
 export const chatgptDotsSystemCardUrl='https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus';
 export const chatgptDotsModelNote='OpenAIによると、Plusへの提供開始時は主にGPT-6.2 SolでDotsが動きます。';
+export const copilotAstraUrl='https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-openais-gpt-6-3-astra-in-microsoft-copilot/4583376';
+export const copilotClaudeUrl='https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-anthropics-claude-opus-5-6-and-claude-sonnet-5-6-in-microsoft-co/4584239';
+export const copilotModelNote='職場の対象アカウントでは、Word・Excel・PowerPoint・Cowork・Copilot StudioでGPT-6.3 Astraを選べます。Astraは従量課金で、Copilot ChatにはFrontierで順次提供。Claude Opus 5.6とSonnet 5.6もこれらのアプリとCopilot Chatに順次提供されます。利用できるモデルは地域や組織の管理者設定で変わり、Opus 5.6には組織によってデータ保持への明示的な同意が必要です。';
 export const copilotRegionalCreditsUrl='https://support.microsoft.com/ja-jp/microsoft-365-copilot/understand-copilot-credits-microsoft-365';
 export const geminiArgonApiUrl='https://aistudio.google.com/docs/deprecations#gemini-4-models';
 export const geminiArgonApiNote='Google AI StudioではGemini 4 Argonを選べなくなりました。12月15日以降、既存プロジェクトからのArgon宛てのAPIリクエストはCarbonに転送され、Carbonの単価が適用されます。新規プロジェクトではArgonを呼び出せません。代わりにGemini 4 Carbonを指定します。';
@@ -58,7 +65,7 @@ export const claudeSheetsUrl='https://support.claude.com/en/articles/18324300-ge
 export const claudeBoardUrl='https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards';
 export const claude56Url='https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6';
 export const claudeHolidayUrl='https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion';
-export const claudeHolidayNote='年末特典（日本時間）は、2026年12月22日午前3時より前に作成した個人アカウントのうち、対象のPro・Max・Ultraで適用。12月22日午前4時から2027年1月4日午前9時まで、5時間枠と週次枠の消費が通常の半分になります。5時間枠のない認証済みUltraは週次枠のみ。無料版・API・使用クレジットは対象外です。';
+export const claudeHolidayNote='年末特典（日本時間）は、2026年12月22日午前3時より前に作成した個人アカウントのうち、対象のPro・Max・Ultraで適用。12月22日午前4時から2027年1月4日午前9時まで、5時間枠と週次枠の消費が通常の半分になります。5時間枠のない認証済みUltraは週次枠のみ。無料版・API・使用クレジットは対象外です。既存の対象契約に付いた1回分のリセットは、2026年12月25日午後4時59分（日本時間）で終了しました。';
 export const claudeArtifactsUrl='https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them';
 export const claudeSpeechUrl='https://claude.com/resources/articles/talk-instead-of-type';
 export const claudeVoiceUrl='https://support.claude.com/en/articles/11101966-use-voice-mode';
@@ -80,7 +87,7 @@ export const claudeAppleWatchUrl='https://support.claude.com/en/articles/1863727
 export const chatgptJapanPricingUrl='https://chatgpt.com/ja-JP/pricing/';
 export const chatgptChatModelsUrl='https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt';
 export const chatgptModelReleaseNotesUrl='https://help.openai.com/en/articles/9624314-model-release-notes';
-export const chatgptLegacyModelNote='OpenAIは2026年12月23日をめどに、ChatのGPT-5.6 Solと、Work・CodexのGPT-5.6 Sol／Terraの提供終了を予定。Work・CodexのGPT-5.6 Luna、Daybreak Blue経由のSol、UAE推論リージョンの組織向けTerraには継続条件があります。';
+export const chatgptLegacyModelNote='OpenAIは12月23日、対象の有料ユーザー向けにChatのGPT-5.6 SolとWorkのGPT-5.6 Sol・Terraの提供を終了したと発表しました。ChatGPTでログインしたCodexでは、代替モデルを使える場合、対象の会話で次に送信するとGPT-5.6 SolはGPT-6.2 Solに、GPT-5.6 TerraはGPT-6.1 Terraに切り替わります。予約タスクやスクリプトで旧モデルを指定している場合は設定を見直してください。GPT-5.6 LunaはWorkとCodexで引き続き使えます。Daybreak BlueではSol・Terra、推論先がUAEの組織では当面Terraも利用できます。APIには影響しません。';
 export const museGlimmerUrl='https://research.meta.ai/blog/muse-glimmer-1-5';
 export const museEmberReleaseUrl='https://research.meta.ai/blog/muse-ember-1-1';
 export const museEmberDeveloperUrl='https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1';
@@ -115,7 +122,7 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
   research:yes('Search・Deep Research。無料枠もあり',chatPlans),
   image:yes('画像の生成・編集。無料枠あり',chatTools),
   video:no('SoraはWeb・アプリ2026年4月26日、API2026年9月24日に終了','https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation'),
-  music:no('専用の楽曲生成なし。歌詞や音声会話とは別',chatTools),
+  music:limited('有料版のWork（高度な推論）・Codexで作品用の歌なしBGM。歌唱・曲単体は×',chatgptSoundUrl),
   voice:yes('Live 1.2を順次提供。無料・Goは音声のみ。Plus・Proはスマホでカメラや画面も共有',chatgptVoiceUrl),
   automation:limited('無料の予約タスクと、18歳以上のPlus・Pro向けDotsを区別',chatgptDotsUrl),
  },
@@ -162,19 +169,19 @@ export const capabilityFacts:Record<string,Record<CapabilityKey,Capability>>={
 };
 
 export const serviceModelRows=[
- {id:'gemini',name:'Gemini',models:'無料：自動選択／AI Plus：Helium／Pro：Neonも利用可／Ultra：Carbonも利用可',access:'無料でも質問に応じてHeliumが自動で選ばれます。日本のAI PlusはHelium、ProはHeliumとNeon、UltraはさらにCarbonも利用できます。',media:'画像：Nano Banana 3（順次）／動画：Gemini Omni 1.2 Flash／音楽：Lyria 3.5／音声：Gemini 4 Live（順次）',note:'日本の個人向けプランで確認。Live TranslateはGoogle翻訳や対象のMeet等で順次提供。Nano Banana 3はGeminiアプリの無料枠を含む対象に順次展開。APIではTranscribe 1とTranscribe Live 1を追加。' + geminiArgonApiNote,checkedAt:'2026-12-21',source:googlePlans,extraSource:geminiHeliumUrl},
- {id:'chatgpt',name:'ChatGPT',models:'無料・Go：GPT-6 Luna／対象の有料プラン：GPT-6.2 Sol・GPT-6.3 Astraなど／PlusのDots：提供開始時は主にGPT-6.2 Sol',access:chatgptAstraWorkNote + ' 統合画面の「Pro」は推論の強さです。旧Chatのモデル名「GPT-6 Pro」とは意味が異なります。',media:'音声はLive 1.2を順次提供。無料・Goは音声のみ、Plus・ProはiOS・Androidでカメラや画面も共有。Plus・Pro・Business・Enterpriseの対象Work・Codexで、添付した動画・音声を分析。動画生成のSoraは提供終了。',note:chatgptLunaNote+' '+chatgptDotsModelNote+' '+chatgptLegacyModelNote+' 外部ベンチマークはAPIモデルの評価です。',checkedAt:'2026-12-22',source:chatgptChatModelsUrl,extraSource:chatgptAstraUrl},
+ {id:'gemini',name:'Gemini',models:'無料：自動選択／AI Plus：Helium／Pro：Neonも利用可／Ultra：Carbonも利用可',access:'無料でも質問に応じてHeliumが自動で選ばれます。日本のAI PlusはHelium、ProはHeliumとNeon、UltraはさらにCarbonも利用できます。',media:'画像：Nano Banana 3（順次）／動画：Gemini Omni 1.2 Flash／音楽：Lyria 3.5／音声：Gemini 4 Live（順次）',note:'日本の個人向けプランで確認。Live TranslateはGoogle翻訳や対象のMeet等で順次提供。Nano Banana 3はGeminiアプリの無料枠を含む対象に順次展開。APIではTranscribe 1とTranscribe Live 1を追加。' + geminiArgonApiNote + ' ' + heliumCyberNote,checkedAt:'2026-12-24',source:googlePlans,extraSource:geminiHeliumUrl},
+ {id:'chatgpt',name:'ChatGPT',models:'無料・Go：GPT-6 Luna／対象の有料プラン：GPT-6.2 Sol・GPT-6.3 Astraなど／PlusのDots：提供開始時は主にGPT-6.2 Sol',access:chatgptAstraWorkNote + ' 統合画面の「Pro」は推論の強さです。旧Chatのモデル名「GPT-6 Pro」とは意味が異なります。',media:'音声はLive 1.2を順次提供。無料・Goは音声のみ、Plus・ProはiOS・Androidでカメラや画面も共有。Plus・Pro・Business・Enterpriseの対象Work・Codexで、添付した動画・音声を分析。動画生成のSoraは提供終了。'+chatgptSoundNote,note:chatgptLunaNote+' '+chatgptDotsModelNote+' '+chatgptLegacyModelNote+' 外部ベンチマークはAPIモデルの評価です。',checkedAt:'2026-12-25',source:chatgptChatModelsUrl,extraSource:chatgptAstraUrl},
  {id:'claude',name:'Claude',models:'無料の標準：Sonnet 5.6／Pro以上：Opus 5.6も選択可／Haiku 5.5・Fable 5.2',access:'資料の要約は無料のSonnet 5.6から。複雑なコードや長い作業には有料のOpus 5.6も選べます。FableはProでは使用クレジット、Max・Ultraでは週次枠の最大半分。',media:'図解：HTML/SVG。個人の有料版は3D Buildsで立体モデルを作成（ベータ）。Motionは法人向けのコードによるアニメ。写真生成は×。',note:'APIクレジットはアプリの利用枠と別です。'+claudeSonnetTransitionNote,checkedAt:'2026-12-22',source:'https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings',extraSource:'https://claude.com/ja/pricing'},
  {id:'grok',name:'Grok',models:'Grok 4.7',access:'会話・コードを担当。推論量はlow〜xhigh。画像・映像には別モデルを使う。',media:'画像：Grok Imagine Image 2.0／動画：Video 1.5／音声：Voice',note:'Web・X検索は検索ツールで情報を取得する。',source:'https://docs.x.ai/developers/models'},
- {id:'copilot',name:'Copilot',models:'GPT系／Claude系（Researcherのモデル選択）',access:'Microsoft 365の対象ライセンス。Claudeの利用は管理者設定、Model CouncilはFrontier。',media:'画像作成／Clipchamp素材編集／生成クリップは米国先行',note:'Copilot全体に一つの固定モデル名・点数は付けない。',source:'https://support.microsoft.com/en-us/microsoft-365-copilot/use-model-council-with-researcher-in-microsoft-365-copilot'},
+ {id:'copilot',name:'Copilot',models:'職場の対象アプリでGPT-6.3 Astra／Claude Opus 5.6・Sonnet 5.6（順次提供）',access:'地域・組織の設定によります。Astraは従量課金。Copilot ChatのAstraとResearcherのModel CouncilはFrontierが対象です。',media:'画像作成／Clipchamp素材編集／生成クリップは米国先行',note:'Opus 5.6は組織によってデータ保持への同意が必要です。無料版や個人向けプランで同じモデルを選べるとは限りません。',checkedAt:'2026-12-26',extraSource:copilotClaudeUrl,source:'https://support.microsoft.com/en-us/microsoft-365-copilot/use-model-council-with-researcher-in-microsoft-365-copilot'},
  {id:'muse',name:'Muse',models:'公開設計：Muse Spark 1.3／開発者向け：Wonder・Wonder Full・Ember 1.1／端末向け：Glimmer 1.5',access:'11/6からWonderを使って学習した専用モデルをMuse・Meta AIへ順次導入。WonderはAPI・Muse Code、Wonder FullはMuse Codeで提供。Ember 1.1はMuse CodeとMeta Model APIで公開。',media:'Museの画像生成、Meta AIのMuse Image/Videoは提供面を区別。',note:'Glimmer 1.5は自分の端末に導入できる公開モデルです。アプリのタスクを処理するモデルや開発者向けAPIとは利用方法が異なります。',checkedAt:'2026-12-20',source:'https://research.meta.ai/blog/specialized-models-for-muse-and-metaai',extraSource:'https://about.fb.com/news/2026/10/introducing-muse-wonder-models/'},
 ];
 
 export const serviceStories:Record<string,{headline:string;question:string;answer:string;tryIt:string;boundary:string;source:string}>={
  gemini:{headline:'画像・動画・音楽を、一つの入口で。',question:'旅行の写真から、紹介動画もBGMも作りたい！ AIを何個も契約するの？',answer:'Geminiは、画像のNano Banana 3、動画のGemini Omni、曲のLyriaへ進めるのが選びどころ。相談だけで終わらず、作品づくりへつなげやすいよ。Googleの資料やメールと使う人にも入口がまとまる。',tryIt:'例えば「この写真をもとに旅行紹介の構成を考えて。次に画像、動画、BGMを作りたい」と順番に頼む。',boundary:'無料でも質問によってはHeliumが選ばれるよ。Nano Banana 3は無料枠にも順次提供。動画も曲も18歳から。旅行の写真を動画にするならAI PlusやProで最長10秒、Ultraなら15秒まで作れるよ。',source:googlePlans},
- chatgpt:{headline:'調べる → 考える → 成果物にする。',question:'調査結果を読むだけじゃなく、比較表や説明資料まで仕上げたいな。',answer:'SearchやDeep Researchで調べ、文章・表・画像にまとめ、WorkやCodexで実際の作業へつなげられる。やることが途中で変わっても、相談しながら成果物へ進む使い方を選びやすいよ。',tryIt:'例えば「3案を調べ、根拠付きの比較表を作り、家族向けの説明資料にして」と依頼をつなぐ。',boundary:'ChatとWorkが一つになった画面なら、そのまま「表をスライドにして」と頼めるよ。タブが分かれていたらWorkを選んでね。18歳以上のPlus・ProはDotsを使える対象。Plusには順次提供中。利用枠が共通なら、高度な推論やCodexでの作業は同じ枠を使うよ。会議をその場で文字にする機能は、対象のBusiness・EnterpriseのMac版向けだよ。専用メールはPlusにも順次届くよ。例えば予約メールを転送して「キャンセル期限の前日に教えて」と頼めるんだ。自分だけで確認したいときは、宛先にDotsだけを入れてね。SpaceはFreeでは開けず、APIクレジットでアプリの上限は増えない。スマホで画面を見せながら相談するならPlus・Proだよ。動画を作るSoraは終了済み。',source:chatPlans},
+ chatgpt:{headline:'調べる → 考える → 成果物にする。',question:'調べた内容を説明資料にして、発表用の動画にBGMも付けられる？',answer:'SearchやDeep Researchで調べて、表や画像入りの資料にできるよ。有料版ならパソコンのWorkで高度な推論を選んで、「説明中は静かに、最後に明るいBGMを」と頼めるよ。歌入りの曲を作るならGeminiも見てね。',tryIt:'例えば「3案を調べ、根拠付きの比較表を作り、家族向けの説明資料にして」と依頼をつなぐ。',boundary:'ChatとWorkが一つになった画面なら、そのまま「表をスライドにして」と頼めるよ。タブが分かれていたらWorkを選んでね。18歳以上のPlus・ProはDotsを使える対象。Plusには順次提供中。利用枠が共通なら、高度な推論やCodexでの作業は同じ枠を使うよ。会議をその場で文字にする機能は、対象のBusiness・EnterpriseのMac版向けだよ。専用メールはPlusにも順次届くよ。例えば予約メールを転送して「キャンセル期限の前日に教えて」と頼めるんだ。自分だけで確認したいときは、宛先にDotsだけを入れてね。SpaceはFreeでは開けず、APIクレジットでアプリの上限は増えない。スマホで画面を見せながら相談するならPlus・Proだよ。動画を作るSoraは終了済み。',source:chatPlans},
  claude:{headline:'長い資料を読み、文章と資料を仕上げる。',question:'手元の資料を読んで、筋の通った説明や、使えるファイルにしてほしい。',answer:'まず無料のSonnet 5.6に資料の数字を抜き出してもらおう。Sheetsで表にして、説明の順番をWhiteboardsで考えてみよう。どちらも無料プランに順次届いているよ。話す順番が決まったらSlidesで仕上げよう。',tryIt:'例えば「この資料の矛盾を整理して、結論・根拠・未記載の点を分けた報告書にして」と頼む。',boundary:'無料のホワイトボードは自分専用だから、人に見せるならスライドにまとめてね。写真・イラスト生成は×。Motionは法人プランでコードを使って動きをつける機能だよ。日本の有料契約なら、予定やメールを見て仕事を続ける別アプリのDuetも選べるよ。朝の要約は週の利用枠を使うよ。Duetで「見出しを短くして」と声で頼むと、共有中の資料もすぐ変わるから、まず自分用のコピーで試してね。複雑な作業でOpus 5.6を選びたいならProから。年末特典で消費が半分になるのは対象の利用枠だけ。Max・UltraのAPIクレジットでアプリの上限は増えないよ。',source:'https://claude.com/ja/pricing'},
  grok:{headline:'Xの今を調べて、画像・映像へ。',question:'いまXで何が話題？ 元の投稿や公式発表までたどって確かめたい。',answer:'GrokはWebとXを検索でき、Imagineの画像・動画生成も同じサービスから使える。話題を集めて背景を整理したり、見つけた題材を創作につなげたい人に向いているよ。',tryIt:'例えば「この話題の元投稿と公式発表を分け、事実と感想を整理して」と頼む。',boundary:'検索した投稿が正しいとは限らない。常時稼働のGrok Botは別アプリで、新規契約ではPremium以上。Premiumで「14日間無料」と表示されたら、体験後の月額と更新日も見てね。日本向けWebの通常月額は5,280円で、税・手数料は別だよ。',source:'https://grok.com/plans'},
- copilot:{headline:'いつものWord・Excel・PowerPointのそばで。',question:'新しいAI画面へコピーするより、いつもの仕事のファイルと一緒に使いたい！',answer:'Copilotの選びどころはMicrosoft 365との近さ。表計算の数字を読み、文書へまとめ、プレゼンにする仕事で、アプリと契約の組合せから選べる。対象契約のResearcherやCoworkも使い分けよう。',tryIt:'例えば「売上表の変化を説明し、会議用の要点とスライドの構成を作って」と、対象のアプリで頼む。',boundary:'個人Coworkの実行はPremium・Proのプレビューで、Personal・Familyでは使えない。旧Tasksから移った予約は自分で再有効化しよう。米国・カナダの週次上限や米国の追加クレジットには地域条件があるよ。',source:'https://www.microsoft.com/en-us/copilot/solutions/individuals'},
+ copilot:{headline:'いつものWord・Excel・PowerPointのそばで。',question:'新しいAI画面へコピーするより、いつもの仕事のファイルと一緒に使いたい！',answer:'Copilotの選びどころはMicrosoft 365との近さ。表計算の数字を読み、文書へまとめ、プレゼンにする仕事で、アプリと契約の組合せから選べる。対象契約のResearcherやCoworkも使い分けよう。',tryIt:'例えば「売上表の変化を説明し、会議用の要点とスライドの構成を作って」と、対象のアプリで頼む。',boundary:'職場のExcelで選べるモデルは管理者の設定で変わるよ。GPT-6.3 Astraは使った分だけ料金がかかるよ。個人Coworkの実行はPremium・Proのプレビューで、Personal・Familyでは使えない。旧Tasksから移った予約は自分で再有効化しよう。米国・カナダの週次上限や米国の追加クレジットには地域条件があるよ。',source:'https://www.microsoft.com/en-us/copilot/solutions/individuals'},
  muse:{headline:'無料から、動き続けるAI秘書を持つ。',question:'「調べておいて」を無料で頼めて、アプリを閉じても続けてくれるの？',answer:'そこがMuseの大きな選びどころ。無料枠でタスク実行を始められ、専用クラウド環境で用事を続ける。調べもの、予定、価格の監視などを頼み、結果を受け取るAI秘書を、いきなり月額契約せず試せるんだ。',tryIt:'例えば「旅行の候補を調べておいて」「この商品の価格を見守って」と依頼する。重要な送信や購入は本人の確認を挟む。',boundary:'無料は使用量上限あり。上限後は回復を待つか有料へ。無料枠の固定トークン数は公表されていない。電話代行の案内は米国の事業者宛てで、無料は一部の早期利用者が対象。日本向けの高度音声は別案内。12月8日〜15日の無料キャンペーンは開発者向けのEmber 1.1の話だよ。端末で動かすGlimmer 1.5を自分で入れなくても、Museアプリは無料枠から試せるよ。',source:museTools},
 };
