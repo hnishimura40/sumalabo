@@ -18,7 +18,7 @@ export default {
   },
   features: [
     { name: '無料のチャットで相談・添付を試す', access: '個人向けMicrosoft CopilotのWeb・アプリ', description: '文章の下書き、調べもの、画像生成、対応ファイルの読み取りを試せます。Microsoft 365の画面内でファイルを直接編集する場合は、利用するアプリと契約を確認します。', example: '架空の議事録の要点をまとめ、会議後に送る文章の下書きを作る。', sources: [pricing, limits] },
-    { name: 'Officeアプリ内で既存ファイルを編集する', access: '対象契約のWord・Excel・PowerPoint', description: 'Wordで段落を整え、Excelで開いたブックの表や数式を扱い、PowerPointでプレゼンの初稿を作るといった使い方ができます。既存ファイルを直接編集できる機能では、変更範囲を指定して保存後のファイルを見直します。Excelで使える条件は保存先や形式にも左右されます。', example: '売上表をコピーし、別シートに月別集計を追加。元の表や数式が保たれているか確認する。', sources: [limits, ['個人向けMicrosoft 365の機能案内', 'https://www.microsoft.com/ja-jp/microsoft-365/premium']] },
+    { name: 'Officeアプリ内で既存ファイルを編集する', access: '対象契約のWord・Excel・PowerPoint', description: 'Wordで段落を整え、Excelで開いたブックの表や数式を扱い、PowerPointでプレゼンの初稿を作るといった使い方ができます。既存ファイルを直接編集できる機能では、変更範囲を指定して保存後のファイルを見直します。Excelで使える条件は保存先や形式にも左右されます。' + copilotModelNote, example: '売上表をコピーし、別シートに月別集計を追加。元の表や数式が保たれているか確認する。', sources: [limits, ['MicrosoftのAstra提供条件', copilotAstraUrl], ['MicrosoftのClaude提供条件', copilotClaudeUrl], ['個人向けMicrosoft 365の機能案内', 'https://www.microsoft.com/ja-jp/microsoft-365/premium']] },
     { name: 'Researcher・Analyst・Notebooksを使い分ける', access: 'Microsoft 365 Copilotの対象プラン', description: 'Researcherは複数の情報源を調査する用途、Analystはデータの集計・分析に使う入口です。個人向けではPremium・Proが対象。資料を継続してまとめる場合は、PagesやNotebooksの利用条件を確認してください。', example: '公式発表3件の比較はResearcher、架空の売上データの増減理由を確認するならAnalystを選ぶ。', sources: [limits] },
     { name: 'Coworkと移行済みの予約を確認する', access: 'Premium・Proの個人向けプレビュー', description: '以前のチャットなどを引き継ぐには、2026年12月31日までに更新版のCopilotアプリにサインインしてください。期限後は未移行のデータを移せません。新しい作業を委任するときは個人向けCoworkの条件を確認。以前のCopilot Tasksから移った予約は初期状態で停止しているため、自分で再有効化し、連携先や接続条件を確認します。職場向けCoworkと海外向けAutopilotは対象契約や提供地域が別です。2026年12月1日から米国・カナダのPremium・ProでCoworkの週次上限が適用され、提供予定のCodeも同じ対象地域です。上限到達後の追加クレジット購入は米国の対象契約者向けです。', example: '旧予約を引き継いだ場合、最初の実行時刻、通知先、対象ファイルを確認する。', sources: [['旧アプリからの移行期限', 'https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app'], cowork, limits, regionalCredits] },
     { name: '開発向けのGitHub Copilotと区別する', access: 'GitHub Copilot・職場向けの各製品', description: 'エディタやリポジトリでコードを扱うGitHub Copilotは別製品で、Microsoft 365の家庭向け価格とは契約も利用枠も別です。職場向けのCopilot Codeなどは、利用できる組織契約と管理者設定を確認します。', example: '手元のOffice文書とソフトウェアのリポジトリのどちらを編集したいかで、入口を選ぶ。', sources: [['GitHub Copilotの公式プラン比較', 'https://github.com/features/copilot/plans']] },
@@ -38,7 +38,6 @@ export default {
     checks: ['計算の根拠と参照範囲が合っているか。', '直接編集では元データと既存の数式が保たれているか。', '別の端末でも編集できるファイルが必要かを判断する。'],
   },
   faqs: [
-    { question: '職場のExcelでGPTやClaudeを選べますか？', answer: copilotModelNote, sources: [['MicrosoftのAstra提供条件', copilotAstraUrl], ['MicrosoftのClaude提供条件', copilotClaudeUrl]] },
     { question: '家族全員が同じAI枠を使えますか？', answer: 'Familyなどで共有できるOfficeやストレージと、契約者本人に適用されるAI特典には別の条件があります。契約を変更する場合は、現在の共有容量と使用量も確認してください。', sources: [pricing] },
     { question: '買い切りのOfficeでも有料AI特典は使えますか？', answer: 'Officeを買い切ったときの編集権利とMicrosoft 365契約のAI特典は契約が別です。すでにOfficeを持っている場合は、無料チャットで足りるか試してから比較できます。', sources: [pricing] },
     { question: '仕事のメールや資料は個人用にアップロードできますか？', answer: '個人用と職場用のアカウントでは、ファイルの取り扱いや組織側の管理方法が異なります。職場資料を使う場合は組織が認めるアカウントと契約を確認してください。', sources: [['Microsoftのプライバシー情報', 'https://www.microsoft.com/ja-jp/privacy/privacystatement']] },
