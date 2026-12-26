@@ -73,7 +73,7 @@ const isMnpGuide = article.slug === "mnp-smartphone-price-comparison";
 const isReturnPriceWatch = article.slug === "iphone-18-pro-return-price-watch";
 const showMobileBrands = isSimIntro || isCampaignGuide || isMnpGuide || isReturnPriceWatch ||
   ["通信費を下げる", "スマホの選び方"].includes(article.category) ||
-  /スマホ|スマートフォン|携帯電話|乗り換え|iPhone|Galaxy|Xperia|AQUOS|Pixel/iu.test(article.title) ||
+  /スマホ|スマートフォン|携帯電話|乗り換え|Apple|iPad|iPhone|Galaxy|Xperia|AQUOS|Pixel/iu.test(article.title) ||
   /格安SIM|eSIM|MNP|ahamo|IIJmio|ドコモ|ソフトバンク|ワイモバイル|UQ mobile|Y!mobile|povo|楽天モバイル|LINEMO|\bau\b|KDDI|日本通信SIM|mineo/iu.test(article.title + " " + article.description);
 const isAgentEditorial = article.slug === "ai-agent-guide";
 const isGithubEditorial = article.slug === "github-ai-guide";

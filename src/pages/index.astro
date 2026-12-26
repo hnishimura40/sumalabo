@@ -3,20 +3,16 @@ import "../styles/homepage.css";
 import ReaderPush from "../components/ReaderPush.astro";
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ArticleCard from "../components/ArticleCard.astro";
-import StapleGuideCard from "../components/StapleGuideCard.astro";
-import AiGuideEntry from "../components/AiGuideEntry.astro";
 import SpacefastPartnerNotice from "../components/SpacefastPartnerNotice.astro";
 import VideoShelf from "../components/video/VideoShelf.astro";
-import ArticleReadingFlow from "../components/article/ArticleReadingFlow.astro";
 import { buildStapleCards } from "../lib/staple-cards";
 import { getListStapleTargets } from "../lib/related-guides";
 
+import HomeVisual from "../components/HomeVisual.astro";
+import BrandText from "../components/BrandText.astro";
+
 const all = await getCollection("articles");
 const sorted = (await import("../lib/articles")).getSortedVisibleArticles(all);
-// ヒーロー = 最新1本、新着グリッド = その次から
-const [lead, ...restAll] = sorted;
-const rest = restAll.slice(0, 6);
 // トップの「定番ガイド」で、Spacefastを先頭に並べる。
 const excludedHomeStaples = new Set([
   "202611-automattic-spacefast-chatgpt-claude",
@@ -67,45 +63,6 @@ const stapleCards = [
   ...buildStapleCards(all, getListStapleTargets().filter(({ slug }) => !excludedHomeStaples.has(slug))),
 ];
 
-// スマホのカードで、製品名や見出しの意味のまとまりを途中で分けない。
-const homeTitleBreaks: Record<string, string[]> = {
-  "mnp-smartphone-price-comparison": ["スマホ端末価格を比較"],
-  "iphone-18-pro-return-price-watch": ["2年返却費用", "【定点観測】"],
-  "202611-automattic-spacefast-chatgpt-claude": ["料金・使い方ガイド"],
-  "202611-spacefast-cli-hands-on": ["公開・更新手順"],
-  "202611-data-breach-ai-security": ["前編｜", "AI時代の脅威"],
-  "202611-personal-data-leak-protection": ["後編｜", "今日からできる対策"],
-  "mobile-plan-cost-comparison": ["料金比較"],
-  "ai-work-productivity-experience-2026": ["一段階", "実務体験"],
-  "202607-google-july-30-terms-media-settings": ["「7月30日問題」"],
-  "ai-youtube-video-creation-guide-2026": ["解説動画を作る方法"],
-  "power-bank-comparison": ["おすすめ比較"],
-  "usb-c-charger-comparison": ["おすすめ比較"],
-  "power-bank-recall-check": ["リコール確認方法"],
-  "202607-chatgpt-outage-july-recurring": ["PCが壊れた？", "と思ったら"],
-  "github-ai-guide": ["AIでサイト", "初心者向け"],
-  "ai-agent-guide": ["チャットAIとの違い", "できること", "無料での始め方"],
-  "always-on-ai-assistant-guide": ["アプリを閉じても働く", "AIの仕組み", "定期チェック"],
-};
-
-function homeTitleParts(slug: string, title: string) {
-  const breaks = (homeTitleBreaks[slug] ?? [])
-    .map((part) => title.indexOf(part))
-    .filter((offset) => offset > 0)
-    .sort((first, second) => first - second);
-  if (breaks.length === 0) return undefined;
-  return [0, ...breaks].map((start, index) => title.slice(start, breaks[index]));
-}
-
-// ヒーローの「30秒サマリー先頭1行」は description の1文目を使う
-// （既存記事は Summary30 未搭載のため description を代用。先頭の句点まで）
-function firstLine(text) {
-  const t = (text || "").trim();
-  const cut = t.search(/[。！？]/);
-  return cut >= 0 ? t.slice(0, cut + 1) : t;
-}
-const leadSummary = lead ? firstLine(lead.data.description) : "";
-
 // トップのカテゴリ枠（流入最優先: ニュース筆頭 / 通信費は枠から外す。ページ自体は残す）
 const homeCategories = [
   {
@@ -130,119 +87,52 @@ const homeCategories = [
   },
 ];
 
+// Keep article ordering and links in sync with the existing collections.
+const shortTitles:Record<string,string>={
+  "202612-ai-trip-train-time-check": "AIの旅程で帰りの電車に間に合う？",
+  "202612-iphone-air-21-256gb-4-14-mobile-2d66e7ec": "iPhone Airと17、予算が同じなら？",
+  "202612-legalon-technologies-ai-utsushiyo": "手元の資料を動画にするUtsushiyo",
+  "202612-claude-opus-5-6-vs-gemini": "ClaudeとGemini、指定したAIが答えている？",
+  "202612-ai-voice-memo-shopping-list": "音声メモから買い物リストを作る",
+  "202612-scout-mxutahit": "AIはなぜ安全性の調査よりゲームを優先した？",
+  "202612-iphone-duo-duo-fold-mobile-1befc2c2": "折りたたみスマホにキーボードをしまう"
+};
+const campaign=sorted.find(({data})=>data.slug==="mobile-plan-cost-comparison");
+const sections=["すべて","携帯","充電器・電池","AI・公開","情報管理"];
+const sectionFor=(slug:string)=>slug.includes("spacefast")?3:/data-breach|personal-data/.test(slug)?4:/power-bank|usb-c/.test(slug)?2:1;
+const tags=Array.from(new Set(stapleCards.map(card=>sectionFor(card.slug))));
 ---
-
 <BaseLayout canonicalPath="/">
   <section class="page-shell home-editorial">
-    <h1 class="sr-only">すまラボ — スマホ・AI・携帯料金をやさしく整理</h1>
-    <AiGuideEntry />
-    <SpacefastPartnerNotice />
-    <VideoShelf />
-    <a class="campaign-entry" href="/articles/mobile-plan-cost-comparison/#mobile-campaigns">
-      <span class="campaign-entry-copy">
-        <strong>携帯キャンペーンを比較</strong>
-        <small>乗り換え・新しい番号・<span class="home-phrase">再契約の</span><span class="home-phrase">対象条件</span>と期限を確認</small>
-      </span>
-      <span class="campaign-entry-action">早見表を見る <span aria-hidden="true">→</span></span>
-      <span class="campaign-entry-art" aria-hidden="true">
-        <img src="/images/home/mobile-campaign-entry.webp" alt="" width="1200" height="400" decoding="async" />
-      </span>
-    </a>
-
-    <nav class="home-mobile-guide-links" aria-label="携帯料金とスマホの選び方">
-      <a href="/articles/mobile-plan-cost-comparison/#plan-diagnosis">今のスマホで回線を選ぶ</a>
-      <a href="/articles/mnp-smartphone-price-comparison/#mnp-device-finder">乗り換えと一緒にスマホを買う</a>
-      <a href="/categories/smartphone/#device-only">スマホ本体だけ買う</a>
-    </nav>
-
-    {/* ===== ヒーロー: 最新記事の大型カード ===== */}
-    {
-      lead && (
-        <section class="lead-hero" aria-label="最新記事">
-          <a class="lead-card" href={`/articles/${lead.data.slug}/`}>
-            <div class="lead-media">
-              {lead.data.thumbnail ? (
-                <img
-                  src={lead.data.thumbnail}
-                  alt={lead.data.thumbnailAlt || ""}
-                  width="1280"
-                  height="720"
-                  fetchpriority="high"
-                  decoding="async"
-                />
-              ) : (
-                <div class="lead-media-placeholder" aria-hidden="true">
-                  すまラボ
-                </div>
-              )}
-            </div>
-            <div class="lead-body">
-              <span class="lead-eyebrow">最新記事</span>
-              <ArticleReadingFlow enabled>
-                <h2 class="lead-title">{lead.data.title}</h2>
-                {leadSummary && <p class="lead-summary">{leadSummary}</p>}
-              </ArticleReadingFlow>
-              <span class="lead-cta">この記事を読む →</span>
-            </div>
-          </a>
+    <div class="visual-home brand-area">
+      <div class="stage">
+        <HomeVisual campaign={campaign}/>
+        <section class="feed" id="latest">
+          <div class="titleline"><h2>新着記事</h2><a class="jump" href="/articles/">一覧へ ↗</a></div>
+          <div class="lead-hero"><div id="news">
+            {sorted.slice(0,7).map(({data},i)=><a class={i?"entry":"feature"} href={"/articles/"+data.slug+"/"}>
+              {data.thumbnail&&<img src={data.thumbnail} alt={data.thumbnailAlt||""} width="480" height="270" loading={i?"lazy":"eager"}/>}
+              <span><h3><BrandText text={shortTitles[data.slug] ?? data.title}/></h3><small>{i?data.updated:"最新記事"}</small></span>
+            </a>)}
+          </div></div>
         </section>
-      )
-    }
-
-    {/* ===== クイックカテゴリ: ニュース筆頭・3枚（通信費/eSIM固定枠は撤去） ===== */}
-    <nav class="quick-cats" aria-label="主要カテゴリ">
-      {
-        homeCategories.map((c) => (
-          <a class="quick-cat" href={`/categories/${c.slug}/`}>
-            <span class="quick-cat-name">{c.name}</span>
-          </a>
-        ))
-      }
-      <a class="quick-cat quick-cat--all" href="/articles/">
-        <span class="quick-cat-name">記事一覧</span>
-      </a>
-    </nav>
-
-    {/* ===== 新着記事グリッド ===== */}
-    <section class="section-block" id="reader-notifications">
-      <div class="section-heading section-heading--with-action">
-        <div>
-          <h2>新着記事</h2>
-          <p>公開中の記事から、新しいものを中心に表示しています。</p>
+      </div>
+      <section class="section" id="guides">
+        <div class="titleline"><h2>定番ガイド</h2><span class="helper" id="guide-count" aria-live="polite">{stapleCards.length}本</span></div>
+        <div class="filters" role="group" aria-label="定番ガイドの種類">
+          {sections.map((name,i)=>(!i||tags.includes(i))&&<button type="button" value={i||""} aria-pressed={i===0}>{name}</button>)}
         </div>
-        <a class="section-action" href="/articles/">記事一覧を見る</a>
-      </div>
-      <ReaderPush />
-      <div class="article-list">
-        <ArticleReadingFlow enabled>
-          {rest.map(({ data }) => (
-            <ArticleCard article={data} titleParts={homeTitleParts(data.slug, data.title)} />
-          ))}
-        </ArticleReadingFlow>
-      </div>
-    </section>
-
-    {/* ===== 定番ガイド枠（ニュースセクション直下・常設の収益記事導線） ===== */}
-    {
-      stapleCards.length > 0 && (
-        <section class="section-block home-staples">
-          <div class="section-heading">
-            <div>
-              <h2>定番ガイド</h2>
-              <p>いつ読んでも役立つ、選び方・比較の定番記事です。</p>
-            </div>
-          </div>
-          <div class="article-list">
-            <ArticleReadingFlow enabled>
-              {stapleCards.map((card) => (
-                <StapleGuideCard card={card} titleParts={homeTitleParts(card.slug, card.label)} />
-              ))}
-            </ArticleReadingFlow>
-          </div>
-        </section>
-      )
-    }
-
+        <div class="guidegrid">
+          {stapleCards.map(card=><a class="guide" data-type={sectionFor(card.slug)} href={"/articles/"+card.slug+"/"} data-drainage="list" data-drainage-target={card.slug}>
+            <img src={card.thumbnail} alt={card.thumbnailAlt||""} loading="lazy" width="480" height="270"/>
+            <h3><BrandText text={card.label}/></h3><small>更新 {card.updated}</small>
+          </a>)}
+        </div>
+      </section>
+    </div>
+    <div id="reader-notifications"><ReaderPush /></div>
+    <VideoShelf />
+    <SpacefastPartnerNotice />
     {/* ===== キャラ紹介: 小さな帯（格下げ） ===== */}
     <a class="char-strip" href="/characters/" aria-label="らぼまる・ひまりについて">
       <img
