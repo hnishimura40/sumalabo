@@ -1,0 +1,118 @@
+---
+interface Props {
+  question: string;
+  branches: { condition: string; action: string; href?: string }[];
+}
+
+const { question, branches } = Astro.props;
+const hasText = (s: unknown) => typeof s === 'string' && s.trim().length > 0;
+if (!hasText(question)) throw new Error('DecisionFlow: 読者が判断する問いを question に指定してください。');
+if (!Array.isArray(branches) || branches.length < 2 || branches.length > 4) {
+  throw new Error('DecisionFlow: branches は2～4件にしてください。');
+}
+const used = new Set<string>();
+for (const [i, branch] of branches.entries()) {
+  const key = `DecisionFlow: branches[${i}]`;
+  if (!hasText(branch?.condition) || used.has(branch.condition.trim()) || !hasText(branch.action)) {
+    throw new Error(`${key} に重複しない condition（条件）と action（取る行動）を指定してください。`);
+  }
+  used.add(branch.condition.trim());
+  const { href } = branch;
+  if (href !== undefined && (!hasText(href) || !/^(?:https?:\/\/|\/(?![\/\\])|#)\S+$/i.test(href) || !URL.canParse(href, Astro.url))) {
+    throw new Error(`${key} の href にURL・サイト内パス・ページ内リンクを指定してください。`);
+  }
+}
+---
+<figure class="decision-flow">
+  <figcaption>{question}</figcaption>
+  <dl class="routes" style={`--branch-count:${branches.length}`}>
+    {branches.map(({ condition, action, href }) => (
+      <div class="route">
+        <dt>{condition}</dt>
+        <dd>
+          {href ? <a href={href}>{action}<span aria-hidden="true"> →</span></a> : action}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</figure>
+<style>
+  .decision-flow {
+    --connector: var(--teal);
+    container-type: inline-size;
+    margin: 1.4rem 0;
+    padding: 0;
+    color: var(--fg);
+    line-height: 1.5;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .decision-flow figcaption {
+    margin: 0;
+    padding: .65rem 1rem;
+    color: var(--teal-deep);
+    background: var(--teal-tint);
+    border-radius: .55rem;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .decision-flow .routes { margin: 0; padding: 0; position: relative; }
+  .route { position: relative; padding: .9rem 0 0 2.65rem; }
+  .route::before, .route::after, .route dt::before {
+    content: '';
+    position: absolute;
+    border: solid var(--connector);
+    border-width: 0;
+  }
+  .route::before { left: .95rem; top: 0; bottom: 0; border-left-width: 2px; }
+  .route:last-child::before { height: 1.65rem; }
+  .route::after { left: .95rem; top: 1.65rem; width: 1.15rem; border-top-width: 2px; }
+  .route dt::before {
+    top: calc(1.65rem + 1px);
+    left: 2.1rem;
+    width: .45rem;
+    height: .45rem;
+    border-width: 2px 2px 0 0;
+    transform: translate(-100%, -50%) rotate(45deg);
+  }
+  .route dt { margin: 0; padding: 0; font-size: 1rem; font-weight: 800; }
+  .route dd { margin: .2rem 0 0; padding: 0; font-size: .9375rem; }
+  .route a {
+    display: inline-block;
+    min-height: 44px;
+    align-content: center;
+    color: var(--teal-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .route a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @container (min-width: 38rem) {
+    .decision-flow figcaption { width: fit-content; margin-inline: auto; }
+    .decision-flow .routes {
+      display: grid;
+      grid-template-columns: repeat(var(--branch-count), minmax(0, 1fr));
+      padding-top: 1rem;
+      text-align: center;
+    }
+    .routes::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      height: 1rem;
+      border-left: 2px solid var(--connector);
+    }
+    .route { padding: 1.55rem .65rem 0; text-wrap: balance; }
+    .route::before { inset: 0 0 auto; border-width: 2px 0 0; }
+    .route:first-child::before { left: 50%; }
+    .route:last-child::before { right: 50%; height: 0; }
+    .route::after { left: 50%; top: 0; width: 0; height: 1rem; border-width: 0 0 0 2px; }
+    .route dt::before {
+      top: 1rem;
+      left: calc(50% + 1px);
+      transform: translate(-50%, -100%) rotate(135deg);
+    }
+  }
+</style>
