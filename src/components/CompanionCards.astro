@@ -3,7 +3,7 @@ import AiServiceLogo from './AiServiceLogo.astro';
 const {entries}=Astro.props;
 const features:Record<string,string[]> = {
   dots:["#6fdbff","メールで頼む","Plusから・18歳以上","OpenAI"],
-  muse:["#baabff","調査も動画も","無料枠あり・上限あり","Meta"],
+  muse:["#baabff","調査を任せる","無料枠あり・上限あり","Meta"],
   duet:["#ff9d79","仕事を引き継ぐ","日本でもProから","Anthropic"],
   openclaw:["#65e4ae","自分の環境で動かす","機材・API費は別","コミュニティ"]
 };
@@ -14,7 +14,7 @@ const features:Record<string,string[]> = {
  {entries.map((e:any,i:number)=>{
  const [ink,role,plan,company]=features[e.id];return (
  <article class={"crew-item crew-"+e.id} style={"--ink:"+ink} data-crew={e.id}>
-  <div aria-hidden="true" class="crew-art" style={"background-position:"+(i%3)*50+"% "+Math.floor(i/3)*100+"%"}></div>
+  <div aria-hidden="true" class="crew-art" style={e.id==="muse"?"background-image:url(/images/home/visual-guide/mobile.webp);background-position:0 100%":"background-position:"+(i%3)*50+"% "+Math.floor(i/3)*100+"%"}></div>
   <small><AiServiceLogo id={e.id} size={22}/>{company}</small>
   <h3>{e.name}</h3>
   <strong>{role}</strong><span>{plan}</span>

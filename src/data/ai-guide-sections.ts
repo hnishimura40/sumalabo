@@ -23,7 +23,12 @@ export const sectionGroups=[{id:'choose',title:'話す・調べる・仕事を�
 export const priceEntrances:Record<string,string>={
  'grok':'無料／Plus ¥1,280/月（税・手数料別）','chatgpt':'無料／Plus $20/月','gemini':'無料／AI Plus ¥725/月','claude':'無料／Pro $20/月','copilot':'無料／Premium ¥3,200/月（税込）','perplexity':'無料／Pro $20/月','notebook':'無料枠／Google AIプランに枠を包含','chatgpt-work':'ChatGPTの利用枠と共有','manus':'無料／Pro $20/月〜','perplexity-computer':'Pro $20/月〜／クレジット制','dots':'Plus $20/月から（公式米ドル例）／18歳以上','muse':'無料（使用量上限）／Power $20/月','duet':'Pro・Max・Ultra・対象Teamに含む','openclaw':'本体料$0／機材・API等は別','codex':'無料から枠あり／ChatGPTと共有','claude-code':'Pro $20/月〜／Claudeと枠共有','cursor':'無料／統合Plus ¥1,280/月（Grok枠・税等別）','suno':'無料／Pro $10/月','runway':'無料／Standard $15/月','midjourney':'Basic $10/月〜','elevenlabs':'無料／Starter通常$6/月','ollama':'ローカル本体料$0／Cloud別','lmstudio':'無料／Bionic+ $20/月','comfyui':'本体料$0／Cloud $20/月〜','n8n':'自己ホスト条件内$0／Cloud年払月相当€20〜','dify':'Cloud無料枠／Pro年額$590・workspace',
 };
-export function sectionEntries(section:GuideSection):Entry[]{return section.ids.map(id=>{const e=entries.find(e=>e.id===id);if(!e)throw Error(`Unknown AI entry: ${id}`);return e;});}
+export function sectionEntries(section:GuideSection):Entry[]{return section.ids.map(id=>{const e=entries.find(e=>e.id===id);if(!e)throw Error(`Unknown AI entry: ${id}`);
+  if (e.id === 'muse' && section.slug === 'video') {
+    return {...e,distinction:'文章や画像から音声付き動画を作成。複数のシーンをつないだり、続きを生成したりできます。無料枠には生成上限があります。'};
+  }
+  return e;
+});}
 const featureNotes:Record<string,Record<string,string>>={
  images:{gemini:'Nano Banana 3は無料版にも順次提供。文章から画像を作り、写真の一部を指定して編集できます。使える機能や生成枠はプランやアプリによって異なります。'},
  video:{gemini:geminiVideoSummary+'音声も同時に生成できます。動画1本と画像最大5枚を使って編集可能。個人はAI Plus以上・18歳以上が対象です。'},
