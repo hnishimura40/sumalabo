@@ -1,10 +1,11 @@
 ---
 import { inlineJson } from "../../lib/inline-json.mjs";
+import CompanionCards from '../../components/CompanionCards.astro';
 import IllustratedSteps from '../../components/IllustratedSteps.astro';
 import AiGuideLayout from '../../layouts/AiGuideLayout.astro';
 import CharacterBubble from '../../components/article/CharacterBubble.astro';
 import AiServiceLogo from '../../components/AiServiceLogo.astro';
-import logoSources from '../../data/ai-logo-sources.json';
+import {serviceLogo} from '../../lib/ai-service-logo';
 import AiEvidence from '../../components/AiEvidence.astro';
 import {guideSections,sectionEntries,axisText,priceEntrances,japanLabels,entrySearchTerms} from '../../data/ai-guide-sections';
 export function getStaticPaths(){return guideSections.map(section=>({params:{category:section.slug},props:{section}}));}
@@ -15,13 +16,13 @@ const statusCount=new Set(list.map(e=>e.japanStatus)).size;
 const isModels=section.slug==='models';
 const plainTable=section.slug==='companions'||section.slug==='voice';
 const places={cloud:'クラウド',local:'端末内',hybrid:'端末内／クラウド・構成別'};
-const comparisonData={entries:list.map(e=>({...e,logo:logoSources.find(l=>l.id===e.id)?.path,priceEntrance:priceEntrances[e.id],axes:section.axes.map(a=>axisText(e,a,section.slug))})),axes:section.axes.map(a=>a.label),places,japanLabels};
+const comparisonData={entries:list.map(e=>({...e,logo:serviceLogo(e.id)?.path,priceEntrance:priceEntrances[e.id],axes:section.axes.map(a=>axisText(e,a,section.slug))})),axes:section.axes.map(a=>a.label),places,japanLabels};
 ---
 <AiGuideLayout title={section.title} description={section.description} path={`/ai/${section.slug}/`} current={section.shortTitle}>
  <IllustratedSteps slot="overview" steps={section.example} label={section.shortTitle + "の例"} />
  {section.slug==='agents'&&<p class="ai-callout"><a href="/articles/ai-agent-guide/">AIエージェント入門</a>で成果物の見本と依頼文を見る</p>}
  {section.slug==='coding'&&<p class="ai-callout"><a href="/articles/github-ai-guide/">GitHub入門</a>でファイルの保管と修正の手順を見る</p>}
- {section.slug==='companions'&&<p class="ai-callout"><a href="/articles/always-on-ai-assistant-guide/">AI秘書入門</a>で定期チェックの始め方と止め方を見る</p>}
+ {section.slug==='companions'&&<CompanionCards entries={list}/>}
  <details class="ai-callout ai-reading-note"><summary>{section.question} <span>比較の見方</span></summary><p>{section.note}</p></details>
  {isModels?<AiEvidence mode="models" />:<>
  <form id="ai-filters" class="ai-filters" role="search"><label class="search-field">この分類で検索<input id="ai-search" type="search" placeholder="サービス名・特徴" autocomplete="off" /></label><label hidden={countries.length<2}>開発元の国・地域<select id="ai-country" aria-label="開発元の国・地域"><option value="">すべて</option>{countries.map(c=><option value={c}>{c}</option>)}</select></label><label hidden={statusCount<2}>日本で使う条件<select id="ai-japan" aria-label="日本で使う条件"><option value="">すべて</option>{Object.entries(japanLabels).filter(([key])=>list.some(e=>e.japanStatus===key)).map(([key,label])=><option value={key}>{label}</option>)}</select></label><button type="reset">条件を戻す</button></form>

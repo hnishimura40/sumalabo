@@ -1,4 +1,6 @@
 ---
+import chargerProducts from "../components/article/chargerProducts.json";
+import ChargerStory from '../components/article/ChargerStory.astro';
 import { inlineJson } from "../lib/inline-json.mjs";
 import "../styles/comparison-editorial.css";
 import "../styles/mobile-guides.css";
@@ -195,6 +197,7 @@ if (isAgentEditorial) {
 // 内部レーン名（土台/収益/流入=foundation/revenue/news）は運用分類であり、
 // 公開ページには出さない（カテゴリのみ表示）。2026-07-19。
 
+const showCharger = article.slug==="usb-c-charger-comparison" && article.updated==="2026-12-26";
 const { publishedDate, datePublished, dateModified } = articleDateMetadata(article);
 const articleUrl = new URL(`/articles/${article.slug}/`, siteConfig.siteUrl).toString();
 const articleSchema = {
@@ -229,13 +232,13 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
   ogType="article"
   canonicalPath={`/articles/${article.slug}/`}
   featureTheme={Boolean(article.featureArticle) || usesNewsFeature}
-  paper={renewal && !usesNewsFeature}
+  paper={renewal && !usesNewsFeature && !showCharger}
   googlebotNoindex={Astro.props.googlebotNoindex}
 >
   <script type="application/ld+json" set:html={inlineJson(articleSchema)} />
   <script type="application/ld+json" set:html={inlineJson(breadcrumbSchema)} />
   <ArticleReadingFlow enabled prose={article.slug !== "202611-spacefast-cli-hands-on"}>
-  <article data-mobile-brands={showMobileBrands || undefined} class:list={["article-shell", `article-shell--${article.type}`, {"staple-guide":isStaple, "staple-text-tables":hasTextTables, "reading-guide":hasGuideReader, "mobile-guide":isSimIntro || isEditorialGuide, "sim-intro":isSimIntro, "article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
+  <article data-mobile-brands={showMobileBrands || undefined} class:list={["article-shell", `article-shell--${article.type}`, {"charge-page":showCharger, "staple-guide":isStaple, "staple-text-tables":hasTextTables, "reading-guide":hasGuideReader, "mobile-guide":isSimIntro || isEditorialGuide, "sim-intro":isSimIntro, "article-shell--guide-editorial":isGuideEditorial, "article-shell--github-editorial":isGithubEditorial, "article-shell--assistant-editorial":isAssistantEditorial, "article-shell--renewal":renewal, "article-shell--comparison":isEditorialGuide, "article-shell--editorial-guide":usesSharedEditorial, "article-shell--campaign-guide":isCampaignGuide, "article-shell--mnp":isMnpGuide, "article-shell--price-watch":isReturnPriceWatch, "article-shell--feature":article.featureArticle, "article-shell--news-feature":usesNewsFeature}]}>
     {!isGithubEditorial && !isAssistantEditorial && <nav class="article-breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore="all">
       <a href="/">{siteConfig.siteName}</a>
       <span aria-hidden="true">›</span>
@@ -253,7 +256,11 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
       )
     }
     {/* サイト内検索: header はタイトル(h1)だけを索引に入れる。h1 の見出し重みを効かせるため header を索引ルートにする */}
-    {isEditorialGuide ? (
+    {showCharger ? <>
+      <header class="cover14" id="top14"><img fetchpriority="high" alt="" src="/images/articles/usb-c-charger-comparison/cover.webp"><div class="copy14"><div class="tag14">ノートPCもスマホも、これ1台で。</div><h1 data-pagefind-body>USB-C充電器<br/><em>徹底比較</em></h1><p>8機種の出力・価格・サイズを比較。<br/>同時に充電したい機器から選べます。</p><div class="cta14"><a href="#find13">充電器を選ぶ <span>→</span></a><a href="#cg-versus">比較表を見る <span>↓</span></a></div></div><small>イメージ図</small></header>
+      <div class="charge-date"><strong>比較データ</strong><time class="article-updated" datetime="2026-12-26T00:00:00+09:00">確認 2026-12-26</time><time class="article-published" datetime={datePublished}>公開 {publishedDate}</time></div>
+      <ChargerStory/>
+    </> : isEditorialGuide ? (
       <header class="lab-cover" data-pagefind-body>
         <div class="lab-copy">
           <div class="lab-ribbon" data-pagefind-ignore="all">{isMnpGuide ? "スマホ購入ガイド" : isReturnPriceWatch ? "定点観測　256GB" : "通信費を下げる"}</div>
@@ -416,7 +423,16 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
     <div class="article-content" data-article-slug={article.slug} data-pagefind-body>
       <span hidden data-pagefind-meta={`title:${article.title}`}></span>
       <span hidden data-pagefind-meta={`updated:${article.updated}`}></span>
-      <slot />
+      {showCharger ? <section class="charger-summary">
+        <h2>USB-C充電器の比較一覧</h2>
+        <p>2026年12月26日の参考価格。給電用8機種と充電池専用2機種を掲載しています。</p>
+        {chargerProducts.map(p=><section>
+          <h3>{p.maker}　{p.model}{p.end ? "（販売終了）" : ""}</h3>
+          <p>{p.watts ? "単独最大 "+p.watts+"W・"+p.facts["ポート構成"] : "充電池専用"}　{p.weight}　{p.price.toLocaleString("ja-JP")}円</p>
+          <p>{p.note}</p>
+          {p.refs.map(([name,href])=><a href={href}>{name} ↗　</a>)}
+        </section>)}
+      </section> : <slot />}
       {article.slug === "power-bank-comparison" && (
         <p>
           容量と重さで迷ったら、<a href="/articles/power-bank-guide/">モバイルバッテリーの選び方</a>へ。

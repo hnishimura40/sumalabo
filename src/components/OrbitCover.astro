@@ -1,0 +1,40 @@
+---
+const {power=false}=Astro.props;
+const name=power?"charger":"companion";
+---
+<header class:list={["orbit",name]} data-pagefind-body>
+  <img src={"/images/home/visual-guide/"+name+".webp"} alt="" width="1254" height="621" fetchpriority="high"/>
+  <div class="orbit-title">
+    <span class="issue" data-pagefind-ignore="all">{power?"POWER  /  USB-C":"AI  /  COMPANIONS"}</span>
+    <h1 data-pagefind-weight="10">{power?<>USB-C充電器<br/><em>おすすめ比較</em></>:<>常時動く<br/><em>AI秘書</em>の比較</>}</h1>
+    <div class="deck">{power?"1台と同時充電、出力はどう変わる？":"離れている間も、調べて知らせる。"}</div>
+    <slot/>
+  </div>
+  {power&&<small>イメージ図</small>}
+</header>
+<style>
+  header.orbit{--accent:#64f2dc;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#061b30,#02091c 43%);border:1px solid #25405a;border-radius:24px;display:flex;align-items:center;margin:12px 0 22px;min-height:0;color:#fff;box-shadow:0 10px 32px #00162512}
+  header.charger{--accent:#ffbd60}
+  .orbit img{display:block;width:58%;height:auto;order:2;margin-left:auto;mask-image:linear-gradient(90deg,transparent,#000 16%);pointer-events:none}
+  .orbit-title{position:relative;z-index:1;padding:2.1% 0 2.1% 4.4%;flex:none;width:42%}
+  .orbit .issue{display:flex;align-items:center;gap:12px;font:800 clamp(10px,1vw,12px)/1.25 system-ui,sans-serif;letter-spacing:.19em;color:var(--accent)}
+  .orbit .issue:before{content:"";width:26px;height:2px;background:currentColor}
+  .orbit.orbit h1{margin:.32em 0 .28em;font-family:inherit;color:#f7fbff;font-size:clamp(37px,4.5vw,60px);font-weight:900;letter-spacing:-.04em;line-height:1.14;white-space:nowrap;text-shadow:none}
+  .orbit h1 em{color:var(--accent);font-style:normal}
+  .orbit .deck{font-size:clamp(14px,1.38vw,18px);line-height:1.65;color:#d2e3f3;font-weight:600;letter-spacing:.01em;text-wrap:balance}
+  .orbit small{position:absolute;right:15px;bottom:9px;color:#fff;font-size:11px;text-shadow:0 1px 4px #000}
+  @media(max-width:850px){
+    .orbit.orbit h1{font-size:clamp(30px,4.8vw,42px)}
+    .orbit .deck{font-size:13px}
+  }
+  @media(max-width:670px){
+    header.orbit{flex-direction:column;border-radius:18px;margin:8px 0 18px;background:#030c1d}
+    .orbit img{order:0;width:100%;mask-image:linear-gradient(0deg,transparent,#000 24%)}
+    .orbit-title{width:100%;padding:0 6% 5%;margin-top:-5%;box-sizing:border-box}
+    .orbit.orbit h1{font-size:clamp(21px,6.45vw,40px);margin:9px 0 6px;letter-spacing:-.045em}
+    .orbit h1 br{display:none}
+    .orbit .deck{font-size:clamp(12px,3.5vw,16px)}
+    .orbit small{top:9px;bottom:auto;font-size:9px}
+  }
+  @media(max-width:360px){.orbit.charger.charger h1{font-size:6vw!important;letter-spacing:-.055em}}
+</style>
