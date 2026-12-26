@@ -251,6 +251,10 @@ const statusLabels = { yes: '対応', limited: '条件付き', no: '対象外' }
   :global(html.dark) .featured-comparison { --matrix-ink: var(--fg); }
   .comparison-heading { display: flex; align-items: center; gap: 10px; }
   .comparison-ribbon { display: none; }
+  @media (min-width: 571px) {
+    .comparison-heading > :global(h2) { flex: 1 1 auto; }
+    .plan-filters summary { white-space: nowrap; }
+  }
 
   .comparison-toolbar {
     display: flex;
@@ -318,7 +322,7 @@ const statusLabels = { yes: '対応', limited: '条件付き', no: '対象外' }
     border-radius: 12px;
     font-size: .875rem;
   }
-  #featured-table-status { margin-inline-start: 4px; font-weight: 500; }
+  #featured-table-status { margin-inline-start: 4px; font-weight: 500; white-space: nowrap; }
   .plan-filters summary::after { margin-inline-start: auto; }
   .featured-filter {
     display: flex;
