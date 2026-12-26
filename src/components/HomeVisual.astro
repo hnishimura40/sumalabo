@@ -1,4 +1,5 @@
 ---
+import RakutenAffiliateImage from "./article/RakutenAffiliateImage.astro";
 import AiServiceLogo from "./AiServiceLogo.astro";
 import BrandText from "./BrandText.astro";
 import {serviceGuides, serviceGuidePath} from "../data/ai-service-guides";
@@ -16,25 +17,75 @@ const showOffer=["開催中","122ポイント","61ポイント","1,350円","40�
 const topics=[["AI料金","use",3],["AI秘書","use",4],["携帯","mobile",1],["特典","mobile",5],["充電器","use",0]] as const;
 const art="/images/home/visual-guide/";
 const coords=(n:number)=>"--x:"+(n%3)+";--y:"+Math.floor(n/3);
-const assistant=[
- ['定期実行','平日の朝、予定をまとめてほしい。',['毎朝8時','予定を確認','要約が届く'],'動かす時間と曜日、通知先を決めます。','不要になったら繰り返しを停止。1回の通知ならカレンダーでも十分です。','assistant-trigger-recurring'],
- ['変化を通知','旅費が予算を下回ったら教えてほしい。',['予算を指定','価格を確認','条件で通知'],'比較する日程と、価格を調べる間隔を決めます。','定期チェックでは確認と確認の間の変化を見逃すことがあります。予約の前には販売元で価格を再確認。','assistant-triggers'],
- ['実行前に承認','メールは下書きまで、送信は自分でしたい。',['下書きを依頼','内容を確認','自分で送信'],'送信や予約を許可せず、下書きだけ任せます。','連携先の権限を確認し、必要のない接続は解除。承認方法や停止場所はサービスによって異なります。','assistant-permissions']
+const assistant = [
+  {
+    label:"仕事を任せる", maker:"OpenAI", name:"Dots", id:"dots",
+    feature:"ChatGPT の Dots", source:"https://openai.com/ja-JP/index/bringing-dots-to-more-people-in-chatgpt/",
+    goal:"メールから、返信が必要な用件を拾う",
+    flow:["受信箱を連携","用件を整理","返信案を作成"],
+    note:"メールを連携すると、会話を閉じた後も作業を続けられます。送信前に宛先と文面を確認しましょう。",
+    guide:"/ai/companions/#detail-dots"
+  },
+  {
+    label:"会議の準備", maker:"Anthropic", name:"Claude Duet", id:"duet",
+    feature:"朝のブリーフィング", source:"https://claude.com/product/claude-duet",
+    goal:"朝のうちに、会議で決めることを整理する",
+    flow:["予定を連携","資料を確認","要点が届く"],
+    note:"連携した予定や資料から、優先事項をまとめます。日本でも対象の有料プランで使えます。",
+    guide:"/ai/companions/#detail-duet"
+  },
+  {
+    label:"無料で動画", maker:"Meta", name:"Muse", id:"muse",
+    feature:"Muse Video 2", source:"https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    goal:"写真に動きと音を付けて、動画を作る",
+    flow:["写真を選ぶ","動きを指定","動画を生成"],
+    note:"文章だけでも動画を作れます。無料枠には生成上限があります。",
+    guide:"/ai/services/muse/#features"
+  },
+  {
+    label:"定期実行", maker:"Google", name:"Gemini", id:"gemini",
+    feature:"スケジュール", source:"https://support.google.com/gemini/answer/16316416?hl=ja",
+    goal:"平日の朝8時に、今日の予定をまとめる",
+    flow:["平日8時","予定を確認","要約が届く"],
+    note:"Google カレンダーを接続し、履歴をオンに。",
+    guide:"assistant-trigger-recurring"
+  },
+  {
+    label:"変化を通知", maker:"OpenAI", name:"ChatGPT", id:"chatgpt",
+    feature:"モニタリングタスク", source:"https://help.openai.com/ja-jp/articles/10291617-scheduled-tasks-in-chatgpt",
+    goal:"航空券が予算を下回ったら知らせる",
+    flow:["予算を指定","価格を確認","条件で通知"],
+    note:"「スケジュール済み」から設定します。通知は遅れることがあります。",
+    guide:"assistant-triggers"
+  },
+  {
+    label:"送信前に承認", maker:"Anthropic", name:"Claude", id:"claude",
+    feature:"Google Workspace コネクタ", source:"https://support.claude.com/ja/articles/10166901-google-workspace-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B",
+    goal:"Gmailの返信を自分で確認してから送る",
+    flow:["返信を依頼","内容を確認","承認・送信"],
+    note:"Gmailを接続し、Manual モードに。Auto では承認なしで送信される場合があります。",
+    guide:"assistant-permissions"
+  }
 ] as const;
 const phones=[
  ['回線だけ','今のスマホを使う','直近の使用量から、必要なデータ容量を選びます。',['使用量','通話時間','月額比較'],'SIMの対応と端末の残債を確認。割引が切れた後の月額も比べます。',fee+'#plan-diagnosis','料金診断へ'],
  ['端末＋回線','乗り換えと一緒に買う','同じ機種・容量で、一括購入と返却の費用を分けて比べます。',['機種を選ぶ','購入か返却','総額を確認'],'返却なら期限と査定条件、故障時の負担を確認。回線料とオプションも忘れずに。','/articles/mnp-smartphone-price-comparison/#mnp-device-finder','機種を絞る'],
  ['端末だけ','今の回線を使う','本体価格から候補を選び、今の回線で使えるかを確認します。',['本体を選ぶ','対応回線','データ移行'],'SIMの種類や対応周波数を携帯会社の動作確認一覧で確かめます。','/categories/smartphone/#device-only','本体の記事へ']
 ] as const;
-const charger=[
- ['PC＋スマホ','EC-AC10367BK',[['PC',45],['スマホ',20]],'USB-Cの2口を同時に使う例。','65Wが必要なPCには出力が足りません。3口を使うとPC側は最大40Wです。'],
- ['出張でPC','EC-AC10367BK',[['PC',67]],'USB-Cの1口だけを使う場合。本体は約105g。','PCの必要出力とUSB PDへの対応、ケーブルの対応W数を確認。'],
- ['机で3台','EC-AC4465BK',[['PC',45],['USB-C',7.5],['USB-A',7.5]],'PCをUSB-C1に接続。残り2口はそれぞれ7.5W。','同時に高い電力が必要な機器には不向きです。端子ごとの配分を確認。']
-] as const;
-const groups=[
- {heading:"どこまで任せる？",note:"AI秘書",sheet:"ai",items:assistant.map(([label,goal,flow,why,caution,id])=>({label,goal,flow,why,caution,url:help+"#"+id,link:"手順を詳しく"}))},
- {heading:"何を変えたい？",note:"携帯・スマホ",sheet:"mobile",items:phones.map(([label,goal,why,flow,caution,url,link])=>({label,goal,flow,why,caution,url,link}))}
-];
+// One physical charger in every scene. ELECOM's port limits, checked 2026-12-27.
+const charger = {
+  maker: "エレコム",
+  model: "EC-AC10367BK",
+  name: "USB-C 急速充電器",
+  source: "https://www.elecom.co.jp/products/EC-AC10367BK.html",
+  imageUrl: "https://tshop.r10s.jp/elecom/cabinet/s500_28/ec-ac10367bk_03r.jpg",
+  rakutenUrl: "https://item.rakuten.co.jp/elecom/4549550367479/",
+  scenes: [
+    {label:"PC＋スマホ", ports:[["PC","C1",45],["スマホ","C2",20]], tip:"65Wが必要なPCなら、スマホを外してPCだけに。"},
+    {label:"出張でPC", ports:[["PC","C1",67]], tip:"PCだけならUSB-Cのどちらでも最大67W。"},
+    {label:"机で3台", ports:[["PC","C1",40],["スマホ","C2",10],["イヤホン","A",10]], tip:"3台同時ならPCは最大40W。45W必要ならイヤホンを外します。"}
+  ]
+} as const;
 const benefits=[
  {label:"初回加入",term:"初回24カ月まで",bars:[["1〜24カ月",122],["25カ月〜",61]],note:"割引後の税抜額に対して10％、25カ月目から5％相当。図は割引なしの例です。"},
  {label:"再加入",term:"初月から",bars:[["再加入時",61]],note:"同じ回線で特典を受けた後の再加入は、初月から5％相当。割引なしの例です。"},
@@ -92,24 +143,59 @@ const services=featured.slice().sort((a,b)=>Number(b.id==="chatgpt")-Number(a.id
       </div>
     )}
   </div>
-  {groups.map(({heading,note,sheet,items},g)=>
-    <div class="view" data-panel data-switch hidden>
-      <div class="datahead"><h3>{heading}</h3><small>{note}</small></div>
-      <div class="choice" role="group" aria-label={heading}>
-        {items.map(({label},i)=><button type="button" aria-pressed={i===0}><span class="pic" style={coords(i+(g?0:3))}><img src={art+sheet+".webp"} alt=""/></span><b>{label}</b></button>)}
-      </div>
-      {items.map(({goal,flow,why,caution,url,link},i)=><div class="answer" data-panel hidden={i!==0}>
-        <h4>{goal}</h4><div class="agentFlow">{flow.map((s,j)=><>{j>0&&"→"}<span>{s}</span></>)}</div><p>{why}</p>
-        <details><summary>{g===0?"注意点と止め方":i===0?mobileSimPlans.length+"社の料金と申込前の確認":"申し込む前に"}</summary>
-          {g===1&&i===0&&<nav class="providerlinks" aria-label="回線別の通常料金">
-            {mobileSimPlans.map(line=><a href={fee+"#sim-plan-"+line.id}><BrandText text={line.name}/></a>)}
-          </nav>}
-          <p>{caution.match(/[^。]+。?/g)?.map(chunk=><span class="phrase">{chunk}</span>)}</p>
-        </details>
-        <div class="right"><a class="jump" href={url}>{link} ↗</a><a class="jump" href={g?fee+"#mobile-campaigns":"/ai/companions/"}>{g?"特典一覧":"AI秘書を比較"} ↗</a></div>
-      </div>)}
+  <div class="view assistant-view" data-panel data-switch hidden>
+    <div class="datahead"><h3>どのAI秘書に任せる？</h3><small>4社・6つの例</small></div>
+    <div class="choice" role="group" aria-label="サービス別の活用例">
+      {assistant.map(({label,maker,name,id},i)=>
+        <button type="button" aria-pressed={i===0} data-assistant={id}>
+          {i<3 ? <>
+            <AiServiceLogo id={id} size={40}/>
+            <span class="assistant-brand">{name}</span>
+            <span class="assistant-maker">{maker}</span>
+            <b>{label}</b>
+          </> : <>
+            <span class="pic" style={coords(i)}><img src={art+"ai.webp"} alt=""/></span>
+            <b>{label}</b>
+            <span class="assistant-brand"><AiServiceLogo id={id} size={19}/>{name}</span>
+            <span class="assistant-maker">{maker}</span>
+          </>}
+        </button>)}
     </div>
-  )}
+    {assistant.map(({maker,name,id,feature,goal,flow,note,source,guide},i)=>
+      <div class="answer" data-panel hidden={i!==0}>
+        <div class="assistant-feature" data-for={id}>
+          <AiServiceLogo id={id} size={40}/>
+          <div>
+            <div class="assistant-owner">{maker}<span aria-hidden="true"> / </span><BrandText text={name}/></div>
+            <h4>{feature}</h4>
+          </div>
+        </div>
+        <p class="assistant-goal">{goal}</p>
+        <div class="agentFlow">{flow.map((s,j)=><>{j>0&&"→"}<span>{s}</span></>)}</div>
+        <p>{note.split(/(?<=。)/).map(sentence=><span class="phrase">{sentence}</span>)}</p>
+        <div class="right">
+          <a class="jump" href={source} aria-label={name+"の公式情報"}><span class="assistant-link-name">{name}の</span>公式情報 ↗</a>
+          <a class="jump" href={guide.startsWith("/")?guide:help+"#"+guide}>{guide.startsWith("/ai/companions/")?"利用条件":"使い方"} ↗</a>
+          <a class="jump" href="/ai/companions/">AI秘書を比較 ↗</a>
+        </div>
+      </div>)}
+  </div>
+  <div class="view" data-panel data-switch hidden>
+    <div class="datahead"><h3>何を変えたい？</h3><small>携帯・スマホ</small></div>
+    <div class="choice" role="group" aria-label="何を変えたい？">
+      {phones.map(([label],i)=><button type="button" aria-pressed={i===0}><span class="pic" style={coords(i)}><img src={art+"mobile.webp"} alt=""/></span><b>{label}</b></button>)}
+    </div>
+    {phones.map(([,goal,why,flow,caution,url,link],i)=><div class="answer" data-panel hidden={i!==0}>
+      <h4>{goal}</h4><div class="agentFlow">{flow.map((s,j)=><>{j>0&&"→"}<span>{s}</span></>)}</div><p>{why}</p>
+      <details><summary>{i===0?mobileSimPlans.length+"社の料金と申込前の確認":"申し込む前に"}</summary>
+        {i===0&&<nav class="providerlinks" aria-label="回線別の通常料金">
+          {mobileSimPlans.map(line=><a href={fee+"#sim-plan-"+line.id}><BrandText text={line.name}/></a>)}
+        </nav>}
+        <p>{caution.match(/[^。]+。?/g)?.map(chunk=><span class="phrase">{chunk}</span>)}</p>
+      </details>
+      <div class="right"><a class="jump" href={url}>{link} ↗</a><a class="jump" href={fee+"#mobile-campaigns"}>特典一覧 ↗</a></div>
+    </div>)}
+  </div>
   <div class="view" data-panel data-switch hidden>
     {showOffer?<Fragment>
       <div class="datahead"><h3 class="pair"><BrandText text="LINEMO"/> <span class="times">×</span> <BrandText text="Apple One"/></h3><small>掲載例　2026.12.26</small></div>
@@ -129,23 +215,38 @@ const services=featured.slice().sort((a,b)=>Number(b.id==="chatgpt")-Number(a.id
     </Fragment>:<h3>携帯キャンペーンを比較</h3>}
     <div class="right">{showOffer&&<a class="jump" href={fee+"#"+offerId}>詳しい適用条件 ↗</a>}<a class="jump" href={fee+"#mobile-campaigns"}>特典一覧 ↗</a></div>
   </div>
-  <div class="view" data-panel data-switch hidden>
-    <div class="datahead"><h3>何台つなぐ？</h3><small>USB-C充電器の例</small></div>
-    <div class="choice" role="group" aria-label="充電する機器">{charger.map(([label],i)=><button type="button" aria-pressed={i===0}><span class="pic" style={coords(i)}><img src={art+"use.webp"} alt=""/></span><b>{label}</b></button>)}</div>
-    {charger.map(([,model,parts,why,caution],i)=><div class="answer" data-panel hidden={i!==0}>
-      <div class="datahead"><h4>{model}</h4><span class="tag">{parts.length}台の配分例</span></div>
-      <div class="cable" aria-hidden="true">{parts.map(([,w])=><i style={{flex:String(w)}}></i>)}</div>
-      <div class="leg">{parts.map(([device,w])=><span>{device} <b>{w}W</b></span>)}</div><p>{why}</p>
-      <small>実際の消費電力は機器によって変わります。</small>
-      <details><summary>出力が足りなくなるのは？</summary><p>{caution}</p></details>
-      <div class="right"><a class="jump" href="/articles/usb-c-charger-comparison/">型番と仕様を確認 ↗</a></div>
-    </div>)}
+  <div class="view charger-view" data-panel data-switch hidden>
+    <div class="charger-id">
+      <figure>
+        <RakutenAffiliateImage imageUrl={charger.imageUrl} rakutenUrl={charger.rakutenUrl}
+          productName={charger.maker+" "+charger.model} alt={charger.maker+" "+charger.model+"（ブラック）"} />
+        <figcaption>楽天市場・広告</figcaption>
+      </figure>
+      <div>
+        <div class="charger-maker">{charger.maker}<span>{charger.model}</span></div>
+        <h3>{charger.name}</h3>
+        <div class="charger-spec"><b>単独 最大67W</b><span>約105g</span></div>
+        <div class="charger-ports">USB-C × 2　USB-A × 1</div>
+      </div>
+    </div>
+    <h4 class="charger-prompt">何台つなぐ？</h4>
+    <div class="choice" role="group" aria-label="充電する機器">{charger.scenes.map(({label},i)=><button type="button" aria-pressed={i===0}><span class="pic" style={coords(i)}><img src={art+"use.webp"} alt=""/></span><b>{label}</b></button>)}</div>
+    <div aria-live="polite" aria-atomic="true">
+      {charger.scenes.map(({ports,tip},i)=><div class="answer charger-output" data-panel hidden={i!==0}>
+        <div class="datahead"><h4>{ports.length}台のときの最大出力</h4><span class="tag">合計 {ports.reduce((sum,p)=>sum+p[2],0)}W</span></div>
+        <div class="cable" aria-hidden="true">{ports.map(([,,w])=><i style={{flex:String(w)}}></i>)}</div>
+        <div class="leg">{ports.map(([device,port,w])=><span><small>USB-{port}</small><em>{device}</em><b>{w}W</b></span>)}</div>
+        <p>{tip}</p>
+      </div>)}
+    </div>
+    <small class="charger-note">実際の出力は機器やケーブルによって変わります。</small>
+    <div class="right charger-links"><a class="jump" href={charger.source}>公式仕様 ↗</a><a class="jump" href="/articles/usb-c-charger-comparison/">ほかの充電器と比較 →</a></div>
   </div>
 </section>
 <script>
   for(const section of document.querySelectorAll<HTMLElement>(".visual-home [data-switch]")){
     const buttons=Array.from(section.querySelectorAll<HTMLButtonElement>(":scope > [role=group] > button"));
-    const panels=section.querySelectorAll<HTMLElement>(":scope > [data-panel]");
+    const panels=section.querySelectorAll<HTMLElement>(":scope > [data-panel], :scope > [aria-live] > .charger-output");
     buttons.forEach((button,i)=>button.addEventListener("click",()=>{
       buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
       panels.forEach((p,j)=>p.hidden=i!==j);

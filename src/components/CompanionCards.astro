@@ -1,0 +1,112 @@
+---
+import AiServiceLogo from './AiServiceLogo.astro';
+const {entries}=Astro.props;
+const features:Record<string,string[]> = {
+  dots:["#6fdbff","メールで頼む","Plusから・18歳以上","OpenAI"],
+  muse:["#baabff","調査も動画も","無料枠あり・上限あり","Meta"],
+  duet:["#ff9d79","仕事を引き継ぐ","日本でもProから","Anthropic"],
+  openclaw:["#65e4ae","自分の環境で動かす","機材・API費は別","コミュニティ"]
+};
+---
+<section class="crew" aria-labelledby="crew-title">
+ <div class="crew-head"><h2 id="crew-title">どのAIに任せる？</h2><a href="/articles/always-on-ai-assistant-guide/">AI秘書入門 ↗</a></div>
+ <div class="crew-grid">
+ {entries.map((e:any,i:number)=>{
+ const [ink,role,plan,company]=features[e.id];return (
+ <article class={"crew-item crew-"+e.id} style={"--ink:"+ink} data-crew={e.id}>
+  <div aria-hidden="true" class="crew-art" style={"background-position:"+(i%3)*50+"% "+Math.floor(i/3)*100+"%"}></div>
+  <small><AiServiceLogo id={e.id} size={22}/>{company}</small>
+  <h3>{e.name}</h3>
+  <strong>{role}</strong><span>{plan}</span>
+  <div class="crew-ops"><button type="button" data-pick={e.id} aria-label={e.name+"を比較"} aria-pressed="false" hidden>＋ 比較</button><a href={"#detail-"+e.id}>詳細 <span aria-hidden="true">↓</span></a></div>
+ </article> )})}
+ </div>
+ <div class="crew-bottom"><span id="crew-feedback" aria-live="polite">最大3件を選んで比較</span><a id="crew-go" href="#selected-panel" hidden>選んだAIを比較 →</a></div>
+</section>
+<style>
+ .crew{margin-bottom:6px}
+ .crew-head,.crew-bottom,.crew-ops{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .crew .crew-head h2{margin:0;padding:0;border:0;letter-spacing:-.035em;font-size:clamp(20px,2.4vw,28px)}
+ .crew-head a,.crew-bottom a{font-size:14px;text-decoration:none;font-weight:750}
+ .crew-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 12px}
+ .crew-item{position:relative;isolation:isolate;background:#091222;border:1px solid color-mix(in srgb,var(--ink) 27%,#101b32);border-radius:19px;padding:18px 8% 14px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
+ .crew-item:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 90% 72% at 70% 0%,color-mix(in srgb,var(--ink) 16%,transparent),transparent);z-index:-1}
+ .crew-art{background-image:url(/images/home/visual-guide/gear.webp);background-size:300% 200%;width:clamp(90px,10.5vw,135px);aspect-ratio:1;mix-blend-mode:screen;filter:contrast(1.32) brightness(1.02);align-self:center;margin:-6px 0 2px}
+ .crew-item small{display:flex;gap:6px;align-items:center;font-size:12px;letter-spacing:.04em;color:#bac6da}
+ .crew-item h3{color:var(--ink);font:800 clamp(23px,2.35vw,32px)/1.15 system-ui,sans-serif;margin:2px 0 12px;letter-spacing:-.045em}
+ .crew-muse h3{font-style:italic;font-weight:700}
+ .crew-duet h3{font-family:Georgia,serif;letter-spacing:-.035em}
+ .crew-openclaw h3{font-family:Consolas,monospace}
+ .crew-item strong{font-size:clamp(14px,1.4vw,17px);line-height:1.55}
+ .crew-item>span{color:#c1cee1;font-size:13px;margin:2px 0 14px}
+ .crew-ops{width:100%;border-top:1px solid #ffffff21;padding-top:12px;margin-top:auto}
+ .crew-ops button,.crew-ops a{color:var(--ink);font-size:14px;line-height:1.2;font-weight:750;min-height:40px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+ .crew-ops button{background:#17263a;border:1px solid #45526a;padding:0 14px;border-radius:30px}
+ .crew-ops a{gap:6px;padding-inline:4px}
+ .crew-ops button:is(:hover,[aria-pressed=true]){background:var(--ink);color:#041126}
+ .crew-item:has([aria-pressed=true]){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+ .crew-ops button:disabled{opacity:.48;cursor:default}
+ .crew [hidden]{display:none}
+ .crew-bottom{font-size:13px;min-height:30px}
+ @media(max-width:875px){.crew-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+ @media(max-width:520px){
+ .crew-grid{gap:8px;margin-top:12px}
+ .crew-item{padding:12px 9px 8px;border-radius:14px}
+ .crew-item small{font-size:10px}
+ .crew-item h3{font-size:clamp(19px,5.8vw,26px);margin:3px 0 7px}
+ .crew-item strong{font-size:clamp(12px,3.5vw,15px);letter-spacing:-.03em}
+ .crew-item>span{font-size:clamp(10.5px,3.05vw,13px);margin:2px 0 9px}
+ .crew-ops{gap:2px;padding-top:6px}
+ .crew-ops button,.crew-ops a{font-size:12px;white-space:nowrap;min-height:38px}
+ .crew-ops button{padding:0 8px}
+ .crew-ops a{padding:0 2px;gap:2px}
+ .crew-art{width:clamp(70px,21vw,96px)}
+ .crew-head a,.crew-bottom,.crew-bottom a{font-size:12px}
+ }
+</style>
+<script>
+ const crew=document.querySelector<HTMLElement>(".crew");
+ if(crew){
+   const byId=(id:string)=>document.getElementById(id)!;
+   const picks=crew.querySelectorAll<HTMLButtonElement>("[data-pick]");
+   const checkbox=(b:HTMLButtonElement)=>document.querySelector<HTMLInputElement>('[data-select="'+b.dataset.pick+'"]')!;
+   function sync(){
+     let n=0;
+     for(const b of picks){
+       const input=checkbox(b);
+       b.hidden=false;b.disabled=input.disabled;
+       b.setAttribute("aria-pressed",String(input.checked));
+       b.textContent=input.checked?"✓ 選択中":"＋ 比較";
+       if(input.checked)n++;
+     }
+     byId("crew-go").hidden=n===0;
+     byId("crew-feedback").textContent=n?n+" / 3 件を選択中":"最大3件を選んで比較";
+   }
+   for(const btn of picks)btn.onclick=()=>{checkbox(btn).click();sync()};
+   document.addEventListener("change",()=>queueMicrotask(sync));
+   byId("clear-selection").addEventListener("click",()=>queueMicrotask(sync));
+   window.addEventListener("pageshow",sync);sync();
+   // Keep the original searchable table visible if scripts are unavailable.
+   const panel=document.createElement("details"),heading=document.createElement("summary");
+   panel.className="orbit-fold";heading.textContent="4件の比較表・絞り込み";panel.append(heading);
+   const form=byId("ai-filters");
+   form.before(panel);
+   while(panel.nextElementSibling&&panel.nextElementSibling!==byId("selected-panel"))panel.append(panel.nextElementSibling);
+   const layout=crew.closest(".ai-guide")!;
+   const info=document.createElement("details"),label=document.createElement("summary");
+   info.className="orbit-fold";label.textContent="使い方と比較の見方";info.append(label);
+   panel.after(info);
+   for(const item of layout.querySelectorAll(".ai-reading-note,.orbit-note,.ai-category-switch"))info.append(item);
+   if(location.hash==="#ai-matrix"||location.hash==="#ai-filters"||new URLSearchParams(location.search).has("q"))panel.open=true;
+ }
+</script>
+<style is:global>
+ .ai-guide .orbit-fold{border-block-start:1px solid #8191a94a;padding:0;margin:0}
+ .ai-guide .orbit-fold>summary{font-weight:750;font-size:15px;cursor:pointer;padding:15px 2px}
+ .ai-guide .orbit-fold .orbit-note{padding:12px 0;font-size:13px}
+ .ai-guide:has(.crew) .ai-details{margin-top:18px}
+ .ai-guide:has(.crew) .ai-details h2{margin-bottom:12px;font-size:22px}
+ .ai-guide:has(.crew) .ai-details-intro{display:none}
+ .ai-guide:has(.crew) .ai-detail{margin:6px 0;border-radius:15px}
+ .ai-guide:has(.crew) .ai-detail>summary{min-height:48px}
+</style>
