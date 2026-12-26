@@ -1,0 +1,166 @@
+---
+import AiServiceLogo from "./AiServiceLogo.astro";
+import BrandText from "./BrandText.astro";
+import {serviceGuides, serviceGuidePath} from "../data/ai-service-guides";
+import {featured} from "../data/ai-featured";
+import {mobileSimPlans} from "../../data/mobile-sim-plans.mjs";
+import "../styles/home-visual.css";
+
+const fee="/articles/mobile-plan-cost-comparison/";
+const help="/articles/always-on-ai-assistant-guide/";
+const offerId="offer-linemo-appleone-points-20261118";
+const {campaign}=Astro.props;
+const entry=campaign?.body?.split('id="'+offerId+'"')[1]?.split('</details>')[0] ?? '';
+// Retire this dated example when the source offer disappears or the terms change.
+const showOffer=["開催中","122ポイント","61ポイント","1,350円","40日以内"].every(s=>entry.includes(s));
+const topics=[["AI料金","use",3],["AI秘書","use",4],["携帯","mobile",1],["特典","mobile",5],["充電器","use",0]] as const;
+const art="/images/home/visual-guide/";
+const coords=(n:number)=>"--x:"+(n%3)+";--y:"+Math.floor(n/3);
+const assistant=[
+ ['定期実行','平日の朝、予定をまとめてほしい。',['毎朝8時','予定を確認','要約が届く'],'動かす時間と曜日、通知先を決めます。','不要になったら繰り返しを停止。1回の通知ならカレンダーでも十分です。','assistant-trigger-recurring'],
+ ['変化を通知','旅費が予算を下回ったら教えてほしい。',['予算を指定','価格を確認','条件で通知'],'比較する日程と、価格を調べる間隔を決めます。','定期チェックでは確認と確認の間の変化を見逃すことがあります。予約の前には販売元で価格を再確認。','assistant-triggers'],
+ ['実行前に承認','メールは下書きまで、送信は自分でしたい。',['下書きを依頼','内容を確認','自分で送信'],'送信や予約を許可せず、下書きだけ任せます。','連携先の権限を確認し、必要のない接続は解除。承認方法や停止場所はサービスによって異なります。','assistant-permissions']
+] as const;
+const phones=[
+ ['回線だけ','今のスマホを使う','直近の使用量から、必要なデータ容量を選びます。',['使用量','通話時間','月額比較'],'SIMの対応と端末の残債を確認。割引が切れた後の月額も比べます。',fee+'#plan-diagnosis','料金診断へ'],
+ ['端末＋回線','乗り換えと一緒に買う','同じ機種・容量で、一括購入と返却の費用を分けて比べます。',['機種を選ぶ','購入か返却','総額を確認'],'返却なら期限と査定条件、故障時の負担を確認。回線料とオプションも忘れずに。','/articles/mnp-smartphone-price-comparison/#mnp-device-finder','機種を絞る'],
+ ['端末だけ','今の回線を使う','本体価格から候補を選び、今の回線で使えるかを確認します。',['本体を選ぶ','対応回線','データ移行'],'SIMの種類や対応周波数を携帯会社の動作確認一覧で確かめます。','/categories/smartphone/#device-only','本体の記事へ']
+] as const;
+const charger=[
+ ['PC＋スマホ','EC-AC10367BK',[['PC',45],['スマホ',20]],'USB-Cの2口を同時に使う例。','65Wが必要なPCには出力が足りません。3口を使うとPC側は最大40Wです。'],
+ ['出張でPC','EC-AC10367BK',[['PC',67]],'USB-Cの1口だけを使う場合。本体は約105g。','PCの必要出力とUSB PDへの対応、ケーブルの対応W数を確認。'],
+ ['机で3台','EC-AC4465BK',[['PC',45],['USB-C',7.5],['USB-A',7.5]],'PCをUSB-C1に接続。残り2口はそれぞれ7.5W。','同時に高い電力が必要な機器には不向きです。端子ごとの配分を確認。']
+] as const;
+const groups=[
+ {heading:"どこまで任せる？",note:"AI秘書",sheet:"ai",items:assistant.map(([label,goal,flow,why,caution,id])=>({label,goal,flow,why,caution,url:help+"#"+id,link:"手順を詳しく"}))},
+ {heading:"何を変えたい？",note:"携帯・スマホ",sheet:"mobile",items:phones.map(([label,goal,why,flow,caution,url,link])=>({label,goal,flow,why,caution,url,link}))}
+];
+const benefits=[
+ {label:"初回加入",term:"初回24カ月まで",bars:[["1〜24カ月",122],["25カ月〜",61]],note:"割引後の税抜額に対して10％、25カ月目から5％相当。図は割引なしの例です。"},
+ {label:"再加入",term:"初月から",bars:[["再加入時",61]],note:"同じ回線で特典を受けた後の再加入は、初月から5％相当。割引なしの例です。"},
+ {label:"無料月",term:"無料期間中",bars:[["無料月",0]],note:"無料月は付与なし。初回24カ月の期間には含まれます。無料適用には条件があります。"}
+] as const;
+// Use monthly amounts from the same service guide, excluding annual totals.
+// Combined tiers have one price per variant. Omit unrecognized formats from the graph.
+const services=featured.slice().sort((a,b)=>Number(b.id==="chatgpt")-Number(a.id==="chatgpt")).map(({id,name,lead})=>{
+ const plans=serviceGuides[id].plans;
+ const unit=plans[1].price.includes("$")?"$":"¥";
+ const rows=plans.flatMap(({name:label,price})=>{
+   const monthly=price.split("・")[0];
+   const matches=[...monthly.matchAll(/([$¥])([0-9,]+)(から)?/g)];
+   if(/^(?:[¥$])?0(?:円)?$/.test(monthly))return [{label,amount:0,from:""}];
+   const variants=label.split(" / ");
+   if(matches.length!==variants.length || matches.some(m=>m[1]!==unit))return [];
+   const prefix=variants[0].replace(/\S+$/,"");
+   return matches.map((m,i)=>({
+     label:((i?prefix:"")+variants[i]).replace(/^(Microsoft 365 |Google AI )/,""),
+     amount:Number(m[2].replaceAll(",","")),from:m[3]||""
+   }));
+ });
+ return {id,name,lead,rows,unit,paid:rows.find(r=>r.amount>0),max:Math.max(1,...rows.map(r=>r.amount))};
+});
+---
+<section class="hero">
+  <img src={art+"hero.webp"} alt="星に手を伸ばすひまりと、見上げるらぼまる" width="1672" height="941" fetchpriority="high"/>
+  <div><span class="eyebrow"><i></i>すまラボの選び方ガイド</span>
+  <h1>スマホとAI、<br/><em>どれが合う？</em></h1>
+  <a class="heroBtn" href="#select">図で選ぶ <span>↓</span></a></div>
+</section>
+<section id="select" class="chooser" data-ai-home-entry data-switch>
+  <div class="titleline"><h2>何を知りたい？</h2><span class="helper">絵を選んで切り替え</span></div>
+  <div class="topics" role="group" aria-label="知りたいこと">
+    {topics.map(([name,key,n],i)=><button type="button" aria-pressed={i===0}><span class="pic" style={coords(n)}><img src={art+key+".webp"} alt=""/></span><b>{name}</b></button>)}
+  </div>
+  <div class="view" data-panel data-switch>
+    <div class="datahead"><h3>AIの料金を比べる</h3><a class="jump" href="/ai/#major-compare">6社の機能比較 ↗</a></div>
+    <div class="logoBar" role="group" aria-label="サービスを選択">
+      {services.map(({id,name},i)=><button type="button" aria-pressed={i===0}><AiServiceLogo id={id} size={30}/><BrandText text={name}/></button>)}
+    </div>
+    {services.map(({id,name,unit,paid,rows,max,lead},i)=>
+      <div class="answer" data-panel hidden={i!==0}>
+        {paid&&<div class="prices">
+          <div><small><BrandText text={name}/> の無料枠</small><div class="num">{unit}0<span>／月</span></div></div>
+          <div><small>{paid.label} の料金例</small><div class="num">{unit}{paid.amount.toLocaleString("ja-JP")}<span>／月{paid.from}</span></div></div>
+        </div>}
+        <p>{lead}</p>
+        <span class="hint">{id==="copilot"?"Microsoft 365 個人向けの例。":""}{unit==="$"?"米ドル":"日本円"}での月額例。税や適用条件は購入画面で確認。</span>
+        {paid&&<details><summary>プラン別の月額をグラフで見る</summary>
+          <div class="chart">{rows.map(r=><div class="axis"><span>{r.label}</span><div class="track" aria-hidden="true"><i style={{width:(100*r.amount/max)+"%"}}></i></div><strong>{unit}{r.amount.toLocaleString("ja-JP")}{r.from}</strong></div>)}</div>
+          <small>無料枠には利用上限があります。各プランの条件は個別ガイドで確認できます。</small>
+        </details>}
+        <div class="right"><a class="jump" href={serviceGuidePath(id)}>料金と利用条件 ↗</a><a class="jump" href={"/ai/#major-detail-"+id}>得意なこと ↗</a></div>
+      </div>
+    )}
+  </div>
+  {groups.map(({heading,note,sheet,items},g)=>
+    <div class="view" data-panel data-switch hidden>
+      <div class="datahead"><h3>{heading}</h3><small>{note}</small></div>
+      <div class="choice" role="group" aria-label={heading}>
+        {items.map(({label},i)=><button type="button" aria-pressed={i===0}><span class="pic" style={coords(i+(g?0:3))}><img src={art+sheet+".webp"} alt=""/></span><b>{label}</b></button>)}
+      </div>
+      {items.map(({goal,flow,why,caution,url,link},i)=><div class="answer" data-panel hidden={i!==0}>
+        <h4>{goal}</h4><div class="agentFlow">{flow.map((s,j)=><>{j>0&&"→"}<span>{s}</span></>)}</div><p>{why}</p>
+        <details><summary>{g===0?"注意点と止め方":i===0?mobileSimPlans.length+"社の料金と申込前の確認":"申し込む前に"}</summary>
+          {g===1&&i===0&&<nav class="providerlinks" aria-label="回線別の通常料金">
+            {mobileSimPlans.map(line=><a href={fee+"#sim-plan-"+line.id}><BrandText text={line.name}/></a>)}
+          </nav>}
+          <p>{caution.match(/[^。]+。?/g)?.map(chunk=><span class="phrase">{chunk}</span>)}</p>
+        </details>
+        <div class="right"><a class="jump" href={url}>{link} ↗</a><a class="jump" href={g?fee+"#mobile-campaigns":"/ai/companions/"}>{g?"特典一覧":"AI秘書を比較"} ↗</a></div>
+      </div>)}
+    </div>
+  )}
+  <div class="view" data-panel data-switch hidden>
+    {showOffer?<Fragment>
+      <div class="datahead"><h3 class="pair"><BrandText text="LINEMO"/> <span class="times">×</span> <BrandText text="Apple One"/></h3><small>掲載例　2026.12.26</small></div>
+      <div class="chips" role="group" aria-label="加入状況">{benefits.map(({label},i)=><button type="button" aria-pressed={i===0}>{label}</button>)}</div>
+      {benefits.map(({term,bars,note},i)=><div class="answer" data-panel hidden={i!==0}>
+        <div class="prices">
+          <div><small>個人プランの月額例</small><div class="num">{i===2?"0":"1,350"}<span>円</span></div></div>
+          <div><small>{term}</small><div class="num">{bars[0][1]}<span>pt／月</span></div></div>
+        </div>
+        <div class="chart">{bars.map(([label,n])=><div class="axis"><span>{label}</span><div class="track" aria-hidden="true"><i style={{width:(100*n/122)+"%"}}></i></div><strong>{n} pt</strong></div>)}</div>
+        <span class="hint">{note.match(/[^。、]+[。、]?/g)?.map(chunk=><span class="phrase">{chunk}</span>)}</span><p class="warn">回線料別。月1,350円で自動更新。日割りなし。<br/>付与後40日以内にPayPayと連携。</p>
+        <details><summary>対象と受け取り方を図で見る</summary>
+          <div class="how">{["公式から申込","SMSで登録","PayPay連携"].map((label,j)=><div><span class="pic" style={coords(j+3)}><img src={art+"mobile.webp"} alt=""/></span><b><BrandText text={label}/></b><small><BrandText text={["指定の窓口","Apple Account","対象の電話番号"][j]}/></small></div>)}</div>
+          <p><span class="phrase">個人名義で利用者は13歳以上。</span><span class="phrase">既存利用者も対象。</span><span class="phrase">対応するiPhone・iPadとOSを確認。</span></p><p>翌月中旬頃に付与。連携期限を過ぎると失効。</p>
+        </details>
+      </div>)}
+    </Fragment>:<h3>携帯キャンペーンを比較</h3>}
+    <div class="right">{showOffer&&<a class="jump" href={fee+"#"+offerId}>詳しい適用条件 ↗</a>}<a class="jump" href={fee+"#mobile-campaigns"}>特典一覧 ↗</a></div>
+  </div>
+  <div class="view" data-panel data-switch hidden>
+    <div class="datahead"><h3>何台つなぐ？</h3><small>USB-C充電器の例</small></div>
+    <div class="choice" role="group" aria-label="充電する機器">{charger.map(([label],i)=><button type="button" aria-pressed={i===0}><span class="pic" style={coords(i)}><img src={art+"use.webp"} alt=""/></span><b>{label}</b></button>)}</div>
+    {charger.map(([,model,parts,why,caution],i)=><div class="answer" data-panel hidden={i!==0}>
+      <div class="datahead"><h4>{model}</h4><span class="tag">{parts.length}台の配分例</span></div>
+      <div class="cable" aria-hidden="true">{parts.map(([,w])=><i style={{flex:String(w)}}></i>)}</div>
+      <div class="leg">{parts.map(([device,w])=><span>{device} <b>{w}W</b></span>)}</div><p>{why}</p>
+      <small>実際の消費電力は機器によって変わります。</small>
+      <details><summary>出力が足りなくなるのは？</summary><p>{caution}</p></details>
+      <div class="right"><a class="jump" href="/articles/usb-c-charger-comparison/">型番と仕様を確認 ↗</a></div>
+    </div>)}
+  </div>
+</section>
+<script>
+  for(const section of document.querySelectorAll<HTMLElement>(".visual-home [data-switch]")){
+    const buttons=Array.from(section.querySelectorAll<HTMLButtonElement>(":scope > [role=group] > button"));
+    const panels=section.querySelectorAll<HTMLElement>(":scope > [data-panel]");
+    buttons.forEach((button,i)=>button.addEventListener("click",()=>{
+      buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+      panels.forEach((p,j)=>p.hidden=i!==j);
+    }));
+  }
+  const filters=document.querySelectorAll<HTMLButtonElement>(".visual-home .filters button");
+  filters.forEach(button=>button.addEventListener("click",()=>{
+    filters.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+    const cards=document.querySelectorAll<HTMLElement>(".visual-home .guide");
+    let count=0;
+    cards.forEach(card=>{
+      card.hidden=!!button.value&&button.value!==card.dataset.type;
+      if(!card.hidden)count++;
+    });
+    const counter=document.getElementById("guide-count");
+    if(counter)counter.textContent=count+"本";
+  }));
+</script>
