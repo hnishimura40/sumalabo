@@ -498,6 +498,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([articleCollection, { name: artic
 
 <script>
   const assistantGuide = document.querySelector(".article-shell--assistant-editorial");
+  if (assistantGuide || document.querySelector(".github-disclosure")) import("../lib/article-visual-details");
   if (assistantGuide) {
     const revealAssistantFold = (hash: string) => {
       if (!hash.startsWith("#assistant-")) return;
