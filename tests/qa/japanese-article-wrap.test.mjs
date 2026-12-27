@@ -9,6 +9,13 @@ test("article headings keep short quoted product names in one wrapping unit", ()
   assert.equal(markup.replace(/<[^>]+>/gu, ""), title);
 });
 
+test("series labels keep their separator on the same line", () => {
+  for (const label of ["前編｜", "後編｜"]) {
+    const markup = preserveJapaneseWords(`<h3><span class="title-phrase">${label}</span>AI時代の脅威</h3>`);
+    assert.ok(markup.includes(`<span class="article-reading-unit">${label}</span>`));
+  }
+});
+
 function renderGuide(tag, text) {
   const element = `<${tag}>${text}</${tag}>`;
   // A standalone td would be dropped by the HTML parser before wrapping.
@@ -19,6 +26,11 @@ function renderGuide(tag, text) {
   assert.equal(markup.replace(/<[^>]+>/gu, ""), text);
   return markup;
 }
+
+test("AI guide disclosures keep action names and terms intact", () => {
+  const summary = renderGuide("summary", "通知・定期実行・アプリ連携の利用条件と依頼文");
+  for (const word of ["定期実行", "アプリ連携", "利用条件", "依頼文"]) assert.ok(summary.includes(word), word);
+});
 
 test("guide headings offer breaks between phrases and keep questions together", () => {
   const markup = renderGuide("h2", "料金を見直す前に、請求額と使用量を確認しよう");

@@ -58,5 +58,15 @@
     "mime": "image/png",
     "sha256": "a3487e9bfbe49df853c51c5bdbf980bfb3bec782bfdd398a9bf333bb648b832f",
     "retrievedAt": "2026-11-15"
+  },
+  {
+    "id": "openclaw",
+    "path": "/images/ai-logos/openclaw.png",
+    "url": "https://openclaw.ai/apple-touch-icon.png",
+    "sourcePage": "https://openclaw.ai/",
+    "bytes": 6746,
+    "mime": "image/png",
+    "sha256": "f8ee278185fe17050e3717adc36e97c4f0a6d96b50b8c5df509c6ae042d983d0",
+    "retrievedAt": "2026-12-27"
   }
 ]

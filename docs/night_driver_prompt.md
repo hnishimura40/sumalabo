@@ -49,6 +49,7 @@ X本投稿と記事URLリプライの二段階記録は外側の副契約です�
 
 1. 外側ラッパーは `data/automation/scout-picked.json` の今回の選定1件について、公式調査、論点選定、下書き、最低2回のレビュー、最終稿、図解設計を独立したCodex実行で順に完了済みです。渡されたslugの `logs/article/<slug>.state.json` と `drafts/refinement/<slug>/` の6成果物を確認し、`node scripts/automation/phase-a-orchestrator.mjs --slug <slug>` で `save_drafts` から再開する。スカウト・本文工程をやり直したり、別のslugを作ったりしない。一次情報の不足・本文と図解設計の矛盾があれば失敗handoffに記録して停止する。
 2. 夜間記事は従来のv3を使う。30秒欄4項目と本文の番号付き図解8枚を配置し、サムネイルは別に1枚使う。本文には `article-slide-section` を図解ごとに1つ置き、その図解と短い読者向け説明を対応させる。
+   - 通常記事の組版は docs/article-visuals.md に従う。確定稿の長い比較・操作・選択・時系列を図解で伝え、同じ説明の繰り返しを減らす。8枚の役割を優先し、追加部品を指定の画像枚数に含めない。結論、単位、比較条件、例外、出典を原稿と照合する。
    - `slide_plan.md` の各本文図の `- 表示: 通常` または `- 表示: 比較表` に合わせて配置する。通常の縦長図はh2の下で `<section class="article-slide-section">`、比較表を描いた画像は `<section class="article-slide-section article-wide-block">` を使う。比較写真・手順・対比イラストは通常扱い。画像の実寸を `width` と `height` に入れ、captionと読み取りの補足を保つ。スマホ用に画像を複製しない。表示区分は記事組み立て用の記録として扱い、画像には描かない。画像検品では実画像が行・列を読む比較表かも確かめ、設計と異なる場合は表示区分を実画像に合わせる。
 3. 画像工程は、この親Codex自身のbuilt-in ImageGenで直接実行する。画像生成用Codexは入れ子起動しない。読み取り専用の `node scripts/automation/codex-image-stage.mjs --slug <slug> --prompt-only --only <図ID>` で取得した各jobの `prompt` と `referenced_image_paths` をセットでImageGenに渡す。`generate_images`のNEXT ACTIONは、親への作業依頼であって失敗・人待ちではない。正本、実寸、SHA、生成元と時刻をcodex-images.jsonに記録し、`--advance generate_images`で実画像を再照合する。使用量が返らない場合は理由だけ記録する。過去の入れ子タイムアウトは直接ツールを飛ばす理由にしない。直接ツールが実際に失敗した場合だけ定義済みfallback条件で工房退避し、発動条件を報告する。
 4. 本文図は1枚につき一つの問い・比較・手順を見せる。道具は机上や傍らに置き、人物の視線や姿勢で意味が通る構図を優先する。操作が必要なときは片手で軽く添える。難しい握り、両手の別動作、指を組む・数えるポーズ、手のクローズアップを避ける。

@@ -225,7 +225,7 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
       const note=document.createElement("p");
       note.className="lab-key";
       const phrases=mnp
-        ? ["機種を選ぶと、","返却条件・仕様・","写真の出典を","確認できます。","回線料金と手数料は別です。"]
+        ? ["機種を選ぶと条件・仕様・出典を表示。","回線料と手数料は別。","「―」は返却額の掲載なし。"]
         : ["費用込みは","返却料・契約料などを","含む端末負担額です。","回線料金は別です。"];
       for (const phrase of phrases) {
         if(note.childNodes.length)note.append(document.createElement("wbr"));
@@ -265,7 +265,7 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
             const device=text("model",model!.textContent.trim());
             const info=row.querySelector(".mnp-specs")!;
             const spec=info.querySelectorAll("dd");
-            device.append(text("spec",[row.dataset.storage,spec[2]?.textContent].filter(Boolean).join(" ・ ")));
+            device.append(text("spec",[row.dataset.storage,spec[2]?.textContent].filter(Boolean).join("・")));
             if(photo){
               const thumb=photo.cloneNode() as HTMLImageElement;
               thumb.alt="";
@@ -274,18 +274,23 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
             }
             const carrier=text("carrier",first.querySelector(".mnp-carrier")!.textContent.trim());
             const buy=text("buy",amount(2));
-            buy.prepend(text("mini","乗り換え一括"));
+            buy.prepend(text("mini","乗換一括"));
             const returning=text("return",row.dataset.return==="1"?amount(3):"―");
-            returning.prepend(text("mini","返却時の負担額"));
+            returning.prepend(text("mini","返却時負担"));
             if(row.dataset.installments) returning.append(text("sub",row.dataset.installments+"回払い・要返却"));
-            else returning.append(text("sub","返却額の掲載なし"));
-            const plan=text("plan",row.cells[5].querySelector("dd")!.textContent.trim());
-            plan.prepend(text("mini","プラン"));
+            // Keep the full eligibility terms in the detail dialog and accessible name.
+            const terms=row.cells[5].querySelector("dd")!.textContent.trim();
+            const plan=text("plan",terms
+              .replace(/^ギガプランの音声SIMまたは音声eSIM$/u,"ギガプラン（音声SIM／音声eSIM）")
+              .replace(/^楽天の標準音声プランまたはU-NEXT付きの音声プラン$/u,"楽天の音声プラン（標準／U-NEXT付き）")
+              .replace(/^シンプル3 MまたはL/u,"シンプル3 M/L")
+              .replace(/^コミコミプランバリューまたはトクトクプラン2$/u,"コミコミプランバリュー／トクトクプラン2"));
+            plan.prepend(text("mini","対象"));
             for(const flag of first.querySelectorAll(".mnp-flag:not([hidden])"))device.append(text("flag",flag.textContent));
             const before=text("before",amount(1));
             before.prepend(text("mini","値引き前"));
             control.append(device,carrier,before,buy,returning,plan);
-            control.setAttribute("aria-label",[carrier.textContent,device.textContent,"値引き前"+amount(1),"一括"+amount(2),row.dataset.return==="1"?"返却時"+amount(3):"返却額の掲載なし",plan.textContent,"詳細を見る"].join("、"));
+            control.setAttribute("aria-label",[carrier.textContent,device.textContent,"値引き前"+amount(1),"乗り換え一括"+amount(2),row.dataset.return==="1"?"返却時の負担額"+amount(3):"返却額の掲載なし","対象プラン"+terms,"詳細を見る"].join("、"));
           } else {
             const carrier=text("carrier",label(row));
             const stale=row.querySelector("[data-watch-stale]:not([hidden])");
@@ -306,7 +311,11 @@ export function prepareTables(article:HTMLElement, dialog:HTMLDialogElement, sho
               toolbar.querySelector<HTMLElement>("button")?.focus({preventScroll:true});
             });
             resetView.className="lab-back";
-            checkpoint.append(text("progress",(index+1)+" / "+rows.length+"件"), resetView);
+            const progress=document.createElement("progress");
+            progress.max=rows.length;
+            progress.value=index+1;
+            progress.setAttribute("aria-label","一覧の現在位置");
+            checkpoint.append(text("progress",(index+1)+" / "+rows.length+"件"), progress, resetView);
             results.append(checkpoint);
           }
           return;

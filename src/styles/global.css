@@ -307,6 +307,25 @@ h4,
   font-family: var(--font-heading);
 }
 
+/* Balance short headings without overriding controls that deliberately use nowrap. */
+@media (max-width: 900px) {
+  main :where(h1, h2, h3, h4, summary, .related-guides__title, .flow-title) {
+    line-break: strict;
+    text-wrap-style: balance;
+  }
+
+  main :where(.article-content, .ai-guide) :where(p, figcaption) {
+    text-wrap-style: pretty;
+  }
+
+  main :is(.staple-body, .series-guide-copy) p,
+  main .static-card p:has(> a:only-child),
+  main :where(.character-card, .usage-card, .phone-guide-links, .dp-shell) li,
+  main :where(.article-content, .ai-guide, .static-card, .article-toc) li:not(:has(p, ul, ol, table)) {
+    text-wrap-style: balance;
+  }
+}
+
 /* ライト/ダーク切替（v3） */
 .theme-toggle {
   flex: 0 0 auto;

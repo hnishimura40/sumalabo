@@ -82,7 +82,13 @@ test("4. factcheck: pass=false の result は advance 拒否", async () => {
   await orch(["--slug", SLUG, "--advance", "chatgpt_turn6_slideplan"]); // → save_drafts(stub)/gate(stub) → generate_images 待ち
   await orch(["--slug", SLUG, "--advance", "generate_images"]);
   const fc = join(ROOT, "logs", "article", `${SLUG}.factcheck.json`);
+  // 対象画像を指定した場合は、スタブでも実画像の記録が必要。
   writeFileSync(fc, JSON.stringify({ pass: false, regenerate: [{ which: "slide06", reason: "数値誤り" }] }), "utf-8");
+  const targeted = await orch(["--slug", SLUG, "--advance", "factcheck_images", "--result", fc]);
+  assert.equal(targeted.status, 1);
+  assert.match(targeted.stderr, /generated_images_invalid.*ENOENT/);
+  // 画像を指定しない不合格も、次の工程へ進めない。
+  writeFileSync(fc, JSON.stringify({ pass: false, regenerate: [] }), "utf-8");
   const r = await orch(["--slug", SLUG, "--advance", "factcheck_images", "--result", fc]);
   assert.equal(r.status, 1);
   assert.match(r.stderr, /factcheck_not_passed/);

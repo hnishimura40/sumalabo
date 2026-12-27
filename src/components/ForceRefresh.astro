@@ -271,7 +271,7 @@
      （広告・警告色にしない。下部中央の小さなピル）。 */
   .update-banner {
     position: fixed;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(12px + var(--mobile-nav-space, env(safe-area-inset-bottom, 0px)));
     left: 50%;
     z-index: 3000;
     translate: -50% 0;

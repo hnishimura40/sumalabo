@@ -1,15 +1,57 @@
 ---
-import { geminiArgonApiNote, geminiArgonApiUrl } from '../../data/ai-featured-guide';
+import AiGuidePictogram from '../../components/AiGuidePictogram.astro';
 import AiGuideLayout from '../../layouts/AiGuideLayout.astro';
 import AiModelsAndBenchmarks from '../../components/AiModelsAndBenchmarks.astro';
 import AiEvidence from '../../components/AiEvidence.astro';
-import {benchmarks} from '../../data/ai-comparison';
+const paths = [
+  ['index', '知的作業', 'Artificial Analysis', 'major-benchmarks'],
+  ['chat', '人が好む回答', 'Arena', 'measure-Arena'],
+  ['debug', 'コード修正', 'SWE-bench', 'measure-SWE-bench'],
+  ['terminal', '端末での作業', 'Terminal-Bench', 'measure-Terminal-Bench'],
+  ['desktop', 'PCの操作', 'OSWorld', 'measure-OSWorld'],
+  ['branch', '継続的な開発', 'SlopCodeBench', 'measure-SlopCodeBench'],
+] as const;
 ---
 <AiGuideLayout title="AIのベンチマークを読み分ける" description="能力・人の好み・開発・PC操作。何を測った数字なのか、試験ごとに分けて比較します。" path="/ai/benchmarks/" current="ベンチマーク">
- <div class="ai-callout"><h2>測っているものが違えば、点数も別。</h2><p>サービスを選ぶ比較とは分けて読みましょう。異なる試験の点数を足した「万能1位」は作りません。</p></div>
- <p class="ai-callout">ArenaのGemini 4 Argonは当時の測定記録です。{geminiArgonApiNote} <a href={geminiArgonApiUrl}>GoogleのAPI移行案内</a></p>
-  <AiModelsAndBenchmarks mode="benchmarks" />
- <div class="benchmark-intros">{benchmarks.map(b=><article><h2><a href={b.url} target="_blank" rel="noopener noreferrer">{b.name} ↗</a></h2><strong>{b.scope}</strong><p>{b.meaning}</p><small>{b.caution}</small></article>)}</div>
+ <nav class="benchmark-paths" aria-label="測りたい能力から試験を選ぶ">
+   {paths.map(([icon, label, name, id]) => (
+     <a href={`#${id}`}>
+       <AiGuidePictogram name={icon} />
+       <span><strong>{label}</strong><small>{name}</small></span>
+       <span aria-hidden="true">↓</span>
+     </a>
+   ))}
+ </nav>
+ <AiModelsAndBenchmarks mode="benchmarks" />
  <AiEvidence mode="benchmarks" />
 </AiGuideLayout>
-<style>.benchmark-intros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}.benchmark-intros article{padding:22px;background:var(--bg-elev);border:1px solid var(--line);border-radius:10px}.benchmark-intros h2{font-size:20px}.benchmark-intros strong{font-size:13px}.benchmark-intros p{font-size:14px;color:var(--fg-mid)}.benchmark-intros small{font-size:12px;line-height:1.8;color:var(--fg-mid)}@media(max-width:650px){.benchmark-intros{grid-template-columns:1fr}}</style>
+<style>
+  .benchmark-paths {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+  .benchmark-paths a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    color: var(--teal-deep);
+    line-height: 1.4;
+  }
+  .benchmark-paths strong { font-size: 1rem; color: var(--fg); }
+  .benchmark-paths small { display: block; font-size: .8125rem; color: var(--fg-mid); }
+  .benchmark-paths a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .benchmark-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+    .benchmark-paths a { gap: 6px; padding-inline: 0; }
+    .benchmark-paths strong { font-size: .875rem; }
+    .benchmark-paths small { font-size: .75rem; }
+    .benchmark-paths :global(svg) { width: 24px; }
+    .benchmark-paths a > span[aria-hidden] { display: none; }
+  }
+</style>

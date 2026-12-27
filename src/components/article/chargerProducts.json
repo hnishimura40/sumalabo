@@ -1,0 +1,480 @@
+[
+  {
+    "model": "BQ-CCE5",
+    "maker": "Panasonic",
+    "watts": 0,
+    "grams": 85,
+    "weight": "約85g",
+    "id": "product-K0001801807",
+    "rank": 1,
+    "price": 2325,
+    "dual": [],
+    "triple": [],
+    "trip": "C①②＋A",
+    "two": "C①②",
+    "picked": false,
+    "end": false,
+    "note": "単3・単4形の対応充電池を充電。USB-Cからスマホへは給電できません。",
+    "refs": [
+      [
+        "価格.com",
+        "https://kakaku.com/item/K0001801807/"
+      ],
+      [
+        "メーカー公式",
+        "https://panasonic.jp/battery/products/BQ-CCE5.html"
+      ]
+    ],
+    "url": "https://item.rakuten.co.jp/biccamera/4550719466575/",
+    "pic": "https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/20170/00000015665583_a01.jpg",
+    "facts": {
+      "ポート構成": "USB-Cは入力用",
+      "同時使用時": "給電対象外",
+      "対応する機器": "単3・単4形充電池",
+      "USB PD": "対象外",
+      "PPS": "対象外",
+      "充電規格・必要ケーブル": "USB給電が必要",
+      "入力電圧・プラグ": "USB入力",
+      "国内の保証・窓口": "パナソニック",
+      "PSE表示": "現品と販売店で要確認",
+      "メーカーの拠点": "日本",
+      "製造国": "現品の表示を確認"
+    }
+  },
+  {
+    "model": "WCH025qc1.5WHB6",
+    "maker": "Belkin",
+    "watts": 100,
+    "grams": 140,
+    "weight": "約140g",
+    "id": "product-K0001791372",
+    "rank": 2,
+    "price": 4306,
+    "dual": [],
+    "triple": [],
+    "trip": "C①②＋A",
+    "two": "C①②",
+    "picked": false,
+    "end": false,
+    "note": "ケーブル付属。1台専用なので、PCとスマホを同時には充電できません。",
+    "refs": [
+      [
+        "価格.com",
+        "https://kakaku.com/item/K0001791372/"
+      ],
+      [
+        "メーカー公式",
+        "https://www.belkin.com/jp/p/usb-c-gan%E5%85%85%E9%9B%BB%E5%99%A8100w-usb-c%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB/WCH025qc1.5WHB6.html"
+      ],
+      [
+        "販売店の重量表記",
+        "https://www.yodobashi.com/product/100000001009933996/"
+      ],
+      [
+        "国内発表",
+        "https://prtimes.com/main/html/rd/p/000000364.000017218.html"
+      ]
+    ],
+    "pic": "https://tshop.r10s.jp/r-kojima/cabinet/n0000001820/0745883958832_1.jpg",
+    "url": "https://item.rakuten.co.jp/r-kojima/0745883958832/",
+    "facts": {
+      "ポート構成": "C × 1",
+      "同時使用時": "1台専用",
+      "対応する機器": "PC・スマホなど",
+      "USB PD": "対応",
+      "PPS": "対応",
+      "充電規格・必要ケーブル": "60Wを超える場合は5A対応のUSB-Cケーブル",
+      "入力電圧・プラグ": "取扱説明書を確認",
+      "国内の保証・窓口": "ベルキン・2年",
+      "PSE表示": "現品と販売店で要確認",
+      "メーカーの拠点": "米国",
+      "製造国": "現品の表示を確認"
+    }
+  },
+  {
+    "model": "B2348N21",
+    "maker": "Anker",
+    "watts": 20,
+    "grams": 52,
+    "weight": "約52g",
+    "id": "product-K0001660595",
+    "rank": 3,
+    "price": 1290,
+    "dual": [
+      7.5,
+      7.5
+    ],
+    "triple": [],
+    "trip": "C①②＋A",
+    "two": "C＋A",
+    "picked": false,
+    "end": false,
+    "note": "スマホ1台なら最大20W。2台つなぐと各7.5Wまで。白の型番を比較。",
+    "refs": [
+      [
+        "価格.com",
+        "https://kakaku.com/item/K0001660595/"
+      ],
+      [
+        "メーカー公式",
+        "https://www.ankerjapan.com/products/b2348n11"
+      ]
+    ],
+    "url": "https://item.rakuten.co.jp/ecjoy/20747781/",
+    "pic": "https://thumbnail.image.rakuten.co.jp/@0_mall/ecjoy/cabinet/image1365/20747781.jpg",
+    "facts": {
+      "ポート構成": "C × 1 ・ A × 1",
+      "同時使用時": "C＋A 7.5＋7.5W",
+      "対応する機器": "スマホなど",
+      "USB PD": "対応",
+      "PPS": "要確認",
+      "充電規格・必要ケーブル": "接続端子に合うケーブル",
+      "入力電圧・プラグ": "取扱説明書を確認",
+      "国内の保証・窓口": "アンカー・ジャパン",
+      "PSE表示": "現品と販売店で要確認",
+      "メーカーの拠点": "中国",
+      "製造国": "現品の表示を確認"
+    }
+  },
+  {
+    "model": "BQ-CC85",
+    "maker": "Panasonic",
+    "watts": 0,
+    "grams": 120,
+    "weight": "約120g",
+    "id": "product-K0001074944",
+    "rank": 4,
+    "price": 2607,
+    "dual": [],
+    "triple": [],
+    "trip": "C①②＋A",
+    "two": "C①②",
+    "picked": false,
+    "end": false,
+    "note": "単3・単4形の対応充電池専用。スマホやPCを直接つなぐ端子はありません。",
+    "refs": [
+      [
+        "価格.com",
+        "https://kakaku.com/item/K0001074944/"
+      ],
+      [
+        "メーカー公式",
+        "https://panasonic.jp/battery/products/BQ-CC85.html"
+      ]
+    ],
+    "url": "https://item.rakuten.co.jp/yamada-denki/704846010/",
+    "pic": "https://thumbnail.image.rakuten.co.jp/@0_mall/yamada-denki/cabinet/a07000037/704846010.jpg",
+    "facts": {
+      "ポート構成": "コンセント式",
+      "同時使用時": "給電対象外",
+      "対応する機器": "単3・単4形充電池",
+      "USB PD": "対象外",
+      "PPS": "対象外",
+      "充電規格・必要ケーブル": "コンセントで充電",
+      "入力電圧・プラグ": "取扱説明書を確認",
+      "国内の保証・窓口": "パナソニック",
+      "PSE表示": "現品と販売店で要確認",
+      "メーカーの拠点": "日本",
+      "製造国": "現品の表示を確認"
+    }
+  },
+  {
+    "model": "EC-AC10367BK",
+    "maker": "ELECOM",
+    "watts": 67,
+    "grams": 105,
+    "weight": "約105g",
+    "id": "product-K0001690130",
+    "rank": 5,
+    "price": 3490,
+    "dual": [
+      45,
+      20
+    ],
+    "triple": [
+      40,
+      10,
+      10
+    ],
+    "trip": "C①②＋A",
+    "two": "C①②",
+    "picked": false,
+    "end": false,
+    "note": "日本国内専用。USB-Cを2口使うと、PC側は最大45W。",
+    "refs": [
+      [
+        "価格.com",
+        "https://kakaku.com/item/K0001690130/"
+      ],
+      [
+        "メーカー公式",
+        "https://www.elecom.co.jp/products/EC-AC10367BK.html"
+      ]
+    ],
+    "url": "https://item.rakuten.co.jp/elecom/4549550367479/",
+    "pic": "https://tshop.r10s.jp/elecom/cabinet/s500_28/ec-ac10367bk_03r.jpg",
+    "facts": {
+      "ポート構成": "C × 2 ・ A × 1",
+      "同時使用時": "C①② 45＋20W ／ C①②＋A 40＋10＋10W",
+      "対応する機器": "PC・スマホなど",
+      "USB PD": "対応",
+      "PPS": "対応",
+      "充電規格・必要ケーブル": "60Wを超える場合は5A対応のUSB-Cケーブル",
+      "入力電圧・プラグ": "日本国内専用",
+      "国内の保証・窓口": "エレコム・1年",
+      "PSE表示": "メーカー・公式店で確認",
+      "メーカーの拠点": "日本",
+      "製造国": "現品の表示を確認"
+    }
+  },
+  {
+    "model": "10334",
+    "maker": "UGREEN",
+    "watts": 65,
+    "grams": 130,
+    "weight": "約130g",
+    "id": "product-K0001546845",
+    "rank": 6,
+    "price": 2990,
+    "dual": [
+      45,
+      20
+    ],
+    "triple": [
+      45,
+      7.5,
+      7.5
+    ],
+    "trip": "C①②＋A",
+    "two": "C①②",
+    "picked": true,
+    "end": false,
+    "note": "Cを2口使うと45Wと20W。機器の組み合わせで割り当てが入れ替わります。",
+    "refs": [
+      [
+        "価格.com",
+        "https://kakaku.com/item/K0001546845/"
+      ],
+      [
+        "公式ストア",
+        "https://item.rakuten.co.jp/ugreen-gear/10334/"
+      ],
+      [
+        "出力配分",
+        "https://ca.ugreen.com/products/65w-3-ports-gan-fast-charger"
+      ],
+      [
+        "販売店の重量表記",
+        "https://www.monotaro.com/g/06119283/"
+      ]
+    ],
+    "pic": "https://tshop.r10s.jp/ugreen-gear/cabinet/13868535/14253878/10334-2.jpg",
+    "url": "https://item.rakuten.co.jp/ugreen-gear/10334/",
+    "facts": {
+      "ポート構成": "C × 2 ・ A × 1",
+      "同時使用時": "C①② 45＋20W ／ C①②＋A 45＋7.5＋7.5W",
+      "対応する機器": "PC・スマホなど",
+      "USB PD": "対応",
+      "PPS": "対応",
+      "充電規格・必要ケーブル": "60Wを超える場合は5A対応のUSB-Cケーブル",
+      "入力電圧・プラグ": "AC 100–240V",
+      "国内の保証・窓口": "UGREEN公式店",
+      "PSE表示": "メーカー・公式店で確認",
+      "メーカーの拠点": "中国",
+      "製造国": "現品の表示を確認"
+    }
+  },
+  {
+    "model": "PR-AP160UC3W",
+    "maker": "多摩電子工業",
+    "watts": 100,
+    "grams": 230,
+    "weight": "約230g",
+    "id": "product-K0001763978",
+    "rank": 7,
+    "price": 3280,
+    "dual": [
+      65,
+      30
+    ],
+    "triple": [
+      45,
+      30,
+      20
+    ],
+    "trip": "C①②③",
+    "two": "C①②",
+    "picked": true,
+    "end": false,
+    "note": "白が対象。C①＋C②＋Aなら45＋30＋18W。4口はC③とAの合計が15W。",
+    "refs": [
+      [
+        "価格.com",
+        "https://kakaku.com/item/K0001763978/"
+      ],
+      [
+        "メーカー公式",
+        "https://tamadenco.co.jp/product/pr-ap160uc3w/"
+      ],
+      [
+        "配分図・取扱説明書",
+        "https://tamadenco.co.jp/products/pdf/2179.pdf"
+      ]
+    ],
+    "pic": "https://tshop.r10s.jp/tamadenco/cabinet/07542710/07542726/imgrc0113894047.jpg",
+    "url": "https://item.rakuten.co.jp/tamadenco/pr-ap160uc3/",
+    "facts": {
+      "ポート構成": "C × 3 ・ A × 1",
+      "同時使用時": "C①② 65＋30W ／ C①②③ 45＋30＋20W",
+      "対応する機器": "PC・スマホなど",
+      "USB PD": "対応",
+      "PPS": "対応",
+      "充電規格・必要ケーブル": "60Wを超える場合は5A対応のUSB-Cケーブル",
+      "入力電圧・プラグ": "AC 100–240V",
+      "国内の保証・窓口": "多摩電子工業・1年",
+      "PSE表示": "メーカー・公式店で確認",
+      "メーカーの拠点": "日本",
+      "製造国": "現品の表示を確認"
+    }
+  },
+  {
+    "model": "A2345541",
+    "maker": "Anker",
+    "watts": 140,
+    "grams": 640,
+    "weight": "約640g",
+    "id": "product-K0001654351",
+    "rank": 8,
+    "price": 19990,
+    "dual": [],
+    "triple": [],
+    "trip": "C①②＋A",
+    "two": "C①②",
+    "picked": false,
+    "end": false,
+    "note": "据え置き向き。合計最大250W。1口の最大140Wには対応ケーブルと対応機器が必要です。",
+    "refs": [
+      [
+        "価格.com",
+        "https://kakaku.com/item/K0001654351/"
+      ],
+      [
+        "メーカー公式",
+        "https://www.ankerjapan.com/products/a2345"
+      ]
+    ],
+    "pic": "https://tshop.r10s.jp/pc-express/cabinet/system/8m6fzj8wiq/ozgavssoxi6uavl.jpg",
+    "url": "https://item.rakuten.co.jp/pc-express/4571411222467/",
+    "facts": {
+      "ポート構成": "C × 4 ・ A × 2",
+      "同時使用時": "合計最大250W・配分可変",
+      "対応する機器": "PC・スマホなど",
+      "USB PD": "対応",
+      "PPS": "要確認",
+      "充電規格・必要ケーブル": "60Wを超える場合は5A対応のUSB-Cケーブル",
+      "入力電圧・プラグ": "取扱説明書を確認",
+      "国内の保証・窓口": "アンカー・ジャパン",
+      "PSE表示": "現品と販売店で要確認",
+      "メーカーの拠点": "中国",
+      "製造国": "現品の表示を確認"
+    }
+  },
+  {
+    "model": "B121BN41",
+    "maker": "Anker",
+    "watts": 100,
+    "grams": 220,
+    "weight": "約220g",
+    "id": "product-K0001722328",
+    "rank": 9,
+    "price": 9375,
+    "dual": [
+      70,
+      30
+    ],
+    "triple": [
+      80,
+      12,
+      7.5
+    ],
+    "trip": "C①②＋A",
+    "two": "C①②",
+    "picked": false,
+    "end": false,
+    "note": "C①とC②は70＋30Wのほか、95＋5Wの配分もあります。シルバーが対象。",
+    "refs": [
+      [
+        "価格.com",
+        "https://kakaku.com/item/K0001722328/"
+      ],
+      [
+        "メーカー公式",
+        "https://www.ankerjapan.com/products/b121b"
+      ]
+    ],
+    "pic": "https://tshop.r10s.jp/anker/cabinet/tmb/b/b121b_normal.jpg",
+    "url": "https://item.rakuten.co.jp/anker/b121b/",
+    "facts": {
+      "ポート構成": "C × 2 ・ A × 1",
+      "同時使用時": "C①② 70＋30W ／ C①②＋A 80＋12＋7.5W",
+      "対応する機器": "PC・スマホなど",
+      "USB PD": "対応",
+      "PPS": "要確認",
+      "充電規格・必要ケーブル": "60Wを超える場合は5A対応のUSB-Cケーブル",
+      "入力電圧・プラグ": "取扱説明書を確認",
+      "国内の保証・窓口": "アンカー・ジャパン",
+      "PSE表示": "現品と販売店で要確認",
+      "メーカーの拠点": "中国",
+      "製造国": "現品の表示を確認"
+    }
+  },
+  {
+    "model": "EC-AC4465BK",
+    "maker": "ELECOM",
+    "watts": 65,
+    "grams": 112,
+    "weight": "約112g",
+    "id": "product-K0001551606",
+    "rank": 10,
+    "price": 2490,
+    "dual": [
+      45,
+      20
+    ],
+    "triple": [
+      45,
+      7.5,
+      7.5
+    ],
+    "trip": "C①②＋A",
+    "two": "C①②",
+    "picked": false,
+    "end": true,
+    "note": "メーカー販売終了。価格は流通在庫の参考値です。",
+    "refs": [
+      [
+        "価格.com",
+        "https://kakaku.com/item/K0001551606/"
+      ],
+      [
+        "メーカー公式",
+        "https://www.elecom.co.jp/products/EC-AC4465BK.html"
+      ]
+    ],
+    "url": "https://item.rakuten.co.jp/elecom/4549550281775/",
+    "pic": "https://tshop.r10s.jp/elecom/cabinet/s500_26/ec-ac4465bk_03r.jpg",
+    "facts": {
+      "ポート構成": "C × 2 ・ A × 1",
+      "同時使用時": "C①② 45＋20W ／ C①②＋A 45＋7.5＋7.5W",
+      "対応する機器": "PC・スマホなど",
+      "USB PD": "対応",
+      "PPS": "要確認",
+      "充電規格・必要ケーブル": "60Wを超える場合は5A対応のUSB-Cケーブル",
+      "入力電圧・プラグ": "取扱説明書を確認",
+      "国内の保証・窓口": "エレコム",
+      "PSE表示": "メーカー・公式店で確認",
+      "メーカーの拠点": "日本",
+      "製造国": "現品の表示を確認"
+    }
+  }
+]

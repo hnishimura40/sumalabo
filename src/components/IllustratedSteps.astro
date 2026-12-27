@@ -1,0 +1,77 @@
+---
+import AiGuidePictogram from './AiGuidePictogram.astro';
+import type { IllustratedSteps } from '../lib/ai-pictograms';
+interface Props {
+  steps: IllustratedSteps;
+  label?: string;
+}
+const { steps, label = '使い方の例' } = Astro.props;
+---
+
+<ol class="illustrated-steps" aria-label={label} role="list">
+  {steps.map(([icon, text], i) => (
+    <li>
+      {i > 0 && <svg class="connector" viewBox="0 0 24 14" aria-hidden="true">
+        <path d="M1 7h21m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </svg>}
+      <span class="drawing"><AiGuidePictogram name={icon} /></span>
+      <span>{text}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .illustrated-steps {
+    --ink: var(--guide-ink, var(--teal-deep));
+    --tint: var(--guide-rule, var(--teal));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--fg);
+    font-size: clamp(.875rem, 1.55vw, .96rem);
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+  }
+  li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    margin: 0;
+    padding: 0 3px;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .drawing {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 46px;
+    color: var(--ink);
+  }
+  .drawing::before {
+    content: "";
+    position: absolute;
+    inset: 3px 2px 1px 6px;
+    z-index: -1;
+    border-radius: 57% 43% 68% 32% / 55% 53% 47% 45%;
+    background: color-mix(in srgb, var(--tint) 21%, transparent);
+  }
+  li:nth-child(2) .drawing::before { transform: rotate(76deg); background: color-mix(in srgb, #eeb443 26%, transparent); }
+  li:last-child .drawing::before { transform: rotate(170deg); background: color-mix(in srgb, #52bb9e 25%, transparent); }
+  .connector {
+    position: absolute;
+    left: 0;
+    top: 23px;
+    width: min(23%, 29px);
+    transform: translate(-50%, -50%);
+    color: var(--ink);
+    opacity: .78;
+  }
+</style>

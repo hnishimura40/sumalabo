@@ -1,0 +1,44 @@
+---
+import measurements from '../../public/data/ai-eval-20261115/summary.json';
+import api from '../../public/data/ai-eval-20261115/results.json';
+import cli from '../../public/data/ai-eval-20261115/codex-results.json';
+const raw = [...api.results, ...cli.results];
+const results = measurements.map(({ model, passed, checks }) => {
+  const trials = raw.filter(run => run.model === model).sort((a,b) => a.trial - b.trial);
+  const marks = trials.flatMap(run => run.checks);
+  if (marks.length !== checks || marks.filter(mark => mark.pass).length !== passed) {
+    throw new Error('実測結果と集計値が一致しません ' + model);
+  }
+  return { model, passed, checks, trials };
+});
+---
+<figure class="trial-results">
+  <figcaption>同じ6課題を3回ずつ実施。1マスが1課題の採点結果です。</figcaption>
+  {results.map(({model, passed, checks, trials}) => (
+    <div class="trial-row">
+      <strong>{model}</strong>
+      <span>{passed} / {checks} 正解</span>
+      <div class="trial-groups">
+        {trials.map(run => (
+          <div class="trial-run">
+            <small>{run.trial}回目</small>
+            {run.checks.map(mark => (
+              <span class:list={['trial-mark', {miss: !mark.pass}]} role="img" aria-label={mark.id + (mark.pass ? ' 正解' : ' 不正解')}>{mark.pass ? '✓' : '×'}</span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</figure>
+<style>
+  .trial-results { margin: 12px 0; max-width: 44rem; }
+  figcaption { margin-bottom: 10px; color: var(--fg-mid); font-size: .875rem; }
+  .trial-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px; font-size: .9rem; padding-block: 10px; border-block-start: 1px solid var(--line-strong); }
+  .trial-row > span { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .trial-groups { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(8px, 2vw, 22px); }
+  .trial-run { display: grid; grid-template-columns: repeat(6,1fr); gap: 2px; }
+  small { grid-column: 1 / -1; text-align: center; color: var(--fg-mid); }
+  .trial-mark { color: var(--teal-deep); display: grid; place-items: center; font-weight: 800; font-size: .8rem; background: color-mix(in srgb, currentColor 15%, transparent); border-radius: 3px; }
+  .trial-mark.miss { color: var(--fg); border: 1px solid currentColor; background: none; }
+</style>

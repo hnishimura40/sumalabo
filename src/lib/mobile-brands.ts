@@ -1,23 +1,6 @@
 import "../styles/mobile-brands.css";
 
-// Editorial text treatments only. Keep original labels, capitalization and link targets.
-const brands: Record<string,string> = {
-  "楽天モバイル":"rakuten", "Rakuten Mobile":"rakuten", "ahamo":"ahamo",
-  "ドコモ":"docomo", "docomo":"docomo", "NTTドコモ":"docomo",
-  "au":"au", "KDDI":"kddi", "povo":"povo", "povo2.0":"povo",
-  "UQ mobile":"uq", "UQモバイル":"uq", "ソフトバンク":"softbank", "SoftBank":"softbank",
-  "Y!mobile":"ymobile", "ワイモバイル":"ymobile", "LINEMO":"linemo", "mineo":"mineo",
-  "IIJmio":"iij", "日本通信SIM":"nihon", "日本通信":"nihon", "HISモバイル":"his",
-  "Apple":"apple", "アップル":"apple", "iPhone":"apple", "Google":"google", "Pixel":"google",
-  "Samsung":"samsung", "サムスン":"samsung", "Galaxy":"samsung", "OPPO":"oppo",
-  "Xiaomi":"xiaomi", "シャオミ":"xiaomi", "REDMI":"xiaomi", "POCO":"xiaomi",
-  "motorola":"moto", "Motorola":"moto", "モトローラ":"moto", "moto":"moto",
-  "Nothing":"nothing", "nubia":"nubia", "ZTE":"zte", "AQUOS":"sharp", "SHARP":"sharp",
-  "シャープ":"sharp", "arrows":"arrows", "FCNT":"arrows", "Xperia":"sony", "Sony":"sony",
-  "ソニー":"sony", "SONY":"sony", "ASUS":"asus", "京セラ":"kyocera",
-};
-const escaped = Object.keys(brands).sort((a,b)=>b.length-a.length).map(s=>s.replaceAll(".", "\\."));
-const word = new RegExp("(?<![a-zA-Z0-9])(?:"+escaped.join("|")+")(?![a-zA-Z0-9])","gu");
+import { brands, word, isAiBrand } from "./brand-names";
 
 // Price rows are replaced on filtering. Only inspect structured names, never body
 // copy, native controls, affiliate creatives, or the coordinates on the plot.
@@ -25,7 +8,7 @@ const names = [
   ".lab-carrier",".mnp-carrier",".lab-model",".mnp-model",".mnp-reference-model",
   ".mnp-finder [data-model] > strong",".mnp-finder [data-model] > strong + span",
   ".scatter-selection strong",".plan-row > span:first-child",".sim-name > span:first-child",
-  ".campaign-company",".watch-result-source strong",".watch-pending strong",".watch-history li > a",
+  ".campaign-company",".campaign-offer-title",".campaign-short-name",".watch-result-source strong",".watch-pending strong",".watch-history li > a",
   ".watch-carrier-heading h3",".watch-table tbody th > a",".watch-assessment :is(dt,th)",
   "#reader-title","#gr-title",".gr-results button:not(.lab-offer) > span:first-child",
   ".watch-device-photo figcaption strong",
@@ -62,6 +45,7 @@ function applyLabel(el: Element) {
       const name=document.createElement("span");
       name.className="sl-brand";
       name.dataset.brand=brands[match[0]];
+      if (isAiBrand(name.dataset.brand)) name.dataset.aiBrand=name.dataset.brand;
       if (el.id==="gr-title" && part.data[match.index+match[0].length]==="　") {
         name.classList.add("sl-brand-carrier");
       }

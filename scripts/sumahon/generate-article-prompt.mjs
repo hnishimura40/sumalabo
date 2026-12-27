@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { generateMaterialsFlowMarkdown, generateRefinementFlowMarkdown, generateThumbnailRetryFlowMarkdown } from "./generate-handoff.mjs";
+import { articleVisualGuidance } from "./article-visual-guidance.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -80,8 +81,8 @@ function renderTypeContract(articleBrief) {
 **[Zone 3: 深掘りゾーン] — 記事末尾**
 7. **必須**: \`## 参考情報\` セクション (公式・元報道リンク最低 2 件)
 
-長い段落 (400 字超) が続いたら \`<div class="info-box">\` や \`<div class="check-box">\` に分割してください。
-**「長文を短くする」のではなく、「判断・比較・注意点を、表・カード・図解・フローで先に見せる」方針です。**
+${articleVisualGuidance("queue")}
+必須の表や判断欄を活かし、図に向かない補足が長い場合は \`<div class="info-box">\` や \`<div class="check-box">\` に分けてください。
 `;
 
   if (variant === "news") {
@@ -170,13 +171,11 @@ ${blocks}
 この記事は本文に図解スライド (fig01〜figNN.png) を挿入する前提です。本文だけで
 全てを説明しようとせず、**スライドが視覚的に補完する** 設計にしてください。
 
-- 各 H2 直下は **2〜3 段落の short intro** で論点を切り出し、図に渡す
+- 各 H2 直下では論点を短く示し、図に渡す
 - 同じ内容を本文の長文段落とスライドで二重に説明しない (重複削減)
 - スライド枚数は記事内容に応じて変動 (典型 2〜8 枚、短い速報なら 0〜2 枚もあり)
 - スライドで先に整理した論点は、本文では「読み取りポイント」「補足」程度に短縮する
-- スライドの配置・内容は別途 \`slidePlan\` から自動生成されるので、本文プロンプト側で
-  「ここに fig が入る前提」と言及するだけで十分。プロンプト内で fig の画像生成
-  まで指示する必要はない。
+- スライドの配置・内容は別途 \`slidePlan\` から自動生成される。本文には図の挿入指示や仮の図番号を書かない。
 
 具体的な書き方:
 1. 本文冒頭の30秒欄は docs/general_reader_explainer_policy.md の data-summary-point 4項目を使う。公開文は題材固有の答えから自然に書く

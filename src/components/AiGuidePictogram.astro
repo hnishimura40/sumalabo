@@ -1,0 +1,10 @@
+---
+// Diagrams supply their own text labels. These line drawings stay decorative.
+import {drawings, type Pictogram} from '../lib/ai-pictograms';
+interface Props { name: Pictogram }
+const { name } = Astro.props;
+---
+<svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d={drawings[name]} />
+</svg>

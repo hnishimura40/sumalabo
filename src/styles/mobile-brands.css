@@ -1,5 +1,6 @@
+@import "./ai-brand-colors.css";
 /* Text, not logo artwork. Keep narrow numeric columns and link hit areas unchanged. */
-html body main article[data-mobile-brands] .sl-brand {
+html body main article[data-mobile-brands] .sl-brand, .brand-area .sl-brand {
   --light:#284772; --night:#a8cfff; --marker:#779fff;
   --ink:var(--light);
   color:var(--ink);
@@ -13,6 +14,8 @@ html body main article[data-mobile-brands] .sl-brand {
   &:is([data-brand=docomo],[data-brand=ymobile],[data-brand=nubia],[data-brand=kyocera]) {
     --light:#b51c37; --night:#ff96a4; --marker:#fa5869;
   }
+  &[data-brand=apple] {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; font-weight:700; letter-spacing:-.033em; white-space:nowrap}
+  &[data-brand=paypay] {--light:#af1335;--night:#ff9cae;--marker:#ff4c66;letter-spacing:-.04em}
   &[data-brand=rakuten] {--light:#ac0059; --night:#ff9ace; --marker:#ff4d9f}
   &[data-brand=ahamo] {--light:#273b73; --night:#b7d5ff; --marker:#04d9b0; letter-spacing:-.045em}
   &[data-brand=uq] {--light:#095a81; --night:#85e7ff; --marker:#ef5abc}
@@ -40,7 +43,7 @@ html body main article[data-mobile-brands] .sl-brand {
     font-weight:900;
   }
 }
-html.dark body main article[data-mobile-brands] .sl-brand {--ink:var(--night)}
+html.dark body main article[data-mobile-brands] .sl-brand, html.dark .brand-area .sl-brand {--ink:var(--night)}
 html body main article[data-mobile-brands] {
   & :is(.lab-carrier,.mnp-carrier,.sim-name,.plan-row,.watch-result-source,.watch-carrier-heading,
     .watch-pending,.campaign-company,.watch-history,#reader-title,#gr-title,.watch-table tbody th,
@@ -69,3 +72,10 @@ html body main article[data-mobile-brands]:not(.article-shell--comparison) .arti
     color:var(--ink); display:inline-block; white-space:nowrap; overflow-wrap:normal; word-break:normal;
   }
 }
+
+.brand-area .sl-brand {white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.brand-area [data-ai-brand],html body main article[data-mobile-brands] .sl-brand[data-ai-brand]{color:var(--ai-brand-ink, var(--ink));font-weight:750}
+.brand-area [data-ai-brand=claude]{font-family:Georgia,serif}
+.brand-area [data-ai-brand=gemini],.brand-area [data-ai-brand=copilot]{font-family:"Trebuchet MS",Arial,sans-serif}
+.brand-area [data-ai-brand=grok]{font-weight:900;letter-spacing:-.05em}
+.brand-area a:is(:hover,:focus-visible) .sl-brand {color:inherit;box-shadow:none}

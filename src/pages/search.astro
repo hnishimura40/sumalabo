@@ -35,7 +35,7 @@ import { siteConfig } from "../config/site";
 
     {
       siteConfig.siteSearch && (
-        <div class="search-results" aria-live="polite">
+        <div class="search-results brand-area" aria-live="polite">
           <p class="search-status" data-search-status>
             キーワードを入れて検索してください。記事のタイトルと本文から探します。
           </p>
@@ -50,6 +50,39 @@ import { siteConfig } from "../config/site";
       )
     }
   </section>
+  <script>
+    import {brands,word,isAiBrand} from "../lib/brand-names";
+    import "../styles/mobile-brands.css";
+    const results=document.querySelector(".search-results");
+    if(results){
+      const styleTitle=(title:Element)=>{
+        if(title.querySelector(".sl-brand"))return;
+        const walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
+        const nodes:Text[]=[];
+        while(walker.nextNode()) nodes.push(walker.currentNode as Text);
+        let count=0;
+        for(const node of nodes){
+          let offset=0;
+          const output=document.createDocumentFragment();
+          for(const match of node.data.matchAll(word)){
+            if(count++>=2)break;
+            output.append(node.data.slice(offset,match.index));
+            const mark=document.createElement("span");
+            mark.className="sl-brand";
+            mark.dataset.brand=brands[match[0]];
+            if(isAiBrand(mark.dataset.brand))mark.dataset.aiBrand=mark.dataset.brand;
+            mark.textContent=match[0];
+            output.append(mark);offset=match.index!+match[0].length;
+          }
+          if(offset){output.append(node.data.slice(offset));node.replaceWith(output)}
+        }
+      };
+      results.querySelectorAll(".search-item-title").forEach(styleTitle);
+      new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(el=>{
+        if(el instanceof Element)el.querySelectorAll(".search-item-title").forEach(styleTitle);
+      }))).observe(results,{childList:true,subtree:true});
+    }
+  </script>
 </BaseLayout>
 
 {

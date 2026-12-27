@@ -38,17 +38,19 @@ const time = (value: string) => new Intl.DateTimeFormat("ja-JP", {
 const carriers = Object.entries(mobileCarrierLinks);
 const numericSpec = (value: string) => Number(value.match(/\d+(?:\.\d+)?/)?.[0]) || null;
 const referenceDetails = {
-  "rakuten-nubia-s2r-64": { label: "端末予算を抑える", use: "連絡や地図に使う入門機。64GBなのでアプリや写真が多い人は容量を確認。" },
-  "iijmio-redmi-15-5g-128": { label: "電池容量を重視", use: "7,000mAh。約217gの重さと、実際の電池持ちが使い方で変わる点も確認。" },
-  "iijmio-motorola-edge-60-128": { label: "離れた被写体を撮る", use: "光学3倍の望遠と約179g。旅行や行事で離れた被写体を撮りたい人向け。" },
-  "iijmio-aquos-sense11-256": { label: "軽さと更新サポート", use: "約157gの国内SIMフリー版。セキュリティ更新は発売から6年とメーカーが案内。" },
-  "iijmio-xiaomi-17t-pro-256": { label: "処理性能と望遠を重視", use: "Dimensity 9500と光学5倍の望遠を搭載。ゲームの動作はタイトルと設定で確認。" },
-  "ymobile-aquos-wish6-128": { label: "日常使いの入門機", use: "連絡・地図・動画視聴が中心。大きめの6.6インチ画面と、5,000mAhの電池。" },
-  "iijmio-nothing-phone-4b-128": { label: "大画面で動画・SNS", use: "有機ELの大画面で動画やSNSを見たい人。6.77インチと128GB。" },
-  "iijmio-oppo-reno16-256": { label: "望遠カメラを使いたい", use: "持ちやすさと写真の両方を重視。6.3インチ、256GB、望遠カメラ付き。" },
-  "ahamo-iphone-18-pro-256": { label: "iPhoneの上位モデル", use: "動画編集や負荷の大きいゲームも使う人。A20 Proと256GB。" },
+  "rakuten-nubia-s2r-64": { label: "連絡・地図", use: "写真やアプリが多いなら容量に注意" },
+  "iijmio-redmi-15-5g-128": { label: "大容量電池", use: "7,000mAh・約217g。電池持ちは使い方次第" },
+  "iijmio-motorola-edge-60-128": { label: "旅行・行事", use: "光学3倍望遠・約179g" },
+  "iijmio-aquos-sense11-256": { label: "軽さ・長期利用", use: "国内SIMフリー版は約157g。セキュリティ更新は発売から6年" },
+  "iijmio-xiaomi-17t-pro-256": { label: "処理性能・望遠", use: "Dimensity 9500・光学5倍望遠" },
+  "ymobile-aquos-wish6-128": { label: "日常使い", use: "6.6インチ・5,000mAh" },
+  "iijmio-nothing-phone-4b-128": { label: "動画・SNS", use: "6.77インチ有機EL" },
+  "iijmio-oppo-reno16-256": { label: "持ちやすさ・望遠", use: "6.3インチ・望遠カメラ" },
+  "ahamo-iphone-18-pro-256": { label: "動画編集・ゲーム", use: "A20 Pro搭載" },
 };
 const references = activeRows.filter(row => row.status === "verified" && !row.stale && row.id in referenceDetails);
+const referenceMax = Math.max(1, ...references.map(row => row.mnpYen));
+const sharedCheck = references.every(row => row.checkedAt === references[0].checkedAt) ? references[0]?.checkedAt : undefined;
 const scatterPoint = (row: typeof activeRows[number]) => ({
   id: row.id, name: row.model, carrier: mobileCarrierLinks[row.carrier as MobileCarrierKey].label,
   yen: row.mnpYen, reference: row.id in referenceDetails, cpu: row.benchmark?.score?.multi ?? null,
@@ -228,7 +230,9 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
   <MnpPriceScatter>
     {references.length > 1 && <div class="mnp-reference" data-mnp-references>
       <h3>価格帯ごとに何が違う？</h3>
-      <p>乗り換え一括の掲載価格です。最新の受付条件は公式価格で確認できます。</p>
+      <p>代表機種の乗り換え一括価格。最新条件は各社の公式価格へ。<br/>
+        点数はGeekbench 7のCPUマルチ。{sharedCheck && <> 価格確認 <time datetime={sharedCheck}>{time(sharedCheck)}（日本時間）</time></>}
+      </p>
       <ul>
         {references.map(row => {
           const detail = referenceDetails[row.id as keyof typeof referenceDetails];
@@ -242,17 +246,23 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
                 <br/>{row.photo.credit}（{row.photo.edits ?? "WebP化"}）
               </figcaption>
             </figure>}
-            <div class="mnp-reference-content">
-              <span class="mnp-reference-label">{detail.label}</span>
+            <div class="mnp-reference-models">
               <strong class="mnp-reference-model">{row.model}</strong>
+              <small>{row.storage}・{mobileCarrierLinks[row.carrier as MobileCarrierKey].label}</small>
+            </div>
+            <div class="mnp-reference-value">
               <span class="mnp-reference-price">{yen(row.mnpYen)}</span>
-              {score ? <span>CPUマルチ <a href={score.url}>{score.multi.toLocaleString("ja-JP")}点</a></span> : <span>CPUの公開測定値は未確認</span>}
+              <div class="mnp-reference-track" aria-hidden="true"><span style={{width: row.mnpYen / referenceMax * 100 + "%"}} /></div>
+            </div>
+            <div class="mnp-reference-content">
+              <b class="mnp-reference-label">{detail.label}</b>
               <span>{detail.use}</span>
-              <small>価格確認 <time datetime={row.checkedAt}>{time(row.checkedAt)}</time></small>
-              <div class="mnp-reference-links">
-                <a href={row.officialUrl}>公式価格</a>
-                {!("photo" in row && row.photo) && <a href={row.specUrl}>公式の外観写真・仕様</a>}
-              </div>
+            </div>
+            <div class="mnp-reference-links">
+              {score ? <a href={score.url}>CPU {score.multi.toLocaleString("ja-JP")}点</a> : <span>CPU点数未確認</span>}
+              <a href={row.officialUrl}>公式価格</a>
+              {!("photo" in row && row.photo) && <a href={row.specUrl}>公式仕様・写真</a>}
+              {!sharedCheck && <small>価格確認 <time datetime={row.checkedAt}>{time(row.checkedAt)}</time></small>}
             </div>
           </li>;
         })}
@@ -317,7 +327,7 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
         const deadline = Date.parse(row.dataset.mnpEnds ?? "");
         if (!ended && deadline > now) nextExpiry = Math.min(nextExpiry, deadline);
         const reference = references.get(row.dataset.mnpId);
-        if (reference) reference.hidden = ended;
+        if (reference) reference.hidden = ended || stale;
         row.querySelector<HTMLElement>("[data-mnp-checking]")!.hidden = ended || allChecking || row.dataset.state !== "checking";
         row.querySelector<HTMLElement>("[data-mnp-stale]")!.hidden = allStale || !stale;
         const inBudget = !max.value || (max.value === "over" ? price > 100000 : price <= Number(max.value));
@@ -363,17 +373,34 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
   .mnp-reference { margin-block: 1rem 1.5rem; }
   .mnp-reference h3 { margin-bottom: .35rem; }
   .mnp-reference > p { font-size: .88rem; }
-  .mnp-reference ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.3rem; list-style: none; padding: 0; margin: .7rem 0 0; border-bottom: 1px solid var(--guide-rule); }
-  .mnp-reference li { display: grid; align-items: start; gap: 1rem; border-top: 1px solid var(--guide-rule); padding: 1rem .55rem; margin: 0; font-size: .9rem; }
-  .mnp-reference li.mnp-reference-with-photo { grid-template-columns: clamp(4rem, 9vw, 7rem) minmax(0, 1fr); }
-  .mnp-reference-content { display: grid; justify-items: start; align-content: start; gap: .3rem; min-width: 0; }
-  .mnp-reference-links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
-  .mnp-reference-model { font: 800 clamp(1.15rem, 1.85vw, 1.55rem)/1.3 var(--guide-display); }
-  .mnp-reference-photo { margin: 0; min-width: 0; }
-  .mnp-reference-photo img { display: block; width: 100%; height: auto; margin: 0; }
-  .mnp-reference-photo figcaption { font-size: .72rem; line-height: 1.45; }
-  .mnp-reference-label { font-size: .8rem; font-weight: 700; }
-  .mnp-reference-price { font-size: 1.2rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .mnp-reference ul { list-style: none; padding: 0; margin: .7rem 0 0; border-bottom: 1px solid var(--guide-rule); }
+  .mnp-reference li {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);
+    grid-template-areas: "name price use" "links links links";
+    align-items: center;
+    gap: .5rem 1.1rem;
+    border-top: 1px solid var(--guide-rule);
+    padding-block: .9rem;
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+  .mnp-reference li.mnp-reference-with-photo { grid-template-areas: "name price use" "links links links" "photo photo photo"; }
+  .mnp-reference-models { grid-area: name; }
+  .mnp-reference-model { display: block; font: 800 clamp(1.06rem, 1.65vw, 1.35rem)/1.35 var(--guide-display); }
+  .mnp-reference-models small { color: var(--ink-mid); font-size: .85rem; }
+  .mnp-reference-value { grid-area: price; }
+  .mnp-reference-price { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--mint); }
+  .mnp-reference-track { height: .75rem; margin-top: .26rem; background: var(--recess); }
+  .mnp-reference-track span { display: block; height: 100%; background: var(--mint); border-radius: 0 .25rem .25rem 0; }
+  .mnp-reference-content { grid-area: use; }
+  .mnp-reference-label { display: block; color: var(--violet); }
+  .mnp-reference-links { grid-area: links; display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; font-size: .85rem; }
+  .mnp-reference-photo { grid-area: photo; margin: 0; display: flex; align-items: center; gap: .7rem; }
+  .mnp-reference-photo img { display: block; width: 3.6rem; height: 4.4rem; object-fit: contain; margin: 0; }
+  .mnp-reference-photo figcaption { font-size: .8rem; line-height: 1.45; }
+  .mnp-prices :global(.lab-checkpoint progress) { flex: 1 1 0; min-width: 0; max-width: 18rem; height: .6rem; accent-color: var(--mint); }
   .mnp-prices { margin-block: .25rem 2rem; color: var(--fg); }
   .mnp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; border-block: 1px solid var(--guide-rule); margin: .8rem 0 .55rem; padding: .55rem 0; }
   .mnp-toolbar :is(.mnp-checked-at, [data-mnp-count]) { margin: 0; color: var(--fg); }
@@ -393,7 +420,17 @@ const scatterPoint = (row: typeof activeRows[number]) => ({
   .mnp-toolbar [data-mnp-count] { align-self: center; margin-inline-start: auto; font: 800 1.22rem/1.3 var(--guide-display); }
   .mnp-sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
   .mnp-prices [hidden] { display: none !important; }
-  @media (max-width: 600px) { .mnp-reference ul { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 720px) {
+    .mnp-reference li, .mnp-reference li.mnp-reference-with-photo {
+      grid-template-columns: minmax(0,1fr);
+      grid-template-areas: "name" "price" "use" "links" "photo";
+      row-gap: .4rem;
+    }
+    .mnp-reference-label { display: inline; margin-right: .55rem; }
+    .mnp-reference-value { display: flex; align-items: center; gap: .6rem; }
+    .mnp-reference-price { min-width: 6rem; }
+    .mnp-reference-track { flex: 1; margin: 0; }
+  }
 
   /* 絞り込みと並べ替えのボタン */
   .mnp-views { display: flex; flex-wrap: wrap; gap: .5rem; flex-basis: 100%; }

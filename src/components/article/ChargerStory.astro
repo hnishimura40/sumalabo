@@ -1,0 +1,79 @@
+---
+import "../../styles/charger-story.css";
+import "../../styles/charger-comparison.css";
+const base="/images/articles/usb-c-charger-comparison/";
+const uses=[
+ ["pair","PCとスマホ","45W ＋ 20W","EC-AC10367BK","USB-Cを2口。PCが45Wで使えるか確認。","K0001690130"],
+ ["travel","出張に1台","最大 67W","EC-AC10367BK","USB-Cを1口。PCの指定出力とケーブルを確認。","K0001690130"],
+ ["desk","デスクで3台","45W ＋ 7.5W ＋ 7.5W","EC-AC4465BK","PCと小物2台に。残りの2口は各7.5W。","K0001551606"]
+];
+---
+<div id="charge-story" hidden data-pagefind-ignore="all">
+ <div id="cg-backgrounds" hidden><img src={base+"solo.webp"} alt=""/><img src={base+"pair.webp"} alt=""/></div>
+ <nav class="cg-nav" aria-label="充電器の比較を読む"><a href="#cg-best">おすすめ</a><a href="#cg-scenes">使い方</a><a href="#cg-plot">価格・出力</a><a href="#cg-all">全10機種</a><a href="#cg-check">選び方</a></nav>
+ <section id="cg-best">
+  <header class="cg-title"><div><small>01　/　PICKS</small><h2>今月のおすすめは、この2台</h2></div><p>12月26日時点の参考価格</p></header>
+  <div class="cg-pairs"></div>
+  <div class="cg-delta"></div>
+  <p class="cg-foot">写真は楽天市場、利用シーンはイメージです。価格.comの参考価格は販売店の価格・送料・ポイントと異なる場合があります。</p>
+ </section>
+ <section id="cg-scenes">
+  <header class="cg-title"><div><small>02　/　SCENES</small><h2>どこで、何を充電する？</h2></div></header>
+  <div class="cg-scenes">
+   {uses.map(([art,label,watts,code,note,id])=><a href={"#product-"+id}>
+    <img src={base+art+".webp"} width="762" height="506" loading="lazy" alt=""/>
+    <div><h3>{label}</h3><b>{watts}</b><p>{note}</p><strong>{code}　↑</strong></div>
+   </a>)}
+  </div>
+ </section>
+ <section id="cg-plot">
+  <header class="cg-title"><div><small>03　/　CHART</small><h2>給電できる8台を比較</h2></div>
+   <div class="cg-switch" role="group" aria-label="グラフを切り替える"><button data-axis="price" aria-pressed="true">価格</button><button data-axis="watts" aria-pressed="false">出力</button><button data-axis="grams" aria-pressed="false">重さ</button></div>
+  </header>
+  <div class="cg-plot">
+   <div class="cg-key"><i class="cg-mark m2"></i><div><strong id="cg-axis">参考価格の安い順</strong><span>オレンジは今月の2台。出力は1口の最大値。</span></div></div>
+   <div class="cg-bars" aria-live="polite"></div>
+  </div>
+  <div class="cg-aside"><i class="cg-mark m3"></i><div><h3>充電池専用の2台は別枠</h3><p><a href="#product-K0001801807">BQ-CCE5</a> と <a href="#product-K0001074944">BQ-CC85</a> は単3・単4形の対応充電池用。スマホやPCには給電できません。</p></div></div>
+ </section>
+ <section id="cg-all">
+  <header class="cg-title"><div><small>04　/　LINEUP</small><h2>気になる機種を並べる</h2></div>
+  <div class="cg-switch" role="group" aria-label="候補を絞り込む"><button data-only="all" aria-pressed="true">全10台</button><button data-only="usb" aria-pressed="false">USB-C</button><button data-only="cell" aria-pressed="false">充電池用</button></div></header>
+  <div class="cg-controls"><span role="status" id="cg-count">最大3台まで比較できます</span><a href="#cg-versus" hidden>比較を見る ↓</a><button id="cg-reset">選択を解除</button></div>
+  <div class="cg-catalog"></div>
+  <section id="cg-versus" hidden>
+   <h3>選んだ機種の違い</h3>
+   <div class="cg-switch" role="group" aria-label="比較項目"><button data-topic="spec" aria-pressed="true">出力と端子</button><button data-topic="use" aria-pressed="false">充電規格</button><button data-topic="origin" aria-pressed="false">保証・地域</button></div>
+   <div class="cg-result"></div>
+  </section>
+ </section>
+ <section id="cg-check">
+  <header class="cg-title"><div><small>05　/　CHECK</small><h2>買う前に見るところ</h2></div></header>
+  <div class="cg-advice">
+  {[
+   ["m1","1口の最大出力","W（ワット）は電力の単位。PCの指定出力と、使う端子の最大出力を照合します。"],
+   ["m0","ポートとケーブル","USB-Cは端子の形。USB PDは機器に応じて電力を調整する規格で、PPSはより細かく調整します。"],
+   ["m4","国内用と海外用","メーカーの拠点と製造国は別です。入力電圧、プラグ、使用地域と保証を確認します。"],
+   ["m5","PSE表示と保証","PSEは電気用品安全法に基づく表示です。安全を無条件に保証するものではありません。"]
+  ].map(([icon,label,copy])=><details><summary><i class={"cg-mark "+icon}></i>{label}</summary><p>{copy}</p></details>)}
+  </div>
+  <div class="cg-qa">
+  {[
+  ["100Wなら2台とも100W？","同時使用時はポートの組み合わせで配分が決まります。必要なW数が足りるか、接続する台数ごとに確認しましょう。"],
+  ["買い替えは必要？","手持ちの充電器で使いたい台数と必要な出力が足りるなら、そのままで大丈夫です。"],
+  ["10候補から2機種を選んだ理由","PCとスマホを同時に充電できる機種から選びました。"]
+  ].map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+  </div>
+ </section>
+ <footer id="cg-data">
+  <header class="cg-title"><div><small>06　/　SOURCES</small><h2>選定基準と出典</h2></div><p>2026年12月26日確認</p></header>
+  <div class="cg-guide"><div><b>10</b><span>ランキング候補</span></div><div><b>8</b><span>給電用</span></div><div><b>2</b><span>今月のおすすめ</span></div></div>
+  <p class="cg-foot">価格.comの12月19日〜25日集計分。メーカー資料を基に比較し、実機測定はしていません。広告提携の有無は選定に影響しません。</p>
+  <div class="cg-sources"></div>
+  <a href="#cg-best" class="cg-top">おすすめ2台に戻る ↑</a>
+ </footer>
+</div>
+<script>
+ import {mountChargerStory} from "./chargerComparison.js";
+ mountChargerStory();
+</script>

@@ -104,7 +104,7 @@ import GuideIcon from "./GuideIcon.astro";
       const summary = document.createElement("summary");
       details.className = "reader-faq";
       const check = header.closest(".campaign-reader-checks section:first-child");
-      details.open = !!(check && check.querySelectorAll("details").length < 2) || !matchMedia("(max-width: 767px)").matches || location.hash === "#" + encodeURIComponent(header.id);
+      details.open = !!(check && check.querySelectorAll("details").length < 2) || location.hash === "#" + encodeURIComponent(header.id);
       details.id = header.id;
       summary.append(...header.childNodes);
       header.replaceWith(details);
@@ -124,6 +124,46 @@ import GuideIcon from "./GuideIcon.astro";
 </script>
 
 <style is:global>
+  main .article-shell.mobile-guide.compact-plans .sim-guide {
+    --daily-bar: repeating-linear-gradient(125deg, var(--violet) 0 3px, var(--violet-bg) 3px 5px);
+    & .sim-legend {
+      display:flex; align-items:center; flex-wrap:wrap; gap:.28em 1em;
+      margin:.6rem 0 .3rem; color:var(--fg-mid); font-size:clamp(.75rem,3.45vw,.9rem);
+      font-weight:650; line-height:1.5;
+    }
+    & .sim-legend span { display:flex; align-items:center; gap:.35em; }
+    & .sim-legend.is-table span { display:none }
+    & .sim-legend span:nth-child(-n+2)::before {
+      content:""; display:inline-block; width:1.08em; height:.62em; border-radius:.13em; background:var(--mint);
+    }
+    & .sim-legend span[data-sim-period-key]::before { background:var(--daily-bar); }
+    & .plan-table-switch {
+      border:0; cursor:pointer; background:transparent;
+      margin-left:auto; color:var(--mint); font-weight:750; text-decoration:underline;
+      text-underline-offset:.28em; min-height:44px; padding:.3rem;
+    }
+    & .plan-overview:not(.upfront) .plan-row {
+      --price-bar: linear-gradient(var(--mint),var(--mint));
+      grid-template-columns: 10.25rem minmax(0,1fr) 11rem .5rem;
+      row-gap:.35rem;
+    }
+    & .plan-overview:not(.upfront) .plan-row.plan-fixed-days { --price-bar:var(--daily-bar) }
+    & .plan-overview:not(.upfront) .plan-row::before {
+      content:""; grid-area:1/2; height:1.1rem; width:100%; border-radius:.21rem;
+      background:
+        linear-gradient(to left, var(--card) 1.5px, transparent 1.5px) 0 0 / var(--yen-step) 100%,
+        var(--price-bar) 0 0 / var(--price-width) 100% no-repeat,
+        var(--recess);
+    }
+    & .plan-overview:not(.upfront) .plan-row > span:last-child { white-space:nowrap; }
+    @media(max-width:720px) {
+      & .plan-overview:not(.upfront) .plan-row {
+        grid-template-columns:minmax(0,1fr) auto .5rem; column-gap:.5rem;
+      }
+      & .plan-overview:not(.upfront) .plan-row::before { grid-area:2/1/3/3; height:.52rem; }
+      & .plan-overview:not(.upfront) .plan-row::after { grid-area:1/3/3/4; }
+    }
+  }
   .article-shell .article-header--campaigns { position: relative; padding-right: 230px; min-height: 220px; }
   .article-shell .article-header--campaigns h1 { font-size: clamp(27px, 4vw, 38px); line-height: 1.45; }
   .article-shell .article-header--campaigns .article-thumbnail { position: absolute; top: 28px; right: 24px; width: 180px; height: auto; margin: 0; }

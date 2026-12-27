@@ -19,6 +19,17 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
   let upfront = false;
   const overview = document.createElement("div");
   overview.className = "plan-overview";
+  // A fixed zero-based scale keeps the same length for the same price after filtering.
+  const tiers = Array.from(results.querySelectorAll<HTMLElement>("[data-sim-tier]"), node => Number(node.dataset.yen));
+  const ceiling = Math.max(1, Math.ceil(Math.max(...tiers) / 1000)) * 1000;
+  overview.style.setProperty("--yen-step", 100000 / ceiling + "%");
+  const legend = guide.querySelector<HTMLElement>("[data-sim-legend]")!;
+  const otherPeriod = legend.querySelector<HTMLElement>("[data-sim-period-key]")!;
+  let showTable = false;
+  const tableToggle = button("", () => { showTable = !showTable; refresh(); });
+  tableToggle.className = "plan-table-switch";
+  tableToggle.setAttribute("aria-controls", results.id);
+  legend.append(tableToggle);
   const more = button("", () => { expanded = !expanded; refresh(); });
   more.className = "plan-more";
   const action = button("", () => compare(false));
@@ -53,7 +64,15 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
   }));
   function refresh() {
     const list = available();
-    const compact = mobile.matches || upfront;
+    const compact = mobile.matches || upfront || !showTable;
+    tableToggle.hidden = mobile.matches;
+    tableToggle.textContent = showTable ? "グラフに戻る" : "内訳・出典を一覧で見る";
+    tableToggle.setAttribute("aria-expanded", String(!compact));
+    legend.hidden = upfront || !list.length;
+    legend.classList.toggle("is-table", !compact);
+    const exceptions = list.filter(card => card.dataset.period !== "月");
+    otherPeriod.hidden = !exceptions.length;
+    otherPeriod.textContent = exceptions.map(card => name(card) + "は" + card.dataset.period + "分").join("、");
     results.hidden = compact;
     overview.hidden = !compact;
     overview.classList.toggle("upfront", upfront);
@@ -91,7 +110,11 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
           }
           value.append(note);
         }
-      } else value.append(price(card));
+      } else {
+        value.append(price(card));
+        row.style.setProperty("--price-width", 100 * amount(card) / ceiling + "%");
+        row.classList.toggle("plan-fixed-days", card.dataset.period !== "月");
+      }
       row.replaceChildren(label, value);
       row.hidden = mobile.matches && !expanded && i >= 4;
       overview.append(row);
@@ -176,7 +199,7 @@ export function setupPlans(reader: Reader, guide: HTMLElement) {
       guide.querySelector<HTMLInputElement>("[data-sim-shop]")!.checked = false;
       usage.dispatchEvent(new Event("change"));
     }
-    if (mobile.matches || upfront) {
+    if (results.hidden) {
       expanded = true;
       refresh();
       rows.get(card)!.scrollIntoView({ block:"center", behavior:"instant" });

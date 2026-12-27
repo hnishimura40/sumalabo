@@ -1,3 +1,5 @@
+import type { IllustratedSteps } from '../../lib/ai-pictograms';
+
 export type Source = readonly [label: string, url: string];
 
 export interface ServiceGuide {
@@ -11,11 +13,12 @@ export interface ServiceGuide {
     name: string;
     access: string;
     description: string;
-    example: string;
+    example: IllustratedSteps;
     sources: Source[];
   }[];
   plans: { name: string; price: string; use: string }[];
   pricingNote: string;
+  pricingExtra?: { label: string; body: string };
   pricingSources: Source[];
   trial: { intro: string; prompt: string; checks: string[] };
   evidence?: { label: string; description: string; links?: Source[] };

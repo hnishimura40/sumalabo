@@ -1,4 +1,6 @@
 ---
+import AiGuidePictogram from './AiGuidePictogram.astro';
+
 interface Props {
   entryCount: number;
 }
@@ -6,22 +8,26 @@ interface Props {
 const { entryCount } = Astro.props;
 const points = [
   {
-    title: '掲載順は用途を基準に',
-    text: `用途が近い候補をまとめています。複数の分類に載るAIも、掲載総数（${entryCount}件）では1件です。`,
+    icon: 'folder',
+    title: '用途別に分類',
+    text: `掲載${entryCount}件は分類間の重複を除いた数です。`,
   },
   {
-    title: '料金・提供条件は確認日を見る',
-    text: '料金や日本で使える条件は変わります。各ページの確認日と、提供元の一次資料を参照してください。',
+    icon: 'calendar',
+    title: '確認日と公式情報',
+    text: '料金や日本での提供条件は変わります。',
   },
   {
-    title: '開発拠点とデータの扱い',
-    text: '国は開発組織の拠点を示します。データの保存先や安全性は、サービスごとの資料で確認してください。',
+    icon: 'map',
+    title: '国は開発拠点',
+    text: 'データの保存先や安全性は各社の資料で確認。',
   },
   {
-    title: '実測は試した範囲で読む',
-    text: '独自実測は一部のモデル・課題が対象です。試行条件を確認し、その範囲で結果を比べてください。',
+    icon: 'index',
+    title: '独自実測の範囲',
+    text: '試したモデルと課題の範囲で比較します。',
   },
-];
+] as const;
 
 const referenceSites = [
   {
@@ -52,12 +58,13 @@ const referenceSites = [
       <ul class="reading-points" role="list">
         {points.map(point => (
           <li class="reading-point">
+            <AiGuidePictogram name={point.icon} />
             <h3>{point.title}</h3>
             <p>{point.text}</p>
           </li>
         ))}
       </ul>
-      <p class="reading-choice">まず無料枠で試し、必要な機能や利用上限を確認してから有料を検討できます。</p>
+      <p class="reading-choice"><a href="#compare-free">無料枠を見る</a> → 機能と上限を確認 → <a href="#compare-paid">有料を比較</a></p>
     </div>
 
     <nav class="reading-sites" aria-labelledby="reading-sites-heading">
@@ -101,14 +108,17 @@ const referenceSites = [
   .reading-points, .reading-site-list { margin: 0; padding: 0; list-style: none; }
   .reading-point {
     display: grid;
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr);
-    gap: 5px 13px;
+    grid-template-columns: auto minmax(0, .8fr) minmax(0, 1.6fr);
+    align-items: center;
+    gap: 3px 12px;
     padding: 9px 0;
     border-top: 1px solid var(--line);
   }
+  .reading-point :global(svg) { width: 24px; height: 24px; color: var(--teal-deep); }
   .reading-point h3 { margin: 0; font-size: .9375rem; line-height: 1.5; }
   .reading-point p { margin: 0; color: var(--fg-mid); font-size: .875rem; line-height: 1.6; }
-  .reading-choice { margin: 5px 0 0; color: var(--fg-mid); font-size: .8125rem; }
+  .reading-choice { margin: 5px 0 0; color: var(--fg-mid); font-size: .875rem; text-wrap: balance; }
+  .reading-choice a { display: inline-block; text-underline-offset: 3px; }
   .reading-sites { min-width: 0; padding-inline-start: 15px; border-inline-start: 1px solid var(--line); }
   .reading-sites h3 { margin: 0; padding-bottom: 6px; font-size: 1rem; line-height: 1.4; }
   .reading-site-list li { border-top: 1px solid var(--line); }
@@ -142,8 +152,9 @@ const referenceSites = [
   .reading-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   @media (max-width: 800px) {
-    .reading-layout, .reading-point { grid-template-columns: minmax(0, 1fr); }
-    .reading-point { gap: 3px; }
+    .reading-layout { grid-template-columns: minmax(0, 1fr); }
+    .reading-point { grid-template-columns: auto minmax(0, 1fr); }
+    .reading-point :global(svg) { grid-row: span 2; }
     .reading-sites { padding-inline-start: 0; border-inline-start: 0; }
   }
 </style>

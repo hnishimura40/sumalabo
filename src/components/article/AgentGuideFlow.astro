@@ -1,0 +1,53 @@
+---
+import AiGuidePictogram from '../AiGuidePictogram.astro';
+import type { IllustratedSteps } from '../../lib/ai-pictograms';
+
+interface Props {
+  label: string;
+  steps: IllustratedSteps;
+}
+
+const { label, steps } = Astro.props;
+---
+<ol class="agent-workflow" aria-label={label}>
+  {steps.map(([icon, step]) => (
+    <li><AiGuidePictogram name={icon} /><span>{step}</span></li>
+  ))}
+</ol>
+<style>
+  .agent-workflow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 28px);
+    align-items: start;
+    margin: .65rem 0;
+    padding: .7rem .25rem;
+    background: var(--agent-wash);
+    border-radius: .5rem;
+    list-style: none;
+    clear: both;
+  }
+  .agent-workflow li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: .28rem;
+    margin: 0;
+    padding: 0;
+    font-size: clamp(.8125rem, 1.45vw, .9375rem);
+    font-weight: 750;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .agent-workflow :global(svg) { color: var(--teal-deep); }
+  .agent-workflow li + li::before {
+    position: absolute;
+    top: 16px;
+    left: clamp(-14px, -1vw, -6px);
+    transform: translate(-50%, -50%);
+    content: '→';
+    font-size: 1.25rem;
+    color: var(--teal-deep);
+  }
+</style>

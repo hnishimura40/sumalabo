@@ -157,6 +157,16 @@ const category = getCategoryByName(article.category);
     -webkit-line-clamp: 2;
   }
 
+  @media (max-width: 760px) {
+    /* Let mobile readers see the full title. Line clamping disables balancing in WebKit. */
+    h3 {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow-wrap: anywhere;
+      text-wrap-style: balance;
+    }
+  }
+
   p {
     margin: 0;
     color: var(--color-muted);

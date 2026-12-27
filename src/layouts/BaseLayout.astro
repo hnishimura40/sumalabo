@@ -6,6 +6,7 @@ import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import DrainageTracking from "../components/DrainageTracking.astro";
 import ForceRefresh from "../components/ForceRefresh.astro";
 import SiteSearch from "../components/SiteSearch.astro";
+import MobileNavigation from "../components/MobileNavigation.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { BUILD_ID } from "../lib/build-id";
 import { buildSiteGraph } from "../lib/structured-data";
@@ -148,6 +149,7 @@ const ogImage = selectedImage && hasSiteUrl ? new URL(selectedImage, siteConfig.
       <slot />
     </main>
     <SiteFooter currentPath={canonicalPathname} />
+    {!isReviewPage && <MobileNavigation currentPath={canonicalPathname} />}
     <script is:inline>
       (function () {
         var btn = document.getElementById("theme-toggle");

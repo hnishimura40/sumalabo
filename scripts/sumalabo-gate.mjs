@@ -40,6 +40,7 @@ import { findProductNameVariants, FORMAL_PRODUCT_NAMES_PATH, loadFormalProductNa
 import { scanRepositoryForSecrets } from "./automation/secret-scan.mjs";
 import { normalizeForbiddenWords, scanForbiddenWords } from "./sumahon/forbidden-words.mjs";
 import { checkSlidePlacement } from "./sumahon/slide-placement.mjs";
+import { visualReviewHints } from "./sumahon/article-visual-review.mjs";
 import { scanRenderedArticleHtml } from "./sumahon/rendered-markdown-scan.mjs";
 import {
   validatePlainLanguageArticle,
@@ -387,6 +388,9 @@ function checkMdxStage(slug, patterns, productNames) {
   checkFormalProductNames(raw, `content/articles/${slug}.mdx`, productNames);
   checkStrayStatusLabels(body, `content/articles/${slug}.mdx`);
   checkCharacterBubbleVariants(body, mdxPath);
+  for (const hint of visualReviewHints(body)) {
+    report("warning", "article-visual-review", mdxPath, hint);
+  }
   const plain = validatePlainLanguageArticle(body, { requireNewsStructure: true });
   for (const item of plain.issues) {
     report(item.severity === "major" ? "violation" : "warning", "plain-language", `content/articles/${slug}.mdx`, item.message);

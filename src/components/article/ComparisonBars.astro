@@ -1,0 +1,111 @@
+---
+/** A single zero-based scale. Use one common unit, period and set of conditions. */
+interface Props {
+  title: string;
+  unit: string;
+  basis: string;
+  source: string;
+  href?: string;
+  items: { label: string; value: number }[];
+}
+
+const { title, unit, basis, source, href, items } = Astro.props;
+const hasText = (s: unknown) => typeof s === 'string' && s.trim().length > 0;
+if (![title, unit, basis, source].every(hasText)) {
+  throw new Error('ComparisonBars: title・unit・basis（比較条件）・source（出典）を指定してください。');
+}
+if (href !== undefined && (!hasText(href) || !/^(?:https?:\/\/|\/(?![\/\\])|#)\S+$/i.test(href) || !URL.canParse(href, Astro.url))) {
+  throw new Error('ComparisonBars: href に出典のURL・サイト内パス・ページ内リンクを指定してください。');
+}
+if (!Array.isArray(items) || items.length < 2) {
+  throw new Error('ComparisonBars: 比較する項目を2件以上指定してください。');
+}
+const used = new Set<string>();
+let maximum = 0;
+for (const [i, item] of items.entries()) {
+  const key = `ComparisonBars: items[${i}]`;
+  if (!hasText(item?.label) || used.has(item.label.trim())) {
+    throw new Error(`${key} の label が空または重複しています。`);
+  }
+  used.add(item.label.trim());
+  if (!Number.isFinite(item.value) || item.value < 0 || item.value > Number.MAX_SAFE_INTEGER) {
+    throw new Error(`${key} の value は正確に表示できる0以上の有限の数値にしてください。`);
+  }
+  if (('unit' in item && item.unit !== unit) || ('basis' in item && item.basis !== basis)) {
+    throw new Error(`${key} の単位・比較条件が共通の設定と異なります。`);
+  }
+  maximum = Math.max(maximum, item.value);
+}
+const format = new Intl.NumberFormat('ja-JP', { maximumSignificantDigits: 17 });
+const amount = (value: number) => format.format(value === 0 ? 0 : value) + unit;
+---
+<figure class="comparison-bars">
+  <figcaption>
+    <strong>{title}</strong>
+    <span>{basis}</span>
+  </figcaption>
+  <dl>
+    {items.map(({ label, value }) => (
+      <div class="bar-row">
+        <dt>{label}</dt>
+        <dd>
+          <span class="track" aria-hidden="true">
+            <span class="bar" style={`width:${maximum ? value / maximum * 100 : 0}%`}></span>
+          </span>
+          <span class="amount">{amount(value)}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <div class="scale" aria-hidden="true">
+    <span>0</span>{maximum > 0 && <span>{amount(maximum)}</span>}
+  </div>
+  <div class="bar-source">出典　{href ? <a href={href}>{source}</a> : source}</div>
+</figure>
+<style>
+  .comparison-bars {
+    margin: 1.4rem 0;
+    padding: 0;
+    color: var(--fg);
+    text-align: start;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  .comparison-bars figcaption {
+    display: grid;
+    gap: .18rem;
+    padding: 0;
+    margin: 0;
+    text-align: start;
+    color: var(--fg-mid);
+    font-size: .875rem;
+  }
+  .comparison-bars figcaption strong { color: var(--fg); font-size: 1.125rem; }
+  .comparison-bars dl { margin: .85rem 0 0; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+    gap: .3rem .6rem;
+    align-items: end;
+    margin-top: .7rem;
+  }
+  .bar-row dt, .bar-row dd { margin: 0; padding: 0; font-size: .9375rem; font-weight: 700; }
+  .bar-row dd { display: contents; }
+  .amount { grid-area: 1 / 2; text-align: end; }
+  .track {
+    grid-area: 2 / 1 / 3 / -1;
+    height: .8rem;
+    background: var(--bg-sunk);
+    border-inline-start: 1px solid var(--fg-mid);
+  }
+  .bar { display: block; height: 100%; background: var(--teal-deep); }
+  .scale, .bar-source { color: var(--fg-mid); font-size: .8125rem; }
+  .scale { display: flex; justify-content: space-between; gap: .5rem; margin-top: .22rem; }
+  .bar-source { margin-top: .55rem; padding-top: .45rem; border-top: 1px solid var(--line); }
+  .bar-source a { color: var(--teal-deep); text-decoration: underline; text-underline-offset: 3px; }
+  .bar-source a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (forced-colors: active) {
+    .bar { border-block-start: .8rem solid CanvasText; }
+  }
+</style>

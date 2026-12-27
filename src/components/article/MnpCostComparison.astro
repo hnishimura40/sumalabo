@@ -3,11 +3,17 @@ const methods = [
   { id: "keep", label: "手元に残す", deviceLabel: "端末の購入総額" },
   { id: "return", label: "約2年で返す", deviceLabel: "返却時の端末負担額" },
 ] as const;
+const parts = [
+  { id: "device", label: "端末" },
+  { id: "service", label: "回線・オプション" },
+  { id: "fees", label: "初期費用" },
+  { id: "returnFee", label: "返却料" },
+] as const;
 ---
 
 <div class="mnp-cost" data-mnp-cost hidden>
   <h3>買い切りと返却の費用を試算</h3>
-  <p>税込の金額を入力してください。回線料には必要なオプションを含め、初期費用と返却料はそれぞれ入力します。片方だけでも試算できます。</p>
+  <p>税込で入力。片方だけでも内訳を確認できます。月額には必須オプションを含めてください。</p>
   <div class="mnp-cost-forms">
     {methods.map(method => (
       <form id={`mnp-cost-${method.id}`} aria-labelledby={`mnp-cost-${method.id}-title`} data-cost-method={method.id}>
@@ -40,12 +46,29 @@ const methods = [
           <input name="points" type="number" inputmode="numeric" min="0" max="10000000" step="1" value="0" />
         </label>
         <button type="submit">試算する</button>
-        <div class="mnp-cost-result" data-cost-result role="status" aria-atomic="true" hidden></div>
+        <div class="mnp-cost-result" data-cost-result role="status" aria-atomic="true" hidden>
+          <div class="cost-line"><b>24カ月の費用</b><strong data-total></strong></div>
+          <div class="cost-stack" aria-hidden="true">
+            {parts.map(part => <span data-part={part.id} />)}
+          </div>
+          {parts.filter(part => part.id !== "returnFee" || method.id === "return").map(part => (
+            <div class="cost-line"><span class="cost-key" data-part={part.id}>{part.label}</span><b data-price-for={part.id}></b></div>
+          ))}
+          <div class="cost-points" data-cost-points></div>
+        </div>
       </form>
     ))}
   </div>
-  <p class="mnp-cost-difference" data-cost-difference role="status" aria-atomic="true" hidden></p>
-  <p>ポイントは支払額の外に表示します。下取り、返却時の査定による追加負担、返却後に使う端末の購入費は別に見込んでください。</p>
+  <div class="mnp-cost-difference" data-cost-difference role="status" aria-atomic="true" hidden>
+    <strong data-cost-conclusion></strong>
+    {methods.map(method => (
+      <div class="cost-compare" data-compare={method.id}>
+        <div class="cost-line"><span>{method.label}</span><b></b></div>
+        <div class="cost-track" aria-hidden="true"><span /></div>
+      </div>
+    ))}
+  </div>
+  <p>ポイント・下取り・査定による追加負担・返却後の端末代は試算に含みません。</p>
 </div>
 
 <script>
@@ -66,15 +89,18 @@ const methods = [
       const keep = totals.get("keep");
       const returned = totals.get("return");
       difference.hidden = keep === undefined || returned === undefined;
-      if (keep === undefined || returned === undefined) {
-        difference.textContent = "";
-        return;
+      if (keep === undefined || returned === undefined) return;
+      const scale = Math.max(1, keep, returned);
+      for (const row of difference.querySelectorAll<HTMLElement>("[data-compare]")) {
+        const value = totals.get(row.dataset.compare!)!;
+        row.querySelector("b")!.textContent = yen.format(value) + "円";
+        row.querySelector<HTMLElement>(".cost-track span")!.style.width = value / scale * 100 + "%";
       }
       const delta = Math.abs(keep - returned);
       const lower = keep < returned ? "手元に残す場合" : "返却する場合";
-      difference.textContent = delta === 0
-        ? "この条件では、24カ月の支払額は同じです。"
-        : `この条件では、${lower}の支払額が${yen.format(delta)}円少なくなります。`;
+      difference.querySelector("[data-cost-conclusion]")!.textContent = delta === 0
+        ? "24カ月の費用は同じです。"
+        : `24カ月で${lower}が${yen.format(delta)}円安くなります。`;
     }
 
     function syncFields(form: HTMLFormElement) {
@@ -89,7 +115,6 @@ const methods = [
       if (!totals.delete(form.dataset.costMethod!)) return;
       const result = form.querySelector<HTMLElement>("[data-cost-result]")!;
       result.hidden = true;
-      result.textContent = "";
       showDifference();
     }
 
@@ -116,10 +141,16 @@ const methods = [
         const total = device + service + fees + returnFee;
         totals.set(form.dataset.costMethod!, total);
         const result = form.querySelector<HTMLElement>("[data-cost-result]")!;
+        result.querySelector("[data-total]")!.textContent = yen.format(total) + "円";
+        for (const [key, value] of Object.entries({ device, service, fees, returnFee })) {
+          const cell = result.querySelector(`[data-price-for="${key}"]`);
+          if (cell) cell.textContent = yen.format(value) + "円";
+          const segment = result.querySelector<HTMLElement>(`.cost-stack [data-part="${key}"]`)!;
+          segment.style.width = value / Math.max(1, total) * 100 + "%";
+        }
+        result.querySelector("[data-cost-points]")!.textContent = points > 0
+          ? `別途 ${yen.format(points)}ポイント（受取条件あり）` : "";
         result.hidden = false;
-        result.textContent = `24カ月の費用 ${yen.format(total)}円。端末 ${yen.format(device)}円、回線・オプション ${yen.format(service)}円、初期費用 ${yen.format(fees)}円。`;
-        if (form.dataset.costMethod === "return") result.textContent += `返却料 ${yen.format(returnFee)}円。`;
-        if (points > 0) result.textContent += `別途 ${yen.format(points)}ポイント（受取条件あり）。`;
         showDifference();
       });
     }
@@ -185,5 +216,47 @@ const methods = [
   .mnp-cost button { margin-block-start: .55rem; font-weight: 750; cursor: pointer; }
   .mnp-cost-hint { margin: .25rem 0 0; font-size: .875rem; }
   .mnp-cost-discount { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-  .mnp-cost-result, .mnp-cost-difference { margin-top: .7rem; font-weight: 700; }
+  .mnp-cost-result, .mnp-cost-difference {
+    margin-top: 1rem;
+    padding-block: .6rem;
+    border-top: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+  }
+  .mnp-cost .cost-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .12rem .5rem;
+    padding-block: .15rem;
+    font-size: .92rem;
+  }
+  .mnp-cost .cost-line :is(strong,b) { white-space: nowrap; }
+  .mnp-cost .cost-line strong { font-size: 1.25rem; color: var(--mint); }
+  .mnp-cost [data-part="device"] { --cost-color: var(--mint); }
+  .mnp-cost [data-part="service"] { --cost-color: var(--violet); }
+  .mnp-cost [data-part="fees"] { --cost-color: var(--peach); }
+  .mnp-cost [data-part="returnFee"] { --cost-color: var(--gr-gold); }
+  .mnp-cost .cost-stack, .mnp-cost .cost-track {
+    display: flex;
+    height: .85rem;
+    overflow: hidden;
+    border-radius: .25rem;
+    background: var(--rule);
+  }
+  .mnp-cost .cost-stack { margin-block: .4rem .6rem; height: 1.25rem; }
+  .mnp-cost .cost-stack span, .mnp-cost .cost-key::before { background: var(--cost-color); }
+  .mnp-cost .cost-key::before {
+    content: "";
+    display: inline-block;
+    width: .7rem;
+    height: .7rem;
+    margin-right: .45rem;
+    border-radius: 50%;
+  }
+  .mnp-cost .cost-compare { margin-top: .6rem; }
+  .mnp-cost .cost-track span { background: var(--mint); }
+  .mnp-cost [data-compare="return"] .cost-track span { background: var(--violet); }
+  .mnp-cost .cost-points { color: var(--ink-mid); font-size: .875rem; }
 </style>

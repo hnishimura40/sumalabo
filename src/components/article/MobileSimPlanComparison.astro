@@ -15,7 +15,7 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
 <section class="sim-guide" aria-labelledby="plan-diagnosis">
   <header class="sim-hero">
     <h2 id="plan-diagnosis">毎月どれくらい使う？</h2>
-    <p>携帯会社のアプリで直近3カ月の使用量を調べ、普段よく使う月のデータ量に近い数字を選んでください。</p>
+    <p>携帯会社のアプリで直近3カ月の使用量を見て、よく使う月に近い容量を選びます。</p>
   </header>
 
   <div class="sim-controls" data-sim-controls hidden>
@@ -40,16 +40,21 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
     <h3 id="campaign-normal-fees"><span class="monthly-label"><GuideIcon icon="coins"/><span data-sim-question>{defaultUsage}GB</span>使う場合</span><span class="fee-label" hidden><GuideIcon icon="wallet"/>初期費用</span></h3>
     <p class="sim-status" role="status" data-sim-status>{carriers.length}社の通常料金と初期費用</p>
   </div>
-  <p class="sim-basis" id="sim-basis">通話できるSIMを1回線契約する場合の税込料金です。期間限定の特典、家族・固定回線・カードによる割引、別料金の通話・補償などは含みません。povoは30日間で使える3・5・30GBの購入額を載せています。</p>
+  <p class="sim-basis" id="sim-basis">音声SIM 1回線の税込料金。期間限定特典、家族・固定回線・カード割引、別料金の通話・補償は含みません。povoは3・5・30GBの30日間の購入額です。</p>
 
-  <div class="sim-results" data-sim-results>
+  <div class="sim-legend" data-sim-legend hidden>
+    <span>通常月額</span>
+    <span data-sim-period-key></span>
+    <span>1目盛り1,000円</span>
+  </div>
+  <div class="sim-results" id="sim-plan-table" data-sim-results>
     {carriers.map(carrier => {
       const plan = carrier.plans.find(([capacity]) => capacity >= defaultUsage)!;
       const period = carrier.period ?? "月";
       const nameId = `sim-name-${carrier.id}`;
       return (
         <section id={`sim-plan-${carrier.id}`} class="sim-carrier" aria-labelledby={nameId}
-          data-sim-carrier data-shop={carrier.contractSupport ? "true" : "false"}>
+          data-sim-carrier data-period={period} data-shop={carrier.contractSupport ? "true" : "false"}>
           <h4 id={nameId} class="sim-name"><span>{carrier.name}</span></h4>
           <div class="sim-cost"><span class="sim-key">通常料金</span>
             <span><strong data-sim-price>{priceText(plan[1])}</strong>／{period}</span>
@@ -88,7 +93,7 @@ const planText = ([capacity, , label]: Plan) => label ?? `${capacity}GB`;
       );
     })}
   </div>
-  <p class="sim-basis">表示した容量・料金の範囲で比較しています。SIMだけで申し込む前に、対応端末の型番・SIMの種類と、通話・SMSの利用条件を各社のページで確認してください。</p>
+  <p class="sim-basis">掲載プランの範囲で比較。申し込み前に、各社の対応端末・SIMの種類・通話とSMSの条件をご確認ください。</p>
 </section>
 
 <script>

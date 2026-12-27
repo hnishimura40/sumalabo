@@ -236,6 +236,7 @@ html.dark .article-shell.article-shell--comparison {
   border-top: 1px solid var(--line);
 }
 .article-shell.article-shell--price-watch .watch-carriers dt { font-weight: 700; }
+.article-shell.article-shell--price-watch .watch-assessment > summary,
 .article-shell.article-shell--price-watch .watch-carrier-prices summary {
   cursor: pointer;
   padding-block: .46rem;

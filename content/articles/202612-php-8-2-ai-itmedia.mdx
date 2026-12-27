@@ -1,0 +1,300 @@
+---
+title: "AIのプログラム書き換え試験で正解率97.9％　会社の請求計算も任せられる？"
+slug: "202612-php-8-2-ai-itmedia"
+type: "news"
+category: "ニュースをかみくだく"
+newsCoverage: analysis
+originalFinding: "AIで請求の仕組みを書き換えるときは、同じ注文で新旧の金額を比べ、差があれば意図したルール変更かどうかを確かめます。"
+description: "AIが古いプログラムを書き換える試験で正解率97.9％。自社の請求計算を任せる前に、端数処理や一部返品で確かめたいことを解説します。PHP 8.2の保守期限とWordPressでの確認手順も紹介します。"
+thumbnail: "/images/thumbnails/202612-php-8-2-ai-itmedia.webp"
+thumbnailAlt: "通販会社の返品窓口で、ひまりが青いストライプのタオルのそばに広がる新旧の請求伝票へ身をかがめ、らぼまるが反対側から商品と伝票を照らし合わせる。"
+thumbnailFit: "contain"
+draft: false
+status: "published"
+priority: 1
+characterUse:
+  recommended: true
+  count: 2
+  primary: "himari_question_icon.webp"
+  secondary: "labomaru_chart_icon.webp"
+related: []
+tags: ["OpenAI", "COBOL", "生成AI", "PHP", "WordPress"]
+updated: "2026-12-27"
+pubDate: "2026-12-27"
+publishAt: "2026-12-27T05:17:48+09:00"
+hasAffiliate: false
+---
+
+import Summary30 from "../../src/components/article/Summary30.astro";
+import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
+import Callout from "../../src/components/article/Callout.astro";
+import IllustratedSteps from "../../src/components/IllustratedSteps.astro";
+
+一部返品や割引のある注文で、請求の仕組みを新しくした後も金額は同じでしょうか。いつもの請求書と、例外があるときの請求書を一つずつ思い浮かべてみてください。
+
+<Summary30 title="30秒で分かる">
+  <ul>
+    <li data-summary-point="subject">開発会社のOpenAIは、AI（人の指示に応じて文章などを作る仕組み）が古いプログラム（コンピューターに作業の手順を伝えるために書いたもの）を書き換えても、同じ結果を出せるか調べました。</li>
+    <li data-summary-point="context">書き換えを担当したAI「GPT-6.1 Sol」の正解率（すべてのテストで以前と同じ結果を出せた課題の割合）は、計算量を増やした設定で97.9％でした。</li>
+    <li data-summary-point="audience">会社の請求や受注の仕組みを、AIを使って新しくしようとしている人に関係します。</li>
+    <li data-summary-point="answer">自社の請求額まで正しくなる保証はないため、返品や割引を含む注文で更新前後の金額を確かめます。</li>
+  </ul>
+</Summary30>
+
+<p data-reader-scope="relevant">業務システム（請求や受注、予約などの仕事を処理する仕組み）の更新を担当する人や、開発会社からAIを使った書き換えを提案された人は、どこまで動作を確認してもらえるかが重要です。</p>
+
+<p data-reader-scope="unaffected">ネットで買い物をするだけの人や、サービスの更新を提供会社に任せている人が、自分でプログラムを書き換える必要はありません。AIを文章作成や翻訳だけに使う人も、今回の成績を理由に使い方を変える必要はありません。</p>
+
+自社サイトの更新も担当する人には、PHP（Webサイトの裏側でページを作ったり、入力を処理したりするための言語）の保守期限も関係します。記事の後半では、利用中の版を調べる手順を紹介します。
+
+## 古い請求の仕組みから、何を引き継ぐ？
+
+例えば、長年使っている請求の仕組みを新しくするとします。計算方法を書いた資料が残っていなければ、割引を適用する順番や小数点以下の扱いをどう引き継げばよいでしょうか。
+
+そこで役立つ可能性があるのが、古いプログラムをAIに読ませ、同じ処理をする新しいプログラムを書かせる方法です。
+
+<section class="article-slide-section">
+  <p class="slide-intro">同じ注文を使い、新旧の請求書で枠の中に入る金額を比べます。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-php-8-2-ai-itmedia/slide01.webp" alt="同じ注文を従来の仕組みとAIで書き換えた仕組みに渡し、ひまりとらぼまるが請求額を照らし合わせる図。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図1　請求方法を維持する場合の確認例。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>割引の順番や小数点以下の扱いも、引き継ぎたい計算ルールに含まれます。</li>
+      <li>更新に合わせて会社の決まりを変える場合は、新しい決まりに沿って判断します。</li>
+    </ul>
+  </div>
+</section>
+
+## 一から作る試験と、以前の動きを再現する試験
+
+OpenAIは2026年10月19日、[AIがプログラムを作る能力を調べた研究結果](https://openai.com/index/low-resource-programming-languages/)を公表しました。
+
+コンピューターに行わせたい処理を書くための決まりを、プログラミング言語と呼びます。その一つが、企業の金額計算や取引記録の処理に長年使われてきた「COBOL（コボル）」です。
+
+<section class="article-slide-section">
+  <p class="slide-intro">COBOLという言葉が矢印のどちら側にあるかに注目してください。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-php-8-2-ai-itmedia/slide02.webp" alt="新規作成では指定された機能をCOBOLで作り、書き換えでは既存のCOBOLの処理を別の言語で再現する。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図2　OpenAIが調べた二つの課題の違い。使用したAIと採点方法も異なります。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>一から作るときはCOBOLで仕上げます。書き換えるときは、元のプログラムがCOBOLで書かれています。</li>
+      <li>今の請求方法を引き継ぎたい会社の仕事に近いのは、書き換えの試験です。</li>
+    </ul>
+  </div>
+</section>
+
+## COBOLで一から作る試験の72.1％は何を表す？
+
+新しくプログラムを作る試験に使われたAI「GPT-6 Astra」は、20種類のプログラミング言語で同じ課題に取り組みました。
+
+課題は、既存のデータベース（情報を整理して保存し、必要なときに取り出す仕組み）と同じように動くものを作ることです。
+
+[OpenAIが公開した採点方法](https://github.com/openai/MultiLangBench)では、例えば情報の変更を指示した後、保存された内容が期待どおりかを確かめます。
+
+AIが問題を解くために使う計算の量を表す「推論量」を最大に設定すると、COBOLの**テスト合格率（確認項目のうち正しい結果を出せた項目の割合）は72.1％**でした。
+
+<section class="article-slide-section">
+  <p class="slide-intro">商品の色を変えたとき、保存した情報にも変更が反映されるかを試す例です。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-php-8-2-ai-itmedia/slide03.webp" alt="GPT-6 Astraが推論量を最大にしてCOBOLで新しい仕組みを作り、保存結果などを確かめるテストで72.1％に合格した。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図3　SQLite 3.40.1というデータベースと同じように動く仕組みを作る試験。情報の変更と保存結果の確認は、採点方法を示す模式図です。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>72.1％は、COBOLで作った仕組みが個々のテストに合格した割合です。</li>
+      <li>今回の20言語で最も低い成績でしたが、書き換えでもCOBOLが最も難しいとは限りません。</li>
+    </ul>
+  </div>
+</section>
+
+## 書き換え試験では、どこまで一致すれば正解？
+
+GPT-6.1 Solに与えられた課題は、既存のCOBOLのプログラムを別の言語に書き換え、従来の処理を再現することでした。
+
+採点には非公開テスト（AIに問題を事前に見せず、書き換えた後の結果を確かめる試験）を使いました。一つの課題で結果が一つでも以前と違えば、その課題は不正解になります。
+
+<Callout kind="facts" title="OpenAIが公表した書き換え試験の結果">
+
+[OpenAIの研究発表](https://openai.com/index/low-resource-programming-languages/)によると、同じGPT-6.1 Solでも、推論量が低い設定での正解率は86.6％、より高い設定では**97.9％**でした。
+
+</Callout>
+
+<section class="article-slide-section">
+  <p class="slide-intro">同じAIで計算量の設定を変えたときの成績です。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-php-8-2-ai-itmedia/slide04.webp" alt="GPT-6.1 SolのCOBOL書き換え課題の正解率は、推論量が低い設定で86.6％、より高い設定で97.9％だった。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図4　OpenAIによるCOBOL移行評価。推論量はAIが問題を解くために使う計算の量です。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>AIに事前に見せていないテストで、一つでも結果が違えば、その課題は不正解です。</li>
+      <li>推論量を増やすと、正解率は11.3ポイント上がりました。</li>
+      <li>自社の請求で間違いが起きる割合は、この成績からは分かりません。</li>
+    </ul>
+  </div>
+</section>
+
+先ほどの72.1％は確認項目ごとの成績で、こちらは課題ごとの成績です。使ったAIも課題も異なるため、二つの数字の差をAIの性能の向上幅として読むことはできません。
+
+## 請求額が1円変わっても、エラーが出ないことがある
+
+<CharacterBubble speaker="himari" mood="curious">
+  97.9％なら、請求書の計算も安心して任せられるの？
+</CharacterBubble>
+
+<CharacterBubble speaker="labo" mood="point">
+  例えば計算の途中で100.8円になったら、今の会社の決まりでは何円を請求するかな？
+</CharacterBubble>
+
+ここで違いが出るのが、端数処理（計算で生じた細かい金額を切り捨てたり、四捨五入したりすること）です。
+
+仮に100.8円を1円単位にすると、小数点以下を切り捨てれば100円、四捨五入すれば101円です。どちらの計算も正常に実行できます。
+
+<section class="article-slide-section">
+  <p class="slide-intro">同じ金額を二つの方法で1円単位にしてみます。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-php-8-2-ai-itmedia/slide05.webp" alt="仮に100.8円を1円単位にすると、切り捨てでは100円、四捨五入では101円となり、1円の差が生じる。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図5　端数処理の違いを説明するための仮定例です。研究で観測された請求額や損害額ではありません。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>小数点以下の扱いが変わっても、計算中にエラーが出るとは限りません。</li>
+      <li>正しい請求額は、会社が採用している計算方法で決まります。</li>
+    </ul>
+  </div>
+</section>
+
+[OpenAIも研究で](https://openai.com/index/low-resource-programming-languages/)、書き換えの際に小数点以下の扱いが変わると、エラーが出ないまま金額が変わり得ると指摘しています。
+
+## 自社の返品や割引まで試験で確かめられた？
+
+既存の仕組みを別の言語や環境で使えるようにすることを「移行」と呼びます。AIが移行のために作ったプログラムと従来の処理結果を照らし合わせると、資料に残っていない計算ルールを調べる手掛かりになります。
+
+<section class="article-slide-section">
+  <p class="slide-intro">返品や取り消しの後は、請求書と会計ソフトの両方を確認します。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-php-8-2-ai-itmedia/slide06.webp" alt="通常注文、一部返品、注文の取り消しをそれぞれ試し、請求書と会計ソフトの売上記録を確かめる図。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図6　通販会社の業務を例にした動作確認の範囲。各社の処理方法や接続先によって確認内容は変わります。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>自社独自の割引や返品処理が研究で確かめられたかは、公表された成績からは分かりません。</li>
+      <li>例えば、注文を取り消したのに会計ソフトに売上が残っていれば、経理の仕事に支障が出ます。</li>
+    </ul>
+  </div>
+</section>
+
+OpenAIも、実際の業務に使う際には、専門家による確認と、会社のルールや接続先に合わせたテストが必要だと説明しています。
+
+**97.9％という数字から、100件の請求のうち何件で間違いが起きるかは分かりません。**
+
+<Callout kind="unc" title="日本での利用条件と費用（2026年12月27日時点）">
+
+今回のように共通の問題で性能を比べる試験を「ベンチマーク」と呼びます。日本で普段使うAIサービスで、研究と同じ条件を再現できるかは未確認です。
+
+研究で公表されたAPI費用（外部のプログラムからAIを呼び出す利用料）だけでは、自社の仕組みを調べたり、担当者が結果を確認したりする費用までは分かりません。
+
+</Callout>
+
+## PHP 8.2の更新にも97.9％を当てはめられる？
+
+今回の研究では、PHP 8.2（年末に保守期限を迎える版）から新しい版への更新成功率は測っていません。
+
+<Callout kind="claims" title="PHP 8.2とAIの研究が同時に話題になった経緯">
+
+2026年12月26日の[＠ITの週間ランキング](https://atmarkit.itmedia.co.jp/ait/articles/2612/26/news004.html)では、OpenAIの研究とともに、PHP 8.2が取り上げられました。
+
+</Callout>
+
+[PHP公式の保守期限表](https://www.php.net/supported-versions.php)によると、8.2の通常の不具合を修正する期間は2024年12月31日に終了しました。セキュリティサポート（悪用されるおそれがある重大な問題を開発元が修正する期間）も**2026年12月31日**に終了します。
+
+<section class="article-slide-section">
+  <p class="slide-intro">通常の不具合とセキュリティ上の問題では、修正を受けられる期限が異なります。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-php-8-2-ai-itmedia/slide07.webp" alt="PHP 8.2は2024年12月31日に通常の不具合修正が終了し、2026年12月31日にセキュリティ修正も終了する。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図7　PHP 8.2の開発元による保守期限。他の版にはそれぞれ別の期限があります。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>開発元の保守期限を過ぎても、サイトが一斉に停止するわけではありません。</li>
+      <li>利用できる期間や更新予定は、契約先や制作会社に確認します。</li>
+    </ul>
+  </div>
+</section>
+
+更新時には、互換性（以前と同じデータや機能を新しい環境でも使えること）にも注意します。[PHP公式の更新ガイド](https://www.php.net/manual/ja/migration83.php)は、8.2から8.3への変更でも、実際のサイトに反映する前に動作を試すよう案内しています。
+
+### WordPressで使用中のPHPを確認するには
+
+WordPress（ホームページやブログを作って管理するソフト）の5.2以降では、管理者が「サイトヘルス」という機能でサイトの状態や動作環境を調べられます。
+
+一つのWordPressで複数のサイトを運営する設定では、全体を管理する特権管理者が確認します。[WordPress公式の確認手順](https://developer.wordpress.org/advanced-administration/server/server-info/)では、サーバー（サイトの情報を保管し、ページの表示などを処理するコンピューター）の情報を開きます。
+
+<IllustratedSteps
+  label="WordPressでPHPの版を確認する手順"
+  steps={[
+    ["list", "管理画面の「ツール」を開く"],
+    ["research", "「サイトヘルス」の「情報」を選ぶ"],
+    ["research", "「サーバー」でPHPのバージョンを確認する"]
+  ]}
+/>
+
+<figure>
+  <img src="/images/articles/202612-php-8-2-ai-itmedia/press-01.webp" alt="英語版のサイトヘルスでServerを展開し、上から3行目のPHP versionに7.3.5と表示された画面例" width="1024" height="746" loading="lazy" decoding="async" style="max-width:100%;height:auto" />
+  <figcaption>英語版では「Server」の「PHP version」を見ます。画面の「7.3.5」は操作例で、推奨バージョンを示すものではありません。出典　<a href="https://wordpress.org/documentation/article/site-health-screen/">WordPress.org Documentation「Site Health screen」（CC0）</a></figcaption>
+</figure>
+
+「8.2」で始まる番号が表示されたら、契約先や制作会社に更新予定と事前の動作確認について聞いてみましょう。この画面ではPHPの切り替えはできません。
+
+別の版にはそれぞれの保守期限があります。サイトを閲覧するだけの人が、スマホでPHPを更新する必要はありません。
+
+## 開発会社に見せてもらいたい、書き換え前後の記録
+
+<CharacterBubble speaker="himari" mood="curious">
+  プログラムを読めなくても、開発会社に確認できることはある？
+</CharacterBubble>
+
+<CharacterBubble speaker="labo" mood="point">
+  いつもの請求書と、返品があったときの請求書を思い浮かべてみよう。その両方で、更新前後の金額を見せてもらえるか聞いてみるといいよ
+</CharacterBubble>
+
+AIで請求の仕組みを書き換えるときは、同じ注文で新旧の金額を比べ、差があれば意図したルール変更かどうかを確かめます。
+
+<section class="article-slide-section">
+  <p class="slide-intro">更新後に請求額が1円増えたときは、先に会社の決まりを確認します。</p>
+  <figure class="article-slide-figure">
+    <img src="/images/articles/202612-php-8-2-ai-itmedia/slide08.webp" alt="更新前100円、更新後101円の例で、切り捨てを続けるなら差の理由を調べ、四捨五入への変更を決めていたなら101円で合うことを示す。" width="1280" height="1600" loading="lazy" decoding="async" />
+    <figcaption>図8　100.8円を1円単位にする仮定例。会社が決めた計算方法によって、101円が正しい場合もあります。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>切り捨てを続ける約束なら、100円が101円になった理由を調べます。四捨五入に変えると決めていたなら、101円で合っています。</li>
+      <li>計算方法を決めた記録が見つからなければ、業務を担当する人に確認します。</li>
+      <li>返品や注文の取り消しを含め、誰が結果を確認したかも聞いておきます。</li>
+    </ul>
+  </div>
+</section>
+
+開発会社には、次の四つを聞いてみましょう。
+
+- 同じ注文で、割引や端数処理を含めた新旧の請求額はいくらですか？
+- 一部返品や注文の取り消し、会員の記録が見つからない場合も試しましたか？
+- 会計ソフトに正しい取引記録が渡りましたか？
+- 金額に差が出たとき、誰が理由を確認しましたか？
+
+更新前の金額、更新後の金額、差が出た理由を並べた記録があれば、経理の担当者も会社の決まりどおりに計算されたかを確認できます。
+
+## 参考情報
+
+- [OpenAIの研究発表（新規作成と書き換えの評価）](https://openai.com/index/low-resource-programming-languages/)
+- [OpenAIの新規作成試験の採点方法（MultiLangBench）](https://github.com/openai/MultiLangBench)
+- [＠ITの週間ランキング（2026年12月26日）](https://atmarkit.itmedia.co.jp/ait/articles/2612/26/news004.html)
+- [PHPの公式保守期限表](https://www.php.net/supported-versions.php)
+- [PHP 8.2から8.3への更新ガイド](https://www.php.net/manual/ja/migration83.php)
+- [WordPressのサーバー情報の確認手順](https://developer.wordpress.org/advanced-administration/server/server-info/)
+
+2026年12月27日に確認した公表資料を基に作成。
