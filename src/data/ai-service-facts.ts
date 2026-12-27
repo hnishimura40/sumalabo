@@ -45,7 +45,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   'perplexity-computer': {
     country: '米国', countryNote: 'Perplexity AIの米国拠点はSan Francisco。使う外部モデルの開発国・処理場所とは別。',
-    price: 'Pro $20/月・$200/年、Max $200/月・$2,000/年。年払い相当表示$17・$167/月。Computerはクレジット制。ボーナスと月次支給は別。税・現地通貨は購入画面。',
+    price: 'Pro $20/月・$200/年、Max $200/月・$2,000/年。年払い相当表示$17・$167/月。年払いの料金表にはProで4,000、Maxで35,000のボーナスクレジットが表示されます。MaxのComputerにはこれとは別に毎月10,000クレジットが付きます。税・現地通貨は購入画面。',
     japan: '日本語公式料金にComputer掲載。Computerの日本専用の提供国一覧は未確認。プラン・アカウント上の利用可否を確認。', japanStatus: 'conditional',
     sources: [perplexityCountry, perplexityPlans, s('Proの公式料金案内', 'https://www.perplexity.ai/hub'), s('Maxの料金案内', 'https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max'), s('Computer', 'https://www.perplexity.ai/en-GB/products/computer')],
   },
@@ -75,7 +75,7 @@ export const serviceFacts: Record<string, ServiceFact> = {
   },
   perplexity: {
     country: '米国', countryNote: 'Perplexity AIの米国拠点はSan Francisco。外部モデルの開発国と、サービス提供元の所在地を区別。',
-    price: 'Free $0、Pro $20/月・$200/年、Max $200/月・$2,000/年。年払いの公式月相当表示は$17・$167。税・現地通貨・アプリ内価格は購入経路別。',
+    price: 'Free $0、Pro $20/月・$200/年、Max $200/月・$2,000/年。年払いの公式月相当表示は$17・$167。ボーナスはProで4,000、Maxで35,000クレジット。MaxのComputerの月間10,000クレジットとは別です。税・現地通貨・アプリ内価格は購入経路別。',
     japan: '日本語公式料金ページ・日本App Storeに提供あり。画像生成・Computerなど個々の機能まで一律に日本対応とは扱わない。', japanStatus: 'available',
     sources: [perplexityCountry, perplexityPlans, s('Proの公式料金案内', 'https://www.perplexity.ai/hub'), s('Maxの料金案内', 'https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max'), s('日本App Store', 'https://apps.apple.com/jp/app/id1668000334')],
   },

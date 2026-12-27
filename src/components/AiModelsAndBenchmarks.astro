@@ -1,5 +1,5 @@
 ---
-import { copilotAstraUrl } from '../data/ai-featured-guide';
+import { copilotAstraUrl, museVideoUrl } from '../data/ai-featured-guide';
 import CharacterBubble from './article/CharacterBubble.astro';
 import { claude56Url, geminiVideoHelpUrl, chatgptVoiceUrl, geminiLiveModelsUrl, chatgptDotsSystemCardUrl, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, geminiNanoBanana3Url, museGlimmerUrl, museEmberReleaseUrl, serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
 import { modelFacts } from '../data/ai-model-facts';
@@ -62,6 +62,7 @@ const BenchmarkHeading = inGuide ? 'h3' : 'h2';
                       {row.id === 'gemini' && <a href={geminiNanoBanana3Url} target="_blank" rel="noopener noreferrer">Nano Banana 3の提供先 ↗</a>}
                       {row.id === 'claude' && <a href={claude56Url} target="_blank" rel="noopener noreferrer">Opus・Sonnet 5.6の提供先 ↗</a>}
                       {row.id === 'claude' && <a href={claudeSonnetTransitionUrl} target="_blank" rel="noopener noreferrer">Sonnet 4.6の切り替え条件 ↗</a>}
+                      {row.id === 'muse' && <a href={museVideoUrl} target="_blank" rel="noopener noreferrer">Muse Image 2・Video 2の機能 ↗</a>}
                       {row.id === 'muse' && <a href={museGlimmerUrl} target="_blank" rel="noopener noreferrer">端末向けGlimmer 1.5の仕様 ↗</a>}
                       {row.id === 'muse' && <a href={museEmberReleaseUrl} target="_blank" rel="noopener noreferrer">Muse Ember 1.1の提供条件 ↗</a>}
                       {row.id === 'muse' && <a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse" target="_blank" rel="noopener noreferrer">Spark 1.3の公開設計 ↗</a>}
