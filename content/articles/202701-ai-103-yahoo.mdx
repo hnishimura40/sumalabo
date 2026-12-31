@@ -1,0 +1,276 @@
+---
+title: "生成AIで『鬼滅の刃』の非公式アニメ103分　AIは一度にどこまで作れる？"
+slug: "202701-ai-103-yahoo"
+type: "news"
+category: "ニュースをかみくだく"
+newsCoverage: "analysis"
+originalFinding: "1回最長45秒の映像を切らずに一度ずつつなぐ場合、103分の動画には少なくとも138本が必要です。"
+description: "生成AIを使った103分の非公式アニメ。報じられた1,519本は何を数えたのでしょうか。Kling 4.5 Previewの上限から必要な動画の本数を試算し、編集の手間と公開前の注意点を解説します。"
+thumbnail: "/images/thumbnails/202701-ai-103-yahoo.webp"
+thumbnailAlt: "ひまりが再生コントローラーに手を添えている。らぼまるのそばのモニターには短い映像と音の波形が並ぶ。"
+thumbnailFit: "contain"
+draft: false
+status: "published"
+priority: 1
+characterUse:
+  recommended: true
+  count: 2
+  primary: "himari_question_icon.webp"
+  secondary: "labomaru_chart_icon.webp"
+related: []
+tags: ["生成AI", "動画生成AI", "Kling 4.5", "Higgsfield", "著作権"]
+updated: "2027-01-01"
+pubDate: "2027-01-01"
+publishAt: "2027-01-01T04:30:00+09:00"
+hasAffiliate: false
+---
+
+import Summary30 from "../../src/components/article/Summary30.astro";
+import CharacterBubble from "../../src/components/article/CharacterBubble.astro";
+import Callout from "../../src/components/article/Callout.astro";
+
+<Summary30 title="30秒で分かる">
+<ol>
+<li data-summary-point="subject">生成AI（指示から文章や映像を作る技術）を使い、海外のファンが『鬼滅の刃』のアニメを制作したと報じられました。</li>
+<li data-summary-point="context">報道によると、この非公式アニメ（公式の制作元以外が発表したアニメ）は<strong>完成時に103分</strong>あり、制作者は失敗分を除いて1,519本の映像を作ったといいます。</li>
+<li data-summary-point="audience">AI（コンピューターが学んだことをもとに判断や創作をする技術）で長い動画を作りたい人は、一度に作れる長さと、映像を選んでつなぐ手間を確かめましょう。</li>
+<li data-summary-point="answer">動画制作サービスのHiggsfieldでは、Kling 4.5 Preview（文章などを映像にするKling 4.5の先行版）が一度に作れる映像は<strong>最長45秒</strong>です。</li>
+</ol>
+</Summary30>
+
+## 103分のアニメはどうやって作った？
+
+<p class="lead">報道によると、制作者は短い映像を組み合わせて一本の作品に仕上げたといいます。</p>
+
+<Callout kind="claims" title="動画の公開から削除まで">
+
+[2026年12月30日のKAI-YOUの報道](https://kai-you.net/article/97592)によると、海外のクリエイター・Ezjieさんは12月27日（日本時間）にこの動画を公開しました。その後、YouTubeでは作品の利用をめぐる申し立てで動画が削除されたと報じられています。
+
+</Callout>
+
+制作に使ったとされるのは、**動画生成AI**（文章や画像をもとに動く映像を作る仕組み）の「Kling 4.5」です。EzjieさんがHiggsfieldを利用したかどうかは確認できていません。
+
+<p data-reader-scope="relevant">自分でアニメを作りたい人や、有料の動画制作サービスを検討している人は、作りたい場面が一度に何秒まで作れるかによって、必要な作業が変わります。</p>
+
+<p data-reader-scope="unaffected">公式の映画やテレビアニメを楽しんでいる人は、今のところ視聴方法を変える必要はありません。今回の報道からは、公式作品の公開予定や視聴条件の変更は確認されていません。</p>
+
+<section class="article-slide-section">
+  <p class="slide-intro">まず、完成した動画と、その中に使う短い映像を分けて見てみましょう。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202701-ai-103-yahoo/slide01.webp"><img src="/images/articles/202701-ai-103-yahoo/slide01.webp" alt="短い映像片が一本につながり、完成した動画全体の長さが報道による103分と示されている。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図1　短い映像をつないで完成した動画の長さを示す模式図。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>103分は、短い映像をつないだあとの長さです。</li>
+      <li>一つの映像が何秒だったかは分かりません。</li>
+    </ul>
+  </div>
+</section>
+
+<CharacterBubble speaker="himari" mood="curious">103分のアニメって、AIに一度お願いしたら最後まで作ってくれるの？</CharacterBubble>
+
+<CharacterBubble speaker="labo" mood="point">103分は完成した動画の長さだよ。報道では、制作者は1,519本の映像を作ったと説明しているんだ。何回に分けて指示したかまでは分からないよ。</CharacterBubble>
+
+## Kling 4.5は場面の切り替えや音まで作れる
+
+<p class="lead">一つの指示で、人物の動きや場面の切り替えに加えて、会話や効果音も作れます。</p>
+
+<Callout kind="facts" title="Higgsfieldの有料プランで作れる長さ">
+
+[Higgsfieldの公式ヘルプ](https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling)によると、有料プラン向けのKling 4.5 Previewで作れる動画は、1回の**生成**（AIに指示して映像などを新しく作ること）につき**3〜45秒**です。
+
+</Callout>
+
+例えば、雨の日の場面なら、こんな指示を出せます。
+
+> 玄関で赤い傘を開く手元を大きく映す。通りを歩く後ろ姿に切り替え、雨の音を入れる。
+
+<section class="article-slide-section">
+  <p class="slide-intro">雨の日の映像なら、場面の切り替えと雨音を一緒に指定できます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202701-ai-103-yahoo/slide02.webp"><img src="/images/articles/202701-ai-103-yahoo/slide02.webp" alt="玄関で赤い傘を開く場面から通りを歩く場面へ切り替わり、雨音が続く。HiggsfieldのKling 4.5 Previewでは1回3〜45秒。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図2　Higgsfieldで提供されるKling 4.5 Previewの機能を、架空の雨の日の場面で示した例。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>赤い傘を開く場面から、通りを歩く場面に切り替わります。</li>
+      <li>3〜45秒は、複数の場面を含めた1回分の長さです。</li>
+    </ul>
+  </div>
+</section>
+
+映像と音をまとめて作れるので、雨音を別に用意する手間も省けます。[Higgsfieldの日本語版ページ](https://higgsfield.ai/ja/kling)では、複数の場面を含む映像の作例を紹介しています。
+
+## 短い映像をつないで、駅までの物語にする
+
+<p class="lead">一度に作れる長さを超える物語も、短い映像を順番に並べれば一本の動画にできます。</p>
+
+雨の日の外出を描くなら、玄関で傘を開く場面、通りを歩く場面、駅で傘を閉じる場面を用意します。
+
+こうして用意した**映像素材**（一本の動画にまとめるための映像）を見ながら、**編集**（必要な映像を選び、長さや順番を整える作業）を進めます。
+
+<section class="article-slide-section">
+  <p class="slide-intro">家を出て駅に着くまでを、三つの場面で組み立ててみます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202701-ai-103-yahoo/slide03.webp"><img src="/images/articles/202701-ai-103-yahoo/slide03.webp" alt="赤い傘を玄関で開き、通りを歩き、駅で閉じる三場面から使いたい部分を選んで一本につないでいる。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図3　雨の日の物語に使う部分を選び、順に並べる編集例。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>三つの場面は別々に作っても、まとめて作っても構いません。</li>
+      <li>傘を開くところが長ければ、そこだけ短くして歩き始める場面につなげます。</li>
+    </ul>
+  </div>
+</section>
+
+## 103分にするには、短い動画が何本必要？
+
+<p class="lead">1回最長45秒の映像を切らずに一度ずつつなぐ場合、103分の動画には少なくとも138本が必要です。</p>
+
+[Higgsfieldが公表するKling 4.5 Previewの上限](https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling)を使った試算です。全編に新しく作った映像を使い、重ね合わせや繰り返しをせず、通常の速さで再生するものとします。
+
+報道された103分は6,180秒です。45秒の映像を137本つなぐと102分45秒。**あと15秒分をもう1本**作れば、ちょうど103分になります。
+
+<section class="article-slide-section">
+  <p class="slide-intro">最後の15秒を何で補うかによって、必要な動画の本数が変わります。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202701-ai-103-yahoo/slide04.webp"><img src="/images/articles/202701-ai-103-yahoo/slide04.webp" alt="45秒の動画137本で102分45秒になり、15秒の動画をもう1本加えると103分になる。条件付きの最少本数は138本。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図4　新しい動画を切らず、重ねず、通常の速さで一度ずつつなぐ場合の試算。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>残り15秒を静止画で補えば、45秒の動画137本で足ります。</li>
+      <li>映像の一部だけを使うと、138本より多く必要になることがあります。</li>
+    </ul>
+  </div>
+</section>
+
+つまり、138本はこの条件で必要な映像の最少本数です。今回の制作者が実際に映像を生成した回数や、AIに指示を出した回数は分かりません。
+
+## 制作者が明かした「1,519本」は何を数えた数字？
+
+<p class="lead">1,519本は、制作者が失敗分を除いて数えたとされる映像素材の本数です。</p>
+
+[KAI-YOU](https://kai-you.net/article/97592)と[米メディアのTheWrap](https://www.thewrap.com/creative-content/movies/ai-generated-demon-slayer-movie-sony-copyright-takedown/)が、制作者本人の説明を伝えています。
+
+<section class="article-slide-section">
+  <p class="slide-intro">映像を作った本数と、完成した作品で使った本数は分けて考えます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202701-ai-103-yahoo/slide05.webp"><img src="/images/articles/202701-ai-103-yahoo/slide05.webp" alt="報道された1,519本は失敗分を除いて作った映像の数。素材から一部分を選ぶ例を示し、実際の採用本数は不明と記している。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図5　制作者が説明した素材数と、編集で使う部分の関係を示す模式図。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>1,519本のうち、何本を何秒ずつ使ったかは不明です。</li>
+      <li>完成した動画の長さを本数で割っても、素材の平均の長さは求められません。</li>
+    </ul>
+  </div>
+</section>
+
+<CharacterBubble speaker="himari" mood="curious">計算では138本で届くのに、1,519本も作ったの？　それだけ失敗が多かったってこと？</CharacterBubble>
+
+<CharacterBubble speaker="labo" mood="point">失敗した分は、その数字に入っていないんだ。短い映像をたくさん使ったり、気に入った部分だけを選んだりしても、本数は増えるよ。</CharacterBubble>
+
+## 45秒の動画でも、仕上げるまでに何度試す？
+
+<p class="lead">Higgsfieldが公開した45秒の作例では、4回試作したあと、選んだ映像を1回で仕上げています。</p>
+
+[2026年12月14日付の公式解説](https://higgsfield.ai/blog/kling-4-5-on-higgsfield)には、画質を抑えて試作した映像と、そこから画質を上げて仕上げた映像が掲載されています。
+
+先に人物の動きや画面に映る範囲を確かめてから、気に入った映像をくっきり見えるように仕上げる仕組みです。
+
+<section class="article-slide-section">
+  <p class="slide-intro">提供元が公開した45秒の作例では、仕上げる前に映像を選んでいます。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202701-ai-103-yahoo/slide06.webp"><img src="/images/articles/202701-ai-103-yahoo/slide06.webp" alt="Higgsfieldの45秒の作例で、4回試作した映像から一つを選び、1回の仕上げで画質を上げる流れ。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図6　Higgsfieldが公表した一作例の制作手順。試作回数は作例ごとに変わります。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>試作では画質を抑えた480pで動きや構図を確認し、仕上げでより精細な1080pにしています。</li>
+      <li>試作4回はこの作例の数字で、毎回必要な回数ではありません。</li>
+    </ul>
+  </div>
+</section>
+
+有料サービスを選ぶときは、**試作や作り直しでも、契約内で使える回数やポイントを消費するか**確かめておきましょう。
+
+## 前の場面で開いた赤い傘、次の場面でも同じ色？
+
+<p class="lead">短い動画がそれぞれ自然に見えても、続けて再生すると気づく違いがあります。</p>
+
+例えば、玄関で開いた赤い傘が、通りを歩く場面で突然青くなったら、途中で持ち替えたのか気になりますよね。
+
+これは映像のつながりを確かめるための架空の例です。今回のアニメでこうした食い違いがあったかどうかは分かりません。
+
+<section class="article-slide-section">
+  <p class="slide-intro">一つずつ見ると自然な映像でも、続けて見ると違いが見つかることがあります。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202701-ai-103-yahoo/slide07.webp"><img src="/images/articles/202701-ai-103-yahoo/slide07.webp" alt="玄関では赤い傘だった人物が、次の通りの場面では青い傘を差している。二つの場面の下に雨音の波形が続く。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図7　傘の色が途中で変わる、映像のつながりを確かめるための架空の例。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>隣り合う場面をつないで、持ち物の色や歩く方向を見比べます。</li>
+      <li>場面が変わる瞬間に雨音が不自然に途切れないかも確かめましょう。</li>
+    </ul>
+  </div>
+</section>
+
+**完成した動画の長さだけでは、AIが一度に作った映像の長さも、試作や編集にかかった手間も分かりません。**
+
+## ファンが作った動画は、無料なら公開できる？
+
+<p class="lead">無料で公開する場合も、好きな作品をどこまで使ってよいか、作品ごとの利用条件を確認しましょう。</p>
+
+好きな漫画やアニメをもとにファンが作ったものを**ファン作品**と呼びます。Ezjieさんも、非営利（利益を得ることを目的にしないこと）のファン作品だと説明していたと[報じられています](https://kai-you.net/article/97592)。
+
+**著作権**とは、作品のコピーや公開などの使い方を、作り手などが決められる権利です。
+
+**権利者**（その作品の利用を許可できる人や会社）は、作品の使われ方について投稿先に対応を求めることができます。これを**著作権の申し立て**といいます。
+
+[Anime Cornerの報道](https://animecorner.me/sony-demon-slayer-ai-film-taken-down/)によると、YouTubeにはソニー・ミュージックエンタテインメントからの申し立てで動画を削除した旨が表示されました。
+
+[YouTubeの公式ヘルプ](https://support.google.com/youtube/answer/7002106?hl=ja)によると、申し立ての種類によっては、動画を公開したまま広告収入の扱いを変えたり、視聴状況を調べたりする場合もあります。
+
+<Callout kind="unc" title="削除の理由について分かっていないこと">
+
+2027年1月1日時点で、今回の具体的な手続きや、映像・音楽のどの部分が対象になったかは確認できていません。**AIを使ったことが削除の理由だったとも断定できません。**
+
+</Callout>
+
+### 自分で作った動画を投稿する前に
+
+[YouTubeの公式ヘルプ](https://support.google.com/youtube/answer/2797449?hl=ja)は、非営利と書くだけでは、他の人の作品を利用する権利は得られないと説明しています。
+
+[文化庁「ここが知りたい著作権」の第5問](https://www.bunka.go.jp/seisaku/chosakuken/taisetsu/point/)でも、個人で楽しむ場合とインターネットで公開する場合を区別しています。
+
+<section class="article-slide-section">
+  <p class="slide-intro">動画を手元で楽しむ場合と、ネットに投稿する場合では、確認することが変わります。</p>
+  <figure class="article-slide-figure">
+    <a class="article-slide-link" href="/images/articles/202701-ai-103-yahoo/slide08.webp"><img src="/images/articles/202701-ai-103-yahoo/slide08.webp" alt="自分で楽しむ場合、権利者が公開を認めている場合、公開条件が分からない場合に分け、投稿先の確認や投稿の保留を示す分岐図。" width="1280" height="1600" loading="lazy" decoding="async" /></a>
+    <figcaption>図8　ファン作品の公開を検討するときに、利用条件に応じて確認すること。</figcaption>
+  </figure>
+  <div class="slide-reading-note">
+    <ul>
+      <li>自分だけで楽しむ場合と、SNSで広く公開する場合は扱いが異なります。</li>
+      <li>公開が認められていても、投稿先や広告収入の条件を確かめましょう。</li>
+      <li>条件が分からなければ投稿を保留し、権利者の案内や窓口を確認しましょう。</li>
+    </ul>
+  </div>
+</section>
+
+※2027年1月1日に確認した公表資料と報道に基づいています。非公式アニメの長さや素材の本数は、制作に使われたとされるAIの提供元による公式発表ではなく、制作者の説明を伝えた報道に基づく数字です。
+
+## 参考情報
+
+- [KAI-YOU｜非公式アニメの制作と削除の経緯](https://kai-you.net/article/97592)
+- [Higgsfield｜Klingの提供条件と動画の長さ](https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-kling)
+- [Higgsfield｜映像と音の作例（日本語）](https://higgsfield.ai/ja/kling)
+- [TheWrap｜制作者が説明した映像素材の本数](https://www.thewrap.com/creative-content/movies/ai-generated-demon-slayer-movie-sony-copyright-takedown/)
+- [Higgsfield｜45秒の映像を試作して仕上げた例](https://higgsfield.ai/blog/kling-4-5-on-higgsfield)
+- [Anime Corner｜YouTubeに表示された削除理由](https://animecorner.me/sony-demon-slayer-ai-film-taken-down/)
+- [YouTube ヘルプ｜著作権の申し立ての種類](https://support.google.com/youtube/answer/7002106?hl=ja)
+- [YouTube ヘルプ｜著作権に関するよくある誤解](https://support.google.com/youtube/answer/2797449?hl=ja)
+- [文化庁｜ここが知りたい著作権（第5問）](https://www.bunka.go.jp/seisaku/chosakuken/taisetsu/point/)
