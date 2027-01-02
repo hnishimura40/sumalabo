@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-22",
+  "checkedAt": "2026-12-25",
   "benchmark": "Artificial Analysis Intelligence Index",
-  "version": "5.1",
+  "version": "5.1.1",
   "dateMeaning": "Source check date, not a shared model evaluation date",
   "scope": "Published model evaluations. Not subscription app scores or SumaLabo measurements.",
   "rows": [
@@ -36,7 +36,7 @@
       "serviceId": "gemini",
       "model": "Gemini 4 Hydrogen",
       "effort": "Xhigh",
-      "score": 50,
+      "score": 51,
       "context": "1M",
       "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
       "access": "Gemini 4 Hydrogenの外部評価。後継のHeliumとは別のモデルで、現在のAI Plusの点数としては使えません。"

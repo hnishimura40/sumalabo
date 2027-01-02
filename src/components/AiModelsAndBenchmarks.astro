@@ -1,4 +1,5 @@
 ---
+import { copilotAstraUrl, copilotGrokMistralUrl, museVideoUrl } from '../data/ai-featured-guide';
 import CharacterBubble from './article/CharacterBubble.astro';
 import { claude56Url, geminiVideoHelpUrl, chatgptVoiceUrl, geminiLiveModelsUrl, chatgptDotsSystemCardUrl, chatgptModelReleaseNotesUrl, claudeSonnetTransitionUrl, geminiNanoBanana3Url, museGlimmerUrl, museEmberReleaseUrl, serviceModelRows, serviceModelsCheckedAt } from '../data/ai-featured-guide';
 import { modelFacts } from '../data/ai-model-facts';
@@ -51,15 +52,18 @@ const BenchmarkHeading = inGuide ? 'h3' : 'h2';
                     <p>{row.note}</p>
                     <div class="evidence-row-sources">
                       <a href={row.source} target="_blank" rel="noopener noreferrer">モデル・提供条件の公式根拠 ↗</a>
+                      {row.id === 'copilot' && <a href={copilotAstraUrl} target="_blank" rel="noopener noreferrer">Astraの利用条件 ↗</a>}
+                      {row.id === 'copilot' && <a href={copilotGrokMistralUrl} target="_blank" rel="noopener noreferrer">GrokとMistral Large 4の利用条件 ↗</a>}
                       {row.extraSource && <a href={row.extraSource} target="_blank" rel="noopener noreferrer">{row.id === 'chatgpt' ? 'GPT-6.3 Astraの発表' : 'プラン・提供面の追加資料'} ↗</a>}
                       {row.id === 'chatgpt' && <a href={chatgptVoiceUrl} target="_blank" rel="noopener noreferrer">Live 1.2と画面共有の条件 ↗</a>}
                       {row.id === 'gemini' && <a href={geminiLiveModelsUrl} target="_blank" rel="noopener noreferrer">Gemini 4 Liveの提供先 ↗</a>}
                       {row.id === 'chatgpt' && <a href={chatgptDotsSystemCardUrl} target="_blank" rel="noopener noreferrer">Plus向けDotsのモデル資料 ↗</a>}
-                      {row.id === 'chatgpt' && <a href={chatgptModelReleaseNotesUrl} target="_blank" rel="noopener noreferrer">旧モデルの提供終了予定 ↗</a>}
+                      {row.id === 'chatgpt' && <a href={chatgptModelReleaseNotesUrl} target="_blank" rel="noopener noreferrer">旧モデルの提供終了と例外 ↗</a>}
                       {row.id === 'gemini' && <a href={geminiVideoHelpUrl} target="_blank" rel="noopener noreferrer">Omniの動画生成条件 ↗</a>}
                       {row.id === 'gemini' && <a href={geminiNanoBanana3Url} target="_blank" rel="noopener noreferrer">Nano Banana 3の提供先 ↗</a>}
                       {row.id === 'claude' && <a href={claude56Url} target="_blank" rel="noopener noreferrer">Opus・Sonnet 5.6の提供先 ↗</a>}
                       {row.id === 'claude' && <a href={claudeSonnetTransitionUrl} target="_blank" rel="noopener noreferrer">Sonnet 4.6の切り替え条件 ↗</a>}
+                      {row.id === 'muse' && <a href={museVideoUrl} target="_blank" rel="noopener noreferrer">Muse Image 2・Video 2の機能 ↗</a>}
                       {row.id === 'muse' && <a href={museGlimmerUrl} target="_blank" rel="noopener noreferrer">端末向けGlimmer 1.5の仕様 ↗</a>}
                       {row.id === 'muse' && <a href={museEmberReleaseUrl} target="_blank" rel="noopener noreferrer">Muse Ember 1.1の提供条件 ↗</a>}
                       {row.id === 'muse' && <a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse" target="_blank" rel="noopener noreferrer">Spark 1.3の公開設計 ↗</a>}
@@ -86,7 +90,7 @@ const BenchmarkHeading = inGuide ? 'h3' : 'h2';
   </p>
   <p class="major-evidence-lead">
     <a href={snapshot.methodologySource} target="_blank" rel="noopener noreferrer">知識労働・開発・科学など9つの試験</a>で好成績なほど、棒が長くなります。
-    モデルごとに測定日や推論設定が異なり、アプリの使い勝手は測っていません。前版とは試験内容が異なります。
+    モデルごとに測定日や推論設定が異なり、アプリの使い勝手は測っていません。前版から開発の試験で使うツールと物理の試験の採点条件が変わりました。
   </p>
   <table class="ai-plain-table evidence-ledger score-ledger">
     <caption class="evidence-sr-only">同一指数 v{snapshot.version}・掲載{benchmarkRows.length}モデルを高い順に表示</caption>
